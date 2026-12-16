@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage ovh resources using SQL
+description: "Query, deploy and manage the security_options_dependencies_trees resource in the ovh dedicated_cloud service using SQL"
 custom_edit_url: null
 image: /img/stackql-ovh-provider-featured-image.png
 ---
