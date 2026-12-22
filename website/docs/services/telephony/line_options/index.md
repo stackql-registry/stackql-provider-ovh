@@ -256,14 +256,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the line options</td>
+    <td>Get the line options. Returns the line options: codecs, caller identification, forwarding, do not disturb and other call options.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the line options</td>
+    <td>Update the line options. Updates the line options: forwarding rules, do not disturb, caller identification, call waiting, codecs, IP restrictions and call restrictions.</td>
 </tr>
 </tbody>
 </table>
@@ -309,7 +309,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the line options
+Get the line options. Returns the line options: codecs, caller identification, forwarding, do not disturb and other call options.
 
 ```sql
 SELECT
@@ -368,7 +368,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the line options
+Update the line options. Updates the line options: forwarding rules, do not disturb, caller identification, call waiting, codecs, IP restrictions and call restrictions.
 
 ```sql
 UPDATE ovh.telephony.line_options

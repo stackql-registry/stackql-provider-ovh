@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List street types</td>
+    <td>List street types. Returns the street types available for a directory listing address, with their full and abbreviated names.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List street types
+List street types. Returns the street types available for a directory listing address, with their full and abbreviated names.
 
 ```sql
 SELECT

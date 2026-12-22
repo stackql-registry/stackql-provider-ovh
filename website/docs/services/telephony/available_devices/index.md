@@ -111,7 +111,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>List phone devices</td>
+    <td>List phone devices. Returns the phone devices of the billing account: brand, MAC address, maximum and available lines, and the lines assigned to each one.</td>
 </tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List phone devices
+List phone devices. Returns the phone devices of the billing account: brand, MAC address, maximum and available lines, and the lines assigned to each one.
 
 ```sql
 SELECT

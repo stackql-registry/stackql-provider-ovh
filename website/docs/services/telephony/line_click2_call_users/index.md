@@ -123,42 +123,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a click2call user</td>
+    <td>Get a click2call user. Returns the click2call user: identifier, login and creation date. The user starts calls from the line with its login and password.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List click2call users</td>
+    <td>List click2call users. Returns the identifiers of the click2call users of the line. A click2call user starts calls from the line with its own login.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-login"><code>login</code></a>, <a href="#parameter-password"><code>password</code></a></td>
     <td></td>
-    <td>Create a click2call user</td>
+    <td>Create a click2call user. Creates a user that can make click2call calls from the line. Returns its identifier.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a click2call user</td>
+    <td>Delete a click2call user. Deletes the click2call user. Its login can no longer start calls from the line.</td>
 </tr>
 <tr>
     <td><a href="#change_password"><CopyableCode code="change_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-password"><code>password</code></a></td>
     <td></td>
-    <td>Change the user password</td>
+    <td>Change the user password. Changes the password of the click2call user, used with its login to start calls from the line.</td>
 </tr>
 <tr>
     <td><a href="#click2_call"><CopyableCode code="click2_call" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-calledNumber"><code>calledNumber</code></a></td>
     <td></td>
-    <td>Start a call from the line</td>
+    <td>Start a call from the line. Calls a number from the line, as the click2call user: the line rings first, then the call is placed.</td>
 </tr>
 </tbody>
 </table>
@@ -225,7 +225,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a click2call user
+Get a click2call user. Returns the click2call user: identifier, login and creation date. The user starts calls from the line with its login and password.
 
 ```sql
 SELECT
@@ -241,7 +241,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List click2call users
+List click2call users. Returns the identifiers of the click2call users of the line. A click2call user starts calls from the line with its own login.
 
 ```sql
 SELECT
@@ -269,7 +269,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a click2call user
+Create a click2call user. Creates a user that can make click2call calls from the line. Returns its identifier.
 
 ```sql
 INSERT INTO ovh.telephony.line_click2_call_users (
@@ -321,7 +321,7 @@ SELECT
 >
 <TabItem value="delete">
 
-Delete a click2call user
+Delete a click2call user. Deletes the click2call user. Its login can no longer start calls from the line.
 
 ```sql
 DELETE FROM ovh.telephony.line_click2_call_users
@@ -347,7 +347,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_password">
 
-Change the user password
+Change the user password. Changes the password of the click2call user, used with its login to start calls from the line.
 
 ```sql
 EXEC ovh.telephony.line_click2_call_users.change_password 
@@ -363,7 +363,7 @@ EXEC ovh.telephony.line_click2_call_users.change_password
 </TabItem>
 <TabItem value="click2_call">
 
-Start a call from the line
+Start a call from the line. Calls a number from the line, as the click2call user: the line rings first, then the call is placed.
 
 ```sql
 EXEC ovh.telephony.line_click2_call_users.click2_call 

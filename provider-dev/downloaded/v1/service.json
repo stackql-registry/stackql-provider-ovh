@@ -698,12 +698,6 @@
             }
           }
         },
-        "x-developer-hub-navigation": [
-          [
-            "Offers & Services",
-            "Services"
-          ]
-        ],
         "x-badges": [
           {
             "color": "blue",
@@ -750,12 +744,6 @@
             }
           }
         },
-        "x-developer-hub-navigation": [
-          [
-            "Offers & Services",
-            "Services"
-          ]
-        ],
         "x-badges": [
           {
             "color": "blue",
@@ -802,12 +790,6 @@
             "description": "successful operation"
           }
         },
-        "x-developer-hub-navigation": [
-          [
-            "Offers & Services",
-            "Services"
-          ]
-        ],
         "x-badges": [
           {
             "color": "blue",
@@ -866,8 +848,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Services"
+            "Subscriptions",
+            "Renewal & Termination"
           ]
         ],
         "x-badges": [
@@ -947,8 +929,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Services"
+            "Subscriptions",
+            "Renewal & Termination"
           ]
         ],
         "x-badges": [
@@ -989,12 +971,6 @@
             "description": "successful operation"
           }
         },
-        "x-developer-hub-navigation": [
-          [
-            "Offers & Services",
-            "Services"
-          ]
-        ],
         "x-badges": [
           {
             "color": "blue",
@@ -1033,12 +1009,6 @@
             "description": "successful operation"
           }
         },
-        "x-developer-hub-navigation": [
-          [
-            "Offers & Services",
-            "Services"
-          ]
-        ],
         "x-badges": [
           {
             "color": "blue",
@@ -1077,12 +1047,6 @@
             "description": "successful operation"
           }
         },
-        "x-developer-hub-navigation": [
-          [
-            "Offers & Services",
-            "Services"
-          ]
-        ],
         "x-badges": [
           {
             "color": "blue",

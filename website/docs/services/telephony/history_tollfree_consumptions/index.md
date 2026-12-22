@@ -123,14 +123,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-date"><code>date</code></a></td>
     <td></td>
-    <td>Get a toll-free bill</td>
+    <td>Get a toll-free bill. Returns the toll-free bill: date, amount paid by the called number, and status of the bill.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List toll-free bills</td>
+    <td>List toll-free bills. Returns the dates of the toll-free bills. Get a toll-free bill for the amount paid by the called number.</td>
 </tr>
 </tbody>
 </table>
@@ -182,7 +182,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a toll-free bill
+Get a toll-free bill. Returns the toll-free bill: date, amount paid by the called number, and status of the bill.
 
 ```sql
 SELECT
@@ -197,7 +197,7 @@ AND date = '{{ date }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List toll-free bills
+List toll-free bills. Returns the dates of the toll-free bills. Get a toll-free bill for the amount paid by the called number.
 
 ```sql
 SELECT

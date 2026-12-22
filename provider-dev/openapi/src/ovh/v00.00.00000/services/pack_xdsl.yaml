@@ -4721,6 +4721,14 @@ components:
       type: object
       description: Details of a Building
       properties:
+        latitude:
+          type: string
+          description: Building latitude (WGS84)
+          nullable: true
+        longitude:
+          type: string
+          description: Building longitude (WGS84)
+          nullable: true
         name:
           type: string
           description: Building name

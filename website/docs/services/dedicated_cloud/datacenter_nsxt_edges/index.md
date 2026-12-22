@@ -187,7 +187,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-datacenter_id"><code>datacenter_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Create an edge node</td>
+    <td>Create an edge node. Adds an NSX-T edge node to the datacenter, up to the maximum given by `nsxtEdgesScalingCapabilities`. Returns a task to track progress.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -327,7 +327,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create an edge node
+Create an edge node. Adds an NSX-T edge node to the datacenter, up to the maximum given by `nsxtEdgesScalingCapabilities`. Returns a task to track progress.
 
 ```sql
 INSERT INTO ovh.dedicated_cloud.datacenter_nsxt_edges (

@@ -266,6 +266,14 @@
           "ssl"
         ]
       },
+      "cdnanycast.FlushModeEnum": {
+        "type": "string",
+        "description": "Mode to use for flush",
+        "enum": [
+          "regex",
+          "xkey"
+        ]
+      },
       "cdnanycast.LogsURL": {
         "type": "object",
         "description": "URL to real time logs",
@@ -449,6 +457,7 @@
         "enum": [
           "flush",
           "flushAll",
+          "flushXKey",
           "generateSsl",
           "installSsl",
           "reinstallSsl",
@@ -1019,6 +1028,7 @@
     },
     "/cdn/dedicated/log/kind": {
       "get": {
+        "operationId": "getAllCdnDedicatedLogKinds",
         "summary": "List log kinds",
         "description": "Returns the names of the log kinds CDN emits, which can be forwarded to a stream.",
         "security": [
@@ -1059,6 +1069,7 @@
     },
     "/cdn/dedicated/log/kind/{name}": {
       "get": {
+        "operationId": "getCdnDedicatedLogKind",
         "summary": "Get a log kind",
         "description": "Returns a log kind and the additional fields its logs carry.",
         "security": [
@@ -2523,6 +2534,25 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "$ref": "#/components/schemas/cdnanycast.FlushModeEnum"
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "description": "cache xkey for mode=xkey, regex for mode=regex"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "successful operation",
@@ -2841,6 +2871,7 @@
     },
     "/cdn/dedicated/{serviceName}/log/subscription": {
       "get": {
+        "operationId": "getAllCdnDedicatedLogSubscriptions",
         "summary": "List log subscriptions",
         "description": "Returns the identifiers of the CDN log subscriptions. Set `kind` to restrict the list to one log kind.",
         "security": [
@@ -2905,6 +2936,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createCdnDedicatedLogSubscription",
         "summary": "Create a log subscription",
         "description": "Forwards CDN logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
         "security": [
@@ -2973,6 +3005,7 @@
     },
     "/cdn/dedicated/{serviceName}/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteCdnDedicatedLogSubscription",
         "summary": "Delete a log subscription",
         "description": "Deletes the subscription and stops forwarding CDN logs to the stream.",
         "security": [
@@ -3034,6 +3067,7 @@
         ]
       },
       "get": {
+        "operationId": "getCdnDedicatedLogSubscription",
         "summary": "Get a log subscription",
         "description": "Returns the log kind and the destination stream of a subscription.",
         "security": [
@@ -3098,6 +3132,7 @@
     },
     "/cdn/dedicated/{serviceName}/log/url": {
       "post": {
+        "operationId": "createCdnDedicatedLogUrl",
         "summary": "Generate a temporary log URL",
         "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
         "security": [

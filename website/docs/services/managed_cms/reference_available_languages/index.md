@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-cms"><code>cms</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the languages a website can be configured with at creation, with their display name. Filter them by CMS. (Alpha version)</td>
+    <td>Returns the languages a website can be configured with at creation, with their display name. Filter them by CMS.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns the languages a website can be configured with at creation, with their display name. Filter them by CMS. (Alpha version)
+Returns the languages a website can be configured with at creation, with their display name. Filter them by CMS.
 
 ```sql
 SELECT

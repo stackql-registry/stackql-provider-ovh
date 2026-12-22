@@ -373,14 +373,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-email"><code>email</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns the login, names, domain, state, quota and usage of the email account, its renewal and expiration settings, and its spam and virus configuration. (Alpha version)</td>
+    <td>Returns the login, names, domain, state, quota and usage of the email account, its renewal and expiration settings, and its spam and virus configuration.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service"><code>service</code></a></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-primary_email_address"><code>primary_email_address</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the email addresses of the email accounts of the service. Filter them by `primaryEmailAddress` or `id`. (Alpha version)</td>
+    <td>Returns the email addresses of the email accounts of the service. Filter them by `primaryEmailAddress` or `id`.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -470,7 +470,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the login, names, domain, state, quota and usage of the email account, its renewal and expiration settings, and its spam and virus configuration. (Alpha version)
+Returns the login, names, domain, state, quota and usage of the email account, its renewal and expiration settings, and its spam and virus configuration.
 
 ```sql
 SELECT
@@ -510,7 +510,7 @@ AND service = '{{ service }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the email addresses of the email accounts of the service. Filter them by `primaryEmailAddress` or `id`. (Alpha version)
+Returns the email addresses of the email accounts of the service. Filter them by `primaryEmailAddress` or `id`.
 
 ```sql
 SELECT

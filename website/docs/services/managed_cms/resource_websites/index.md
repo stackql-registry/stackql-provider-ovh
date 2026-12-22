@@ -153,77 +153,70 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-website_id"><code>website_id</code></a></td>
     <td></td>
-    <td>Returns the CMS and PHP versions, domains, SFTP and database access, disk usage and planned update of the website. (Alpha version)</td>
+    <td>Returns the CMS and PHP versions, domains, SFTP and database access, disk usage and planned update of the website.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the websites of the service. (Alpha version)</td>
+    <td>Returns the websites of the service.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Creates a WordPress website, imports one from its admin URL and credentials, or clones a website of the same service. The admin login of a created website must be an email address. Creation is asynchronous: follow its task in currentTasks. (Alpha version)</td>
+    <td>Creates a WordPress website, imports one from its admin URL and credentials, or clones a website of the same service. The admin login of a created website must be an email address. Creation is asynchronous: follow its task in currentTasks.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-website_id"><code>website_id</code></a></td>
     <td></td>
-    <td>Updates the domains, primary FQDN or planned update of the website. It can also flush its CDN, or reset its database, SFTP or PhpMyAdmin password. (Alpha version)</td>
+    <td>Updates the domains, primary FQDN or planned update of the website. It can also flush its CDN, or reset its database, SFTP or PhpMyAdmin password.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-website_id"><code>website_id</code></a></td>
     <td></td>
-    <td>Permanently deletes the website, with its files and database. (Alpha version)</td>
+    <td>Permanently deletes the website, with its files and database.</td>
 </tr>
 <tr>
     <td><a href="#application_password"><CopyableCode code="application_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-websiteId"><code>websiteId</code></a></td>
     <td></td>
-    <td>Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration. (Beta version)</td>
+    <td>Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration.</td>
 </tr>
 <tr>
     <td><a href="#flush_cdn"><CopyableCode code="flush_cdn" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-websiteId"><code>websiteId</code></a></td>
     <td></td>
-    <td>Flushes the CDN cache of the website and returns the task. (Alpha version)</td>
+    <td>Flushes the CDN cache of the website and returns the task.</td>
 </tr>
 <tr>
     <td><a href="#reset_database_password"><CopyableCode code="reset_database_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-websiteId"><code>websiteId</code></a></td>
     <td></td>
-    <td>Generates a new database password and sets it on the database and in the WordPress configuration. Use it to revoke a leaked password: the new password is not returned. (Alpha version)</td>
+    <td>Generates a new database password and sets it on the database and in the WordPress configuration. Use it to revoke a leaked password: the new password is not returned.</td>
 </tr>
 <tr>
     <td><a href="#reset_php_my_admin_password"><CopyableCode code="reset_php_my_admin_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-websiteId"><code>websiteId</code></a>, <a href="#parameter-password"><code>password</code></a></td>
     <td></td>
-    <td>Sets a new PhpMyAdmin password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit. (Alpha version)</td>
+    <td>Sets a new PhpMyAdmin password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit.</td>
 </tr>
 <tr>
     <td><a href="#reset_sftp_password"><CopyableCode code="reset_sftp_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-websiteId"><code>websiteId</code></a>, <a href="#parameter-password"><code>password</code></a></td>
     <td></td>
-    <td>Sets a new SFTP password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit. (Alpha version)</td>
-</tr>
-<tr>
-    <td><a href="#snapshot"><CopyableCode code="snapshot" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-websiteId"><code>websiteId</code></a></td>
-    <td></td>
-    <td>Exports a full backup of the website, files and database, and returns the task. The download links are sent by email. (Alpha version)</td>
+    <td>Sets a new SFTP password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit.</td>
 </tr>
 </tbody>
 </table>
@@ -290,7 +283,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the CMS and PHP versions, domains, SFTP and database access, disk usage and planned update of the website. (Alpha version)
+Returns the CMS and PHP versions, domains, SFTP and database access, disk usage and planned update of the website.
 
 ```sql
 SELECT
@@ -308,7 +301,7 @@ AND website_id = '{{ website_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the websites of the service. (Alpha version)
+Returns the websites of the service.
 
 ```sql
 SELECT
@@ -339,7 +332,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a WordPress website, imports one from its admin URL and credentials, or clones a website of the same service. The admin login of a created website must be an email address. Creation is asynchronous: follow its task in currentTasks. (Alpha version)
+Creates a WordPress website, imports one from its admin URL and credentials, or clones a website of the same service. The admin login of a created website must be an email address. Creation is asynchronous: follow its task in currentTasks.
 
 ```sql
 INSERT INTO ovh.managed_cms.resource_websites (
@@ -402,7 +395,7 @@ target_spec
 >
 <TabItem value="update">
 
-Updates the domains, primary FQDN or planned update of the website. It can also flush its CDN, or reset its database, SFTP or PhpMyAdmin password. (Alpha version)
+Updates the domains, primary FQDN or planned update of the website. It can also flush its CDN, or reset its database, SFTP or PhpMyAdmin password.
 
 ```sql
 UPDATE ovh.managed_cms.resource_websites
@@ -433,7 +426,7 @@ target_spec;
 >
 <TabItem value="delete">
 
-Permanently deletes the website, with its files and database. (Alpha version)
+Permanently deletes the website, with its files and database.
 
 ```sql
 DELETE FROM ovh.managed_cms.resource_websites
@@ -456,13 +449,12 @@ EXEC variables use wire (API) names.
         { label: 'flush_cdn', value: 'flush_cdn' },
         { label: 'reset_database_password', value: 'reset_database_password' },
         { label: 'reset_php_my_admin_password', value: 'reset_php_my_admin_password' },
-        { label: 'reset_sftp_password', value: 'reset_sftp_password' },
-        { label: 'snapshot', value: 'snapshot' }
+        { label: 'reset_sftp_password', value: 'reset_sftp_password' }
     ]}
 >
 <TabItem value="application_password">
 
-Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration. (Beta version)
+Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration.
 
 ```sql
 EXEC ovh.managed_cms.resource_websites.application_password 
@@ -473,7 +465,7 @@ EXEC ovh.managed_cms.resource_websites.application_password
 </TabItem>
 <TabItem value="flush_cdn">
 
-Flushes the CDN cache of the website and returns the task. (Alpha version)
+Flushes the CDN cache of the website and returns the task.
 
 ```sql
 EXEC ovh.managed_cms.resource_websites.flush_cdn 
@@ -484,7 +476,7 @@ EXEC ovh.managed_cms.resource_websites.flush_cdn
 </TabItem>
 <TabItem value="reset_database_password">
 
-Generates a new database password and sets it on the database and in the WordPress configuration. Use it to revoke a leaked password: the new password is not returned. (Alpha version)
+Generates a new database password and sets it on the database and in the WordPress configuration. Use it to revoke a leaked password: the new password is not returned.
 
 ```sql
 EXEC ovh.managed_cms.resource_websites.reset_database_password 
@@ -495,7 +487,7 @@ EXEC ovh.managed_cms.resource_websites.reset_database_password
 </TabItem>
 <TabItem value="reset_php_my_admin_password">
 
-Sets a new PhpMyAdmin password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit. (Alpha version)
+Sets a new PhpMyAdmin password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit.
 
 ```sql
 EXEC ovh.managed_cms.resource_websites.reset_php_my_admin_password 
@@ -510,7 +502,7 @@ EXEC ovh.managed_cms.resource_websites.reset_php_my_admin_password
 </TabItem>
 <TabItem value="reset_sftp_password">
 
-Sets a new SFTP password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit. (Alpha version)
+Sets a new SFTP password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit.
 
 ```sql
 EXEC ovh.managed_cms.resource_websites.reset_sftp_password 
@@ -520,17 +512,6 @@ EXEC ovh.managed_cms.resource_websites.reset_sftp_password
 '{
 "password": "{{ password }}"
 }'
-;
-```
-</TabItem>
-<TabItem value="snapshot">
-
-Exports a full backup of the website, files and database, and returns the task. The download links are sent by email. (Alpha version)
-
-```sql
-EXEC ovh.managed_cms.resource_websites.snapshot 
-@serviceId='{{ serviceId }}' --required, 
-@websiteId='{{ websiteId }}' --required
 ;
 ```
 </TabItem>

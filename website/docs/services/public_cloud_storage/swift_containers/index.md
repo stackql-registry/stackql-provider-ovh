@@ -179,8 +179,8 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the containers of the project across every region offering Swift object storage.</td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td>Returns the containers of the project across every region offering Swift object storage. Filter them by region with `region`, which can be repeated.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -200,15 +200,15 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-container_id"><code>container_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the container and every object it holds. The deletion is asynchronous: the container stays in DELETING status until it is emptied and removed.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the container and every object it holds. The deletion is asynchronous. The container stays listed with `resourceStatus` `DELETING` until it is emptied and removed.</td>
 </tr>
 <tr>
     <td><a href="#presign"><CopyableCode code="presign" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-containerId"><code>containerId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-key"><code>key</code></a></td>
     <td></td>
-    <td>Creates a temporary URL to download one object without credentials. The URL expires after the given time, one hour by default and seven days at most.</td>
+    <td>Creates a temporary URL to call one HTTP method on one object without credentials. `GET`: downloads the object. `PUT`: uploads the object. `DELETE`: deletes the object. The URL expires after the given time. It defaults to one hour and is at most seven days.</td>
 </tr>
 </tbody>
 </table>
@@ -245,6 +245,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the container.</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -290,7 +300,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the containers of the project across every region offering Swift object storage.
+Returns the containers of the project across every region offering Swift object storage. Filter them by region with `region`, which can be repeated.
 
 ```sql
 SELECT
@@ -306,6 +316,7 @@ FROM ovh.public_cloud_storage.swift_containers
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -416,12 +427,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the container and every object it holds. The deletion is asynchronous: the container stays in DELETING status until it is emptied and removed.
+Deletes the container and every object it holds. The deletion is asynchronous. The container stays listed with `resourceStatus` `DELETING` until it is emptied and removed.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.swift_containers
 WHERE container_id = '{{ container_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>
@@ -440,7 +452,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="presign">
 
-Creates a temporary URL to download one object without credentials. The URL expires after the given time, one hour by default and seven days at most.
+Creates a temporary URL to call one HTTP method on one object without credentials. `GET`: downloads the object. `PUT`: uploads the object. `DELETE`: deletes the object. The URL expires after the given time. It defaults to one hour and is at most seven days.
 
 ```sql
 EXEC ovh.public_cloud_storage.swift_containers.presign 
@@ -449,7 +461,8 @@ EXEC ovh.public_cloud_storage.swift_containers.presign
 @@json=
 '{
 "expiresIn": {{ expiresIn }}, 
-"key": "{{ key }}"
+"key": "{{ key }}", 
+"method": "{{ method }}"
 }'
 ;
 ```

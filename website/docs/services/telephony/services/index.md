@@ -233,42 +233,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a service</td>
+    <td>Get a service. Returns the service: type, feature type, description, offers, properties, fax capabilities, associated device and country.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List services</td>
+    <td>List services. Returns the services of the billing account: lines, numbers, fax, trunks. Get a service for its type, offers and status.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a service</td>
+    <td>Update a service. Updates the service description. The other properties of the service, such as its type and offers, are read-only.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-reason"><code>reason</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-details"><code>details</code></a></td>
-    <td>Terminate a service</td>
+    <td>Terminate a service. Requests the termination of the service, with a reason and optional details. The termination can be cancelled until it is executed.</td>
 </tr>
 <tr>
     <td><a href="#cancel_termination"><CopyableCode code="cancel_termination" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Cancel the service termination</td>
+    <td>Cancel the service termination. Cancels the termination requested on the service, before it is executed.</td>
 </tr>
 <tr>
     <td><a href="#change_of_billing_account"><CopyableCode code="change_of_billing_account" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-billingAccountDestination"><code>billingAccountDestination</code></a></td>
     <td></td>
-    <td>Move a service to another billing account</td>
+    <td>Move a service to another billing account. Moves the service to another billing account of the same customer, given by its name.</td>
 </tr>
 </tbody>
 </table>
@@ -340,7 +340,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a service
+Get a service. Returns the service: type, feature type, description, offers, properties, fax capabilities, associated device and country.
 
 ```sql
 SELECT
@@ -366,7 +366,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List services
+List services. Returns the services of the billing account: lines, numbers, fax, trunks. Get a service for its type, offers and status.
 
 ```sql
 SELECT
@@ -403,7 +403,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a service
+Update a service. Updates the service description. The other properties of the service, such as its type and offers, are read-only.
 
 ```sql
 UPDATE ovh.telephony.services
@@ -427,7 +427,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Terminate a service
+Terminate a service. Requests the termination of the service, with a reason and optional details. The termination can be cancelled until it is executed.
 
 ```sql
 DELETE FROM ovh.telephony.services
@@ -454,7 +454,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="cancel_termination">
 
-Cancel the service termination
+Cancel the service termination. Cancels the termination requested on the service, before it is executed.
 
 ```sql
 EXEC ovh.telephony.services.cancel_termination 
@@ -465,7 +465,7 @@ EXEC ovh.telephony.services.cancel_termination
 </TabItem>
 <TabItem value="change_of_billing_account">
 
-Move a service to another billing account
+Move a service to another billing account. Moves the service to another billing account of the same customer, given by its name.
 
 ```sql
 EXEC ovh.telephony.services.change_of_billing_account 

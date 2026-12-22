@@ -103,14 +103,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a time condition service</td>
+    <td>Get a time condition service. Returns the time condition service. Its time conditions route calls by time slot.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List time condition services</td>
+    <td>List time condition services. Returns the services of the billing account that support time conditions. A time condition routes calls by time slot.</td>
 </tr>
 </tbody>
 </table>
@@ -162,7 +162,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a time condition service
+Get a time condition service. Returns the time condition service. Its time conditions route calls by time slot.
 
 ```sql
 SELECT
@@ -175,7 +175,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List time condition services
+List time condition services. Returns the services of the billing account that support time conditions. A time condition routes calls by time slot.
 
 ```sql
 SELECT

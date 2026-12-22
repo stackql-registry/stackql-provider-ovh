@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-destination_ip"><code>destination_ip</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Will tell if the ip can accept the license</td>
+    <td>Check whether a Worklight license can be moved to an IP. Returns whether the destination IP can receive the license, with the reason when it cannot.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Will tell if the ip can accept the license
+Check whether a Worklight license can be moved to an IP. Returns whether the destination IP can receive the license, with the reason when it cannot.
 
 ```sql
 SELECT

@@ -183,7 +183,7 @@ The following methods are available for this resource:
     <td><a href="#diagnostic_domain"><CopyableCode code="diagnostic_domain" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-platformId"><code>platformId</code></a>, <a href="#parameter-domains"><code>domains</code></a></td>
-    <td><a href="#parameter-X-Pagination-Cursor"><code>X-Pagination-Cursor</code></a>, <a href="#parameter-X-Pagination-Size"><code>X-Pagination-Size</code></a></td>
+    <td></td>
     <td>Checks the MX, SPF, DKIM and autodiscover DNS records of the domains listed in `domains`. Returns, for each domain, the status and errors of each test, the records found and the expected DNS configuration.</td>
 </tr>
 <tr>
@@ -223,16 +223,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="platform_id" /></td>
     <td><code>string (uuid)</code></td>
     <td>Platform ID (wire: platformId)</td>
-</tr>
-<tr id="parameter-X-Pagination-Cursor">
-    <td><CopyableCode code="X-Pagination-Cursor" /></td>
-    <td><code>string</code></td>
-    <td>Pagination cursor</td>
-</tr>
-<tr id="parameter-X-Pagination-Size">
-    <td><CopyableCode code="X-Pagination-Size" /></td>
-    <td><code>integer</code></td>
-    <td>Pagination size</td>
 </tr>
 <tr id="parameter-iam_tags">
     <td><CopyableCode code="iam_tags" /></td>
@@ -357,9 +347,7 @@ Checks the MX, SPF, DKIM and autodiscover DNS records of the domains listed in `
 
 ```sql
 EXEC ovh.zimbra.platforms.diagnostic_domain 
-@platformId='{{ platformId }}' --required, 
-@X-Pagination-Cursor='{{ X-Pagination-Cursor }}', 
-@X-Pagination-Size='{{ X-Pagination-Size }}' 
+@platformId='{{ platformId }}' --required 
 @@json=
 '{
 "domains": "{{ domains }}"

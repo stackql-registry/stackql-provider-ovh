@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the cluster details</td>
+    <td>Get the cluster details. Returns the details of the Carrier SIP cluster the service runs on: its name and its zones.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the cluster details
+Get the cluster details. Returns the details of the Carrier SIP cluster the service runs on: its name and its zones.
 
 ```sql
 SELECT

@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-l_7_policy_id"><code>l_7_policy_id</code></a>, <a href="#parameter-listener_id"><code>listener_id</code></a>, <a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the L7 policy.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the L7 policy. Its L7 rules are always deleted with it.</td>
 </tr>
 </tbody>
 </table>
@@ -248,6 +248,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="action" /></td>
     <td><code>array</code></td>
     <td>Filter by L7 policy action. Repeatable.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -449,7 +454,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the L7 policy.
+Deletes the L7 policy. Its L7 rules are always deleted with it.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.loadbalancer_listener_l7policies
@@ -457,6 +462,7 @@ WHERE l_7_policy_id = '{{ l_7_policy_id }}' --required
 AND listener_id = '{{ listener_id }}' --required
 AND loadbalancer_id = '{{ loadbalancer_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-subnet_id"><code>subnet_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the subnet.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the subnet.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while the subnet is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnet and kept. An instance interface that also has an address on another subnet only loses its address on this one, and the other instance interfaces on the subnet are deleted. The load balancer members and the other interfaces on the subnet are deleted. An unused interface is deleted when all its addresses are on the subnet. An unused interface that also has an address on another subnet only loses its address on this one, and is kept.&lt;br /&gt;&lt;br /&gt;A load balancer whose virtual IP is on the subnet, or a share network or a private endpoint on the subnet, blocks the deletion with a 409 in both modes. Delete them first.</td>
 </tr>
 </tbody>
 </table>
@@ -238,6 +238,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="subnet_id" /></td>
     <td><code>string (uuid)</code></td>
     <td>Subnet ID (wire: subnetId)</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to detach or delete the resources that use the subnet, and delete its unused interfaces. When omitted or false, the deletion is refused while another resource uses the subnet or while it holds an unused interface.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -425,13 +430,14 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the subnet.
+Deletes the subnet.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while the subnet is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnet and kept. An instance interface that also has an address on another subnet only loses its address on this one, and the other instance interfaces on the subnet are deleted. The load balancer members and the other interfaces on the subnet are deleted. An unused interface is deleted when all its addresses are on the subnet. An unused interface that also has an address on another subnet only loses its address on this one, and is kept.&lt;br /&gt;&lt;br /&gt;A load balancer whose virtual IP is on the subnet, or a share network or a private endpoint on the subnet, blocks the deletion with a 409 in both modes. Delete them first.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.network_subnets
 WHERE network_id = '{{ network_id }}' --required
 AND subnet_id = '{{ subnet_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

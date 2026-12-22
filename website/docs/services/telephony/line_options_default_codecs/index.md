@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the default codecs</td>
+    <td>Get the default codecs. Returns the codecs used when none are set on the line. Set the codecs preferences in the line options.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the default codecs
+Get the default codecs. Returns the codecs used when none are set on the line. Set the codecs preferences in the line options.
 
 ```sql
 SELECT

@@ -123,28 +123,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a domain (Beta version)</td>
+    <td>Get a domain</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List domains (Beta version)</td>
+    <td>List domains</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-domain"><code>domain</code></a></td>
     <td></td>
-    <td>Attach a domain (Beta version)</td>
+    <td>Attach a domain</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Detach a domain (Beta version)</td>
+    <td>Detach a domain</td>
 </tr>
 </tbody>
 </table>
@@ -196,7 +196,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a domain (Beta version)
+Get a domain
 
 ```sql
 SELECT
@@ -211,7 +211,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List domains (Beta version)
+List domains
 
 ```sql
 SELECT
@@ -238,7 +238,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Attach a domain (Beta version)
+Attach a domain
 
 ```sql
 INSERT INTO ovh.ssl_gateway.domains (
@@ -283,7 +283,7 @@ state
 >
 <TabItem value="delete">
 
-Detach a domain (Beta version)
+Detach a domain
 
 ```sql
 DELETE FROM ovh.ssl_gateway.domains

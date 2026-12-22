@@ -133,42 +133,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a phonebook</td>
+    <td>Get a phonebook. Returns the phonebook of the phone: name, identifier (bookKey), phone key and whether it is read-only.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List phonebooks</td>
+    <td>List phonebooks. Returns the identifiers (bookKey) of the phonebooks of the phone. Check first that the phone supports phonebooks.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Create a phonebook</td>
+    <td>Create a phonebook. Creates a phonebook on the phone of the line, if the phone supports phonebooks. Returns its identifier (bookKey).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a phonebook</td>
+    <td>Update a phonebook. Updates the name of the phonebook of the phone. Contacts are updated one by one with the phonebookContact route.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a phonebook</td>
+    <td>Delete a phonebook. Deletes the phonebook of the phone and its contacts. Export the contacts first to keep a copy.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-bookKey"><code>bookKey</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-documentId"><code>documentId</code></a></td>
     <td></td>
-    <td>Import contacts</td>
+    <td>Import contacts. Imports contacts into the phonebook from an Excel (.xls, .xlsx) or CSV file in /me/document. Returns the task that performs the import.</td>
 </tr>
 </tbody>
 </table>
@@ -240,7 +240,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a phonebook
+Get a phonebook. Returns the phonebook of the phone: name, identifier (bookKey), phone key and whether it is read-only.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List phonebooks
+List phonebooks. Returns the identifiers (bookKey) of the phonebooks of the phone. Check first that the phone supports phonebooks.
 
 ```sql
 SELECT
@@ -286,7 +286,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a phonebook
+Create a phonebook. Creates a phonebook on the phone of the line, if the phone supports phonebooks. Returns its identifier (bookKey).
 
 ```sql
 INSERT INTO ovh.telephony.line_phone_phonebooks (
@@ -332,7 +332,7 @@ SELECT
 >
 <TabItem value="update">
 
-Update a phonebook
+Update a phonebook. Updates the name of the phonebook of the phone. Contacts are updated one by one with the phonebookContact route.
 
 ```sql
 UPDATE ovh.telephony.line_phone_phonebooks
@@ -358,7 +358,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a phonebook
+Delete a phonebook. Deletes the phonebook of the phone and its contacts. Export the contacts first to keep a copy.
 
 ```sql
 DELETE FROM ovh.telephony.line_phone_phonebooks
@@ -383,7 +383,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="import">
 
-Import contacts
+Import contacts. Imports contacts into the phonebook from an Excel (.xls, .xlsx) or CSV file in /me/document. Returns the task that performs the import.
 
 ```sql
 EXEC ovh.telephony.line_phone_phonebooks.import 

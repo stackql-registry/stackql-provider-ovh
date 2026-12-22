@@ -98,7 +98,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Disable HCX</td>
+    <td>Disable HCX. Disables the HCX option. To enable it again, order the option with `/order/cart/&#123;cartId&#125;/privateCloud`. Returns a task to track progress.</td>
 </tr>
 </tbody>
 </table>
@@ -171,7 +171,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="disable">
 
-Disable HCX
+Disable HCX. Disables the HCX option. To enable it again, order the option with `/order/cart/&#123;cartId&#125;/privateCloud`. Returns a task to track progress.
 
 ```sql
 EXEC ovh.dedicated_cloud.hcxes.disable 

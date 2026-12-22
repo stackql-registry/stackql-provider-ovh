@@ -92,7 +92,7 @@ successful operation
 </TabItem>
 <TabItem value="list">
 
-List sounds
+List sounds. Returns the identifiers of the sounds of the customer. Get a sound for its filename, description, size and download URL.
 
 <table>
 <thead>
@@ -163,7 +163,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get a sound</td>
+    <td>Get a sound. Returns the sound: filename, description, creation date, size, and the URLs to download and upload the sound file.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -177,21 +177,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-filename"><code>filename</code></a></td>
     <td></td>
-    <td>Create a sound</td>
+    <td>Create a sound. Creates a sound from an uploaded file. Sets its filename and description, and returns the sound with the URL to upload the file.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Update a sound</td>
+    <td>Update a sound. Updates the sound filename and description. The sound file itself is uploaded with the upload URL of the sound.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete a sound</td>
+    <td>Delete a sound. Deletes the sound and its file. It can no longer be played by the telephony services.</td>
 </tr>
 </tbody>
 </table>
@@ -238,7 +238,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a sound
+Get a sound. Returns the sound: filename, description, creation date, size, and the URLs to download and upload the sound file.
 
 ```sql
 SELECT
@@ -286,7 +286,7 @@ WHERE x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a sound
+Create a sound. Creates a sound from an uploaded file. Sets its filename and description, and returns the sound with the URL to upload the file.
 
 ```sql
 INSERT INTO ovh.telephony.sounds (
@@ -336,7 +336,7 @@ size
 >
 <TabItem value="update">
 
-Update a sound
+Update a sound. Updates the sound filename and description. The sound file itself is uploaded with the upload URL of the sound.
 
 ```sql
 UPDATE ovh.telephony.sounds
@@ -360,7 +360,7 @@ id = '{{ id }}' --required;
 >
 <TabItem value="delete">
 
-Delete a sound
+Delete a sound. Deletes the sound and its file. It can no longer be played by the telephony services.
 
 ```sql
 DELETE FROM ovh.telephony.sounds

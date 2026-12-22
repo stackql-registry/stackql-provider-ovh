@@ -153,35 +153,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns the ID, model, region and status of a dedicated cluster, and its nodes. (Beta version)</td>
+    <td>Returns the ID, model, region and status of a dedicated cluster, and its nodes.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the IDs of the dedicated clusters of the account. (Beta version)</td>
+    <td>Returns the IDs of the dedicated clusters of the account.</td>
 </tr>
 <tr>
     <td><a href="#change_contact"><CopyableCode code="change_contact" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Starts a contact change procedure for the admin, billing or tech contact of the cluster. Returns the IDs of the contact change tasks. (Beta version)</td>
+    <td>Starts a contact change procedure for the admin, billing or tech contact of the cluster. Returns the IDs of the contact change tasks.</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-token"><code>token</code></a></td>
     <td></td>
-    <td>Confirms the termination of the cluster with the token sent by email to the admin contact. (Beta version)</td>
+    <td>Confirms the termination of the cluster with the token sent by email to the admin contact.</td>
 </tr>
 <tr>
     <td><a href="#terminate"><CopyableCode code="terminate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Starts the termination of the cluster and sends a confirmation token by email to the admin contact. Confirm it with the termination confirmation. (Beta version)</td>
+    <td>Starts the termination of the cluster and sends a confirmation token by email to the admin contact. Confirm it with the termination confirmation.</td>
 </tr>
 </tbody>
 </table>
@@ -238,7 +238,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the ID, model, region and status of a dedicated cluster, and its nodes. (Beta version)
+Returns the ID, model, region and status of a dedicated cluster, and its nodes.
 
 ```sql
 SELECT
@@ -255,7 +255,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the IDs of the dedicated clusters of the account. (Beta version)
+Returns the IDs of the dedicated clusters of the account.
 
 ```sql
 SELECT
@@ -288,7 +288,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_contact">
 
-Starts a contact change procedure for the admin, billing or tech contact of the cluster. Returns the IDs of the contact change tasks. (Beta version)
+Starts a contact change procedure for the admin, billing or tech contact of the cluster. Returns the IDs of the contact change tasks.
 
 ```sql
 EXEC ovh.dedicated_cluster.clusters.change_contact 
@@ -304,7 +304,7 @@ EXEC ovh.dedicated_cluster.clusters.change_contact
 </TabItem>
 <TabItem value="confirm_termination">
 
-Confirms the termination of the cluster with the token sent by email to the admin contact. (Beta version)
+Confirms the termination of the cluster with the token sent by email to the admin contact.
 
 ```sql
 EXEC ovh.dedicated_cluster.clusters.confirm_termination 
@@ -323,7 +323,7 @@ EXEC ovh.dedicated_cluster.clusters.confirm_termination
 </TabItem>
 <TabItem value="terminate">
 
-Starts the termination of the cluster and sends a confirmation token by email to the admin contact. Confirm it with the termination confirmation. (Beta version)
+Starts the termination of the cluster and sends a confirmation token by email to the admin contact. Confirm it with the termination confirmation.
 
 ```sql
 EXEC ovh.dedicated_cluster.clusters.terminate 

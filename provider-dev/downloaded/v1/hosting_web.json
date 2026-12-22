@@ -1619,6 +1619,11 @@
         "type": "object",
         "description": "Key information",
         "properties": {
+          "deprecated": {
+            "type": "boolean",
+            "description": "Whether the key is deprecated and has to be regenerated as an ED25519 key",
+            "readOnly": true
+          },
           "publicKey": {
             "type": "string",
             "description": "Public key",
@@ -1654,6 +1659,7 @@
           "php8.3",
           "php8.4",
           "php8.5",
+          "php8.6",
           "python2",
           "python3",
           "ruby2.6"
@@ -2104,7 +2110,8 @@
           "phpfpm-8.2",
           "phpfpm-8.3",
           "phpfpm-8.4",
-          "phpfpm-8.5"
+          "phpfpm-8.5",
+          "phpfpm-8.6"
         ]
       },
       "hosting.web.PhpVersionStateEnum": {
@@ -2336,6 +2343,15 @@
             "description": "Cluster name",
             "readOnly": true
           },
+          "clusterGatewayIps": {
+            "type": "array",
+            "description": "Public IPv4 addresses of your cluster gateways. Null when not available in your region.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/ipv4"
+            },
+            "readOnly": true
+          },
           "clusterIp": {
             "allOf": [
               {
@@ -2437,13 +2453,25 @@
             "readOnly": true
           },
           "objectQuota": {
-            "type": "number",
+            "type": "integer",
             "description": "objects allowed",
             "nullable": true,
             "readOnly": true
           },
+          "objectQuotaCritical": {
+            "type": "integer",
+            "description": "Number of objects (files and directories) above which the usage of the hosting is reported as critical. Null when the offer has no threshold set.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "objectQuotaWarning": {
+            "type": "integer",
+            "description": "Number of objects (files and directories) above which the usage of the hosting is reported as warning. Null when the offer has no threshold set.",
+            "nullable": true,
+            "readOnly": true
+          },
           "objectUsed": {
-            "type": "number",
+            "type": "integer",
             "description": "objects used",
             "nullable": true,
             "readOnly": true
@@ -2633,6 +2661,15 @@
             "description": "Cluster name",
             "readOnly": true
           },
+          "clusterGatewayIps": {
+            "type": "array",
+            "description": "Public IPv4 addresses of your cluster gateways. Null when not available in your region.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/ipv4"
+            },
+            "readOnly": true
+          },
           "clusterIp": {
             "allOf": [
               {
@@ -2744,13 +2781,25 @@
             "readOnly": true
           },
           "objectQuota": {
-            "type": "number",
+            "type": "integer",
             "description": "objects allowed",
             "nullable": true,
             "readOnly": true
           },
+          "objectQuotaCritical": {
+            "type": "integer",
+            "description": "Number of objects (files and directories) above which the usage of the hosting is reported as critical. Null when the offer has no threshold set.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "objectQuotaWarning": {
+            "type": "integer",
+            "description": "Number of objects (files and directories) above which the usage of the hosting is reported as warning. Null when the offer has no threshold set.",
+            "nullable": true,
+            "readOnly": true
+          },
           "objectUsed": {
-            "type": "number",
+            "type": "integer",
             "description": "objects used",
             "nullable": true,
             "readOnly": true
@@ -3649,6 +3698,7 @@
           "php8.3",
           "php8.4",
           "php8.5",
+          "php8.6",
           "python2",
           "python3",
           "ruby2.6"
@@ -5436,7 +5486,8 @@
           "8.2",
           "8.3",
           "8.4",
-          "8.5"
+          "8.5",
+          "8.6"
         ]
       },
       "hosting.web.ovhConfig.EngineNameEnum": {
@@ -5470,6 +5521,7 @@
           "8.3",
           "8.4",
           "8.5",
+          "8.6",
           "AUTO"
         ]
       },
@@ -6943,6 +6995,7 @@
   "paths": {
     "/hosting/web": {
       "get": {
+        "operationId": "getAllHostingWebs",
         "summary": "List web hostings",
         "description": "Returns the service names of the web hostings of the account.",
         "security": [
@@ -7004,6 +7057,7 @@
     },
     "/hosting/web/attachedDomain": {
       "get": {
+        "operationId": "getHostingWebsByAttachedDomain",
         "summary": "Find hostings by attached domain",
         "description": "Returns the service names of the hostings that have the given domain attached.",
         "security": [
@@ -7115,6 +7169,7 @@
     },
     "/hosting/web/cdn/log/kind": {
       "get": {
+        "operationId": "getAllHostingWebCdnLogKinds",
         "summary": "List available log kinds",
         "security": [
           {
@@ -7154,6 +7209,7 @@
     },
     "/hosting/web/cdn/log/kind/{name}": {
       "get": {
+        "operationId": "getHostingWebCdnLogKind",
         "summary": "Get a log kind",
         "security": [
           {
@@ -7610,6 +7666,7 @@
     },
     "/hosting/web/vcs/supported": {
       "get": {
+        "operationId": "getHostingWebSupportedVcs",
         "summary": "List supported VCS platforms",
         "description": "Returns the VCS platforms a website can be deployed from.",
         "security": [
@@ -7649,6 +7706,7 @@
     },
     "/hosting/web/{serviceName}": {
       "get": {
+        "operationId": "getHostingWeb",
         "summary": "Get a web hosting",
         "description": "Returns the offer, state, cluster, recommended IPs, disk and traffic quotas, and PHP versions of the web hosting.",
         "security": [
@@ -7699,6 +7757,7 @@
         ]
       },
       "put": {
+        "operationId": "editHostingWeb",
         "summary": "Update a web hosting",
         "description": "Updates the display name of the web hosting.",
         "security": [
@@ -7754,6 +7813,7 @@
     },
     "/hosting/web/{serviceName}/abuseState": {
       "get": {
+        "operationId": "getHostingWebAbuseState",
         "summary": "Get the abuse state",
         "description": "Returns the access, web, outgoing email and outgoing TCP states of the hosting.",
         "security": [
@@ -7806,6 +7866,7 @@
     },
     "/hosting/web/{serviceName}/attachedDomain": {
       "get": {
+        "operationId": "getAllHostingWebAttachedDomains",
         "summary": "List attached domains",
         "description": "Returns the domains and subdomains attached to the hosting. Filter them by domain or path.",
         "security": [
@@ -7877,6 +7938,7 @@
         "x-expanded-response": "HostingWebAttachedDomainPublicAttachedDomain"
       },
       "post": {
+        "operationId": "createHostingWebAttachedDomain",
         "summary": "Attach a domain",
         "description": "Attaches a domain to a folder of the hosting, with its CDN, firewall, SSL and IP location settings, and returns the task. Set bypassDNSConfiguration to true to leave the DNS zone unchanged.",
         "security": [
@@ -7940,6 +8002,7 @@
     },
     "/hosting/web/{serviceName}/attachedDomain/{domain}": {
       "delete": {
+        "operationId": "deleteHostingWebAttachedDomain",
         "summary": "Detach a domain",
         "description": "Detaches the domain from the hosting and returns the task. Set bypassDNSConfiguration to true to leave the DNS zone unchanged.",
         "security": [
@@ -8008,6 +8071,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebAttachedDomain",
         "summary": "Get an attached domain",
         "description": "Returns the path, CDN, firewall, SSL, IP location and status of the attached domain.",
         "security": [
@@ -8069,6 +8133,7 @@
         "x-response-identifier": "domain"
       },
       "put": {
+        "operationId": "editHostingWebAttachedDomain",
         "summary": "Update an attached domain",
         "description": "Updates the path, CDN, firewall, SSL, IP location or log domain of the attached domain.",
         "security": [
@@ -8134,6 +8199,7 @@
     },
     "/hosting/web/{serviceName}/attachedDomain/{domain}/digStatus": {
       "get": {
+        "operationId": "getHostingWebAttachedDomainDigStatus",
         "summary": "Get attached domain DNS status",
         "description": "Returns the DNS records of the attached domain, their status and the recommended IPs to point them to.",
         "security": [
@@ -8321,6 +8387,7 @@
     },
     "/hosting/web/{serviceName}/attachedDomain/{domain}/ssl": {
       "delete": {
+        "operationId": "deleteHostingWebAttachedDomainSsl",
         "summary": "Delete the SSL certificate",
         "description": "Deletes the SSL certificate of the attached domain.",
         "security": [
@@ -8381,6 +8448,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebAttachedDomainSsl",
         "summary": "Get the SSL certificate",
         "description": "Returns the provider, type and status of the SSL certificate of the attached domain.",
         "security": [
@@ -8441,6 +8509,7 @@
         ]
       },
       "post": {
+        "operationId": "createHostingWebAttachedDomainSsl",
         "summary": "Create a free SSL certificate",
         "description": "Creates the free Let's Encrypt SSL certificate of the attached domain.",
         "security": [
@@ -8501,6 +8570,7 @@
         ]
       },
       "put": {
+        "operationId": "editHostingWebAttachedDomainSsl",
         "summary": "Update the SSL certificate",
         "description": "Updates the SSL certificate of the attached domain. Set regenerate to true to regenerate it.",
         "security": [
@@ -8573,6 +8643,7 @@
     },
     "/hosting/web/{serviceName}/attachedDomain/{domain}/ssl/regenerate": {
       "post": {
+        "operationId": "regenerateHostingWebAttachedDomainSsl",
         "summary": "Regenerate the SSL certificate",
         "description": "Regenerates the SSL certificate of the attached domain.",
         "security": [
@@ -8635,6 +8706,7 @@
     },
     "/hosting/web/{serviceName}/attachedDomain/{domain}/ssl/report": {
       "get": {
+        "operationId": "getHostingWebAttachedDomainSslReport",
         "summary": "Get the SSL certificate report",
         "description": "Returns the status of each validation check run by the certification authority for the certificate of the attached domain.",
         "security": [
@@ -8760,6 +8832,7 @@
     },
     "/hosting/web/{serviceName}/boostHistory": {
       "get": {
+        "operationId": "getAllHostingWebBoostHistories",
         "summary": "List boost history",
         "description": "Returns the dates of the boost changes of the hosting. Filter them by date.",
         "security": [
@@ -8826,6 +8899,7 @@
     },
     "/hosting/web/{serviceName}/boostHistory/{date}": {
       "get": {
+        "operationId": "getHostingWebBoostHistory",
         "summary": "Get a boost history entry",
         "description": "Returns the boost offer, the hosting offer at that time, the requesting account and the request date.",
         "security": [
@@ -8889,6 +8963,7 @@
     },
     "/hosting/web/{serviceName}/cdn": {
       "get": {
+        "operationId": "getHostingWebCdn",
         "summary": "Get the CDN",
         "description": "Returns the domain, type, version and status of the CDN option, and whether it is free with the hosting.",
         "security": [
@@ -8942,6 +9017,7 @@
     },
     "/hosting/web/{serviceName}/cdn/availableOptions": {
       "get": {
+        "operationId": "getHostingWebCdnAvailableOptions",
         "summary": "List available options for a Shared CDN service",
         "security": [
           {
@@ -8997,6 +9073,7 @@
     },
     "/hosting/web/{serviceName}/cdn/domain": {
       "get": {
+        "operationId": "getAllHostingWebCdnDomains",
         "summary": "List all domains for a Shared CDN service",
         "security": [
           {
@@ -9054,6 +9131,7 @@
     },
     "/hosting/web/{serviceName}/cdn/domain/{domainName}": {
       "get": {
+        "operationId": "getHostingWebCdnDomain",
         "summary": "Get details for a domain on a Shared CDN service",
         "security": [
           {
@@ -9116,6 +9194,7 @@
     },
     "/hosting/web/{serviceName}/cdn/domain/{domainName}/logs": {
       "get": {
+        "operationId": "getHostingWebCdnDomainLogsUrl",
         "summary": "Generate URL to logs archive",
         "security": [
           {
@@ -9186,6 +9265,7 @@
     },
     "/hosting/web/{serviceName}/cdn/domain/{domainName}/option": {
       "get": {
+        "operationId": "getAllHostingWebCdnDomainOptions",
         "summary": "List all options for a domain",
         "security": [
           {
@@ -9250,6 +9330,7 @@
         "x-expanded-response": "CdnDomainOption"
       },
       "post": {
+        "operationId": "createHostingWebCdnDomainOption",
         "summary": "Add an option on a domain",
         "security": [
           {
@@ -9321,6 +9402,7 @@
     },
     "/hosting/web/{serviceName}/cdn/domain/{domainName}/option/{optionName}": {
       "delete": {
+        "operationId": "deleteHostingWebCdnDomainOption",
         "summary": "Remove or Reset an option to his default value",
         "security": [
           {
@@ -9382,6 +9464,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebCdnDomainOption",
         "summary": "Get details for an option on a domain",
         "security": [
           {
@@ -9451,6 +9534,7 @@
         "x-response-identifier": "name"
       },
       "put": {
+        "operationId": "editHostingWebCdnDomainOption",
         "summary": "Update an option on a domain",
         "security": [
           {
@@ -9531,6 +9615,7 @@
     },
     "/hosting/web/{serviceName}/cdn/domain/{domainName}/purge": {
       "post": {
+        "operationId": "purgeHostingWebCdnDomain",
         "summary": "Flush cache content on CDN for a domain",
         "security": [
           {
@@ -9608,6 +9693,7 @@
     },
     "/hosting/web/{serviceName}/cdn/domain/{domainName}/refresh": {
       "post": {
+        "operationId": "refreshHostingWebCdnDomain",
         "summary": "Trigger a refresh for a domain",
         "security": [
           {
@@ -9669,6 +9755,7 @@
     },
     "/hosting/web/{serviceName}/cdn/domain/{domainName}/statistics": {
       "get": {
+        "operationId": "getHostingWebCdnDomainStatistics",
         "summary": "Get CDN statistics for a domain",
         "deprecated": true,
         "x-deprecation-date": "2023-11-03T00:00:00Z",
@@ -9744,6 +9831,7 @@
     },
     "/hosting/web/{serviceName}/cdn/log/subscription": {
       "get": {
+        "operationId": "getAllHostingWebCdnLogSubscriptions",
         "summary": "List log subscriptions",
         "description": "Returns the identifiers of the CDN log subscriptions. Set `kind` to restrict the list to one log kind.",
         "security": [
@@ -9809,6 +9897,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createHostingWebCdnLogSubscription",
         "summary": "Create a log subscription",
         "description": "Forwards CDN logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
         "security": [
@@ -9878,6 +9967,7 @@
     },
     "/hosting/web/{serviceName}/cdn/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteHostingWebCdnLogSubscription",
         "summary": "Delete a log subscription",
         "description": "Deletes the subscription and stops forwarding CDN logs to the stream.",
         "security": [
@@ -9940,6 +10030,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebCdnLogSubscription",
         "summary": "Get a log subscription",
         "description": "Returns the log kind and the destination stream of a subscription.",
         "security": [
@@ -10005,6 +10096,7 @@
     },
     "/hosting/web/{serviceName}/cdn/log/url": {
       "post": {
+        "operationId": "createHostingWebCdnLogUrl",
         "summary": "Generate a temporary log URL",
         "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
         "security": [
@@ -10069,6 +10161,7 @@
     },
     "/hosting/web/{serviceName}/cdn/operation": {
       "get": {
+        "operationId": "getAllHostingWebCdnOperations",
         "summary": "List all operations for a Shared CDN service",
         "security": [
           {
@@ -10126,6 +10219,7 @@
     },
     "/hosting/web/{serviceName}/cdn/operation/{id}": {
       "get": {
+        "operationId": "getHostingWebCdnOperation",
         "summary": "Get details for a Shared CDN operation",
         "security": [
           {
@@ -10356,6 +10450,7 @@
     },
     "/hosting/web/{serviceName}/changeContact": {
       "post": {
+        "operationId": "changeHostingWebContact",
         "summary": "Change contacts",
         "description": "Starts the contact change procedure of the service. Returns the identifiers of the created tasks.",
         "security": [
@@ -10526,6 +10621,7 @@
     },
     "/hosting/web/{serviceName}/confirmTermination": {
       "post": {
+        "operationId": "confirmHostingWebTermination",
         "summary": "Confirm termination",
         "description": "Confirms the termination of the service with the token sent by email.",
         "security": [
@@ -10588,6 +10684,7 @@
     },
     "/hosting/web/{serviceName}/cron": {
       "get": {
+        "operationId": "getAllHostingWebCrons",
         "summary": "List cron jobs",
         "description": "Returns the IDs of the cron jobs of the hosting. Filter them by command, description, email or language.",
         "security": [
@@ -10675,6 +10772,7 @@
         "x-expanded-response": "HostingWebCron"
       },
       "post": {
+        "operationId": "createHostingWebCron",
         "summary": "Create a cron job",
         "description": "Creates a cron job that runs a script at a crontab frequency, and returns the task. Minutes in the frequency are ignored. Errors are sent to the email address.",
         "security": [
@@ -10738,6 +10836,7 @@
     },
     "/hosting/web/{serviceName}/cron/{id}": {
       "delete": {
+        "operationId": "deleteHostingWebCron",
         "summary": "Delete a cron job",
         "description": "Deletes the cron job and returns the task.",
         "security": [
@@ -10798,6 +10897,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebCron",
         "summary": "Get a cron job",
         "description": "Returns the command, frequency, language, email and status of the cron job.",
         "security": [
@@ -10859,6 +10959,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editHostingWebCron",
         "summary": "Update a cron job",
         "description": "Updates the command, frequency, language, email or description of the cron job. Minutes in the frequency are ignored.",
         "security": [
@@ -10931,6 +11032,7 @@
     },
     "/hosting/web/{serviceName}/cronAvailableLanguage": {
       "get": {
+        "operationId": "getHostingWebCronAvailableLanguages",
         "summary": "List cron languages",
         "description": "Returns the languages a cron job can use on the hosting.",
         "security": [
@@ -13534,6 +13636,7 @@
     },
     "/hosting/web/{serviceName}/envVar": {
       "get": {
+        "operationId": "getAllHostingWebEnvVars",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -13588,6 +13691,7 @@
         "x-expanded-response": "HostingWebEnvVar"
       },
       "post": {
+        "operationId": "createHostingWebEnvVar",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -13642,6 +13746,7 @@
     },
     "/hosting/web/{serviceName}/envVar/{key}": {
       "delete": {
+        "operationId": "deleteHostingWebEnvVar",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -13693,6 +13798,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebEnvVar",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -13745,6 +13851,7 @@
         "x-response-identifier": "key"
       },
       "put": {
+        "operationId": "editHostingWebEnvVar",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -14190,6 +14297,7 @@
     },
     "/hosting/web/{serviceName}/freedom": {
       "get": {
+        "operationId": "getHostingWebFreedoms",
         "summary": "List free domains",
         "description": "Returns the free domain names included with the hosting offer. Filter them by status.",
         "security": [
@@ -14380,6 +14488,7 @@
     },
     "/hosting/web/{serviceName}/key/ssh": {
       "get": {
+        "operationId": "getHostingWebSshKey",
         "summary": "Get the SSH public key",
         "description": "Returns the SSH public key of the hosting.",
         "security": [
@@ -14431,6 +14540,7 @@
         ]
       },
       "post": {
+        "operationId": "createHostingWebSshKey",
         "summary": "Generate an SSH key pair",
         "description": "Generates an SSH key pair for the hosting and returns its public key.",
         "security": [
@@ -15052,6 +15162,7 @@
     },
     "/hosting/web/{serviceName}/log/kind": {
       "get": {
+        "operationId": "getAllHostingWebLogKinds",
         "summary": "List log kinds",
         "description": "Returns the names of the log kinds Web Hosting emits, which can be forwarded to a stream.",
         "security": [
@@ -15109,6 +15220,7 @@
     },
     "/hosting/web/{serviceName}/log/kind/{name}": {
       "get": {
+        "operationId": "getHostingWebLogKind",
         "summary": "Get a log kind",
         "description": "Returns a log kind and the additional fields its logs carry.",
         "security": [
@@ -15172,6 +15284,7 @@
     },
     "/hosting/web/{serviceName}/log/subscription": {
       "get": {
+        "operationId": "getAllHostingWebLogSubscriptions",
         "summary": "List log subscriptions",
         "description": "Returns the identifiers of the Web Hosting log subscriptions. Set `kind` to restrict the list to one log kind.",
         "security": [
@@ -15236,6 +15349,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createHostingWebLogSubscription",
         "summary": "Create a log subscription",
         "description": "Forwards Web Hosting logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
         "security": [
@@ -15304,6 +15418,7 @@
     },
     "/hosting/web/{serviceName}/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteHostingWebLogSubscription",
         "summary": "Delete a log subscription",
         "description": "Deletes the subscription and stops forwarding Web Hosting logs to the stream.",
         "security": [
@@ -15365,6 +15480,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebLogSubscription",
         "summary": "Get a log subscription",
         "description": "Returns the log kind and the destination stream of a subscription.",
         "security": [
@@ -15429,6 +15545,7 @@
     },
     "/hosting/web/{serviceName}/log/url": {
       "post": {
+        "operationId": "createHostingWebLogUrl",
         "summary": "Generate a temporary log URL",
         "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
         "security": [
@@ -15492,6 +15609,7 @@
     },
     "/hosting/web/{serviceName}/metricsToken": {
       "get": {
+        "operationId": "getHostingWebMetricsToken",
         "summary": "Get a metrics token",
         "description": "Returns a token to read the hosting metrics, the endpoint to query and the token expiration date.",
         "security": [
@@ -17067,6 +17185,7 @@
     },
     "/hosting/web/{serviceName}/requestBoost": {
       "post": {
+        "operationId": "requestHostingWebBoost",
         "summary": "Request a boost",
         "description": "Applies the requested boost offer to the hosting and returns the task. Send a null offer to disable the boost.",
         "security": [
@@ -17674,6 +17793,7 @@
     },
     "/hosting/web/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getHostingWebServiceInfos",
         "summary": "Get service information",
         "description": "Returns the billing information of the service: creation and expiration dates, renewal settings and contacts.",
         "security": [
@@ -17724,6 +17844,7 @@
         ]
       },
       "put": {
+        "operationId": "editHostingWebServiceInfos",
         "summary": "Update service information",
         "description": "Updates the renewal settings of the service.",
         "security": [
@@ -17779,6 +17900,7 @@
     },
     "/hosting/web/{serviceName}/ssl": {
       "delete": {
+        "operationId": "deleteHostingWebSsl",
         "summary": "Delete the SSL certificate",
         "description": "Deletes the SSL certificate of the hosting.",
         "security": [
@@ -17830,6 +17952,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebSsl",
         "summary": "Get the SSL certificate",
         "description": "Returns the provider, type and status of the SSL certificate of the hosting.",
         "security": [
@@ -17881,6 +18004,7 @@
         ]
       },
       "post": {
+        "operationId": "createHostingWebSsl",
         "summary": "Create or import an SSL certificate",
         "description": "Creates the free Let's Encrypt SSL certificate of the hosting. To import a custom certificate instead, send the certificate, its private key and its chain.",
         "security": [
@@ -17944,6 +18068,7 @@
     },
     "/hosting/web/{serviceName}/ssl/domains": {
       "get": {
+        "operationId": "getHostingWebSslDomains",
         "summary": "List SSL certificate domains",
         "description": "Returns the domains covered by the SSL certificate of the hosting.",
         "security": [
@@ -18000,6 +18125,7 @@
     },
     "/hosting/web/{serviceName}/ssl/regenerate": {
       "post": {
+        "operationId": "regenerateHostingWebSsl",
         "summary": "Regenerate the SSL certificate",
         "description": "Regenerates the SSL certificate of the hosting.",
         "security": [
@@ -18053,6 +18179,7 @@
     },
     "/hosting/web/{serviceName}/ssl/report": {
       "get": {
+        "operationId": "getHostingWebSslReport",
         "summary": "Get the SSL certificate report",
         "description": "Returns the status of each validation check run by the certification authority for the certificate of the hosting.",
         "security": [
@@ -18178,6 +18305,7 @@
     },
     "/hosting/web/{serviceName}/tasks": {
       "get": {
+        "operationId": "getAllHostingWebTasks",
         "summary": "List tasks",
         "description": "Returns the IDs of the tasks of the hosting. Filter them by function or status.",
         "security": [
@@ -18251,6 +18379,7 @@
     },
     "/hosting/web/{serviceName}/tasks/{id}": {
       "get": {
+        "operationId": "getHostingWebTask",
         "summary": "Get a task",
         "description": "Returns the function, status and dates of the task.",
         "security": [
@@ -18314,6 +18443,7 @@
     },
     "/hosting/web/{serviceName}/terminate": {
       "post": {
+        "operationId": "terminateHostingWeb",
         "summary": "Request termination",
         "description": "Requests the termination of the service. Confirm it with confirmTermination and the token sent by email.",
         "security": [
@@ -18419,6 +18549,7 @@
     },
     "/hosting/web/{serviceName}/unblockTCPOut": {
       "post": {
+        "operationId": "unblockHostingWebTcpOut",
         "summary": "Unblock outgoing TCP",
         "description": "Requests the unblocking of the outgoing TCP connections of the hosting, blocked after an abuse. Their current state is outState in the abuse state.",
         "security": [
@@ -19412,6 +19543,7 @@
     },
     "/hosting/web/{serviceName}/vcs/webhooks": {
       "get": {
+        "operationId": "getHostingWebVcsWebhooks",
         "summary": "Get VCS webhook URLs",
         "description": "Returns the webhook URL to call on push events to deploy a website. Filter it by hosting path and VCS platform.",
         "security": [
@@ -19483,6 +19615,7 @@
     },
     "/hosting/web/{serviceName}/website": {
       "get": {
+        "operationId": "getAllHostingWebWebsites",
         "summary": "List websites",
         "description": "Returns the IDs of the websites of the hosting. Filter them by path.",
         "security": [
@@ -19546,6 +19679,7 @@
         "x-expanded-response": "HostingWebWebsite"
       },
       "post": {
+        "operationId": "createHostingWebWebsite",
         "summary": "Create a website",
         "description": "Creates a website in a folder of the hosting, deployed from a repository branch, and returns the task.",
         "security": [
@@ -19609,6 +19743,7 @@
     },
     "/hosting/web/{serviceName}/website/{id}": {
       "delete": {
+        "operationId": "deleteHostingWebWebsite",
         "summary": "Delete a website",
         "description": "Deletes the website and returns the task. Set deleteFiles to true to also empty the website folder.",
         "security": [
@@ -19678,6 +19813,7 @@
         ]
       },
       "get": {
+        "operationId": "getHostingWebWebsite",
         "summary": "Get a website",
         "description": "Returns the name, path, status, domains and repository of the website.",
         "security": [
@@ -19739,6 +19875,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editHostingWebWebsite",
         "summary": "Update a website",
         "description": "Updates the repository branch deployed on the website.",
         "security": [
@@ -19811,6 +19948,7 @@
     },
     "/hosting/web/{serviceName}/website/{id}/deploy": {
       "post": {
+        "operationId": "deployHostingWebWebsite",
         "summary": "Deploy a website",
         "description": "Deploys the website from its repository branch and returns the task. Set reset to true to reset the website files before deploying.",
         "security": [
@@ -19883,6 +20021,7 @@
     },
     "/hosting/web/{serviceName}/website/{id}/deployment": {
       "get": {
+        "operationId": "getAllHostingWebWebsiteDeployments",
         "summary": "List deployments",
         "description": "Returns the IDs of the deployments of the website.",
         "security": [
@@ -19949,6 +20088,7 @@
     },
     "/hosting/web/{serviceName}/website/{id}/deployment/{deploymentId}": {
       "get": {
+        "operationId": "getHostingWebWebsiteDeployment",
         "summary": "Get a deployment",
         "description": "Returns the status, source, branch and last commit of the deployment.",
         "security": [
@@ -20021,6 +20161,7 @@
     },
     "/hosting/web/{serviceName}/website/{id}/deployment/{deploymentId}/logs": {
       "get": {
+        "operationId": "getHostingWebWebsiteDeploymentLogs",
         "summary": "Get deployment logs",
         "description": "Returns the dated log messages of the deployment.",
         "security": [
@@ -20095,6 +20236,7 @@
     },
     "/hosting/web/{serviceName}/websiteCreationCapabilities": {
       "get": {
+        "operationId": "getHostingWebWebsiteCreationCapabilities",
         "summary": "Get website creation capabilities",
         "description": "Returns the number of existing websites and the number allowed by the offer, then the same for the websites deployed from a Git repository, -1 meaning unlimited.",
         "security": [

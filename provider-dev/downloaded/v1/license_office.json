@@ -2001,6 +2001,7 @@
   "paths": {
     "/license/office": {
       "get": {
+        "operationId": "getAllLicenseOffices",
         "summary": "List tenants",
         "description": "Returns the service names of the tenants.",
         "security": [
@@ -2049,8 +2050,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2064,6 +2065,7 @@
     },
     "/license/office/{serviceName}": {
       "get": {
+        "operationId": "getLicenseOffice",
         "summary": "Get a tenant",
         "description": "Returns the display name, contact details, service type, status and creation date of the tenant, and whether the Microsoft Customer Agreement (MCA) is accepted.",
         "security": [
@@ -2104,8 +2106,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2116,6 +2118,7 @@
         ]
       },
       "put": {
+        "operationId": "editLicenseOffice",
         "summary": "Update a tenant",
         "description": "Updates the display name and the contact details of the tenant: first name, last name, address, zip code, city and phone number.",
         "security": [
@@ -2159,8 +2162,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2173,6 +2176,7 @@
     },
     "/license/office/{serviceName}/domain": {
       "get": {
+        "operationId": "getAllLicenseOfficeDomains",
         "summary": "List domains",
         "description": "Returns the names of the domains of the tenant.",
         "security": [
@@ -2216,8 +2220,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2231,6 +2235,7 @@
     },
     "/license/office/{serviceName}/domain/{domainName}": {
       "get": {
+        "operationId": "getLicenseOfficeDomain",
         "summary": "Get a domain",
         "description": "Returns the status of the domain, `ok` or `unverified`, and the TXT record required to validate it.",
         "security": [
@@ -2280,8 +2285,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2295,6 +2300,7 @@
     },
     "/license/office/{serviceName}/pendingTask": {
       "get": {
+        "operationId": "getAllLicenseOfficePendingTasks",
         "summary": "List tenant tasks",
         "description": "Returns the IDs of the pending tasks of the tenant.",
         "security": [
@@ -2338,8 +2344,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2353,6 +2359,7 @@
     },
     "/license/office/{serviceName}/pendingTask/{id}": {
       "get": {
+        "operationId": "getLicenseOfficePendingTask",
         "summary": "Get a tenant task",
         "description": "Returns the function, status, creation date and completion date of the task.",
         "security": [
@@ -2402,8 +2409,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2526,6 +2533,7 @@
     },
     "/license/office/{serviceName}/usageStatistics": {
       "get": {
+        "operationId": "getLicenseOfficeUsageStatistics",
         "summary": "Get tenant usage statistics",
         "description": "Returns, for each day between `from` and `to`, the peak and end-of-day counts of activated licenses of the tenant, by license type.",
         "security": [
@@ -2587,8 +2595,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2601,6 +2609,7 @@
     },
     "/license/office/{serviceName}/user": {
       "get": {
+        "operationId": "getAllLicenseOfficeUsers",
         "summary": "List users",
         "description": "Returns the activation emails of the users of the tenant. Filter them by `activationEmail`, `firstName`, `lastName` or `licences`.",
         "security": [
@@ -2688,6 +2697,7 @@
         "x-expanded-response": "LicenseOfficeOfficeUserNative"
       },
       "post": {
+        "operationId": "createLicenseOfficeUser",
         "summary": "Create a user",
         "description": "Creates a user from a `login` on a `domain` of the tenant, with a license, optional first and last names and a usage location, and returns the task.",
         "security": [
@@ -2752,6 +2762,7 @@
     },
     "/license/office/{serviceName}/user/{activationEmail}": {
       "delete": {
+        "operationId": "deleteLicenseOfficeUser",
         "summary": "Delete a user",
         "description": "Deletes the user and returns the task.",
         "security": [
@@ -2813,6 +2824,7 @@
         ]
       },
       "get": {
+        "operationId": "getLicenseOfficeUser",
         "summary": "Get a user",
         "description": "Returns the names, activation email, licenses and state of the user. `isVirtual` tells whether it is a user slot or a real user.",
         "security": [
@@ -2875,6 +2887,7 @@
         "x-response-identifier": "activationEmail"
       },
       "put": {
+        "operationId": "editLicenseOfficeUser",
         "summary": "Update a user",
         "description": "Updates the first name, last name and activation email of the user, and `deleteAtExpiration`, which ends the user slot at the next renewal.",
         "security": [
@@ -2941,6 +2954,7 @@
     },
     "/license/office/{serviceName}/user/{activationEmail}/changePassword": {
       "post": {
+        "operationId": "changeLicenseOfficeUserPassword",
         "summary": "Change a user password",
         "description": "Changes the password of the user and returns the task. Leave `password` empty to receive a generated password by email. Set `shouldSendMail` to send the new password to `notifyEmail`, the admin contact email by default.",
         "security": [

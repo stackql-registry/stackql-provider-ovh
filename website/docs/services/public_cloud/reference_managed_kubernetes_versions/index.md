@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the minor versions available for cluster creation, newest first, and the default version. Creation resolves a minor version to its latest patch. (Beta version)</td>
+    <td>Returns the minor versions available for cluster creation, newest first, and the default version. Creation resolves a minor version to its latest patch.</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the minor versions available for cluster creation, newest first, and the default version. Creation resolves a minor version to its latest patch. (Beta version)
+Returns the minor versions available for cluster creation, newest first, and the default version. Creation resolves a minor version to its latest patch.
 
 ```sql
 SELECT

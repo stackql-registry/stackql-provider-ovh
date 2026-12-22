@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List available offer changes</td>
+    <td>List available offer changes. Returns the offers the service can change to. Use one of them to schedule an offer change.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List available offer changes
+List available offer changes. Returns the offers the service can change to. Use one of them to schedule an offer change.
 
 ```sql
 SELECT

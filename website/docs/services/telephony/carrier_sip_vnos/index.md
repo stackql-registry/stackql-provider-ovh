@@ -113,14 +113,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-contract_reference"><code>contract_reference</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a VNO mandate</td>
+    <td>Get a VNO mandate. Returns the VNO mandate: the reference written on the VNO contract and the date from which its ranges are routed.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List VNO mandates</td>
+    <td>List VNO mandates. Returns the references of the VNO mandates of the service. A mandate covers number ranges routed from its application date.</td>
 </tr>
 </tbody>
 </table>
@@ -177,7 +177,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a VNO mandate
+Get a VNO mandate. Returns the VNO mandate: the reference written on the VNO contract and the date from which its ranges are routed.
 
 ```sql
 SELECT
@@ -192,7 +192,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List VNO mandates
+List VNO mandates. Returns the references of the VNO mandates of the service. A mandate covers number ranges routed from its application date.
 
 ```sql
 SELECT

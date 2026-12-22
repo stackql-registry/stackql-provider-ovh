@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>List security deposit amounts</td>
+    <td>List security deposit amounts. Returns the security deposit amounts that can be ordered for the billing account, as prices.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List security deposit amounts
+List security deposit amounts. Returns the security deposit amounts that can be ordered for the billing account, as prices.
 
 ```sql
 SELECT

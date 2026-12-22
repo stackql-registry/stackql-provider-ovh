@@ -183,42 +183,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the user, its roles and its status. The password is not returned. (Beta version)</td>
+    <td>Returns the user, its roles and its status. The password is not returned.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the users of the service with their roles and status. Passwords are not returned. (Beta version)</td>
+    <td>Returns the users of the service with their roles and status. Passwords are not returned.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Creates a user and generates its password. The password is returned only on creation and on password reset. Roles are assigned in the cluster and cannot be set through this API. (Beta version)</td>
+    <td>Creates a user and generates its password. The password is returned only on creation and on password reset. Roles are assigned in the cluster and cannot be set through this API.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-credentials_last_updated_at"><code>credentials_last_updated_at</code></a></td>
     <td></td>
-    <td>Resets the password of the user when credentialsLastUpdatedAt is set. The new password is returned in the response. Roles are assigned in the cluster and cannot be changed through this API. (Beta version)</td>
+    <td>Resets the password of the user when credentialsLastUpdatedAt is set. The new password is returned in the response. Roles are assigned in the cluster and cannot be changed through this API.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Permanently deletes the user. (Beta version)</td>
+    <td>Permanently deletes the user.</td>
 </tr>
 <tr>
     <td><a href="#reset_password"><CopyableCode code="reset_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-userId"><code>userId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Generates a new password for the user and returns it in the response. Reading the user never returns it. The previous password stops working once the new one is applied, and credentialsLastUpdatedAt becomes the date of this reset. This is the same reset as a partial update of the user that sets credentialsLastUpdatedAt. (Beta version)</td>
+    <td>Generates a new password for the user and returns it in the response. Reading the user never returns it. The previous password stops working once the new one is applied, and credentialsLastUpdatedAt becomes the date of this reset. This is the same reset as a partial update of the user that sets credentialsLastUpdatedAt.</td>
 </tr>
 </tbody>
 </table>
@@ -290,7 +290,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the user, its roles and its status. The password is not returned. (Beta version)
+Returns the user, its roles and its status. The password is not returned.
 
 ```sql
 SELECT
@@ -312,7 +312,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the users of the service with their roles and status. Passwords are not returned. (Beta version)
+Returns the users of the service with their roles and status. Passwords are not returned.
 
 ```sql
 SELECT
@@ -347,7 +347,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a user and generates its password. The password is returned only on creation and on password reset. Roles are assigned in the cluster and cannot be set through this API. (Beta version)
+Creates a user and generates its password. The password is returned only on creation and on password reset. Roles are assigned in the cluster and cannot be set through this API.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.clickhouse_users (
@@ -403,7 +403,7 @@ username
 >
 <TabItem value="update">
 
-Resets the password of the user when credentialsLastUpdatedAt is set. The new password is returned in the response. Roles are assigned in the cluster and cannot be changed through this API. (Beta version)
+Resets the password of the user when credentialsLastUpdatedAt is set. The new password is returned in the response. Roles are assigned in the cluster and cannot be changed through this API.
 
 ```sql
 UPDATE ovh.public_cloud_analytics.clickhouse_users
@@ -439,7 +439,7 @@ username;
 >
 <TabItem value="delete">
 
-Permanently deletes the user. (Beta version)
+Permanently deletes the user.
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.clickhouse_users
@@ -464,7 +464,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="reset_password">
 
-Generates a new password for the user and returns it in the response. Reading the user never returns it. The previous password stops working once the new one is applied, and credentialsLastUpdatedAt becomes the date of this reset. This is the same reset as a partial update of the user that sets credentialsLastUpdatedAt. (Beta version)
+Generates a new password for the user and returns it in the response. Reading the user never returns it. The previous password stops working once the new one is applied, and credentialsLastUpdatedAt becomes the date of this reset. This is the same reset as a partial update of the user that sets credentialsLastUpdatedAt.
 
 ```sql
 EXEC ovh.public_cloud_analytics.clickhouse_users.reset_password 

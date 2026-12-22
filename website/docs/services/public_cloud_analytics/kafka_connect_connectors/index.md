@@ -173,42 +173,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the connector type, its configuration and its status. (Beta version)</td>
+    <td>Returns the connector type, its configuration and its status.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the connectors of the service with their status. (Beta version)</td>
+    <td>Returns the connectors of the service with their status.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-configuration"><code>configuration</code></a>, <a href="#parameter-connector_capability_id"><code>connector_capability_id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Creates a connector of a type listed in the capabilities, with its configuration key-value pairs. (Beta version)</td>
+    <td>Creates a connector of a type listed in the capabilities, with its configuration key-value pairs.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-action"><code>action</code></a></td>
     <td></td>
-    <td>Pauses, resumes or restarts the connector, depending on the requested action. (Beta version)</td>
+    <td>Pauses, resumes or restarts the connector, depending on the requested action.</td>
+</tr>
+<tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-configuration"><code>configuration</code></a></td>
+    <td></td>
+    <td>Updates the configuration of the connector. Keys omitted from the request are removed.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the connector. (Beta version)</td>
-</tr>
-<tr>
-    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-connectorId"><code>connectorId</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-configuration"><code>configuration</code></a></td>
-    <td></td>
-    <td>Updates the configuration of the connector. Keys omitted from the request are removed. (Beta version)</td>
+    <td>Deletes the connector.</td>
 </tr>
 </tbody>
 </table>
@@ -231,11 +231,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The OVHcloud API host. Selected by OVH_ENDPOINT (ovh-eu, ovh-ca or ovh-us; default ovh-eu). (default: api.eu.ovhcloud.com, x-stackQL-envVarSelector: &#123;"envVar":"OVH_ENDPOINT","default":"ovh-eu","values":&#123;"ovh-eu":"api.eu.ovhcloud.com","ovh-ca":"api.ca.ovhcloud.com","ovh-us":"api.us.ovhcloud.com"&#125;&#125;)</td>
 </tr>
-<tr id="parameter-connectorId">
-    <td><CopyableCode code="connectorId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>Connector ID</td>
-</tr>
 <tr id="parameter-connector_id">
     <td><CopyableCode code="connector_id" /></td>
     <td><code>string (uuid)</code></td>
@@ -245,11 +240,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
-</tr>
-<tr id="parameter-serviceId">
-    <td><CopyableCode code="serviceId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>Service ID</td>
 </tr>
 <tr id="parameter-service_id">
     <td><CopyableCode code="service_id" /></td>
@@ -280,7 +270,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the connector type, its configuration and its status. (Beta version)
+Returns the connector type, its configuration and its status.
 
 ```sql
 SELECT
@@ -301,7 +291,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the connectors of the service with their status. (Beta version)
+Returns the connectors of the service with their status.
 
 ```sql
 SELECT
@@ -335,7 +325,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a connector of a type listed in the capabilities, with its configuration key-value pairs. (Beta version)
+Creates a connector of a type listed in the capabilities, with its configuration key-value pairs.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.kafka_connect_connectors (
@@ -402,7 +392,7 @@ updated_at
 >
 <TabItem value="update">
 
-Pauses, resumes or restarts the connector, depending on the requested action. (Beta version)
+Pauses, resumes or restarts the connector, depending on the requested action.
 
 ```sql
 UPDATE ovh.public_cloud_analytics.kafka_connect_connectors
@@ -427,6 +417,41 @@ updated_at;
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="replace"
+    values={[
+        { label: 'replace', value: 'replace' }
+    ]}
+>
+<TabItem value="replace">
+
+Updates the configuration of the connector. Keys omitted from the request are removed.
+
+```sql
+REPLACE ovh.public_cloud_analytics.kafka_connect_connectors
+SET 
+configuration = '{{ configuration }}'
+WHERE 
+connector_id = '{{ connector_id }}' --required
+AND service_id = '{{ service_id }}' --required
+AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND configuration = '{{ configuration }}' --required
+RETURNING
+id,
+name,
+connector_capability_id,
+checksum,
+configuration,
+created_at,
+status,
+updated_at;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -437,42 +462,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the connector. (Beta version)
+Deletes the connector.
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.kafka_connect_connectors
 WHERE connector_id = '{{ connector_id }}' --required
 AND service_id = '{{ service_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
-;
-```
-</TabItem>
-</Tabs>
-
-
-## Lifecycle Methods
-
-EXEC variables use wire (API) names.
-
-<Tabs
-    defaultValue="replace"
-    values={[
-        { label: 'replace', value: 'replace' }
-    ]}
->
-<TabItem value="replace">
-
-Updates the configuration of the connector. Keys omitted from the request are removed. (Beta version)
-
-```sql
-EXEC ovh.public_cloud_analytics.kafka_connect_connectors.replace 
-@connectorId='{{ connectorId }}' --required, 
-@serviceId='{{ serviceId }}' --required, 
-@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
-@@json=
-'{
-"configuration": "{{ configuration }}"
-}'
 ;
 ```
 </TabItem>

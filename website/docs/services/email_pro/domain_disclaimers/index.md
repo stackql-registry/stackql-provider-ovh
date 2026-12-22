@@ -101,7 +101,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns the content of the disclaimer added at the bottom of the emails of the domain, and whether it is added only to external emails. (Alpha version)</td>
+    <td>Returns the content of the disclaimer added at the bottom of the emails of the domain, and whether it is added only to external emails.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -168,7 +168,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the content of the disclaimer added at the bottom of the emails of the domain, and whether it is added only to external emails. (Alpha version)
+Returns the content of the disclaimer added at the bottom of the emails of the domain, and whether it is added only to external emails.
 
 ```sql
 SELECT

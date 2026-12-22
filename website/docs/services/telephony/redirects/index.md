@@ -143,28 +143,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a redirect number</td>
+    <td>Get a redirect number. Returns the redirect number: feature type and description. The destination is changed with the changeDestination call.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List redirect numbers</td>
+    <td>List redirect numbers. Returns the redirect numbers of the billing account. A redirect number forwards calls to a destination.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a redirect number</td>
+    <td>Update a redirect number. Updates the description of the redirect number. The destination is changed with the changeDestination call.</td>
 </tr>
 <tr>
     <td><a href="#change_destination"><CopyableCode code="change_destination" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-destination"><code>destination</code></a></td>
     <td></td>
-    <td>Change the redirect destination</td>
+    <td>Change the redirect destination. Changes the number calls are forwarded to. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -226,7 +226,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a redirect number
+Get a redirect number. Returns the redirect number: feature type and description. The destination is changed with the changeDestination call.
 
 ```sql
 SELECT
@@ -243,7 +243,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List redirect numbers
+List redirect numbers. Returns the redirect numbers of the billing account. A redirect number forwards calls to a destination.
 
 ```sql
 SELECT
@@ -271,7 +271,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a redirect number
+Update a redirect number. Updates the description of the redirect number. The destination is changed with the changeDestination call.
 
 ```sql
 UPDATE ovh.telephony.redirects
@@ -297,7 +297,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_destination">
 
-Change the redirect destination
+Change the redirect destination. Changes the number calls are forwarded to. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.redirects.change_destination 

@@ -36,14 +36,14 @@ const CONCURRENCY = 8;
 
 const EXPECTED_SERVICES = [
   'account', 'all_dom', 'auth', 'backup_services', 'cdn_dedicated', 'cloud', 'cloud_ai', 'cloud_container_registry', 'cloud_database',
-  'cloud_kube', 'cloud_network', 'cloud_storage', 'cluster_hadoop', 'commercial_catalog', 'connectivity', 'contact', 'dbaas_logs',
+  'cloud_hsm', 'cloud_kube', 'cloud_network', 'cloud_storage', 'cluster_hadoop', 'commercial_catalog', 'connectivity', 'contact', 'dbaas_logs',
   'dedicated_ceph', 'dedicated_cloud', 'dedicated_cluster', 'dedicated_housing', 'dedicated_installation_template', 'dedicated_nasha',
-  'dedicated_server', 'dedicated_server_v2', 'domain', 'domain_v2', 'email_domain', 'email_exchange', 'email_mxplan', 'email_pro', 'finops',
+  'dedicated_server', 'dedicated_server_v2', 'dns', 'domain', 'domain_v2', 'email_domain', 'email_exchange', 'email_mxplan', 'email_pro', 'financial_document', 'finops',
   'freefax', 'horizon_view', 'hosting_private_database', 'hosting_web', 'iam', 'ip', 'ip_loadbalancing', 'license_cloud_linux',
   'license_cpanel', 'license_directadmin', 'license_hycu', 'license_office', 'license_office_prepaid', 'license_plesk', 'license_redhat',
   'license_sqlserver', 'license_virtuozzo', 'license_windows', 'license_worklight', 'location', 'managed_cms', 'me', 'metrics',
   'ms_services', 'network_defense', 'new_account', 'notification', 'nutanix', 'okms', 'order', 'over_the_box', 'ovh_cloud_connect',
-  'pack_siptrunk', 'pack_xdsl', 'partner', 'price', 'public_cloud', 'public_cloud_analytics', 'public_cloud_database',
+  'pack_siptrunk', 'pack_xdsl', 'partner', 'price', 'private_vcfaas', 'public_cloud', 'public_cloud_analytics', 'public_cloud_database',
   'public_cloud_kubernetes', 'public_cloud_network', 'public_cloud_storage', 'saas_csp2', 'secret', 'service', 'services', 'sms', 'ssl',
   'ssl_gateway', 'stack_mis', 'startup', 'storage', 'supply_mondial_relay', 'support', 'telephony', 'veeam_cloud_connect',
   'veeam_enterprise', 'videocenter', 'vip', 'vmware_cloud_director', 'vps', 'vrack', 'vrack_services', 'webhosting', 'xdsl', 'zimbra'
@@ -166,7 +166,10 @@ check(`v2 project_id is optional when ${PROJECT_ENV_VAR} is set`, r.rows.length 
 r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.public_cloud_database.mysqls`);
 const my = methodsByName(r.rows);
 check('v2 project_id is required when the variable is unset', required(my.list).includes('project_id'), JSON.stringify(my));
-check('v2: PATCH is the UPDATE, PUT is EXEC replace', my.update?.SQLVerb === 'UPDATE' && my.replace?.SQLVerb === 'EXEC', JSON.stringify(my));
+check('v2: PATCH is the UPDATE, PUT is the REPLACE (fleet rule)', my.update?.SQLVerb === 'UPDATE' && my.replace?.SQLVerb === 'REPLACE', JSON.stringify(my));
+r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.private_vcfaas.domain_network_acls`);
+const acl = methodsByName(r.rows);
+check('v2: a PUT that replaces resource properties with no PATCH beside it is REPLACE (domain_network_acls)', acl.get?.SQLVerb === 'SELECT' && acl.replace?.SQLVerb === 'REPLACE' && !acl.update, r.stderr || JSON.stringify(acl));
 
 // --- verbs and required params on a full-lifecycle resource with hoisted actions
 check('cloud.instances verbs', unset.list?.SQLVerb === 'SELECT' && unset.get?.SQLVerb === 'SELECT' && unset.create?.SQLVerb === 'INSERT' && unset.update?.SQLVerb === 'UPDATE' && unset.delete?.SQLVerb === 'DELETE', JSON.stringify(unset));

@@ -8,6 +8,7 @@ info:
 paths:
   /connectivity/eligibility/recall:
     get:
+      operationId: getAllConnectivityEligibilityRecalls
       summary: List eligibility recalls
       description: Returns the eligibility recalls of the account, with their address or building reference, the requested fiber offers and whether each one is completed.
       security:
@@ -18,7 +19,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_connectivity_eligibility_recallResponse'
+                $ref: '#/components/schemas/GetAllConnectivityEligibilityRecallsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Internet
@@ -32,13 +33,13 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: ConnectivityEligibilityEligibilityRecall
-      operationId: get_v1_connectivity_eligibility_recall
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_connectivity_eligibility_recall
-        wrapperName: Get_v1_connectivity_eligibility_recallResponse
+        wrapperKey: connectivity_eligibility_recalls
+        wrapperName: GetAllConnectivityEligibilityRecallsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createConnectivityEligibilityRecall
       summary: Create an eligibility recall
       description: Creates a recall on an address or building reference, to check again its eligibility to Pro Fiber FTTH or Dedicated Fiber FTTO/FTTE. Returns the created recall.
       security:
@@ -67,9 +68,9 @@ paths:
       x-iam-actions:
         - name: account:apiovh:connectivity/eligibility/recall/create
           required: true
-      operationId: post_v1_connectivity_eligibility_recall
   /connectivity/eligibility/recall/{id}:
     delete:
+      operationId: deleteConnectivityEligibilityRecall
       summary: Delete an eligibility recall
       description: Deletes the eligibility recall of an address or building reference.
       security:
@@ -95,8 +96,8 @@ paths:
       x-iam-actions:
         - name: account:apiovh:connectivity/eligibility/recall/delete
           required: true
-      operationId: delete_v1_connectivity_eligibility_recall_id
     get:
+      operationId: getConnectivityEligibilityRecall
       summary: Get an eligibility recall
       description: 'Returns an eligibility recall: its address or building reference, the fiber offers it checks (Pro Fiber FTTH, Dedicated Fiber FTTO/FTTE), and its creation, update and completion dates.'
       security:
@@ -127,8 +128,8 @@ paths:
         - name: account:apiovh:connectivity/eligibility/recall/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_connectivity_eligibility_recall_id
     put:
+      operationId: editConnectivityEligibilityRecall
       summary: Update an eligibility recall
       description: Updates the reference and the fiber offers to check of an eligibility recall. Returns the updated recall.
       security:
@@ -164,7 +165,6 @@ paths:
       x-iam-actions:
         - name: account:apiovh:connectivity/eligibility/recall/edit
           required: true
-      operationId: put_v1_connectivity_eligibility_recall_id
   /connectivity/eligibility/search/addresses:
     post:
       operationId: eligibilitySearchAddresses
@@ -977,6 +977,16 @@ components:
           readOnly: true
           type: object
           properties:
+            latitude:
+              type: string
+              description: Building latitude (WGS84)
+              nullable: true
+              readOnly: true
+            longitude:
+              type: string
+              description: Building longitude (WGS84)
+              nullable: true
+              readOnly: true
             name:
               type: string
               description: Building name
@@ -2233,6 +2243,16 @@ components:
       type: object
       description: Details of a Building
       properties:
+        latitude:
+          type: string
+          description: Building latitude (WGS84)
+          nullable: true
+          readOnly: true
+        longitude:
+          type: string
+          description: Building longitude (WGS84)
+          nullable: true
+          readOnly: true
         name:
           type: string
           description: Building name
@@ -3382,10 +3402,10 @@ components:
         - PRODUCT_NOT_YET_AVAILABLE
         - TOO_MUCH_ATTENUATION
         - UNCERTAIN_DATA
-    Get_v1_connectivity_eligibility_recallResponse:
+    GetAllConnectivityEligibilityRecallsResponse:
       type: object
       properties:
-        v1_connectivity_eligibility_recall:
+        connectivity_eligibility_recalls:
           type: array
           items:
             $ref: '#/components/schemas/connectivity.eligibility.EligibilityRecall'

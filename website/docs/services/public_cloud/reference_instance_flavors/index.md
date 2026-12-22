@@ -93,6 +93,11 @@ successful operation
     <td>Public availability. Whether the flavor is publicly available to the project. Private flavors are only visible to the projects they have been explicitly shared with. (wire: isPublic)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="is_reservable" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether capacity can be reserved for the flavor with a capacity reservation (wire: isReservable)</td>
+</tr>
+<tr>
     <td><CopyableCode code="location" /></td>
     <td><code>object</code></td>
     <td>Location. Region where this flavor is offered. The flavor catalog is per-region: a flavor returned for one region is not guaranteed to exist, or to carry the same characteristics, in another. regionActivated tells whether the region is already activated on the project. When false, the region must be activated on the project before use. availabilityZones lists the availability zones of the region, empty for a single-AZ region.</td>
@@ -169,6 +174,11 @@ Instance flavor (catalog entry). A single compute flavor as advertised by the ba
     <td>Public availability. Whether the flavor is publicly available to the project. Private flavors are only visible to the projects they have been explicitly shared with. (wire: isPublic)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="is_reservable" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether capacity can be reserved for the flavor with a capacity reservation (wire: isReservable)</td>
+</tr>
+<tr>
     <td><CopyableCode code="location" /></td>
     <td><code>object</code></td>
     <td>Location. Region where this flavor is offered. The flavor catalog is per-region: a flavor returned for one region is not guaranteed to exist, or to carry the same characteristics, in another. regionActivated tells whether the region is already activated on the project. When false, the region must be activated on the project before use. availabilityZones lists the availability zones of the region, empty for a single-AZ region.</td>
@@ -220,7 +230,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td>Returns the instance flavors available to the project, in the regions activated on the project and in those the project can activate. `location.regionActivated` on each flavor tells which regions must be activated on the project before use. `location.availabilityZones` lists the availability zones of the region, for example eu-west-par-a, eu-west-par-b and eu-west-par-c, and is empty for a single-AZ region. A region filter on a region that does not exist is rejected. On a region the project can neither use nor activate, it returns an empty list. A flavor is a read-only sizing template (vCPUs, RAM, disk) used to create or resize an instance. A new or disabled flavor, or a private flavor newly granted to the project, can take up to one minute to show in this list.</td>
+    <td>Returns the instance flavors available to the project, in the regions activated on the project and in those the project can activate. `location.regionActivated` on each flavor tells which regions must be activated on the project before use. `location.availabilityZones` lists the availability zones of the region, for example eu-west-par-a, eu-west-par-b and eu-west-par-c, and is empty for a single-AZ region. A `region` filter on a region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no flavor. A flavor is a read-only sizing template (vCPUs, RAM, disk) used to create or resize an instance. A new or disabled flavor, or a private flavor newly granted to the project, can take up to one minute to show in this list.</td>
 </tr>
 </tbody>
 </table>
@@ -260,8 +270,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
-    <td><code>string</code></td>
-    <td>Optional region filter</td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -299,6 +309,7 @@ disk,
 ephemeral,
 gpus,
 is_public,
+is_reservable,
 location,
 ram,
 swap,
@@ -311,7 +322,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the instance flavors available to the project, in the regions activated on the project and in those the project can activate. `location.regionActivated` on each flavor tells which regions must be activated on the project before use. `location.availabilityZones` lists the availability zones of the region, for example eu-west-par-a, eu-west-par-b and eu-west-par-c, and is empty for a single-AZ region. A region filter on a region that does not exist is rejected. On a region the project can neither use nor activate, it returns an empty list. A flavor is a read-only sizing template (vCPUs, RAM, disk) used to create or resize an instance. A new or disabled flavor, or a private flavor newly granted to the project, can take up to one minute to show in this list.
+Returns the instance flavors available to the project, in the regions activated on the project and in those the project can activate. `location.regionActivated` on each flavor tells which regions must be activated on the project before use. `location.availabilityZones` lists the availability zones of the region, for example eu-west-par-a, eu-west-par-b and eu-west-par-c, and is empty for a single-AZ region. A `region` filter on a region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no flavor. A flavor is a read-only sizing template (vCPUs, RAM, disk) used to create or resize an instance. A new or disabled flavor, or a private flavor newly granted to the project, can take up to one minute to show in this list.
 
 ```sql
 SELECT
@@ -323,6 +334,7 @@ disk,
 ephemeral,
 gpus,
 is_public,
+is_reservable,
 location,
 ram,
 swap,

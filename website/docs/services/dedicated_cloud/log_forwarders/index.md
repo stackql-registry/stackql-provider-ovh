@@ -95,7 +95,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Enable the log forwarder (Beta version)</td>
+    <td>Enable the log forwarder. Enables the log forwarder option, required to create log subscriptions. Returns a task to track progress. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -177,7 +177,7 @@ EXEC ovh.dedicated_cloud.log_forwarders.disable
 </TabItem>
 <TabItem value="enable">
 
-Enable the log forwarder (Beta version)
+Enable the log forwarder. Enables the log forwarder option, required to create log subscriptions. Returns a task to track progress. (Beta version)
 
 ```sql
 EXEC ovh.dedicated_cloud.log_forwarders.enable 

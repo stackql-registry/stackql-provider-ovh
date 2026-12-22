@@ -442,8 +442,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -496,8 +496,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -559,8 +559,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [

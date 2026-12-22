@@ -213,42 +213,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-connection_pool_id"><code>connection_pool_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the connection pool settings and its connection URI. (Beta version)</td>
+    <td>Returns the connection pool settings and its connection URI.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the connection pools of the service. (Beta version)</td>
+    <td>Returns the connection pools of the service.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-database_id"><code>database_id</code></a>, <a href="#parameter-mode"><code>mode</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-size"><code>size</code></a></td>
     <td></td>
-    <td>Creates a connection pool on a database, with a pooling mode and a maximum number of server connections. Without userId, a system user opens the server connections. (Beta version)</td>
+    <td>Creates a connection pool on a database, with a pooling mode and a maximum number of server connections. Without userId, a system user opens the server connections.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-connection_pool_id"><code>connection_pool_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Partially updates the database, pooling mode, size or user of the connection pool. Setting userId to null removes the user assignment. (Beta version)</td>
+    <td>Partially updates the database, pooling mode, size or user of the connection pool. Setting userId to null removes the user assignment.</td>
+</tr>
+<tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-connection_pool_id"><code>connection_pool_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-database_id"><code>database_id</code></a>, <a href="#parameter-mode"><code>mode</code></a>, <a href="#parameter-size"><code>size</code></a>, <a href="#parameter-user_id"><code>user_id</code></a></td>
+    <td></td>
+    <td>Updates the database, pooling mode, size and user of the connection pool. Every field is required. Setting userId to null removes the user assignment.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-connection_pool_id"><code>connection_pool_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the connection pool. (Beta version)</td>
-</tr>
-<tr>
-    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-connectionPoolId"><code>connectionPoolId</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-databaseId"><code>databaseId</code></a>, <a href="#parameter-mode"><code>mode</code></a>, <a href="#parameter-size"><code>size</code></a>, <a href="#parameter-userId"><code>userId</code></a></td>
-    <td></td>
-    <td>Updates the database, pooling mode, size and user of the connection pool. Every field is required. Setting userId to null removes the user assignment. (Beta version)</td>
+    <td>Deletes the connection pool.</td>
 </tr>
 </tbody>
 </table>
@@ -271,11 +271,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The OVHcloud API host. Selected by OVH_ENDPOINT (ovh-eu, ovh-ca or ovh-us; default ovh-eu). (default: api.eu.ovhcloud.com, x-stackQL-envVarSelector: &#123;"envVar":"OVH_ENDPOINT","default":"ovh-eu","values":&#123;"ovh-eu":"api.eu.ovhcloud.com","ovh-ca":"api.ca.ovhcloud.com","ovh-us":"api.us.ovhcloud.com"&#125;&#125;)</td>
 </tr>
-<tr id="parameter-connectionPoolId">
-    <td><CopyableCode code="connectionPoolId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>Connection pool ID</td>
-</tr>
 <tr id="parameter-connection_pool_id">
     <td><CopyableCode code="connection_pool_id" /></td>
     <td><code>string (uuid)</code></td>
@@ -285,11 +280,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
-</tr>
-<tr id="parameter-serviceId">
-    <td><CopyableCode code="serviceId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>Service ID</td>
 </tr>
 <tr id="parameter-service_id">
     <td><CopyableCode code="service_id" /></td>
@@ -320,7 +310,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the connection pool settings and its connection URI. (Beta version)
+Returns the connection pool settings and its connection URI.
 
 ```sql
 SELECT
@@ -345,7 +335,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the connection pools of the service. (Beta version)
+Returns the connection pools of the service.
 
 ```sql
 SELECT
@@ -383,7 +373,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a connection pool on a database, with a pooling mode and a maximum number of server connections. Without userId, a system user opens the server connections. (Beta version)
+Creates a connection pool on a database, with a pooling mode and a maximum number of server connections. Without userId, a system user opens the server connections.
 
 ```sql
 INSERT INTO ovh.public_cloud_database.postgresql_connection_pools (
@@ -467,7 +457,7 @@ uri
 >
 <TabItem value="update">
 
-Partially updates the database, pooling mode, size or user of the connection pool. Setting userId to null removes the user assignment. (Beta version)
+Partially updates the database, pooling mode, size or user of the connection pool. Setting userId to null removes the user assignment.
 
 ```sql
 UPDATE ovh.public_cloud_database.postgresql_connection_pools
@@ -498,6 +488,51 @@ uri;
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="replace"
+    values={[
+        { label: 'replace', value: 'replace' }
+    ]}
+>
+<TabItem value="replace">
+
+Updates the database, pooling mode, size and user of the connection pool. Every field is required. Setting userId to null removes the user assignment.
+
+```sql
+REPLACE ovh.public_cloud_database.postgresql_connection_pools
+SET 
+database_id = '{{ database_id }}',
+mode = '{{ mode }}',
+size = {{ size }},
+user_id = '{{ user_id }}'
+WHERE 
+connection_pool_id = '{{ connection_pool_id }}' --required
+AND service_id = '{{ service_id }}' --required
+AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND database_id = '{{ database_id }}' --required
+AND mode = '{{ mode }}' --required
+AND size = '{{ size }}' --required
+AND user_id = '{{ user_id }}' --required
+RETURNING
+id,
+name,
+database_id,
+user_id,
+checksum,
+created_at,
+mode,
+port,
+size,
+ssl_mode,
+updated_at,
+uri;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -508,45 +543,13 @@ uri;
 >
 <TabItem value="delete">
 
-Deletes the connection pool. (Beta version)
+Deletes the connection pool.
 
 ```sql
 DELETE FROM ovh.public_cloud_database.postgresql_connection_pools
 WHERE connection_pool_id = '{{ connection_pool_id }}' --required
 AND service_id = '{{ service_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
-;
-```
-</TabItem>
-</Tabs>
-
-
-## Lifecycle Methods
-
-EXEC variables use wire (API) names.
-
-<Tabs
-    defaultValue="replace"
-    values={[
-        { label: 'replace', value: 'replace' }
-    ]}
->
-<TabItem value="replace">
-
-Updates the database, pooling mode, size and user of the connection pool. Every field is required. Setting userId to null removes the user assignment. (Beta version)
-
-```sql
-EXEC ovh.public_cloud_database.postgresql_connection_pools.replace 
-@connectionPoolId='{{ connectionPoolId }}' --required, 
-@serviceId='{{ serviceId }}' --required, 
-@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
-@@json=
-'{
-"databaseId": "{{ databaseId }}", 
-"mode": "{{ mode }}", 
-"size": {{ size }}, 
-"userId": "{{ userId }}"
-}'
 ;
 ```
 </TabItem>

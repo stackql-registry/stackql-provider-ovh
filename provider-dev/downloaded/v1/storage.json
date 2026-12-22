@@ -1920,6 +1920,9 @@
         "enum": [
           "available",
           "awaiting_replication",
+          "backup_creating",
+          "backup_restoring",
+          "backup_restoring_error",
           "creating",
           "creating_from_snapshot",
           "deleted",
@@ -2186,12 +2189,8 @@
             "description": "Access level (e.g. rw, ro)"
           },
           "accessTo": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ipv4Block"
-              }
-            ],
-            "description": "Access destination (IPv4 or CIDR)"
+            "type": "string",
+            "description": "Access destination: an IPv4 address or an IPv4 CIDR block (e.g. 192.0.2.1 or 192.0.2.0/24)"
           }
         },
         "required": [
@@ -2517,7 +2516,9 @@
   "paths": {
     "/storage/nasha": {
       "get": {
-        "summary": "List available services",
+        "operationId": "getAllStorageNashas",
+        "summary": "List services",
+        "description": "Returns your services.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2547,31 +2548,44 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "string"
+                    "$ref": "#/components/schemas/storage.nasha.ServiceWithIAM"
                   }
                 }
               }
             }
           }
         },
+        "tags": [
+          "service management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Service Management@@@10"
+          ]
+        ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [
           {
-            "name": "nasHA:apiovh:storage/get",
+            "name": "nasHA:apiovh:get",
             "required": true
           }
         ],
-        "x-expanded-response": "void"
+        "x-expanded-response": "StorageNashaServiceWithIAM"
       }
     },
     "/storage/nasha/{serviceName}": {
       "get": {
-        "summary": "Void",
+        "operationId": "getStorageNasha",
+        "summary": "Get a service",
+        "description": "Returns the service and its status.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2581,7 +2595,7 @@
           {
             "in": "path",
             "name": "serviceName",
-            "description": "The nasha storage id",
+            "description": "Service name",
             "required": true,
             "schema": {
               "type": "string"
@@ -2590,18 +2604,36 @@
         ],
         "responses": {
           "200": {
-            "description": "successful operation"
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.nasha.ServiceWithIAM"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "service management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Service Management@@@20"
+          ]
+        ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [
           {
-            "name": "nasHA:apiovh:storage/get",
+            "name": "nasHA:apiovh:get",
             "required": true
           }
         ]
@@ -2609,8 +2641,9 @@
     },
     "/storage/nasha/{serviceName}/changeContact": {
       "post": {
-        "summary": "Change service contacts",
-        "description": "Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.",
+        "operationId": "changeStorageNashaContact",
+        "summary": "Launch a contact change procedure",
+        "description": "Starts the change of the admin, tech or billing contact and returns the request IDs.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2620,7 +2653,7 @@
           {
             "in": "path",
             "name": "serviceName",
-            "description": "The nasha storage id",
+            "description": "Service name",
             "required": true,
             "schema": {
               "type": "string"
@@ -2632,21 +2665,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "contactAdmin": {
-                    "type": "string",
-                    "description": "The contact to set as admin contact"
-                  },
-                  "contactBilling": {
-                    "type": "string",
-                    "description": "The contact to set as billing contact"
-                  },
-                  "contactTech": {
-                    "type": "string",
-                    "description": "The contact to set as tech contact"
-                  }
-                }
+                "$ref": "#/components/schemas/services.changeContact"
               }
             }
           }
@@ -2666,10 +2685,21 @@
             }
           }
         },
+        "tags": [
+          "service management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Service Management@@@50"
+          ]
+        ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [
@@ -2682,8 +2712,9 @@
     },
     "/storage/nasha/{serviceName}/confirmTermination": {
       "post": {
+        "operationId": "confirmStorageNashaTermination",
         "summary": "Confirm service termination",
-        "description": "Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.",
+        "description": "Confirms the termination with the emailed token and records your reason.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2693,7 +2724,7 @@
           {
             "in": "path",
             "name": "serviceName",
-            "description": "The nasha storage id",
+            "description": "Service name",
             "required": true,
             "schema": {
               "type": "string"
@@ -2705,28 +2736,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "commentary": {
-                    "type": "string",
-                    "description": "Commentary about your termination request"
-                  },
-                  "futureUse": {
-                    "description": "What next after your termination request",
-                    "$ref": "#/components/schemas/service.TerminationFutureUseEnum"
-                  },
-                  "reason": {
-                    "description": "Reason of your termination request",
-                    "$ref": "#/components/schemas/service.TerminationReasonEnum"
-                  },
-                  "token": {
-                    "type": "string",
-                    "description": "The termination token sent by email to the admin contact"
-                  }
-                },
-                "required": [
-                  "token"
-                ]
+                "$ref": "#/components/schemas/services.confirmTermination"
               }
             }
           }
@@ -2743,10 +2753,21 @@
             }
           }
         },
+        "tags": [
+          "service management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Service Management@@@70"
+          ]
+        ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [
@@ -2757,10 +2778,11 @@
         ]
       }
     },
-    "/storage/nasha/{serviceName}/serviceInfos": {
+    "/storage/nasha/{serviceName}/network": {
       "get": {
-        "summary": "Get service information",
-        "description": "Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.",
+        "operationId": "getAllStorageNashaNetworks",
+        "summary": "List networks",
+        "description": "Returns the networks of the service, with their status and the URN of the vRack Services they are attached to.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2770,7 +2792,139 @@
           {
             "in": "path",
             "name": "serviceName",
-            "description": "The nasha storage id",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/storage.nasha.Network"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "network"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Network@@@10"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:network/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id",
+        "x-expanded-response": "StorageNashaNetwork"
+      }
+    },
+    "/storage/nasha/{serviceName}/network/{networkId}": {
+      "get": {
+        "operationId": "getStorageNashaNetwork",
+        "summary": "Get a network",
+        "description": "Returns the network status and the URN of the vRack Services it is attached to. The status is to_configure until a vRack Services is associated with the network, then moves through associating to associated.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "networkId",
+            "description": "Network ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.nasha.Network"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "network"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Network@@@20"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:network/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/nasha/{serviceName}/serviceInfos": {
+      "get": {
+        "operationId": "getStorageNashaServiceInfos",
+        "summary": "Get service information",
+        "description": "Returns contacts, creation and expiration dates, and renewal settings.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
             "required": true,
             "schema": {
               "type": "string"
@@ -2789,10 +2943,21 @@
             }
           }
         },
+        "tags": [
+          "service management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Service Management@@@40"
+          ]
+        ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [
@@ -2803,8 +2968,9 @@
         ]
       },
       "put": {
+        "operationId": "editStorageNashaServiceInfos",
         "summary": "Update service information",
-        "description": "Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.",
+        "description": "Changes how the service renews; `renew` is the only editable field.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2814,7 +2980,7 @@
           {
             "in": "path",
             "name": "serviceName",
-            "description": "The nasha storage id",
+            "description": "Service name",
             "required": true,
             "schema": {
               "type": "string"
@@ -2836,10 +3002,21 @@
             "description": "successful operation"
           }
         },
+        "tags": [
+          "service management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Service Management@@@90"
+          ]
+        ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [
@@ -2850,10 +3027,90 @@
         ]
       }
     },
-    "/storage/nasha/{serviceName}/terminate": {
-      "post": {
-        "summary": "Request service termination",
-        "description": "Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.",
+    "/storage/nasha/{serviceName}/share": {
+      "get": {
+        "operationId": "getAllStorageNashaShares",
+        "summary": "List shares",
+        "description": "Returns the shares of the service. Filter by name or status.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "description": "Filter by share name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "description": "Filter by share status",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/storage.nasha.Share"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "share management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Share Management@@@10"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id",
+        "x-expanded-response": "StorageNashaShare"
+      }
+    },
+    "/storage/nasha/{serviceName}/share/{shareId}": {
+      "get": {
+        "operationId": "getStorageNashaShare",
+        "summary": "Get a share",
+        "description": "Returns the share, including its size, protocol and status.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2863,7 +3120,601 @@
           {
             "in": "path",
             "name": "serviceName",
-            "description": "The nasha storage id",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "shareId",
+            "description": "Share ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.nasha.Share"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "share management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Share Management@@@20"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "operationId": "editStorageNashaShare",
+        "summary": "Update a share",
+        "description": "Updates the share name and description, the only fields that can be changed.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "shareId",
+            "description": "Share ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.nasha.ShareUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.nasha.Share"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "share management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Share Management@@@60"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/share/{shareId}/accessPath": {
+      "get": {
+        "operationId": "getAllStorageNashaShareAccessPaths",
+        "summary": "List access paths",
+        "description": "Returns the paths to mount the share. One of them is marked as preferred.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "shareId",
+            "description": "Share ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/storage.nasha.AccessPath"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access control"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Access Control@@@10"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/accessPath/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id",
+        "x-expanded-response": "StorageNashaAccessPath"
+      }
+    },
+    "/storage/nasha/{serviceName}/share/{shareId}/accessPath/{accessPathId}": {
+      "get": {
+        "operationId": "getStorageNashaShareAccessPath",
+        "summary": "Get an access path",
+        "description": "Returns the export path and whether it is the preferred one.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "accessPathId",
+            "description": "Access path ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "shareId",
+            "description": "Share ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.nasha.AccessPath"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access control"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Access Control@@@30"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/accessPath/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/nasha/{serviceName}/share/{shareId}/acl": {
+      "get": {
+        "operationId": "getAllStorageNashaShareAcls",
+        "summary": "List ACLs",
+        "description": "Returns the ACLs of the share.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "shareId",
+            "description": "Share ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/storage.nasha.ACLRule"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access control"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Access Control@@@20"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/acl/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id",
+        "x-expanded-response": "StorageNashaACLRule"
+      },
+      "post": {
+        "operationId": "createStorageNashaShareAcl",
+        "summary": "Create an ACL",
+        "description": "Grants read-write or read-only access to the share to an IPv4 address or CIDR block.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "shareId",
+            "description": "Share ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.nasha.ACLCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.nasha.ACLRule"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access control"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Access Control@@@50"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/acl/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/share/{shareId}/acl/{aclRuleId}": {
+      "delete": {
+        "operationId": "deleteStorageNashaShareAcl",
+        "summary": "Delete an ACL",
+        "description": "Deletes the ACL and revokes the access it granted.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "aclRuleId",
+            "description": "Acl rule ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "shareId",
+            "description": "Share ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "tags": [
+          "access control"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Access Control@@@60"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/acl/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getStorageNashaShareAcl",
+        "summary": "Get an ACL",
+        "description": "Returns the ACL and its status.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "aclRuleId",
+            "description": "Acl rule ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "shareId",
+            "description": "Share ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.nasha.ACLRule"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access control"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Access Control@@@40"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:share/acl/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/nasha/{serviceName}/terminate": {
+      "post": {
+        "operationId": "terminateStorageNasha",
+        "summary": "Ask for the termination of your service",
+        "description": "Emails a termination token to the admin contact, to use with *Confirm service termination*.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
             "required": true,
             "schema": {
               "type": "string"
@@ -2882,10 +3733,21 @@
             }
           }
         },
+        "tags": [
+          "service management"
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA",
+            "Service Management@@@60"
+          ]
+        ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [
@@ -2898,6 +3760,7 @@
     },
     "/storage/netapp": {
       "get": {
+        "operationId": "getAllNetapps",
         "summary": "List Enterprise File Storage services",
         "security": [
           {
@@ -2963,6 +3826,7 @@
     },
     "/storage/netapp/capabilities/product": {
       "get": {
+        "operationId": "getNetappProductCapabilities",
         "summary": "Get product capabilities",
         "description": "Returns product capabilities such as features, supported protocols, and limits.",
         "security": [
@@ -3003,6 +3867,7 @@
     },
     "/storage/netapp/{serviceName}": {
       "get": {
+        "operationId": "getNetapp",
         "summary": "Get an Enterprise File Storage service",
         "description": "Returns the service, including its region, performance level, quota and status.",
         "security": [
@@ -3059,6 +3924,7 @@
         ]
       },
       "put": {
+        "operationId": "editNetapp",
         "summary": "Update an Enterprise File Storage service",
         "description": "Updates the service name, the only property that can be changed. The change applies immediately, whatever the service status.",
         "security": [
@@ -3127,6 +3993,7 @@
     },
     "/storage/netapp/{serviceName}/changeContact": {
       "post": {
+        "operationId": "changeNetappContact",
         "summary": "Launch a contact change procedure",
         "description": "Starts the change of the admin, tech or billing contact and returns the request IDs.",
         "security": [
@@ -3198,6 +4065,7 @@
     },
     "/storage/netapp/{serviceName}/confirmTermination": {
       "post": {
+        "operationId": "confirmNetappTermination",
         "summary": "Confirm service termination",
         "description": "Confirms the termination with the emailed token and records your reason.",
         "security": [
@@ -3266,6 +4134,7 @@
     },
     "/storage/netapp/{serviceName}/metricsToken": {
       "get": {
+        "operationId": "getNetappMetricsToken",
         "summary": "Get a metrics token",
         "description": "Returns a new token and the endpoint used to query the service metrics. Each call creates a new token, valid until the returned expiry date.",
         "security": [
@@ -3324,6 +4193,7 @@
     },
     "/storage/netapp/{serviceName}/network": {
       "get": {
+        "operationId": "getAllNetappNetworks",
         "summary": "List networks",
         "description": "Returns the networks of the service, with only their IDs unless `detail` is true. A service on the public network has no network, so the list is empty.",
         "security": [
@@ -3395,6 +4265,7 @@
     },
     "/storage/netapp/{serviceName}/network/{networkId}": {
       "get": {
+        "operationId": "getNetappNetwork",
         "summary": "Get a network",
         "description": "Returns the network status and the URN of the vRack Services it is attached to. The status moves to associated only after an endpoint is created on the vRack Services, and share access paths are returned only in that status.",
         "security": [
@@ -3464,6 +4335,7 @@
     },
     "/storage/netapp/{serviceName}/productUpdateOptions": {
       "get": {
+        "operationId": "getNetappProductUpdateOptions",
         "summary": "List upgrade and downgrade options",
         "description": "Returns the product offers this service can change to (upgrade or downgrade), including plan code, quota, performance level, and the constraints that apply to the change.",
         "security": [
@@ -3522,6 +4394,7 @@
     },
     "/storage/netapp/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getNetappServiceInfos",
         "summary": "Get service information",
         "description": "Returns contacts, creation and expiration dates, and renewal settings.",
         "security": [
@@ -3578,6 +4451,7 @@
         ]
       },
       "put": {
+        "operationId": "editNetappServiceInfos",
         "summary": "Update service information",
         "description": "Changes how the service renews; `renew` is the only editable field.",
         "security": [
@@ -3639,6 +4513,7 @@
     },
     "/storage/netapp/{serviceName}/share": {
       "get": {
+        "operationId": "getAllNetappShares",
         "summary": "List shares",
         "description": "Returns the ID and name of each share of the service. Set `detail` to true to get all share properties.",
         "security": [
@@ -3716,6 +4591,7 @@
         "x-expanded-response": "StorageNetAppShare"
       },
       "post": {
+        "operationId": "createNetappShare",
         "summary": "Create a share",
         "description": "Creates an NFS share, empty or from a manual snapshot, in which case the share must be at least the size of the snapshot. Creation is asynchronous: the share is returned with status creating, follow its status until available. The total size of the shares cannot exceed the service capacity.",
         "security": [
@@ -3784,6 +4660,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}": {
       "delete": {
+        "operationId": "deleteNetappShare",
         "summary": "Delete a share",
         "description": "Permanently deletes the share and its ACLs. Deletion is asynchronous. Delete the snapshots and replications of the share first.",
         "security": [
@@ -3843,6 +4720,7 @@
         ]
       },
       "get": {
+        "operationId": "getNetappShare",
         "summary": "Get a share",
         "description": "Returns the share properties, its status and its access mode. To get the paths used to mount the share, list its access paths.",
         "security": [
@@ -3910,6 +4788,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editNetappShare",
         "summary": "Update a share",
         "description": "Updates the share name and description. To change the size, use *Extend a share* or *Shrink a share*.",
         "security": [
@@ -3988,6 +4867,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/accessPath": {
       "get": {
+        "operationId": "getAllNetappShareAccessPaths",
         "summary": "List access paths",
         "description": "Returns the paths used to mount the share, with the preferred one first. The list stays empty until the network status of the service is associated.",
         "security": [
@@ -4061,6 +4941,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/accessPath/{accessPathId}": {
       "get": {
+        "operationId": "getNetappShareAccessPath",
         "summary": "Get an access path",
         "description": "Returns the path used to mount the share. The preferred path goes through the storage node that hosts the share.",
         "security": [
@@ -4140,6 +5021,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/acl": {
       "get": {
+        "operationId": "getAllNetappShareAcls",
         "summary": "List ACLs",
         "description": "Returns the ACLs of the share, including those still being applied or removed. Check the status of each ACL to know whether it is in effect.",
         "security": [
@@ -4211,6 +5093,7 @@
         "x-expanded-response": "StorageNetAppShareACLRule"
       },
       "post": {
+        "operationId": "createNetappShareAcl",
         "summary": "Create an ACL",
         "description": "Grants an IPv4 address or IPv4 CIDR block read-only or read-write access to the share. Creation is asynchronous: the ACL is returned with status queued_to_apply, follow its status until active. The call is rejected while the share is being created, resized, reverted or replicated.",
         "security": [
@@ -4289,6 +5172,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/acl/{aclRuleId}": {
       "delete": {
+        "operationId": "deleteNetappShareAcl",
         "summary": "Delete an ACL",
         "description": "Revokes access to the share. Clients already mounting the share using it lose access. Deletion is asynchronous: the ACL stays listed with status queued_to_deny or denying until it is removed.",
         "security": [
@@ -4358,6 +5242,7 @@
         ]
       },
       "get": {
+        "operationId": "getNetappShareAcl",
         "summary": "Get an ACL",
         "description": "Returns the ACL and its status. An ACL in error is not applied to the share: delete it and create it again.",
         "security": [
@@ -4437,6 +5322,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/extend": {
       "post": {
+        "operationId": "extendNetappShare",
         "summary": "Extend a share",
         "description": "Increases the share to the given size in GB, which must be greater than its current size. The share must be available, and the change is asynchronous: its status moves to extending, then back to available, or to extending_error if it fails.",
         "security": [
@@ -4508,6 +5394,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/revert": {
       "post": {
+        "operationId": "revertNetappShare",
         "summary": "Revert a share to its latest snapshot",
         "description": "Restores the share content to the given snapshot, which must be the most recent snapshot of the share. Data written after this snapshot is permanently lost. The share and the snapshot must be available, and the revert is asynchronous: follow the share status until it is available, or reverting_error if it fails.",
         "security": [
@@ -4579,6 +5466,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/shrink": {
       "post": {
+        "operationId": "shrinkNetappShare",
         "summary": "Shrink a share",
         "description": "Reduces the share to the given size in GB, which must be smaller than its current size. The share must be available, and the change is asynchronous: follow the share status until it is available again. If the new size is smaller than the space already used, the share keeps its current size.",
         "security": [
@@ -4650,6 +5538,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/snapshot": {
       "get": {
+        "operationId": "getAllNetappShareSnapshots",
         "summary": "List snapshots",
         "description": "Returns the ID and name of each snapshot of the share, including the snapshots taken automatically and by the system. Set `detail` to true to get all snapshot properties, such as their type and status.",
         "security": [
@@ -4729,6 +5618,7 @@
         "x-expanded-response": "StorageNetAppShareSnapshot"
       },
       "post": {
+        "operationId": "createNetappShareSnapshot",
         "summary": "Create a snapshot",
         "description": "Creates a manual snapshot of the share. Creation is asynchronous: the snapshot is returned with status creating, follow its status until available. The share must be in status available.",
         "security": [
@@ -4807,6 +5697,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/snapshot/{snapshotId}": {
       "delete": {
+        "operationId": "deleteNetappShareSnapshot",
         "summary": "Delete a snapshot",
         "description": "Permanently deletes the snapshot. Deletion is asynchronous: follow the snapshot until it no longer exists. System snapshots cannot be deleted, and a manual snapshot must be in status available or error.",
         "security": [
@@ -4876,6 +5767,7 @@
         ]
       },
       "get": {
+        "operationId": "getNetappShareSnapshot",
         "summary": "Get a snapshot",
         "description": "Returns the snapshot properties, its status and its type: manual, automatic when taken by the snapshot policy, or system. Holding an automatic snapshot turns it into a manual snapshot with a new ID.",
         "security": [
@@ -4953,6 +5845,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editNetappShareSnapshot",
         "summary": "Update a snapshot",
         "description": "Updates the snapshot name and description. Only manual snapshots can be updated: hold an automatic snapshot first.",
         "security": [
@@ -5041,6 +5934,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/snapshot/{snapshotId}/hold": {
       "post": {
+        "operationId": "holdNetappShareSnapshot",
         "summary": "Hold an automatic snapshot",
         "description": "Converts an automatic snapshot into a manual snapshot with a new ID, which the snapshot policy no longer deletes. Holding is asynchronous: follow the status of the returned snapshot until it is available. A held snapshot will not be released and is kept until you delete it.",
         "security": [
@@ -5119,6 +6013,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/snapshotPolicy": {
       "get": {
+        "operationId": "getNetappShareSnapshotPolicy",
         "summary": "Get the share snapshot policy",
         "description": "Returns the snapshot policy applied to the share and the status of its assignment. A share that was never assigned a policy uses the default snapshot policy of the service.",
         "security": [
@@ -5185,6 +6080,7 @@
         ]
       },
       "put": {
+        "operationId": "editNetappShareSnapshotPolicy",
         "summary": "Update the share snapshot policy",
         "description": "Applies one of the snapshot policies of the service to the share. The share and the policy must be available, and the default policy cannot be assigned, so a share cannot be moved back to it. The update is asynchronous: follow the snapshot policy status of the share until active.",
         "security": [
@@ -5256,6 +6152,7 @@
     },
     "/storage/netapp/{serviceName}/share/{shareId}/snapshotReserve": {
       "get": {
+        "operationId": "getNetappShareSnapshotReserve",
         "summary": "Get the snapshot reserve",
         "description": "Returns the percentage of the share size reserved for snapshots and the status of its last update.",
         "security": [
@@ -5322,6 +6219,7 @@
         ]
       },
       "put": {
+        "operationId": "editNetappShareSnapshotReserve",
         "summary": "Update the snapshot reserve",
         "description": "Changes the percentage of the share size reserved for snapshots without changing the share size, so a higher reserve leaves less space for data. The share must be available. The update is asynchronous: follow the snapshot reserve status until it returns to active.",
         "security": [
@@ -5393,6 +6291,7 @@
     },
     "/storage/netapp/{serviceName}/shareReplication": {
       "get": {
+        "operationId": "getAllNetappShareReplications",
         "summary": "List share replications",
         "description": "Returns the share replications of the service, whether this service is the source or the destination.",
         "security": [
@@ -5454,6 +6353,7 @@
         "x-expanded-response": "StorageNetAppShareReplication"
       },
       "post": {
+        "operationId": "createNetappShareReplication",
         "summary": "Create a share replication",
         "description": "Creates a share replication from a share of this service to the service given in `destinationServiceId`. It is returned with status pending, and the replication only starts after it is accepted on the destination service. To find a compatible destination, use *List compatible replication destinations*.",
         "security": [
@@ -5526,6 +6426,7 @@
     },
     "/storage/netapp/{serviceName}/shareReplication/{shareReplicationId}": {
       "delete": {
+        "operationId": "deleteNetappShareReplication",
         "summary": "Delete a share replication",
         "description": "Deletes the share replication. Deletion is asynchronous and blocked while the replication is in status cutting_over, deleting or error. If the replication was accepted, the destination share is deleted with it.",
         "security": [
@@ -5585,6 +6486,7 @@
         ]
       },
       "get": {
+        "operationId": "getNetappShareReplication",
         "summary": "Get a share replication",
         "description": "Returns the source, destination, status and progress of the replication, in percent.",
         "security": [
@@ -5654,6 +6556,7 @@
     },
     "/storage/netapp/{serviceName}/shareReplication/{shareReplicationId}/accept": {
       "post": {
+        "operationId": "acceptNetappShareReplication",
         "summary": "Accept a share replication",
         "description": "Accepts the share replication and creates the destination share on this service, with the name, size and protocol given in the body. The replication must be in status pending. Acceptance is asynchronous: the replication is returned with status accepted, follow its progress until the replica state is in_sync.",
         "security": [
@@ -5732,6 +6635,7 @@
     },
     "/storage/netapp/{serviceName}/shareReplication/{shareReplicationId}/cutover": {
       "post": {
+        "operationId": "cutoverNetappShareReplication",
         "summary": "Cut over a share replication",
         "description": "Cuts over the share replication: the destination share becomes the primary, the replication stops, and the source and destination data diverge after it, so the operation cannot be undone. The call must be made on the destination service, and the replication must be in status accepted. The cutover is asynchronous: follow the status of the share replication until it is completed.",
         "security": [
@@ -5800,6 +6704,7 @@
     },
     "/storage/netapp/{serviceName}/shareReplicationServicesCompatibility": {
       "get": {
+        "operationId": "getNetappShareReplicationCompatibleServices",
         "summary": "List compatible replication destinations",
         "description": "Returns, for each service on which you are allowed to accept share replications, whether it can be a destination for share replications from this service, and the reason when it cannot. A destination is compatible when it is in the same region as the source service, and when the source service uses a public network while the destination uses a vRack network. Set `compatibleOnly` to true to return only compatible destinations.",
         "security": [
@@ -5874,6 +6779,7 @@
     },
     "/storage/netapp/{serviceName}/snapshotPolicy": {
       "get": {
+        "operationId": "getAllNetappSnapshotPolicies",
         "summary": "List snapshot policies",
         "description": "Returns the snapshot policies, including the default one. Each item contains only the policy ID and name: get a snapshot policy to read its rules and status.",
         "security": [
@@ -5935,6 +6841,7 @@
         "x-expanded-response": "StorageNetAppSnapshotPolicy"
       },
       "post": {
+        "operationId": "createNetappSnapshotPolicy",
         "summary": "Create a snapshot policy",
         "description": "Creates a policy made of rules, each with a schedule, a snapshot name prefix and a number of copies to keep. Creation is asynchronous: follow the snapshot policy status until it is available. The policy takes effect only once it is assigned to a share.",
         "security": [
@@ -6003,6 +6910,7 @@
     },
     "/storage/netapp/{serviceName}/snapshotPolicy/{snapshotPolicyId}": {
       "delete": {
+        "operationId": "deleteNetappSnapshotPolicy",
         "summary": "Delete a snapshot policy",
         "description": "Deletes the snapshot policy and its schedules. A policy applied to a share cannot be deleted: apply another non-default policy to the share first. The default policy cannot be deleted, and deletion is asynchronous: follow the snapshot policy status until the policy is no longer found.",
         "security": [
@@ -6062,6 +6970,7 @@
         ]
       },
       "get": {
+        "operationId": "getNetappSnapshotPolicy",
         "summary": "Get a snapshot policy",
         "description": "Returns the snapshot policy with its rules and status. A policy can be updated, deleted or assigned to a share only when its status is available.",
         "security": [
@@ -6129,6 +7038,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editNetappSnapshotPolicy",
         "summary": "Update a snapshot policy",
         "description": "Updates the policy name and description. Rules cannot be changed: create a new policy instead. The policy must be available, and the default policy cannot be updated.",
         "security": [
@@ -6200,6 +7110,7 @@
     },
     "/storage/netapp/{serviceName}/terminate": {
       "post": {
+        "operationId": "terminateNetapp",
         "summary": "Ask for the termination of your service",
         "description": "Emails a termination token to the admin contact, to use with *Confirm service termination*.",
         "security": [

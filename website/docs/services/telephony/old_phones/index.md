@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>List unreturned old phones</td>
+    <td>List unreturned old phones. Returns the old phones not returned after an RMA, with their model and MAC address.</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List unreturned old phones
+List unreturned old phones. Returns the old phones not returned after an RMA, with their model and MAC address.
 
 ```sql
 SELECT

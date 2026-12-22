@@ -284,7 +284,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-filerId"><code>filerId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Remove a datastore</td>
+    <td>Remove a datastore. Removes the datastore and its data: move the virtual machines first. Returns a task to track progress.</td>
 </tr>
 </tbody>
 </table>
@@ -429,7 +429,7 @@ EXEC ovh.dedicated_cloud.filers.convert_to_global
 </TabItem>
 <TabItem value="remove">
 
-Remove a datastore
+Remove a datastore. Removes the datastore and its data: move the virtual machines first. Returns a task to track progress.
 
 ```sql
 EXEC ovh.dedicated_cloud.filers.remove 

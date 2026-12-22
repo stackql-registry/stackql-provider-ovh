@@ -179,7 +179,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td>Returns the floating IPs of the project.</td>
 </tr>
 <tr>
@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the floating IP. If it's associated with a resource, it is disassociated automatically.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the floating IP. It is always deleted, even while an instance or a load balancer uses it. That resource is kept and no longer uses it.</td>
 </tr>
 </tbody>
 </table>
@@ -233,6 +233,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -294,6 +304,7 @@ FROM ovh.public_cloud_network.public_ip_floatings
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -400,12 +411,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the floating IP. If it's associated with a resource, it is disassociated automatically.
+Deletes the floating IP. It is always deleted, even while an instance or a load balancer uses it. That resource is kept and no longer uses it.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.public_ip_floatings
 WHERE id = '{{ id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

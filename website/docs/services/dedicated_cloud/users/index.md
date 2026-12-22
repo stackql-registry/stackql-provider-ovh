@@ -344,7 +344,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Delete a user</td>
+    <td>Delete a user. Deletes the user. To block its access without deleting it, use `disable` instead. Returns a task to track progress.</td>
 </tr>
 <tr>
     <td><a href="#change_password"><CopyableCode code="change_password" /></a></td>
@@ -686,7 +686,7 @@ type
 >
 <TabItem value="delete">
 
-Delete a user
+Delete a user. Deletes the user. To block its access without deleting it, use `disable` instead. Returns a task to track progress.
 
 ```sql
 DELETE FROM ovh.dedicated_cloud.users

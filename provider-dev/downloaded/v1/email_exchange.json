@@ -497,12 +497,12 @@
           },
           "sbrDestination": {
             "type": "string",
-            "description": "Relay domain address that will be used to all e-mails send from this account",
+            "description": "Deprecated, replaced by sendConnectorId. Legacy relay domain of this account: it can only be removed (null), a new value is refused",
             "nullable": true
           },
           "sendConnectorId": {
             "type": "integer",
-            "description": "Custom sendConnectorId used to send mails when SBR is configured",
+            "description": "Send connector id used to send mails from this account. Setting it removes a legacy sbrDestination",
             "nullable": true
           },
           "spamAndVirusConfiguration": {
@@ -983,7 +983,7 @@
           },
           "sbrDefault": {
             "type": "string",
-            "description": "Relay domain address that will be used to all newly created accounts",
+            "description": "Deprecated, replaced by sendConnectorIdDefault. Legacy relay domain inherited by newly created accounts",
             "nullable": true,
             "readOnly": true
           },
@@ -4812,11 +4812,11 @@
                   },
                   "sbrDestination": {
                     "type": "string",
-                    "description": "Sender base routing destination domain"
+                    "description": "Deprecated, refused: use sendConnectorId"
                   },
                   "sendConnectorId": {
                     "type": "integer",
-                    "description": "Send connector id used to send mails when SBR is defined"
+                    "description": "Send connector id used to send mails from this account"
                   },
                   "spamAndVirusConfiguration": {
                     "description": "Antispam and Antivirus configuration",
@@ -10276,7 +10276,7 @@
                   },
                   "sbrDefault": {
                     "type": "string",
-                    "description": "Default Sender base routing destination domain applied on all new created accounts"
+                    "description": "Deprecated, refused: use sendConnectorIdDefault"
                   },
                   "sendConnectorIdDefault": {
                     "type": "integer",
@@ -10607,7 +10607,7 @@
     "/email/exchange/{organizationName}/service/{exchangeService}/domain/{domainName}/changeDefaultSBR": {
       "put": {
         "summary": "Change the default sender-based routing",
-        "description": "Change the default sender-based routing. Sets the destination domain (`sbrDefault`) and the send connector (`sendConnectorIdDefault`) applied to all new accounts of the domain.",
+        "description": "Change the default sender-based routing. Sets the send connector (`sendConnectorIdDefault`) applied to all new accounts of the domain; without it the default is removed. `sbrDefault` is deprecated: a new value is refused.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -10651,7 +10651,7 @@
                 "properties": {
                   "sbrDefault": {
                     "type": "string",
-                    "description": "Default Sender base routing destination domain applied on all new created accounts"
+                    "description": "Deprecated, refused: use sendConnectorIdDefault. An empty value removes a legacy default"
                   },
                   "sendConnectorIdDefault": {
                     "type": "integer",
@@ -12873,6 +12873,7 @@
     },
     "/email/exchange/{organizationName}/service/{exchangeService}/log/kind": {
       "get": {
+        "operationId": "getAllExchangeLogKinds",
         "summary": "List log kinds",
         "description": "Returns the names of the log kinds Exchange emits, which can be forwarded to a stream.",
         "security": [
@@ -12933,8 +12934,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -12948,6 +12949,7 @@
     },
     "/email/exchange/{organizationName}/service/{exchangeService}/log/kind/{name}": {
       "get": {
+        "operationId": "getExchangeLogKind",
         "summary": "Get a log kind",
         "description": "Returns a log kind and the additional fields its logs carry.",
         "security": [
@@ -13014,8 +13016,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -13029,6 +13031,7 @@
     },
     "/email/exchange/{organizationName}/service/{exchangeService}/log/subscription": {
       "get": {
+        "operationId": "getAllExchangeLogSubscriptions",
         "summary": "List log subscriptions",
         "description": "Returns the identifiers of the Exchange log subscriptions. Set `kind` to restrict the list to one log kind.",
         "security": [
@@ -13098,8 +13101,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -13111,6 +13114,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createExchangeLogSubscription",
         "summary": "Create a log subscription",
         "description": "Forwards Exchange logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
         "security": [
@@ -13178,8 +13182,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -13197,6 +13201,7 @@
     },
     "/email/exchange/{organizationName}/service/{exchangeService}/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteExchangeLogSubscription",
         "summary": "Delete a log subscription",
         "description": "Deletes the subscription and stops forwarding Exchange logs to the stream.",
         "security": [
@@ -13264,8 +13269,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -13276,6 +13281,7 @@
         ]
       },
       "get": {
+        "operationId": "getExchangeLogSubscription",
         "summary": "Get a log subscription",
         "description": "Returns the log kind and the destination stream of a subscription.",
         "security": [
@@ -13343,8 +13349,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -13358,6 +13364,7 @@
     },
     "/email/exchange/{organizationName}/service/{exchangeService}/log/url": {
       "post": {
+        "operationId": "createExchangeLogUrl",
         "summary": "Generate a temporary log URL",
         "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
         "security": [
@@ -13425,8 +13432,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -18190,6 +18197,7 @@
     },
     "/email/exchange/{organizationName}/service/{exchangeService}/receiveConnector": {
       "get": {
+        "operationId": "getAllExchangeReceiveConnectors",
         "summary": "List receive connectors",
         "description": "Returns the IDs of the receive connectors of the service.",
         "security": [
@@ -18263,6 +18271,7 @@
         "x-expanded-response": "EmailExchangeReceiveConnector"
       },
       "post": {
+        "operationId": "createExchangeReceiveConnector",
         "summary": "Create a receive connector",
         "description": "Creates a receive connector for the senders in `remoteIpRanges` and returns the task. A remote IP entry already declared by another receive connector of the service is refused. The connector is disabled unless `enabled` is true.",
         "security": [
@@ -18344,6 +18353,7 @@
     },
     "/email/exchange/{organizationName}/service/{exchangeService}/receiveConnector/{id}": {
       "delete": {
+        "operationId": "deleteExchangeReceiveConnector",
         "summary": "Delete a receive connector",
         "description": "Deletes the receive connector and returns the task. The default receive connector cannot be deleted. When the last non-default connector is deleted, the default one is enabled again unless `enableDefaultReceiveConnector` is false.",
         "security": [
@@ -18430,6 +18440,7 @@
         ]
       },
       "get": {
+        "operationId": "getExchangeReceiveConnector",
         "summary": "Get a receive connector",
         "description": "Returns the name, status, remote IP ranges, maximum message size and TLS requirement of the receive connector, and whether it is the default one.",
         "security": [
@@ -18509,6 +18520,7 @@
         "x-response-identifier": "id"
       },
       "patch": {
+        "operationId": "updateExchangeReceiveConnector",
         "summary": "Partially update a receive connector",
         "description": "Updates only the given properties and returns the task: the others keep their value, and an omitted `enabled` leaves the status unchanged. At least one property must be given. The default receive connector accepts `enabled` only.",
         "security": [
@@ -18597,6 +18609,7 @@
         ]
       },
       "put": {
+        "operationId": "editExchangeReceiveConnector",
         "summary": "Update a receive connector",
         "description": "Replaces the whole configuration of the receive connector and returns the task. `name`, `remoteIpRanges`, `requireTls` and `enabled` are all required: use PATCH to change only some of them. The default receive connector accepts `enabled` only, so it always refuses a PUT.",
         "security": [

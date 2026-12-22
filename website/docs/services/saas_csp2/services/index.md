@@ -243,21 +243,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns the display name, contact details, Microsoft Partner Network ID, status and creation date of the tenant, and whether the 2025 Microsoft Customer Agreement is accepted. (Alpha version)</td>
+    <td>Returns the display name, contact details, Microsoft Partner Network ID, status and creation date of the tenant, and whether the 2025 Microsoft Customer Agreement is accepted.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the service names of the tenants. (Alpha version)</td>
+    <td>Returns the service names of the tenants.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Updates the display name, the contact details and the Microsoft Partner Network ID (`mpnId`) of the tenant. (Alpha version)</td>
+    <td>Updates the display name, the contact details and the Microsoft Partner Network ID (`mpnId`) of the tenant.</td>
 </tr>
 </tbody>
 </table>
@@ -309,7 +309,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the display name, contact details, Microsoft Partner Network ID, status and creation date of the tenant, and whether the 2025 Microsoft Customer Agreement is accepted. (Alpha version)
+Returns the display name, contact details, Microsoft Partner Network ID, status and creation date of the tenant, and whether the 2025 Microsoft Customer Agreement is accepted.
 
 ```sql
 SELECT
@@ -335,7 +335,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the service names of the tenants. (Alpha version)
+Returns the service names of the tenants.
 
 ```sql
 SELECT
@@ -373,7 +373,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Updates the display name, the contact details and the Microsoft Partner Network ID (`mpnId`) of the tenant. (Alpha version)
+Updates the display name, the contact details and the Microsoft Partner Network ID (`mpnId`) of the tenant.
 
 ```sql
 UPDATE ovh.saas_csp2.services

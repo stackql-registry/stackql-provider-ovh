@@ -63,6 +63,11 @@ successful operation
     <td>Name of the node</td>
 </tr>
 <tr>
+    <td><CopyableCode code="availability_zone" /></td>
+    <td><code>string</code></td>
+    <td>Availability zone the node runs in. Null when the region has a single zone or the zone is unknown. (wire: availabilityZone)</td>
+</tr>
+<tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
     <td>Date of the creation of the node (wire: createdAt)</td>
@@ -117,6 +122,11 @@ Cloud databases cluster node definition
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>Name of the node</td>
+</tr>
+<tr>
+    <td><CopyableCode code="availability_zone" /></td>
+    <td><code>string</code></td>
+    <td>Availability zone the node runs in. Null when the region has a single zone or the zone is unknown. (wire: availabilityZone)</td>
 </tr>
 <tr>
     <td><CopyableCode code="created_at" /></td>
@@ -243,6 +253,7 @@ Get kafkaConnect nodes
 SELECT
 id,
 name,
+availability_zone,
 created_at,
 flavor,
 port,
@@ -264,6 +275,7 @@ List nodes of the kafkaConnect
 SELECT
 id,
 name,
+availability_zone,
 created_at,
 flavor,
 port,

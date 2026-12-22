@@ -68,6 +68,7 @@ paths:
     x-stackQL-serverKind: v1
   /cloud/order:
     get:
+      operationId: getCloudOrders
       summary: Get all cloud pending orders
       security:
         - oAuth2AuthCode: []
@@ -83,23 +84,23 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_orderResponse'
+                $ref: '#/components/schemas/GetCloudOrdersResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: account:apiovh:cloud/order/get
           required: true
-      operationId: get_v1_cloud_order
       description: Get all cloud pending orders
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_order
-        wrapperName: Get_v1_cloud_orderResponse
+        wrapperKey: cloud_orders
+        wrapperName: GetCloudOrdersResponse
         mediaType: application/json
         scalar: false
     x-stackQL-serverKind: v1
   /cloud/order/rule/availability:
     get:
+      operationId: getCloudOrderAvailability
       summary: Get product availability
       security:
         - oAuth2AuthCode: []
@@ -133,7 +134,6 @@ paths:
       x-iam-actions:
         - name: account:apiovh:cloud/order/rule/availability/get
           required: true
-      operationId: get_v1_cloud_order_rule_availability
       description: Get product availability
     x-stackQL-serverKind: v1
   /cloud/project:
@@ -182,7 +182,7 @@ paths:
     x-stackQL-serverKind: v1
   /cloud/project/{serviceName}:
     get:
-      operationId: getProject
+      operationId: getProjectV1
       summary: Get a public cloud project properties
       security:
         - oAuth2AuthCode: []
@@ -208,6 +208,7 @@ paths:
           required: true
       description: Get a public cloud project properties
     put:
+      operationId: editCloudProject
       summary: Alter this object properties
       security:
         - oAuth2AuthCode: []
@@ -233,7 +234,6 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:edit
           required: true
-      operationId: put_v1_cloud_project_service_name
       description: Alter this object properties
     x-stackQL-serverKind: v1
   /acl:
@@ -378,6 +378,7 @@ paths:
       operationId: get_v1_cloud_project_service_name_acl_account_id
   /activateMonthlyBilling:
     post:
+      operationId: activateCloudInstancesMonthlyBilling
       summary: Activate monthly billing on multiple instances
       security:
         - oAuth2AuthCode: []
@@ -394,18 +395,17 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Post_v1_cloud_project_service_name_activate_monthly_billingResponse'
+                $ref: '#/components/schemas/ActivateCloudInstancesMonthlyBillingResponse'
       x-badges:
         - color: blue
           label: Beta version
       x-iam-actions:
         - name: publicCloudProject:apiovh:activateMonthlyBilling
           required: true
-      operationId: post_v1_cloud_project_service_name_activate_monthly_billing
       description: Activate monthly billing on multiple instances (Beta version)
       x-stackql-bare-array-wrap:
-        wrapperKey: post_v1_cloud_project_service_name_activate_monthly_billing
-        wrapperName: Post_v1_cloud_project_service_name_activate_monthly_billingResponse
+        wrapperKey: activate_cloud_instances_monthly_billing
+        wrapperName: ActivateCloudInstancesMonthlyBillingResponse
         mediaType: application/json
         scalar: false
   /alerting:
@@ -712,6 +712,7 @@ paths:
       description: Cancel project creation
   /capabilities/productAvailability:
     get:
+      operationId: getCloudCapabilitiesProductAvailability
       summary: List product availability
       security:
         - oAuth2AuthCode: []
@@ -755,7 +756,6 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:capabilities/productAvailability/get
           required: true
-      operationId: get_v1_cloud_project_service_name_capabilities_product_availability
       description: List product availability (Beta version)
   /changeContact:
     post:
@@ -953,7 +953,7 @@ paths:
       operationId: get_v1_cloud_project_service_name_credit_id
   /flavor:
     get:
-      operationId: getFlavors
+      operationId: getFlavorsV1
       summary: List all flavors for a public cloud project
       security:
         - oAuth2AuthCode: []
@@ -969,7 +969,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetFlavorsResponse'
+                $ref: '#/components/schemas/GetFlavorsV1Response'
       x-badges:
         - color: green
           label: Stable production version
@@ -980,13 +980,13 @@ paths:
       x-expanded-response: CloudFlavorFlavor
       description: List all flavors for a public cloud project
       x-stackql-bare-array-wrap:
-        wrapperKey: flavors
-        wrapperName: GetFlavorsResponse
+        wrapperKey: flavors_v1
+        wrapperName: GetFlavorsV1Response
         mediaType: application/json
         scalar: false
   /flavor/{flavorId}:
     get:
-      operationId: getFlavor
+      operationId: getFlavorV1
       summary: Get a specific flavor for a public cloud project
       security:
         - oAuth2AuthCode: []
@@ -1014,6 +1014,7 @@ paths:
       description: Get a specific flavor for a public cloud project
   /image:
     get:
+      operationId: getAllCloudImages
       summary: Get images
       security:
         - oAuth2AuthCode: []
@@ -1039,7 +1040,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_imageResponse'
+                $ref: '#/components/schemas/GetAllCloudImagesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -1048,15 +1049,15 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudImageImage
-      operationId: get_v1_cloud_project_service_name_image
       description: Get images
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_image
-        wrapperName: Get_v1_cloud_project_service_name_imageResponse
+        wrapperKey: cloud_images
+        wrapperName: GetAllCloudImagesResponse
         mediaType: application/json
         scalar: false
   /image/{imageId}:
     get:
+      operationId: getCloudImage
       summary: Get image
       security:
         - oAuth2AuthCode: []
@@ -1081,10 +1082,10 @@ paths:
         - name: publicCloudProject:apiovh:image/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_image_image_id
       description: Get image
   /instance:
     get:
+      operationId: getAllCloudInstances
       summary: Get instance
       security:
         - oAuth2AuthCode: []
@@ -1100,7 +1101,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_instanceResponse'
+                $ref: '#/components/schemas/GetAllCloudInstancesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -1109,14 +1110,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudInstanceInstance
-      operationId: get_v1_cloud_project_service_name_instance
       description: Get instance
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_instance
-        wrapperName: Get_v1_cloud_project_service_name_instanceResponse
+        wrapperKey: cloud_instances
+        wrapperName: GetAllCloudInstancesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudInstance
       summary: Create a new instance
       security:
         - oAuth2AuthCode: []
@@ -1140,10 +1141,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/create
           required: true
-      operationId: post_v1_cloud_project_service_name_instance
       description: Create a new instance
   /instance/bulk:
     post:
+      operationId: createCloudInstancesBulk
       summary: Create multiple instances
       security:
         - oAuth2AuthCode: []
@@ -1160,22 +1161,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Post_v1_cloud_project_service_name_instance_bulkResponse'
+                $ref: '#/components/schemas/CreateCloudInstancesBulkResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/bulk/create
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_bulk
       description: Create multiple instances
       x-stackql-bare-array-wrap:
-        wrapperKey: post_v1_cloud_project_service_name_instance_bulk
-        wrapperName: Post_v1_cloud_project_service_name_instance_bulkResponse
+        wrapperKey: create_cloud_instances_bulk
+        wrapperName: CreateCloudInstancesBulkResponse
         mediaType: application/json
         scalar: false
   /instance/group:
     get:
+      operationId: getAllCloudInstanceGroups
       summary: Get the detail of a group
       security:
         - oAuth2AuthCode: []
@@ -1191,7 +1192,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_instance_groupResponse'
+                $ref: '#/components/schemas/GetAllCloudInstanceGroupsResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -1200,14 +1201,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudInstancegroupInstanceGroup
-      operationId: get_v1_cloud_project_service_name_instance_group
       description: Get the detail of a group
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_instance_group
-        wrapperName: Get_v1_cloud_project_service_name_instance_groupResponse
+        wrapperKey: cloud_instance_groups
+        wrapperName: GetAllCloudInstanceGroupsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudInstanceGroup
       summary: Create a group
       security:
         - oAuth2AuthCode: []
@@ -1231,10 +1232,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/group/create
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_group
       description: Create a group
   /instance/group/{groupId}:
     delete:
+      operationId: deleteCloudInstanceGroup
       summary: Delete a group
       security:
         - oAuth2AuthCode: []
@@ -1254,9 +1255,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/group/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_instance_group_group_id
       description: Delete a group
     get:
+      operationId: getCloudInstanceGroup
       summary: Get all groups
       security:
         - oAuth2AuthCode: []
@@ -1286,10 +1287,10 @@ paths:
         - name: publicCloudProject:apiovh:instance/group/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_instance_group_group_id
       description: Get all groups
   /instance/{instanceId}:
     delete:
+      operationId: deleteCloudInstance
       summary: Delete an instance
       security:
         - oAuth2AuthCode: []
@@ -1309,9 +1310,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_instance_instance_id
       description: Delete an instance
     get:
+      operationId: getCloudInstance
       summary: Get instance
       security:
         - oAuth2AuthCode: []
@@ -1336,9 +1337,9 @@ paths:
         - name: publicCloudProject:apiovh:instance/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_instance_instance_id
       description: Get instance
     put:
+      operationId: editCloudInstance
       summary: Alter an instance
       security:
         - oAuth2AuthCode: []
@@ -1364,10 +1365,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_instance_instance_id
       description: Alter an instance
   /instance/{instanceId}/activeMonthlyBilling:
     post:
+      operationId: activateCloudInstanceMonthlyBilling
       summary: Activate monthly billing on instance
       security:
         - oAuth2AuthCode: []
@@ -1391,10 +1392,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/activeMonthlyBilling
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_active_monthly_billing
       description: Activate monthly billing on instance
   /instance/{instanceId}/applicationAccess:
     post:
+      operationId: retrieveCloudInstanceApplicationAccess
       summary: Return initial credentials of applications installed from public image
       security:
         - oAuth2AuthCode: []
@@ -1418,10 +1419,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/applicationAccess/create
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_application_access
       description: Return initial credentials of applications installed from public image
   /instance/{instanceId}/interface:
     get:
+      operationId: getAllCloudInstanceInterfaces
       summary: Get interfaces
       security:
         - oAuth2AuthCode: []
@@ -1438,7 +1439,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_instance_instance_id_interfaceResponse'
+                $ref: '#/components/schemas/GetAllCloudInstanceInterfacesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -1447,14 +1448,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudInstanceInterfaceInterface
-      operationId: get_v1_cloud_project_service_name_instance_instance_id_interface
       description: Get interfaces
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_instance_instance_id_interface
-        wrapperName: Get_v1_cloud_project_service_name_instance_instance_id_interfaceResponse
+        wrapperKey: cloud_instance_interfaces
+        wrapperName: GetAllCloudInstanceInterfacesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudInstanceInterface
       summary: Create interface on an instance and attached it to a network
       security:
         - oAuth2AuthCode: []
@@ -1484,10 +1485,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/interface/create
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_interface
       description: Create interface on an instance and attached it to a network
   /instance/{instanceId}/interface/{interfaceId}:
     delete:
+      operationId: deleteCloudInstanceInterface
       summary: Delete an interface
       security:
         - oAuth2AuthCode: []
@@ -1513,9 +1514,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/interface/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_instance_instance_id_interface_interface_id
       description: Delete an interface
     get:
+      operationId: getCloudInstanceInterface
       summary: Get interface
       security:
         - oAuth2AuthCode: []
@@ -1546,10 +1547,10 @@ paths:
         - name: publicCloudProject:apiovh:instance/interface/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_instance_instance_id_interface_interface_id
       description: Get interface
   /instance/{instanceId}/reboot:
     post:
+      operationId: rebootCloudInstance
       summary: Reboot an instance
       security:
         - oAuth2AuthCode: []
@@ -1575,10 +1576,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/reboot
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_reboot
       description: Reboot an instance
   /instance/{instanceId}/reinstall:
     post:
+      operationId: reinstallCloudInstance
       summary: Reinstall an instance
       security:
         - oAuth2AuthCode: []
@@ -1615,10 +1616,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/reinstall
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_reinstall
       description: Reinstall an instance
   /instance/{instanceId}/rescueMode:
     post:
+      operationId: setCloudInstanceRescueMode
       summary: Enable or disable rescue mode
       security:
         - oAuth2AuthCode: []
@@ -1648,10 +1649,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/rescueMode/create
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_rescue_mode
       description: Enable or disable rescue mode
   /instance/{instanceId}/resize:
     post:
+      operationId: resizeCloudInstance
       summary: Migrate your instance to another flavor
       security:
         - oAuth2AuthCode: []
@@ -1681,10 +1682,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/resize
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_resize
       description: Migrate your instance to another flavor
   /instance/{instanceId}/resume:
     post:
+      operationId: resumeCloudInstance
       summary: Resume a suspended instance
       security:
         - oAuth2AuthCode: []
@@ -1704,10 +1705,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/resume
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_resume
       description: Resume a suspended instance
   /instance/{instanceId}/shelve:
     post:
+      operationId: shelveCloudInstance
       summary: Shelve an instance
       description: Shelve an instance. The resources dedicated to the Public Cloud instance are released. The data of the local storage will be stored, the duration of the operation depends on the size of the local disk. The instance can be unshelved at any time. Meanwhile hourly instances will not be billed. The Snapshot Storage used to store the instance's data will be billed.
       security:
@@ -1728,9 +1729,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/shelve
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_shelve
   /instance/{instanceId}/snapshot:
     post:
+      operationId: snapshotCloudInstance
       summary: Snapshot an instance
       security:
         - oAuth2AuthCode: []
@@ -1760,10 +1761,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/snapshot
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_snapshot
       description: Snapshot an instance
   /instance/{instanceId}/start:
     post:
+      operationId: startCloudInstance
       summary: Start an instance
       security:
         - oAuth2AuthCode: []
@@ -1783,10 +1784,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/start
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_start
       description: Start an instance
   /instance/{instanceId}/stop:
     post:
+      operationId: stopCloudInstance
       summary: Stop an instance
       description: Stop an instance. The resources dedicated to the Public Cloud instances are still reserved. The instance can be restarted at any time. Meanwhile, the same price is charged for the instance.
       security:
@@ -1807,9 +1808,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/stop
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_stop
   /instance/{instanceId}/unshelve:
     post:
+      operationId: unshelveCloudInstance
       summary: Unshelve an instance
       description: Unshelve an instance. The resources dedicated to the Public Cloud instance are restored. The duration of the operation depends on the size of the local disk. Instance billing will get back to normal and the snapshot used to store the instance's data will be deleted.
       security:
@@ -1830,9 +1831,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/unshelve
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_unshelve
   /instance/{instanceId}/vnc:
     post:
+      operationId: openCloudInstanceVnc
       summary: Get VNC access to your instance
       security:
         - oAuth2AuthCode: []
@@ -1856,10 +1857,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:instance/vnc/create
           required: true
-      operationId: post_v1_cloud_project_service_name_instance_instance_id_vnc
       description: Get VNC access to your instance
   /lab:
     get:
+      operationId: getCloudLabs
       summary: List available public cloud labs
       security:
         - oAuth2AuthCode: []
@@ -1870,7 +1871,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_labResponse'
+                $ref: '#/components/schemas/GetCloudLabsResponse'
       x-badges:
         - color: blue
           label: Beta version
@@ -1878,15 +1879,15 @@ paths:
         - name: publicCloudProject:apiovh:lab/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_lab
       description: List available public cloud labs (Beta version)
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_lab
-        wrapperName: Get_v1_cloud_project_service_name_labResponse
+        wrapperKey: cloud_labs
+        wrapperName: GetCloudLabsResponse
         mediaType: application/json
         scalar: false
   /lab/{labId}:
     get:
+      operationId: getCloudLab
       summary: Get details of a public cloud lab
       security:
         - oAuth2AuthCode: []
@@ -1911,9 +1912,9 @@ paths:
         - name: publicCloudProject:apiovh:lab/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_lab_lab_id
       description: Get details of a public cloud lab (Beta version)
     post:
+      operationId: activateCloudLab
       summary: Activate a lab on your Cloud Project
       security:
         - oAuth2AuthCode: []
@@ -1937,10 +1938,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:lab/create
           required: true
-      operationId: post_v1_cloud_project_service_name_lab_lab_id
       description: Activate a lab on your Cloud Project (Beta version)
   /lab/{labId}/agreement:
     get:
+      operationId: getCloudLabAgreements
       summary: List required agreements to active this lab
       security:
         - oAuth2AuthCode: []
@@ -1964,10 +1965,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:lab/agreement/get
           required: true
-      operationId: get_v1_cloud_project_service_name_lab_lab_id_agreement
       description: List required agreements to active this lab (Beta version)
   /operation:
     get:
+      operationId: getAllCloudOperations
       summary: List your operations
       security:
         - oAuth2AuthCode: []
@@ -1983,7 +1984,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_operationResponse'
+                $ref: '#/components/schemas/GetAllCloudOperationsResponse'
       x-badges:
         - color: blue
           label: Beta version
@@ -1992,15 +1993,15 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudOperation
-      operationId: get_v1_cloud_project_service_name_operation
       description: List your operations (Beta version)
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_operation
-        wrapperName: Get_v1_cloud_project_service_name_operationResponse
+        wrapperKey: cloud_operations
+        wrapperName: GetAllCloudOperationsResponse
         mediaType: application/json
         scalar: false
   /operation/{operationId}:
     get:
+      operationId: getCloudOperation
       summary: Get information about one operation
       security:
         - oAuth2AuthCode: []
@@ -2025,10 +2026,10 @@ paths:
         - name: publicCloudProject:apiovh:operation/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_operation_operation_id
       description: Get information about one operation (Beta version)
   /quantum/capabilities/region:
     get:
+      operationId: getAllCloudQuantumRegions
       summary: List Region
       security:
         - oAuth2AuthCode: []
@@ -2039,7 +2040,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_quantum_capabilities_regionResponse'
+                $ref: '#/components/schemas/GetAllCloudQuantumRegionsResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -2048,15 +2049,15 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudProjectQuantumCapabilitiesRegion
-      operationId: get_v1_cloud_project_service_name_quantum_capabilities_region
       description: List Region
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_quantum_capabilities_region
-        wrapperName: Get_v1_cloud_project_service_name_quantum_capabilities_regionResponse
+        wrapperKey: cloud_quantum_regions
+        wrapperName: GetAllCloudQuantumRegionsResponse
         mediaType: application/json
         scalar: false
   /quantum/capabilities/region/{region}:
     get:
+      operationId: getCloudQuantumRegion
       summary: Get Region Information
       security:
         - oAuth2AuthCode: []
@@ -2081,10 +2082,10 @@ paths:
         - name: publicCloudProject:apiovh:quantum/capabilities/region/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_quantum_capabilities_region_region
       description: Get Region Information
   /quantum/capabilities/region/{region}/qpu:
     get:
+      operationId: getAllCloudQuantumRegionQpus
       summary: List QPU Flavors
       security:
         - oAuth2AuthCode: []
@@ -2106,7 +2107,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_quantum_capabilities_region_region_qpuResponse'
+                $ref: '#/components/schemas/GetAllCloudQuantumRegionQpusResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -2115,15 +2116,15 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudProjectQuantumCapabilitiesQPUFlavor
-      operationId: get_v1_cloud_project_service_name_quantum_capabilities_region_region_qpu
       description: List QPU Flavors
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_quantum_capabilities_region_region_qpu
-        wrapperName: Get_v1_cloud_project_service_name_quantum_capabilities_region_region_qpuResponse
+        wrapperKey: cloud_quantum_region_qpus
+        wrapperName: GetAllCloudQuantumRegionQpusResponse
         mediaType: application/json
         scalar: false
   /quantum/capabilities/region/{region}/qpu/{qpuFlavorId}:
     get:
+      operationId: getCloudQuantumRegionQpu
       summary: Get QPU Flavor Information
       security:
         - oAuth2AuthCode: []
@@ -2154,7 +2155,6 @@ paths:
         - name: publicCloudProject:apiovh:quantum/capabilities/region/qpu/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_quantum_capabilities_region_region_qpu_qpu_flavor_id
       description: Get QPU Flavor Information
   /quota:
     get:
@@ -2191,6 +2191,7 @@ paths:
         scalar: false
   /region:
     get:
+      operationId: getAllCloudRegions
       summary: List your regions
       security:
         - oAuth2AuthCode: []
@@ -2208,7 +2209,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_regionResponse'
+                $ref: '#/components/schemas/GetAllCloudRegionsResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -2216,14 +2217,14 @@ paths:
         - name: publicCloudProject:apiovh:region/get
           required: true
       x-expanded-response: CloudRegion
-      operationId: get_v1_cloud_project_service_name_region
       description: List your regions
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_region
-        wrapperName: Get_v1_cloud_project_service_name_regionResponse
+        wrapperKey: cloud_regions
+        wrapperName: GetAllCloudRegionsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudRegion
       summary: Request access to a region
       security:
         - oAuth2AuthCode: []
@@ -2247,10 +2248,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/create
           required: true
-      operationId: post_v1_cloud_project_service_name_region
       description: Request access to a region
   /region/{regionName}:
     get:
+      operationId: getCloudRegion
       summary: Get information about your region
       security:
         - oAuth2AuthCode: []
@@ -2275,7 +2276,6 @@ paths:
         - name: publicCloudProject:apiovh:region/get
           required: true
       x-response-identifier: name
-      operationId: get_v1_cloud_project_service_name_region_region_name
       description: Get information about your region
   /region/{regionName}/instance:
     get:
@@ -2533,6 +2533,7 @@ paths:
       description: Associate an existing floating IP to an instance on a specific region for a public cloud project
   /region/{regionName}/instance/{instanceId}/autobackup:
     post:
+      operationId: createCloudRegionInstanceAutobackup
       summary: Create an automatic instance backup workflow
       security:
         - oAuth2AuthCode: []
@@ -2569,7 +2570,6 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/instance/autobackup/create
           required: true
-      operationId: post_v1_cloud_project_service_name_region_region_name_instance_instance_id_autobackup
       description: Create an automatic instance backup workflow
   /region/{regionName}/instance/{instanceId}/floatingIp:
     post:
@@ -2693,6 +2693,7 @@ paths:
       description: Create an instance snapshot for a specific instance on a specific region for a public cloud project
   /region/{regionName}/keymanager/certificate:
     get:
+      operationId: getAllCloudRegionKeymanagerCertificates
       summary: List certificates
       security:
         - oAuth2AuthCode: []
@@ -2709,7 +2710,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_region_region_name_keymanager_certificateResponse'
+                $ref: '#/components/schemas/GetAllCloudRegionKeymanagerCertificatesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -2718,14 +2719,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudKeymanagerCertificate
-      operationId: get_v1_cloud_project_service_name_region_region_name_keymanager_certificate
       description: List certificates
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_region_region_name_keymanager_certificate
-        wrapperName: Get_v1_cloud_project_service_name_region_region_name_keymanager_certificateResponse
+        wrapperKey: cloud_region_keymanager_certificates
+        wrapperName: GetAllCloudRegionKeymanagerCertificatesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudRegionKeymanagerCertificate
       summary: Create a new certificate
       security:
         - oAuth2AuthCode: []
@@ -2755,10 +2756,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/keymanager/certificate/create
           required: true
-      operationId: post_v1_cloud_project_service_name_region_region_name_keymanager_certificate
       description: Create a new certificate
   /region/{regionName}/keymanager/certificate/{certificateId}:
     delete:
+      operationId: deleteCloudRegionKeymanagerCertificate
       summary: Delete a certificate
       security:
         - oAuth2AuthCode: []
@@ -2785,9 +2786,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/keymanager/certificate/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_region_region_name_keymanager_certificate_certificate_id
       description: Delete a certificate
     get:
+      operationId: getCloudRegionKeymanagerCertificate
       summary: Get details about a certificate
       security:
         - oAuth2AuthCode: []
@@ -2819,10 +2820,10 @@ paths:
         - name: publicCloudProject:apiovh:region/keymanager/certificate/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_region_region_name_keymanager_certificate_certificate_id
       description: Get details about a certificate
   /region/{regionName}/keymanager/secret:
     get:
+      operationId: getAllCloudRegionKeymanagerSecrets
       summary: List secrets
       security:
         - oAuth2AuthCode: []
@@ -2839,7 +2840,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_region_region_name_keymanager_secretResponse'
+                $ref: '#/components/schemas/GetAllCloudRegionKeymanagerSecretsResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -2848,15 +2849,15 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudKeymanagerSecret
-      operationId: get_v1_cloud_project_service_name_region_region_name_keymanager_secret
       description: List secrets
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_region_region_name_keymanager_secret
-        wrapperName: Get_v1_cloud_project_service_name_region_region_name_keymanager_secretResponse
+        wrapperKey: cloud_region_keymanager_secrets
+        wrapperName: GetAllCloudRegionKeymanagerSecretsResponse
         mediaType: application/json
         scalar: false
   /region/{regionName}/keymanager/secret/{secretId}:
     delete:
+      operationId: deleteCloudRegionKeymanagerSecret
       summary: Delete a secret
       security:
         - oAuth2AuthCode: []
@@ -2883,9 +2884,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/keymanager/secret/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_region_region_name_keymanager_secret_secret_id
       description: Delete a secret
     get:
+      operationId: getCloudRegionKeymanagerSecret
       summary: Get details about a secret
       security:
         - oAuth2AuthCode: []
@@ -2917,10 +2918,10 @@ paths:
         - name: publicCloudProject:apiovh:region/keymanager/secret/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_region_region_name_keymanager_secret_secret_id
       description: Get details about a secret
   /region/{regionName}/log/kind:
     get:
+      operationId: getAllCloudRegionLogKinds
       summary: List log kinds
       description: Returns the names of the log kinds Public Cloud emits, which can be forwarded to a stream.
       security:
@@ -2945,7 +2946,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_region_region_name_log_kindResponse'
+                $ref: '#/components/schemas/GetAllCloudRegionLogKindsResponse'
       x-developer-hub-navigation:
         - - Public Cloud
           - Project Management
@@ -2957,14 +2958,14 @@ paths:
         - name: publicCloudProject:apiovh:capabilities/region/log/kind/get
           required: true
       x-expanded-response: DbaasLogsLogKind
-      operationId: get_v1_cloud_project_service_name_region_region_name_log_kind
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_region_region_name_log_kind
-        wrapperName: Get_v1_cloud_project_service_name_region_region_name_log_kindResponse
+        wrapperKey: cloud_region_log_kinds
+        wrapperName: GetAllCloudRegionLogKindsResponse
         mediaType: application/json
         scalar: false
   /region/{regionName}/log/kind/{name}:
     get:
+      operationId: getCloudRegionLogKind
       summary: Get a log kind
       description: Returns a log kind and the additional fields its logs carry.
       security:
@@ -3000,9 +3001,9 @@ paths:
         - name: publicCloudProject:apiovh:capabilities/region/log/kind/get
           required: true
       x-response-identifier: name
-      operationId: get_v1_cloud_project_service_name_region_region_name_log_kind_name
   /region/{regionName}/log/subscription:
     get:
+      operationId: getAllCloudRegionLogSubscriptions
       summary: List log subscriptions
       description: Returns the identifiers of the Public Cloud log subscriptions. Set `kind` to restrict the list to one log kind.
       security:
@@ -3032,7 +3033,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_region_region_name_log_subscriptionResponse'
+                $ref: '#/components/schemas/GetAllCloudRegionLogSubscriptionsResponse'
       x-developer-hub-navigation:
         - - Public Cloud
           - Project Management
@@ -3044,13 +3045,13 @@ paths:
         - name: publicCloudProject:apiovh:region/log/subscription/get
           required: true
       x-expanded-response: DbaasLogsLogSubscription
-      operationId: get_v1_cloud_project_service_name_region_region_name_log_subscription
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_region_region_name_log_subscription
-        wrapperName: Get_v1_cloud_project_service_name_region_region_name_log_subscriptionResponse
+        wrapperKey: cloud_region_log_subscriptions
+        wrapperName: GetAllCloudRegionLogSubscriptionsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudRegionLogSubscription
       summary: Create a log subscription
       description: Forwards Public Cloud logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.
       security:
@@ -3088,9 +3089,9 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/forwardTo
           description: Required on the targeted LDP service
           required: true
-      operationId: post_v1_cloud_project_service_name_region_region_name_log_subscription
   /region/{regionName}/log/subscription/{subscriptionId}:
     delete:
+      operationId: deleteCloudRegionLogSubscription
       summary: Delete a log subscription
       description: Deletes the subscription and stops forwarding Public Cloud logs to the stream.
       security:
@@ -3126,8 +3127,8 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/log/subscription/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_region_region_name_log_subscription_subscription_id
     get:
+      operationId: getCloudRegionLogSubscription
       summary: Get a log subscription
       description: Returns the log kind and the destination stream of a subscription.
       security:
@@ -3164,9 +3165,9 @@ paths:
         - name: publicCloudProject:apiovh:region/log/subscription/get
           required: true
       x-response-identifier: subscriptionId
-      operationId: get_v1_cloud_project_service_name_region_region_name_log_subscription_subscription_id
   /region/{regionName}/log/url:
     post:
+      operationId: generateCloudRegionLogUrl
       summary: Generate a temporary log URL
       description: Generates a temporary URL to read the logs of one kind. The URL expires.
       security:
@@ -3201,9 +3202,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/log/url/create
           required: true
-      operationId: post_v1_cloud_project_service_name_region_region_name_log_url
   /region/{regionName}/quota:
     get:
+      operationId: getCloudRegionQuotas
       summary: List quotas
       security:
         - oAuth2AuthCode: []
@@ -3227,9 +3228,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/quota/get
           required: true
-      operationId: get_v1_cloud_project_service_name_region_region_name_quota
       description: List quotas
     post:
+      operationId: changeCloudRegionQuotas
       summary: Change project quotas on region
       security:
         - oAuth2AuthCode: []
@@ -3259,10 +3260,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/quota/create
           required: true
-      operationId: post_v1_cloud_project_service_name_region_region_name_quota
       description: Change project quotas on region
   /region/{regionName}/quota/allowed:
     get:
+      operationId: getCloudRegionAllowedQuotas
       summary: Get allowed quotas on region
       security:
         - oAuth2AuthCode: []
@@ -3279,22 +3280,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_region_region_name_quota_allowedResponse'
+                $ref: '#/components/schemas/GetCloudRegionAllowedQuotasResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/quota/allowed/get
           required: true
-      operationId: get_v1_cloud_project_service_name_region_region_name_quota_allowed
       description: Get allowed quotas on region
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_region_region_name_quota_allowed
-        wrapperName: Get_v1_cloud_project_service_name_region_region_name_quota_allowedResponse
+        wrapperKey: cloud_region_allowed_quotas
+        wrapperName: GetCloudRegionAllowedQuotasResponse
         mediaType: application/json
         scalar: false
   /region/{regionName}/quota/storage:
     delete:
+      operationId: deleteCloudRegionStorageQuota
       summary: Delete storage quota on region
       security:
         - oAuth2AuthCode: []
@@ -3314,9 +3315,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/quota/storage/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_region_region_name_quota_storage
       description: Delete storage quota on region
     get:
+      operationId: getCloudRegionStorageQuota
       summary: Get storage quotas on region
       security:
         - oAuth2AuthCode: []
@@ -3340,9 +3341,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/quota/storage/get
           required: true
-      operationId: get_v1_cloud_project_service_name_region_region_name_quota_storage
       description: Get storage quotas on region
     put:
+      operationId: editCloudRegionStorageQuota
       summary: Update storage quota on region
       security:
         - oAuth2AuthCode: []
@@ -3368,10 +3369,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/quota/storage/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_region_region_name_quota_storage
       description: Update storage quota on region
   /region/{regionName}/workflow/backup:
     get:
+      operationId: getAllCloudRegionWorkflowBackups
       summary: List your automated backups
       security:
         - oAuth2AuthCode: []
@@ -3388,7 +3389,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_region_region_name_workflow_backupResponse'
+                $ref: '#/components/schemas/GetAllCloudRegionWorkflowBackupsResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -3397,14 +3398,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudBackup
-      operationId: get_v1_cloud_project_service_name_region_region_name_workflow_backup
       description: List your automated backups
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_region_region_name_workflow_backup
-        wrapperName: Get_v1_cloud_project_service_name_region_region_name_workflow_backupResponse
+        wrapperKey: cloud_region_workflow_backups
+        wrapperName: GetAllCloudRegionWorkflowBackupsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudRegionWorkflowBackup
       summary: Create a new automated backup
       security:
         - oAuth2AuthCode: []
@@ -3434,10 +3435,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/workflow/backup/create
           required: true
-      operationId: post_v1_cloud_project_service_name_region_region_name_workflow_backup
       description: Create a new automated backup
   /region/{regionName}/workflow/backup/{backupWorkflowId}:
     delete:
+      operationId: deleteCloudRegionWorkflowBackup
       summary: Delete a backup workflow process
       security:
         - oAuth2AuthCode: []
@@ -3463,9 +3464,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:region/workflow/backup/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_region_region_name_workflow_backup_backup_workflow_id
       description: Delete a backup workflow process
     get:
+      operationId: getCloudRegionWorkflowBackup
       summary: Get details about a backup workflow process
       security:
         - oAuth2AuthCode: []
@@ -3496,10 +3497,10 @@ paths:
         - name: publicCloudProject:apiovh:region/workflow/backup/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_region_region_name_workflow_backup_backup_workflow_id
       description: Get details about a backup workflow process
   /regionAvailable:
     get:
+      operationId: getCloudAvailableRegions
       summary: List the regions on which you can ask an access to
       security:
         - oAuth2AuthCode: []
@@ -3510,18 +3511,17 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_region_availableResponse'
+                $ref: '#/components/schemas/GetCloudAvailableRegionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:regionAvailable/get
           required: true
-      operationId: get_v1_cloud_project_service_name_region_available
       description: List the regions on which you can ask an access to
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_region_available
-        wrapperName: Get_v1_cloud_project_service_name_region_availableResponse
+        wrapperKey: cloud_available_regions
+        wrapperName: GetCloudAvailableRegionsResponse
         mediaType: application/json
         scalar: false
   /retain:
@@ -3543,6 +3543,7 @@ paths:
       operationId: post_v1_cloud_project_service_name_retain
   /role:
     get:
+      operationId: getCloudRoles
       summary: Get all Roles
       security:
         - oAuth2AuthCode: []
@@ -3560,7 +3561,6 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:role/get
           required: true
-      operationId: get_v1_cloud_project_service_name_role
       description: Get all Roles
   /serviceInfos:
     get:
@@ -3607,6 +3607,7 @@ paths:
       operationId: put_v1_cloud_project_service_name_service_infos
   /snapshot:
     get:
+      operationId: getAllCloudSnapshots
       summary: Get snapshots
       security:
         - oAuth2AuthCode: []
@@ -3633,7 +3634,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_snapshotResponse'
+                $ref: '#/components/schemas/GetAllCloudSnapshotsResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -3642,15 +3643,15 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudImageImage
-      operationId: get_v1_cloud_project_service_name_snapshot
       description: Get snapshots
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_snapshot
-        wrapperName: Get_v1_cloud_project_service_name_snapshotResponse
+        wrapperKey: cloud_snapshots
+        wrapperName: GetAllCloudSnapshotsResponse
         mediaType: application/json
         scalar: false
   /snapshot/{imageId}:
     delete:
+      operationId: deleteCloudSnapshot
       summary: Delete a snapshot
       security:
         - oAuth2AuthCode: []
@@ -3674,9 +3675,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:snapshot/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_snapshot_image_id
       description: Delete a snapshot
     get:
+      operationId: getCloudSnapshot
       summary: Get snapshot details
       security:
         - oAuth2AuthCode: []
@@ -3701,10 +3702,10 @@ paths:
         - name: publicCloudProject:apiovh:snapshot/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_snapshot_image_id
       description: Get snapshot details
   /sshkey:
     get:
+      operationId: getCloudSshKeys
       summary: Get SSH keys
       security:
         - oAuth2AuthCode: []
@@ -3720,7 +3721,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_sshkeyResponse'
+                $ref: '#/components/schemas/GetCloudSshKeysResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -3728,14 +3729,14 @@ paths:
         - name: publicCloudProject:apiovh:sshkey/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_sshkey
       description: Get SSH keys
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_sshkey
-        wrapperName: Get_v1_cloud_project_service_name_sshkeyResponse
+        wrapperKey: cloud_ssh_keys
+        wrapperName: GetCloudSshKeysResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudSshKey
       summary: Create SSH key
       security:
         - oAuth2AuthCode: []
@@ -3759,10 +3760,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:sshkey/create
           required: true
-      operationId: post_v1_cloud_project_service_name_sshkey
       description: Create SSH key
   /sshkey/{keyId}:
     delete:
+      operationId: deleteCloudSshKey
       summary: Delete SSH key
       security:
         - oAuth2AuthCode: []
@@ -3782,9 +3783,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:sshkey/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_sshkey_key_id
       description: Delete SSH key
     get:
+      operationId: getCloudSshKey
       summary: Get SSH key
       security:
         - oAuth2AuthCode: []
@@ -3809,7 +3810,6 @@ paths:
         - name: publicCloudProject:apiovh:sshkey/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_sshkey_key_id
       description: Get SSH key
   /terminate:
     post:
@@ -3855,6 +3855,7 @@ paths:
       description: Request more quota on your /cloud project
   /usage/current:
     get:
+      operationId: getCloudUsageCurrent
       summary: Get current usage
       description: 'Returns the usage and price of the project for the current month, by resource type: hourly, monthly and per-unit resources.'
       security:
@@ -3877,9 +3878,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:usage/current/get
           required: true
-      operationId: get_v1_cloud_project_service_name_usage_current
   /usage/forecast:
     get:
+      operationId: getCloudUsageForecast
       summary: Get usage forecast
       description: Returns the forecast usage and price of the project at the end of the current month, and the credits that can pay the next bill.
       security:
@@ -3902,9 +3903,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:usage/forecast/get
           required: true
-      operationId: get_v1_cloud_project_service_name_usage_forecast
   /usage/history:
     get:
+      operationId: getCloudUsageHistoryPeriods
       summary: List past usage periods
       description: Returns the past usage periods of the project. Filter them with the `from` and `to` dates, then get the details of one period with its ID.
       security:
@@ -3928,7 +3929,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_usage_historyResponse'
+                $ref: '#/components/schemas/GetCloudUsageHistoryPeriodsResponse'
       x-developer-hub-navigation:
         - - Public Cloud
           - Project Management
@@ -3939,14 +3940,14 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:usage/history/get
           required: true
-      operationId: get_v1_cloud_project_service_name_usage_history
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_usage_history
-        wrapperName: Get_v1_cloud_project_service_name_usage_historyResponse
+        wrapperKey: cloud_usage_history_periods
+        wrapperName: GetCloudUsageHistoryPeriodsResponse
         mediaType: application/json
         scalar: false
   /usage/history/{usageId}:
     get:
+      operationId: getCloudUsageHistoryPeriod
       summary: Get a past usage period
       description: Returns the usage and price of the project for one past period, by resource type.
       security:
@@ -3976,9 +3977,9 @@ paths:
         - name: publicCloudProject:apiovh:usage/history/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_usage_history_usage_id
   /usage/plans:
     get:
+      operationId: getCloudUsagePlans
       summary: Get savings plan consumption
       description: Returns, for each flavor, the savings plan subscriptions, their coverage and utilization over time, and the amount saved. Filter by flavor, year and month.
       security:
@@ -4016,9 +4017,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:usage/plans/get
           required: true
-      operationId: get_v1_cloud_project_service_name_usage_plans
   /user:
     get:
+      operationId: getAllCloudUsers
       summary: Get all users
       security:
         - oAuth2AuthCode: []
@@ -4029,7 +4030,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_userResponse'
+                $ref: '#/components/schemas/GetAllCloudUsersResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -4038,14 +4039,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudUserUser
-      operationId: get_v1_cloud_project_service_name_user
       description: Get all users
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_user
-        wrapperName: Get_v1_cloud_project_service_name_userResponse
+        wrapperKey: cloud_users
+        wrapperName: GetAllCloudUsersResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudUser
       summary: Create user
       security:
         - oAuth2AuthCode: []
@@ -4069,10 +4070,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/create
           required: true
-      operationId: post_v1_cloud_project_service_name_user
       description: Create user
   /user/{userId}:
     delete:
+      operationId: deleteCloudUser
       summary: Delete user
       security:
         - oAuth2AuthCode: []
@@ -4092,9 +4093,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_user_user_id
       description: Delete user
     get:
+      operationId: getCloudUser
       summary: Get user details
       security:
         - oAuth2AuthCode: []
@@ -4119,10 +4120,10 @@ paths:
         - name: publicCloudProject:apiovh:user/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_user_user_id
       description: Get user details
   /user/{userId}/configuration:
     get:
+      operationId: getCloudUserConfiguration
       summary: Get your client configuration
       security:
         - oAuth2AuthCode: []
@@ -4151,10 +4152,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/configuration/get
           required: true
-      operationId: get_v1_cloud_project_service_name_user_user_id_configuration
       description: Get your client configuration (Beta version)
   /user/{userId}/openrc:
     get:
+      operationId: getCloudUserOpenrc
       summary: Get RC file of OpenStack
       security:
         - oAuth2AuthCode: []
@@ -4189,10 +4190,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/openrc/get
           required: true
-      operationId: get_v1_cloud_project_service_name_user_user_id_openrc
       description: Get RC file of OpenStack
   /user/{userId}/policy:
     get:
+      operationId: getCloudUserPolicy
       summary: Export user storage policy
       security:
         - oAuth2AuthCode: []
@@ -4216,9 +4217,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/policy/get
           required: true
-      operationId: get_v1_cloud_project_service_name_user_user_id_policy
       description: Export user storage policy (Beta version)
     post:
+      operationId: importCloudUserPolicy
       summary: Import user storage policy
       security:
         - oAuth2AuthCode: []
@@ -4244,10 +4245,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/policy/create
           required: true
-      operationId: post_v1_cloud_project_service_name_user_user_id_policy
       description: Import user storage policy (Beta version)
   /user/{userId}/rclone:
     get:
+      operationId: getCloudUserRclone
       summary: Get rclone configuration file
       security:
         - oAuth2AuthCode: []
@@ -4282,10 +4283,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/rclone/get
           required: true
-      operationId: get_v1_cloud_project_service_name_user_user_id_rclone
       description: Get rclone configuration file
   /user/{userId}/regeneratePassword:
     post:
+      operationId: regenerateCloudUserPassword
       summary: Regenerate user password
       security:
         - oAuth2AuthCode: []
@@ -4309,10 +4310,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/regeneratePassword
           required: true
-      operationId: post_v1_cloud_project_service_name_user_user_id_regenerate_password
       description: Regenerate user password
   /user/{userId}/role:
     get:
+      operationId: getCloudUserRoles
       summary: Get user roles
       security:
         - oAuth2AuthCode: []
@@ -4329,7 +4330,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_user_user_id_roleResponse'
+                $ref: '#/components/schemas/GetCloudUserRolesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -4337,14 +4338,14 @@ paths:
         - name: publicCloudProject:apiovh:user/role/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_user_user_id_role
       description: Get user roles
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_user_user_id_role
-        wrapperName: Get_v1_cloud_project_service_name_user_user_id_roleResponse
+        wrapperKey: cloud_user_roles
+        wrapperName: GetCloudUserRolesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: addCloudUserRole
       summary: Add a role to a user
       security:
         - oAuth2AuthCode: []
@@ -4374,9 +4375,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/role/create
           required: true
-      operationId: post_v1_cloud_project_service_name_user_user_id_role
       description: Add a role to a user
     put:
+      operationId: editCloudUserRoles
       summary: Update roles of a user
       security:
         - oAuth2AuthCode: []
@@ -4406,10 +4407,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/role/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_user_user_id_role
       description: Update roles of a user
   /user/{userId}/role/{roleId}:
     delete:
+      operationId: deleteCloudUserRole
       summary: Remove role for a user
       security:
         - oAuth2AuthCode: []
@@ -4435,9 +4436,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/role/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_user_user_id_role_role_id
       description: Remove role for a user
     get:
+      operationId: getCloudUserRole
       summary: Get role detail
       security:
         - oAuth2AuthCode: []
@@ -4468,10 +4469,10 @@ paths:
         - name: publicCloudProject:apiovh:user/role/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_user_user_id_role_role_id
       description: Get role detail
   /user/{userId}/s3Credentials:
     get:
+      operationId: getAllCloudUserS3Credentials
       summary: List your S3™* compatible storage credentials
       description: <sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc. (Beta version)
       security:
@@ -4489,7 +4490,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_user_user_id_s3_credentialsResponse'
+                $ref: '#/components/schemas/GetAllCloudUserS3CredentialsResponse'
       x-badges:
         - color: blue
           label: Beta version
@@ -4498,13 +4499,13 @@ paths:
           required: true
       x-response-identifier: access
       x-expanded-response: CloudUserS3Credentials
-      operationId: get_v1_cloud_project_service_name_user_user_id_s3_credentials
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_user_user_id_s3_credentials
-        wrapperName: Get_v1_cloud_project_service_name_user_user_id_s3_credentialsResponse
+        wrapperKey: cloud_user_s3_credentials
+        wrapperName: GetAllCloudUserS3CredentialsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudUserS3Credential
       summary: Create a new S3™* compatible storage credentials for an user
       description: <sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc. (Beta version)
       security:
@@ -4529,9 +4530,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/s3Credentials/create
           required: true
-      operationId: post_v1_cloud_project_service_name_user_user_id_s3_credentials
   /user/{userId}/s3Credentials/{access}:
     delete:
+      operationId: deleteCloudUserS3Credential
       summary: Delete an S3™* compatible storage credential
       description: <sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc. (Beta version)
       security:
@@ -4558,8 +4559,8 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/s3Credentials/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_user_user_id_s3_credentials_access
     get:
+      operationId: getCloudUserS3Credential
       summary: Get details about an S3™* compatible storage credential
       description: <sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc. (Beta version)
       security:
@@ -4591,9 +4592,9 @@ paths:
         - name: publicCloudProject:apiovh:user/s3Credentials/get
           required: true
       x-response-identifier: access
-      operationId: get_v1_cloud_project_service_name_user_user_id_s3_credentials_access
   /user/{userId}/s3Credentials/{access}/secret:
     post:
+      operationId: displayCloudUserS3CredentialSecret
       summary: Display secret from a S3™* compatible storage credential
       description: <sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc. (Beta version)
       security:
@@ -4624,9 +4625,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/s3Credentials/secret/display
           required: true
-      operationId: post_v1_cloud_project_service_name_user_user_id_s3_credentials_access_secret
   /user/{userId}/token:
     post:
+      operationId: createCloudUserToken
       summary: Get token for user
       security:
         - oAuth2AuthCode: []
@@ -4656,10 +4657,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:user/token/create
           required: true
-      operationId: post_v1_cloud_project_service_name_user_user_id_token
       description: Get token for user
   /vrack:
     get:
+      operationId: getCloudVrack
       summary: Get the linked vRack on your project
       security:
         - oAuth2AuthCode: []
@@ -4677,9 +4678,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:vrack/get
           required: true
-      operationId: get_v1_cloud_project_service_name_vrack
       description: Get the linked vRack on your project
     post:
+      operationId: createCloudVrack
       summary: Order and attach a new vRack on your project
       security:
         - oAuth2AuthCode: []
@@ -4697,7 +4698,6 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:vrack/create
           required: true
-      operationId: post_v1_cloud_project_service_name_vrack
       description: Order and attach a new vRack on your project (Beta version)
 components:
   schemas:
@@ -10472,6 +10472,8 @@ components:
           readOnly: true
           type: string
           enum:
+            - downPayment12
+            - downPayment36
             - hour
             - licence
             - licenceMonth
@@ -11889,6 +11891,8 @@ components:
       type: string
       description: Instance price type
       enum:
+        - downPayment12
+        - downPayment36
         - hour
         - licence
         - licenceMonth
@@ -14587,10 +14591,10 @@ components:
       description: IPv4 CIDR notation (e.g., 192.0.2.0/24)
       format: ipv4-block
       example: 192.0.2.0/24
-    Get_v1_cloud_orderResponse:
+    GetCloudOrdersResponse:
       type: object
       properties:
-        v1_cloud_order:
+        cloud_orders:
           type: array
           items:
             $ref: '#/components/schemas/cloud.order.Order'
@@ -14608,10 +14612,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/cloud.Acl'
-    Post_v1_cloud_project_service_name_activate_monthly_billingResponse:
+    ActivateCloudInstancesMonthlyBillingResponse:
       type: object
       properties:
-        post_v1_cloud_project_service_name_activate_monthly_billing:
+        activate_cloud_instances_monthly_billing:
           type: array
           items:
             $ref: '#/components/schemas/cloud.instance.Instance'
@@ -14653,73 +14657,73 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/cloud.Credit'
-    GetFlavorsResponse:
+    GetFlavorsV1Response:
       type: object
       properties:
-        flavors:
+        flavors_v1:
           type: array
           items:
             $ref: '#/components/schemas/cloud.flavor.Flavor'
-    Get_v1_cloud_project_service_name_imageResponse:
+    GetAllCloudImagesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_image:
+        cloud_images:
           type: array
           items:
             $ref: '#/components/schemas/cloud.image.Image'
-    Get_v1_cloud_project_service_name_instanceResponse:
+    GetAllCloudInstancesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_instance:
+        cloud_instances:
           type: array
           items:
             $ref: '#/components/schemas/cloud.instance.Instance'
-    Post_v1_cloud_project_service_name_instance_bulkResponse:
+    CreateCloudInstancesBulkResponse:
       type: object
       properties:
-        post_v1_cloud_project_service_name_instance_bulk:
+        create_cloud_instances_bulk:
           type: array
           items:
             $ref: '#/components/schemas/cloud.instance.Instance'
-    Get_v1_cloud_project_service_name_instance_groupResponse:
+    GetAllCloudInstanceGroupsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_instance_group:
+        cloud_instance_groups:
           type: array
           items:
             $ref: '#/components/schemas/cloud.instancegroup.InstanceGroup'
-    Get_v1_cloud_project_service_name_instance_instance_id_interfaceResponse:
+    GetAllCloudInstanceInterfacesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_instance_instance_id_interface:
+        cloud_instance_interfaces:
           type: array
           items:
             $ref: '#/components/schemas/cloud.instanceInterface.Interface'
-    Get_v1_cloud_project_service_name_labResponse:
+    GetCloudLabsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_lab:
+        cloud_labs:
           type: array
           items:
             $ref: '#/components/schemas/cloud.Lab'
-    Get_v1_cloud_project_service_name_operationResponse:
+    GetAllCloudOperationsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_operation:
+        cloud_operations:
           type: array
           items:
             $ref: '#/components/schemas/cloud.Operation'
-    Get_v1_cloud_project_service_name_quantum_capabilities_regionResponse:
+    GetAllCloudQuantumRegionsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_quantum_capabilities_region:
+        cloud_quantum_regions:
           type: array
           items:
             $ref: '#/components/schemas/cloud.project.quantum.capabilities.Region'
-    Get_v1_cloud_project_service_name_quantum_capabilities_region_region_qpuResponse:
+    GetAllCloudQuantumRegionQpusResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_quantum_capabilities_region_region_qpu:
+        cloud_quantum_region_qpus:
           type: array
           items:
             $ref: '#/components/schemas/cloud.project.quantum.capabilities.QPUFlavor'
@@ -14730,10 +14734,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/cloud.quota.Quotas'
-    Get_v1_cloud_project_service_name_regionResponse:
+    GetAllCloudRegionsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_region:
+        cloud_regions:
           type: array
           items:
             $ref: '#/components/schemas/cloud.Region'
@@ -14744,94 +14748,94 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/cloud.instance.InstanceList'
-    Get_v1_cloud_project_service_name_region_region_name_keymanager_certificateResponse:
+    GetAllCloudRegionKeymanagerCertificatesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_region_region_name_keymanager_certificate:
+        cloud_region_keymanager_certificates:
           type: array
           items:
             $ref: '#/components/schemas/cloud.keymanager.Certificate'
-    Get_v1_cloud_project_service_name_region_region_name_keymanager_secretResponse:
+    GetAllCloudRegionKeymanagerSecretsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_region_region_name_keymanager_secret:
+        cloud_region_keymanager_secrets:
           type: array
           items:
             $ref: '#/components/schemas/cloud.keymanager.Secret'
-    Get_v1_cloud_project_service_name_region_region_name_log_kindResponse:
+    GetAllCloudRegionLogKindsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_region_region_name_log_kind:
+        cloud_region_log_kinds:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogKind'
-    Get_v1_cloud_project_service_name_region_region_name_log_subscriptionResponse:
+    GetAllCloudRegionLogSubscriptionsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_region_region_name_log_subscription:
+        cloud_region_log_subscriptions:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogSubscription'
-    Get_v1_cloud_project_service_name_region_region_name_quota_allowedResponse:
+    GetCloudRegionAllowedQuotasResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_region_region_name_quota_allowed:
+        cloud_region_allowed_quotas:
           type: array
           items:
             $ref: '#/components/schemas/cloud.quota.AllowedQuota'
-    Get_v1_cloud_project_service_name_region_region_name_workflow_backupResponse:
+    GetAllCloudRegionWorkflowBackupsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_region_region_name_workflow_backup:
+        cloud_region_workflow_backups:
           type: array
           items:
             $ref: '#/components/schemas/cloud.Backup'
-    Get_v1_cloud_project_service_name_region_availableResponse:
+    GetCloudAvailableRegionsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_region_available:
+        cloud_available_regions:
           type: array
           items:
             $ref: '#/components/schemas/cloud.AvailableRegion'
-    Get_v1_cloud_project_service_name_snapshotResponse:
+    GetAllCloudSnapshotsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_snapshot:
+        cloud_snapshots:
           type: array
           items:
             $ref: '#/components/schemas/cloud.image.Image'
-    Get_v1_cloud_project_service_name_sshkeyResponse:
+    GetCloudSshKeysResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_sshkey:
+        cloud_ssh_keys:
           type: array
           items:
             $ref: '#/components/schemas/cloud.sshkey.SshKey'
-    Get_v1_cloud_project_service_name_usage_historyResponse:
+    GetCloudUsageHistoryPeriodsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_usage_history:
+        cloud_usage_history_periods:
           type: array
           items:
             $ref: '#/components/schemas/cloud.usage.UsageHistory'
-    Get_v1_cloud_project_service_name_userResponse:
+    GetAllCloudUsersResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_user:
+        cloud_users:
           type: array
           items:
             $ref: '#/components/schemas/cloud.user.User'
-    Get_v1_cloud_project_service_name_user_user_id_roleResponse:
+    GetCloudUserRolesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_user_user_id_role:
+        cloud_user_roles:
           type: array
           items:
             $ref: '#/components/schemas/cloud.role.Role'
-    Get_v1_cloud_project_service_name_user_user_id_s3_credentialsResponse:
+    GetAllCloudUserS3CredentialsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_user_user_id_s3_credentials:
+        cloud_user_s3_credentials:
           type: array
           items:
             $ref: '#/components/schemas/cloud.user.S3Credentials'

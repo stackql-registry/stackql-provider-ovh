@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List exchange phones</td>
+    <td>List exchange phones. Returns the phones available to exchange the current phone, with their name, description, URL and price.</td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +142,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List exchange phones
+List exchange phones. Returns the phones available to exchange the current phone, with their name, description, URL and price.
 
 ```sql
 SELECT

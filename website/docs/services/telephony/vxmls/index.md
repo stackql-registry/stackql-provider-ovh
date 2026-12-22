@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a VXML service</td>
+    <td>Get a VXML service. Returns the VXML service: description and offers. The VXML application URLs are in its settings.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List VXML services</td>
+    <td>List VXML services. Returns the VXML services of the billing account. A VXML service runs a voice application hosted on a web server.</td>
 </tr>
 </tbody>
 </table>
@@ -192,7 +192,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a VXML service
+Get a VXML service. Returns the VXML service: description and offers. The VXML application URLs are in its settings.
 
 ```sql
 SELECT
@@ -208,7 +208,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List VXML services
+List VXML services. Returns the VXML services of the billing account. A VXML service runs a voice application hosted on a web server.
 
 ```sql
 SELECT

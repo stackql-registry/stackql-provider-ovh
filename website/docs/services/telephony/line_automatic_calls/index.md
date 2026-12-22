@@ -233,21 +233,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-identifier"><code>identifier</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get an automatic call</td>
+    <td>Get an automatic call. Returns the automatic call: caller, callee, creation, answer and hangup dates, duration, hangup cause, DTMF received and application result.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List automatic calls</td>
+    <td>List automatic calls. Returns the identifiers of the automatic calls made from the line by the call generator. Get an automatic call for its dates, duration and result.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-called_number"><code>called_number</code></a>, <a href="#parameter-dialplan"><code>dialplan</code></a>, <a href="#parameter-is_anonymous"><code>is_anonymous</code></a></td>
     <td></td>
-    <td>Make an automatic call</td>
+    <td>Make an automatic call. Calls a number from the line with a dialplan, such as a text read by TTS, an audio file or a transfer. Returns the call identifier.</td>
 </tr>
 </tbody>
 </table>
@@ -304,7 +304,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an automatic call
+Get an automatic call. Returns the automatic call: caller, callee, creation, answer and hangup dates, duration, hangup cause, DTMF received and application result.
 
 ```sql
 SELECT
@@ -331,7 +331,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List automatic calls
+List automatic calls. Returns the identifiers of the automatic calls made from the line by the call generator. Get an automatic call for its dates, duration and result.
 
 ```sql
 SELECT
@@ -370,7 +370,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Make an automatic call
+Make an automatic call. Calls a number from the line with a dialplan, such as a text read by TTS, an audio file or a transfer. Returns the call identifier.
 
 ```sql
 INSERT INTO ovh.telephony.line_automatic_calls (

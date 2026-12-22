@@ -123,14 +123,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns the status of the domain, `ok` or `unverified`, and the TXT record required to validate it. (Alpha version)</td>
+    <td>Returns the status of the domain, `ok` or `unverified`, and the TXT record required to validate it.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the names of the domains of the tenant. (Alpha version)</td>
+    <td>Returns the names of the domains of the tenant.</td>
 </tr>
 </tbody>
 </table>
@@ -182,7 +182,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the status of the domain, `ok` or `unverified`, and the TXT record required to validate it. (Alpha version)
+Returns the status of the domain, `ok` or `unverified`, and the TXT record required to validate it.
 
 ```sql
 SELECT
@@ -197,7 +197,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the names of the domains of the tenant. (Alpha version)
+Returns the names of the domains of the tenant.
 
 ```sql
 SELECT

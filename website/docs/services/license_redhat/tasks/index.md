@@ -163,14 +163,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
-    <td>Get this object properties (Beta version)</td>
+    <td>Get a license task. Returns the action, status, creation date, completion date and last update of a task linked to a license. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-action"><code>action</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>tasks linked to this license (Beta version)</td>
+    <td>List the tasks of a Red Hat license. Returns the IDs of the tasks linked to the license, which can be filtered by status and action. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -232,7 +232,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get this object properties (Beta version)
+Get a license task. Returns the action, status, creation date, completion date and last update of a task linked to a license. (Beta version)
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ AND task_id = '{{ task_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-tasks linked to this license (Beta version)
+List the tasks of a Red Hat license. Returns the IDs of the tasks linked to the license, which can be filtered by status and action. (Beta version)
 
 ```sql
 SELECT

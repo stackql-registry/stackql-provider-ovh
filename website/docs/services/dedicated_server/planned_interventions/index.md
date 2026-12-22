@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-intervention_id"><code>intervention_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a planned intervention. Returns the type, status, wanted start date and expected end date of an intervention planned on the server. The status is todo, doing or done. (Beta version)</td>
+    <td>Get a planned intervention. Returns the type, status, wanted start date and expected end date of an intervention planned on the server. The status is todo, doing or done.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List planned interventions. Returns the IDs of the interventions planned on the server. Get a planned intervention to read its type, status and dates. (Beta version)</td>
+    <td>List planned interventions. Returns the IDs of the interventions planned on the server. Get a planned intervention to read its type, status and dates.</td>
 </tr>
 </tbody>
 </table>
@@ -202,7 +202,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a planned intervention. Returns the type, status, wanted start date and expected end date of an intervention planned on the server. The status is todo, doing or done. (Beta version)
+Get a planned intervention. Returns the type, status, wanted start date and expected end date of an intervention planned on the server. The status is todo, doing or done.
 
 ```sql
 SELECT
@@ -219,7 +219,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List planned interventions. Returns the IDs of the interventions planned on the server. Get a planned intervention to read its type, status and dates. (Beta version)
+List planned interventions. Returns the IDs of the interventions planned on the server. Get a planned intervention to read its type, status and dates.
 
 ```sql
 SELECT

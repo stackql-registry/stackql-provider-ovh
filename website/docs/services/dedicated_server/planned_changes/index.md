@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-change_uuid"><code>change_uuid</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a planned change. Returns a change planned on the server: its purpose, its status, its wanted start date and its expected end date. (Beta version)</td>
+    <td>Get a planned change. Returns a change planned on the server: its purpose, its status, its wanted start date and its expected end date.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List planned changes. Returns the UUIDs of the changes planned on the server. Get a change by its UUID to read its purpose, status and expected dates. (Beta version)</td>
+    <td>List planned changes. Returns the UUIDs of the changes planned on the server. Get a change by its UUID to read its purpose, status and expected dates.</td>
 </tr>
 </tbody>
 </table>
@@ -202,7 +202,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a planned change. Returns a change planned on the server: its purpose, its status, its wanted start date and its expected end date. (Beta version)
+Get a planned change. Returns a change planned on the server: its purpose, its status, its wanted start date and its expected end date.
 
 ```sql
 SELECT
@@ -219,7 +219,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List planned changes. Returns the UUIDs of the changes planned on the server. Get a change by its UUID to read its purpose, status and expected dates. (Beta version)
+List planned changes. Returns the UUIDs of the changes planned on the server. Get a change by its UUID to read its purpose, status and expected dates.
 
 ```sql
 SELECT

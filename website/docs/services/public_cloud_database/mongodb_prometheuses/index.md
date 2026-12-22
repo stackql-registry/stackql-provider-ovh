@@ -86,14 +86,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the domain of the DNS SRV record that lists the scraping targets, and the username for Prometheus authentication. The password is returned only by a credentials reset. (Beta version)</td>
+    <td>Returns the domain of the DNS SRV record that lists the scraping targets, and the username for Prometheus authentication. The password is returned only by a credentials reset.</td>
 </tr>
 <tr>
     <td><a href="#credentials_reset"><CopyableCode code="credentials_reset" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Resets the Prometheus password. The previous password stops working immediately and the new credentials are returned in the response. (Beta version)</td>
+    <td>Resets the Prometheus password. The previous password stops working immediately and the new credentials are returned in the response.</td>
 </tr>
 </tbody>
 </table>
@@ -144,7 +144,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the domain of the DNS SRV record that lists the scraping targets, and the username for Prometheus authentication. The password is returned only by a credentials reset. (Beta version)
+Returns the domain of the DNS SRV record that lists the scraping targets, and the username for Prometheus authentication. The password is returned only by a credentials reset.
 
 ```sql
 SELECT
@@ -171,7 +171,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="credentials_reset">
 
-Resets the Prometheus password. The previous password stops working immediately and the new credentials are returned in the response. (Beta version)
+Resets the Prometheus password. The previous password stops working immediately and the new credentials are returned in the response.
 
 ```sql
 EXEC ovh.public_cloud_database.mongodb_prometheuses.credentials_reset 

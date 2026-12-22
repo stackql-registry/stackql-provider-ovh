@@ -153,35 +153,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a time condition</td>
+    <td>Get a time condition. Returns the time condition: day, start and end hours (hhmm), status, and the routing policy applied during the time slot.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List time conditions</td>
+    <td>List time conditions. Returns the identifiers of the time conditions of the service. A time condition routes calls by time slot.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-day"><code>day</code></a>, <a href="#parameter-hour_begin"><code>hour_begin</code></a>, <a href="#parameter-hour_end"><code>hour_end</code></a>, <a href="#parameter-policy"><code>policy</code></a></td>
     <td></td>
-    <td>Create a time condition</td>
+    <td>Create a time condition. Creates a time condition: a day (or holiday), start and end hours in hhmm format, and the routing policy to apply during that time slot.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a time condition</td>
+    <td>Update a time condition. Updates the day, the start and end hours (hhmm), the status and the routing policy (slot1, slot2, slot3 or available) of the time condition.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a time condition</td>
+    <td>Delete a time condition. Deletes the time condition. Calls received during its time slot are no longer routed by its policy.</td>
 </tr>
 </tbody>
 </table>
@@ -238,7 +238,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a time condition
+Get a time condition. Returns the time condition: day, start and end hours (hhmm), status, and the routing policy applied during the time slot.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List time conditions
+List time conditions. Returns the identifiers of the time conditions of the service. A time condition routes calls by time slot.
 
 ```sql
 SELECT
@@ -288,7 +288,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a time condition
+Create a time condition. Creates a time condition: a day (or holiday), start and end hours in hhmm format, and the routing policy to apply during that time slot.
 
 ```sql
 INSERT INTO ovh.telephony.time_condition_conditions (
@@ -361,7 +361,7 @@ status
 >
 <TabItem value="update">
 
-Update a time condition
+Update a time condition. Updates the day, the start and end hours (hhmm), the status and the routing policy (slot1, slot2, slot3 or available) of the time condition.
 
 ```sql
 UPDATE ovh.telephony.time_condition_conditions
@@ -390,7 +390,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a time condition
+Delete a time condition. Deletes the time condition. Calls received during its time slot are no longer routed by its policy.
 
 ```sql
 DELETE FROM ovh.telephony.time_condition_conditions

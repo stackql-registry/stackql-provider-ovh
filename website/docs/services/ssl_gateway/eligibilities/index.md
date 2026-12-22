@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a></td>
     <td></td>
-    <td>Check domain eligibility (Beta version)</td>
+    <td>Check domain eligibility</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Check domain eligibility (Beta version)
+Check domain eligibility
 
 ```sql
 SELECT

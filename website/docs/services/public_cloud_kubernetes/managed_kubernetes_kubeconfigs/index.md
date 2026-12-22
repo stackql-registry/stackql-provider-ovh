@@ -81,14 +81,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Retrieve the cluster admin kubeconfig (Beta version)</td>
+    <td>Retrieve the cluster admin kubeconfig</td>
 </tr>
 <tr>
     <td><a href="#reset"><CopyableCode code="reset" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-managedKubernetesId"><code>managedKubernetesId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Rotates the cluster admin credentials asynchronously. The previous kubeconfig stops working. (Beta version)</td>
+    <td>Rotates the cluster admin credentials asynchronously. The previous kubeconfig stops working.</td>
 </tr>
 </tbody>
 </table>
@@ -139,7 +139,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Retrieve the cluster admin kubeconfig (Beta version)
+Retrieve the cluster admin kubeconfig
 
 ```sql
 SELECT
@@ -165,7 +165,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="reset">
 
-Rotates the cluster admin credentials asynchronously. The previous kubeconfig stops working. (Beta version)
+Rotates the cluster admin credentials asynchronously. The previous kubeconfig stops working.
 
 ```sql
 EXEC ovh.public_cloud_kubernetes.managed_kubernetes_kubeconfigs.reset 

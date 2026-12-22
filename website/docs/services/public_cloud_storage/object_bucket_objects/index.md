@@ -230,7 +230,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-delimiter"><code>delimiter</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-with_versions"><code>with_versions</code></a></td>
-    <td>Returns the objects of the bucket. Filter by key prefix, and group keys with a delimiter. (Alpha version)</td>
+    <td>Returns the objects of the bucket. Filter by key prefix, and group keys into common prefixes with a delimiter. Without a delimiter, keys are not grouped: every key is returned as is. (Alpha version)</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -243,8 +243,22 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes the object. On a versioned bucket, adds a delete marker instead of removing the object. (Alpha version)</td>
+</tr>
+<tr>
+    <td><a href="#copy"><CopyableCode code="copy" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-bucketName"><code>bucketName</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-destinationBucket"><code>destinationBucket</code></a>, <a href="#parameter-destinationKey"><code>destinationKey</code></a></td>
+    <td></td>
+    <td>Copies the object to another key or bucket, optionally in another storage class. The current version is copied unless a versionId is given in the body. (Alpha version)</td>
+</tr>
+<tr>
+    <td><a href="#restore"><CopyableCode code="restore" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-bucketName"><code>bucketName</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-days"><code>days</code></a></td>
+    <td></td>
+    <td>Makes an archived object readable again for a given number of days. Works whether or not versioning is enabled on the bucket. The current version is restored unless a versionId is given in the body. (Alpha version)</td>
 </tr>
 </tbody>
 </table>
@@ -267,6 +281,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The OVHcloud API host. Selected by OVH_ENDPOINT (ovh-eu, ovh-ca or ovh-us; default ovh-eu). (default: api.eu.ovhcloud.com, x-stackQL-envVarSelector: &#123;"envVar":"OVH_ENDPOINT","default":"ovh-eu","values":&#123;"ovh-eu":"api.eu.ovhcloud.com","ovh-ca":"api.ca.ovhcloud.com","ovh-us":"api.us.ovhcloud.com"&#125;&#125;)</td>
 </tr>
+<tr id="parameter-bucketName">
+    <td><CopyableCode code="bucketName" /></td>
+    <td><code>string</code></td>
+    <td>Bucket name</td>
+</tr>
 <tr id="parameter-bucket_name">
     <td><CopyableCode code="bucket_name" /></td>
     <td><code>string</code></td>
@@ -285,7 +304,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-delimiter">
     <td><CopyableCode code="delimiter" /></td>
     <td><code>string</code></td>
-    <td>Delimiter for grouping keys into common prefixes. Defaults to /.</td>
+    <td>String that groups keys into common prefixes, for example `/`. Keys that contain it after `prefix` are grouped into one entry per common prefix, whose `key` ends with the delimiter and whose `isCommonPrefix` is true. No default: when omitted, every key is returned as is.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the object.</td>
 </tr>
 <tr id="parameter-prefix">
     <td><CopyableCode code="prefix" /></td>
@@ -347,7 +371,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the objects of the bucket. Filter by key prefix, and group keys with a delimiter. (Alpha version)
+Returns the objects of the bucket. Filter by key prefix, and group keys into common prefixes with a delimiter. Without a delimiter, keys are not grouped: every key is returned as is. (Alpha version)
 
 ```sql
 SELECT
@@ -435,6 +459,57 @@ DELETE FROM ovh.public_cloud_storage.object_bucket_objects
 WHERE bucket_name = '{{ bucket_name }}' --required
 AND key = '{{ key }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="copy"
+    values={[
+        { label: 'copy', value: 'copy' },
+        { label: 'restore', value: 'restore' }
+    ]}
+>
+<TabItem value="copy">
+
+Copies the object to another key or bucket, optionally in another storage class. The current version is copied unless a versionId is given in the body. (Alpha version)
+
+```sql
+EXEC ovh.public_cloud_storage.object_bucket_objects.copy 
+@bucketName='{{ bucketName }}' --required, 
+@key='{{ key }}' --required, 
+@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
+@@json=
+'{
+"destinationBucket": "{{ destinationBucket }}", 
+"destinationKey": "{{ destinationKey }}", 
+"storageClass": "{{ storageClass }}", 
+"versionId": "{{ versionId }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="restore">
+
+Makes an archived object readable again for a given number of days. Works whether or not versioning is enabled on the bucket. The current version is restored unless a versionId is given in the body. (Alpha version)
+
+```sql
+EXEC ovh.public_cloud_storage.object_bucket_objects.restore 
+@bucketName='{{ bucketName }}' --required, 
+@key='{{ key }}' --required, 
+@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
+@@json=
+'{
+"days": {{ days }}, 
+"versionId": "{{ versionId }}"
+}'
 ;
 ```
 </TabItem>

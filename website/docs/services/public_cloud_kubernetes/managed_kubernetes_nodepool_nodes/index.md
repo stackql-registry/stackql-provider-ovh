@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_id"><code>node_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>A deleted node kept in retention is returned with resourceStatus DELETED until it expires, after which the call returns 404. (Beta version)</td>
+    <td>A deleted node kept in retention is returned with resourceStatus DELETED until it expires, after which the call returns 404.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-include_deleted"><code>include_deleted</code></a>, <a href="#parameter-resource_status"><code>resource_status</code></a></td>
-    <td>Deleted nodes kept in retention are excluded unless includeDeleted is true. (Beta version)</td>
+    <td>Deleted nodes kept in retention are excluded unless includeDeleted is true.</td>
 </tr>
 </tbody>
 </table>
@@ -227,7 +227,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-A deleted node kept in retention is returned with resourceStatus DELETED until it expires, after which the call returns 404. (Beta version)
+A deleted node kept in retention is returned with resourceStatus DELETED until it expires, after which the call returns 404.
 
 ```sql
 SELECT
@@ -246,7 +246,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Deleted nodes kept in retention are excluded unless includeDeleted is true. (Beta version)
+Deleted nodes kept in retention are excluded unless includeDeleted is true.
 
 ```sql
 SELECT

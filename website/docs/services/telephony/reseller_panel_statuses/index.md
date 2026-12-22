@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the reseller panel status</td>
+    <td>Get the reseller panel status. Returns whether the reseller panel of the customer is enabled, and the status of the last password update.</td>
 </tr>
 </tbody>
 </table>
@@ -122,7 +122,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the reseller panel status
+Get the reseller panel status. Returns whether the reseller panel of the customer is enabled, and the status of the last password update.
 
 ```sql
 SELECT

@@ -130,7 +130,7 @@ successful operation
 <tr>
     <td><CopyableCode code="sbr_default" /></td>
     <td><code>string</code></td>
-    <td>Relay domain address that will be used to all newly created accounts (wire: sbrDefault)</td>
+    <td>Deprecated, replaced by sendConnectorIdDefault. Legacy relay domain inherited by newly created accounts (wire: sbrDefault)</td>
 </tr>
 <tr>
     <td><CopyableCode code="send_connector_id_default" /></td>
@@ -261,7 +261,7 @@ Exchange domain
 <tr>
     <td><CopyableCode code="sbr_default" /></td>
     <td><code>string</code></td>
-    <td>Relay domain address that will be used to all newly created accounts (wire: sbrDefault)</td>
+    <td>Deprecated, replaced by sendConnectorIdDefault. Legacy relay domain inherited by newly created accounts (wire: sbrDefault)</td>
 </tr>
 <tr>
     <td><CopyableCode code="send_connector_id_default" /></td>
@@ -358,7 +358,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-domainName"><code>domainName</code></a>, <a href="#parameter-exchangeService"><code>exchangeService</code></a>, <a href="#parameter-organizationName"><code>organizationName</code></a></td>
     <td></td>
-    <td>Change the default sender-based routing. Sets the destination domain (`sbrDefault`) and the send connector (`sendConnectorIdDefault`) applied to all new accounts of the domain.</td>
+    <td>Change the default sender-based routing. Sets the send connector (`sendConnectorIdDefault`) applied to all new accounts of the domain; without it the default is removed. `sbrDefault` is deprecated: a new value is refused.</td>
 </tr>
 </tbody>
 </table>
@@ -619,7 +619,7 @@ todo_date
     - name: sbr_default
       value: "{{ sbr_default }}"
       description: |
-        Default Sender base routing destination domain applied on all new created accounts
+        Deprecated, refused: use sendConnectorIdDefault
     - name: send_connector_id_default
       value: {{ send_connector_id_default }}
       description: |
@@ -696,7 +696,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_default_sbr">
 
-Change the default sender-based routing. Sets the destination domain (`sbrDefault`) and the send connector (`sendConnectorIdDefault`) applied to all new accounts of the domain.
+Change the default sender-based routing. Sets the send connector (`sendConnectorIdDefault`) applied to all new accounts of the domain; without it the default is removed. `sbrDefault` is deprecated: a new value is refused.
 
 ```sql
 EXEC ovh.email_exchange.service_domains.change_default_sbr 

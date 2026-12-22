@@ -149,7 +149,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-platform_id"><code>platform_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-account_id"><code>account_id</code></a>, <a href="#parameter-billing_status"><code>billing_status</code></a>, <a href="#parameter-email"><code>email</code></a>, <a href="#parameter-offer"><code>offer</code></a>, <a href="#parameter-used"><code>used</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-account_id"><code>account_id</code></a>, <a href="#parameter-billing_status"><code>billing_status</code></a>, <a href="#parameter-domain_promotion_link"><code>domain_promotion_link</code></a>, <a href="#parameter-email"><code>email</code></a>, <a href="#parameter-offer"><code>offer</code></a>, <a href="#parameter-used"><code>used</code></a></td>
     <td>Returns the account slots of the platform with their offer, billing status and linked email account. Filter them by `accountId`, `email`, `offer`, `billingStatus` or `used`.</td>
 </tr>
 </tbody>
@@ -192,6 +192,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="billing_status" /></td>
     <td><code>string</code></td>
     <td>Filter by the billing status of the slots (wire: billingStatus)</td>
+</tr>
+<tr id="parameter-domain_promotion_link">
+    <td><CopyableCode code="domain_promotion_link" /></td>
+    <td><code>string</code></td>
+    <td>Filter by domain's promotion. (wire: domainPromotionLink)</td>
 </tr>
 <tr id="parameter-email">
     <td><CopyableCode code="email" /></td>
@@ -264,6 +269,7 @@ AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
 AND account_id = '{{ account_id }}'
 AND billing_status = '{{ billing_status }}'
+AND domain_promotion_link = '{{ domain_promotion_link }}'
 AND email = '{{ email }}'
 AND offer = '{{ offer }}'
 AND used = '{{ used }}'

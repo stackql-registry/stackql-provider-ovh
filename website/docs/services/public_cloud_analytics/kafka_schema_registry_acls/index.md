@@ -163,28 +163,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-schema_registry_acl_id"><code>schema_registry_acl_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the user, the resource pattern and the permission of the ACL entry. (Beta version)</td>
+    <td>Returns the user, the resource pattern and the permission of the ACL entry.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the Schema Registry ACL entries of the service, each granting a user a permission on a resource pattern. (Beta version)</td>
+    <td>Returns the Schema Registry ACL entries of the service, each granting a user a permission on a resource pattern.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-permission"><code>permission</code></a>, <a href="#parameter-resource"><code>resource</code></a>, <a href="#parameter-username"><code>username</code></a></td>
     <td></td>
-    <td>Grants a user a permission on the Schema Registry resources matching a pattern. Use * to match all subjects. (Beta version)</td>
+    <td>Grants a user a permission on the Schema Registry resources matching a pattern. Use * to match all subjects.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-schema_registry_acl_id"><code>schema_registry_acl_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the ACL entry and revokes the permission it granted. (Beta version)</td>
+    <td>Deletes the ACL entry and revokes the permission it granted.</td>
 </tr>
 </tbody>
 </table>
@@ -246,7 +246,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the user, the resource pattern and the permission of the ACL entry. (Beta version)
+Returns the user, the resource pattern and the permission of the ACL entry.
 
 ```sql
 SELECT
@@ -266,7 +266,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the Schema Registry ACL entries of the service, each granting a user a permission on a resource pattern. (Beta version)
+Returns the Schema Registry ACL entries of the service, each granting a user a permission on a resource pattern.
 
 ```sql
 SELECT
@@ -299,7 +299,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Grants a user a permission on the Schema Registry resources matching a pattern. Use * to match all subjects. (Beta version)
+Grants a user a permission on the Schema Registry resources matching a pattern. Use * to match all subjects.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.kafka_schema_registry_acls (
@@ -366,7 +366,7 @@ username
 >
 <TabItem value="delete">
 
-Deletes the ACL entry and revokes the permission it granted. (Beta version)
+Deletes the ACL entry and revokes the permission it granted.
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.kafka_schema_registry_acls

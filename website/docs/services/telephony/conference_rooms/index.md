@@ -103,6 +103,11 @@ successful operation
     <td>Whether conference is recorded (wire: recordStatus)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="report_ai_content" /></td>
+    <td><code>string</code></td>
+    <td>AI generated content (summary and/or transcript) appended to the conference report mail. Requires recordStatus and a reportStatus other than none; set it back to none before disabling them (none, summary, transcript, transcript+summary) (wire: reportAiContent)</td>
+</tr>
+<tr>
     <td><CopyableCode code="report_email" /></td>
     <td><code>string</code></td>
     <td>The email address to send conference report to (wire: reportEmail)</td>
@@ -189,6 +194,11 @@ Conference room
     <td>Whether conference is recorded (wire: recordStatus)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="report_ai_content" /></td>
+    <td><code>string</code></td>
+    <td>AI generated content (summary and/or transcript) appended to the conference report mail. Requires recordStatus and a reportStatus other than none; set it back to none before disabling them (none, summary, transcript, transcript+summary) (wire: reportAiContent)</td>
+</tr>
+<tr>
     <td><CopyableCode code="report_email" /></td>
     <td><code>string</code></td>
     <td>The email address to send conference report to (wire: reportEmail)</td>
@@ -233,42 +243,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-room_number"><code>room_number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a conference room</td>
+    <td>Get a conference room. Returns the conference room and its settings: PIN, language, recording, announcement, report and expiration date.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List conference rooms</td>
+    <td>List conference rooms. Returns the room numbers of the conference service. Each room has its own PIN, language and recording settings.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Create a conference room</td>
+    <td>Create a conference room. Creates a conference room with the given room number, or a random one if not specified. Returns the room.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-room_number"><code>room_number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a conference room</td>
+    <td>Update a conference room. Updates the room settings: PIN, language, muted entry, recording, anonymous rejection, announcement, report and expiration date.</td>
 </tr>
 <tr>
     <td><a href="#lock"><CopyableCode code="lock" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-roomNumber"><code>roomNumber</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Lock the conference room</td>
+    <td>Lock the conference room. Locks the conference room. No new participant can join. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#unlock"><CopyableCode code="unlock" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-roomNumber"><code>roomNumber</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Unlock the conference room</td>
+    <td>Unlock the conference room. Unlocks the conference room. New participants can join again. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -340,7 +350,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a conference room
+Get a conference room. Returns the conference room and its settings: PIN, language, recording, announcement, report and expiration date.
 
 ```sql
 SELECT
@@ -354,6 +364,7 @@ expiration_date,
 language,
 pin,
 record_status,
+report_ai_content,
 report_email,
 report_status,
 room_number,
@@ -367,7 +378,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List conference rooms
+List conference rooms. Returns the room numbers of the conference service. Each room has its own PIN, language and recording settings.
 
 ```sql
 SELECT
@@ -381,6 +392,7 @@ expiration_date,
 language,
 pin,
 record_status,
+report_ai_content,
 report_email,
 report_status,
 room_number,
@@ -406,7 +418,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a conference room
+Create a conference room. Creates a conference room with the given room number, or a random one if not specified. Returns the room.
 
 ```sql
 INSERT INTO ovh.telephony.conference_rooms (
@@ -429,6 +441,7 @@ expiration_date,
 language,
 pin,
 record_status,
+report_ai_content,
 report_email,
 report_status,
 room_number,
@@ -467,7 +480,7 @@ white_label_report
 >
 <TabItem value="update">
 
-Update a conference room
+Update a conference room. Updates the room settings: PIN, language, muted entry, recording, anonymous rejection, announcement, report and expiration date.
 
 ```sql
 UPDATE ovh.telephony.conference_rooms
@@ -480,6 +493,7 @@ expiration_date = '{{ expiration_date }}',
 language = '{{ language }}',
 pin = '{{ pin }}',
 record_status = {{ record_status }},
+report_ai_content = '{{ report_ai_content }}',
 report_email = '{{ report_email }}',
 report_status = '{{ report_status }}',
 white_label_report = {{ white_label_report }}
@@ -505,7 +519,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="lock">
 
-Lock the conference room
+Lock the conference room. Locks the conference room. No new participant can join. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conference_rooms.lock 
@@ -517,7 +531,7 @@ EXEC ovh.telephony.conference_rooms.lock
 </TabItem>
 <TabItem value="unlock">
 
-Unlock the conference room
+Unlock the conference room. Unlocks the conference room. New participants can join again. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conference_rooms.unlock 

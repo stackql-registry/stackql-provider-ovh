@@ -1129,6 +1129,22 @@
           }
         }
       },
+      "vrack.vmwareCloudFoundationCluster": {
+        "type": "object",
+        "description": "vmwareCloudFoundation cluster in vrack",
+        "properties": {
+          "vmwareCloudFoundationCluster": {
+            "type": "string",
+            "description": "vmwareCloudFoundationCluster service name",
+            "readOnly": true
+          },
+          "vrack": {
+            "type": "string",
+            "description": "vrack name",
+            "readOnly": true
+          }
+        }
+      },
       "vrack.vrack": {
         "type": "object",
         "description": "vrack",
@@ -1217,7 +1233,7 @@
   "paths": {
     "/vrack": {
       "get": {
-        "summary": "List vRacks. Returns the service names of the vRacks of the account.",
+        "summary": "List vRacks",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1328,7 +1344,7 @@
     },
     "/vrack/{serviceName}": {
       "get": {
-        "summary": "Get a vRack. Returns the name and description of the vRack.",
+        "summary": "Get a vRack",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1378,7 +1394,7 @@
         ]
       },
       "put": {
-        "summary": "Update a vRack. Updates the name or description of the vRack.",
+        "summary": "Update a vRack",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1543,7 +1559,7 @@
     },
     "/vrack/{serviceName}/cloudProject": {
       "get": {
-        "summary": "List projects. Returns the identifiers of the Public Cloud projects attached to the vRack.",
+        "summary": "List attached Public Cloud projects",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1598,7 +1614,7 @@
         "x-expanded-response": "VrackCloudProject"
       },
       "post": {
-        "summary": "Attach a project. Attaches a Public Cloud project to the vRack. Returns the task that performs it.",
+        "summary": "Attach a Public Cloud project",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1674,8 +1690,8 @@
     },
     "/vrack/{serviceName}/cloudProject/{project}": {
       "delete": {
-        "summary": "Detach a project",
-        "description": "Detach a project. Detaches the Public Cloud project from the vRack. Returns the task that performs it.",
+        "summary": "Detach a Public Cloud project",
+        "description": "Detach a Public Cloud project. Detaches the Public Cloud project from the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1735,7 +1751,7 @@
         ]
       },
       "get": {
-        "summary": "Get a project. Returns the attached Public Cloud project and its vRack.",
+        "summary": "Get an attached Public Cloud project",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1881,7 +1897,7 @@
     },
     "/vrack/{serviceName}/dedicatedCloud": {
       "get": {
-        "summary": "List services. Returns the Hosted Private Cloud services attached to the vRack.",
+        "summary": "List attached Managed VMware vSphere services",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1936,8 +1952,8 @@
         "x-expanded-response": "VrackDedicatedCloud"
       },
       "post": {
-        "summary": "Attach a service",
-        "description": "Attach a service. Attaches a Hosted Private Cloud service to the vRack. Returns the task that performs it.",
+        "summary": "Attach a Managed VMware vSphere service",
+        "description": "Attach a Managed VMware vSphere service. Attaches a Hosted Private Cloud service to the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2012,8 +2028,8 @@
     },
     "/vrack/{serviceName}/dedicatedCloud/{dedicatedCloud}": {
       "delete": {
-        "summary": "Detach a service",
-        "description": "Detach a service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.",
+        "summary": "Detach a Managed VMware vSphere service",
+        "description": "Detach a Managed VMware vSphere service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2073,7 +2089,7 @@
         ]
       },
       "get": {
-        "summary": "Get a service. Returns the attached Hosted Private Cloud service and its vRack.",
+        "summary": "Get an attached Managed VMware vSphere service",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2135,7 +2151,7 @@
     },
     "/vrack/{serviceName}/dedicatedCloudDatacenter": {
       "get": {
-        "summary": "List datacenters. Returns the Private Cloud datacenters attached to the vRack.",
+        "summary": "List attached Managed VMware vSphere datacenters",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2192,7 +2208,7 @@
     },
     "/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}": {
       "get": {
-        "summary": "Get a datacenter. Returns the attached Private Cloud datacenter and its vRack.",
+        "summary": "Get an attached Managed VMware vSphere datacenter",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2254,7 +2270,7 @@
     },
     "/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}/allowedVrack": {
       "get": {
-        "summary": "List target vRacks. Returns the vRacks the Private Cloud datacenter can be moved to.",
+        "summary": "List vRacks a datacenter can move to",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2319,8 +2335,8 @@
     },
     "/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}/move": {
       "post": {
-        "summary": "Move a datacenter",
-        "description": "Move a datacenter. Moves the Private Cloud datacenter to another vRack. Returns the task that performs it.",
+        "summary": "Move a Managed VMware vSphere datacenter",
+        "description": "Move a Managed VMware vSphere datacenter. Moves the Private Cloud datacenter to another vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2401,7 +2417,7 @@
     },
     "/vrack/{serviceName}/dedicatedConnect": {
       "get": {
-        "summary": "List links. Returns the names of the Dedicated Connect links attached to the vRack.",
+        "summary": "List attached Dedicated Connect links",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2458,7 +2474,7 @@
     },
     "/vrack/{serviceName}/dedicatedConnect/{name}": {
       "get": {
-        "summary": "Get a link. Returns the name of the Dedicated Connect link.",
+        "summary": "Get a Dedicated Connect link",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2518,7 +2534,7 @@
         ]
       },
       "put": {
-        "summary": "Update a link. Updates the name of the Dedicated Connect link.",
+        "summary": "Update a Dedicated Connect link",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2583,8 +2599,8 @@
     },
     "/vrack/{serviceName}/dedicatedServer": {
       "get": {
-        "summary": "List servers (legacy)",
-        "description": "List servers (legacy). Returns the dedicated servers attached as a whole to the vRack, in the legacy mode. Attaching by interface replaces it.",
+        "summary": "List attached dedicated servers (legacy)",
+        "description": "List attached dedicated servers (legacy). Returns the dedicated servers attached as a whole to the vRack, in the legacy mode. Attaching by interface replaces it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2639,8 +2655,8 @@
         "x-expanded-response": "VrackDedicatedServer"
       },
       "post": {
-        "summary": "Attach a server (legacy)",
-        "description": "Attach a server (legacy). Attaches a whole dedicated server to the vRack, in the legacy mode. Prefer attaching one of its interfaces. Returns the task that performs it.",
+        "summary": "Attach a dedicated server (legacy)",
+        "description": "Attach a dedicated server (legacy). Attaches a whole dedicated server to the vRack, in the legacy mode. Prefer attaching one of its interfaces. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2716,8 +2732,8 @@
     },
     "/vrack/{serviceName}/dedicatedServer/{dedicatedServer}": {
       "delete": {
-        "summary": "Detach a server (legacy)",
-        "description": "Detach a server (legacy). Detaches a whole dedicated server from the vRack, in the legacy mode. Returns the task that performs it.",
+        "summary": "Detach a dedicated server (legacy)",
+        "description": "Detach a dedicated server (legacy). Detaches a whole dedicated server from the vRack, in the legacy mode. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2777,8 +2793,8 @@
         ]
       },
       "get": {
-        "summary": "Get a server link (legacy)",
-        "description": "Get a server link (legacy). Returns the attached server and its vRack. This is the legacy whole-server link, not an interface link.",
+        "summary": "Get an attached dedicated server (legacy)",
+        "description": "Get an attached dedicated server (legacy). Returns the attached server and its vRack. This is the legacy whole-server link, not an interface link.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2840,8 +2856,8 @@
     },
     "/vrack/{serviceName}/dedicatedServer/{dedicatedServer}/mrtg": {
       "get": {
-        "summary": "Get traffic graph values (deprecated)",
-        "description": "Get traffic graph values (deprecated). Returns the traffic, packets or errors measured on the vRack port of the server, for a period from hourly to yearly. Deprecated: use the dedicated server statistics instead.",
+        "summary": "Get dedicated server traffic values (deprecated)",
+        "description": "Get dedicated server traffic values (deprecated). Returns the traffic, packets or errors measured on the vRack port of the server, for a period from hourly to yearly. Deprecated: use the dedicated server statistics instead.",
         "deprecated": true,
         "x-deprecation-date": "2017-10-23T00:00:00+01:00",
         "x-deletion-date": "2018-04-23T00:00:00+01:00",
@@ -2928,7 +2944,7 @@
     },
     "/vrack/{serviceName}/dedicatedServerInterface": {
       "get": {
-        "summary": "List server interfaces. Returns the dedicated server network interfaces attached to the vRack.",
+        "summary": "List attached dedicated server interfaces",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2983,8 +2999,8 @@
         "x-expanded-response": "VrackDedicatedServerInterface"
       },
       "post": {
-        "summary": "Attach a server interface",
-        "description": "Attach a server interface. Attaches a dedicated server network interface to the vRack. Returns the task that performs it.",
+        "summary": "Attach a dedicated server interface",
+        "description": "Attach a dedicated server interface. Attaches a dedicated server network interface to the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3061,7 +3077,7 @@
     },
     "/vrack/{serviceName}/dedicatedServerInterface/{dedicatedServerInterface}": {
       "delete": {
-        "summary": "Detach a server interface. Detaches the interface from the vRack. Returns the task that performs it.",
+        "summary": "Detach a dedicated server interface",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3121,7 +3137,7 @@
         ]
       },
       "get": {
-        "summary": "Get a server interface. Returns the attached interface and its vRack.",
+        "summary": "Get an attached dedicated server interface",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3183,7 +3199,7 @@
     },
     "/vrack/{serviceName}/dedicatedServerInterfaceDetails": {
       "get": {
-        "summary": "List server interface details. Returns the attached interfaces with the server each one belongs to.",
+        "summary": "List attached dedicated server interface details",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3239,6 +3255,7 @@
     },
     "/vrack/{serviceName}/eligibleServices": {
       "get": {
+        "operationId": "getVrackEligibleServices",
         "summary": "List eligible services",
         "description": "Returns, by service family, the services that can be attached to the vRack. The eligibility check runs asynchronously: the route can be called several times until all the eligible services are returned.\n\nWhile the `status` is set to `pending` the results are partial.\n\nOnce the `status` is set to `done`, all the eligible services have been found.\n\nIn the eventuality of errors getting specific service types, the errors will be listed in the `errors` field.",
         "security": [
@@ -3447,7 +3464,7 @@
     },
     "/vrack/{serviceName}/ip": {
       "get": {
-        "summary": "List blocks. Returns the Additional IPv4 blocks routed in the vRack.",
+        "summary": "List attached Additional IPv4 blocks",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3502,8 +3519,8 @@
         "x-expanded-response": "VrackIp"
       },
       "post": {
-        "summary": "Attach a block",
-        "description": "Attach a block. Routes an Additional IPv4 block in the vRack, in the given region. Returns the task that performs it.",
+        "summary": "Attach an Additional IPv4 block",
+        "description": "Attach an Additional IPv4 block. Routes an Additional IPv4 block in the vRack, in the given region. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3583,7 +3600,7 @@
     },
     "/vrack/{serviceName}/ip/{ip}": {
       "delete": {
-        "summary": "Detach a block. Removes the Additional IPv4 block from the vRack. Returns the task that performs it.",
+        "summary": "Detach an Additional IPv4 block",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3643,7 +3660,7 @@
         ]
       },
       "get": {
-        "summary": "Get a block. Returns the Additional IPv4 block, its gateway, its region and its public routing type.",
+        "summary": "Get an attached Additional IPv4 block",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3705,7 +3722,7 @@
     },
     "/vrack/{serviceName}/ipLoadbalancing": {
       "get": {
-        "summary": "List load balancers. Returns the IP Load Balancer services attached to the vRack.",
+        "summary": "List attached IP Load Balancer services",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3760,8 +3777,8 @@
         "x-expanded-response": "VrackIplb"
       },
       "post": {
-        "summary": "Attach a load balancer",
-        "description": "Attach a load balancer. Attaches an IP Load Balancer service to the vRack. Returns the task that performs it.",
+        "summary": "Attach an IP Load Balancer service",
+        "description": "Attach an IP Load Balancer service. Attaches an IP Load Balancer service to the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3837,8 +3854,8 @@
     },
     "/vrack/{serviceName}/ipLoadbalancing/{ipLoadbalancing}": {
       "delete": {
-        "summary": "Detach a load balancer",
-        "description": "Detach a load balancer. Detaches the IP Load Balancer service from the vRack. Returns the task that performs it.",
+        "summary": "Detach an IP Load Balancer service",
+        "description": "Detach an IP Load Balancer service. Detaches the IP Load Balancer service from the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3898,7 +3915,7 @@
         ]
       },
       "get": {
-        "summary": "Get a load balancer. Returns the attached IP Load Balancer service and its vRack.",
+        "summary": "Get an attached IP Load Balancer service",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -3960,7 +3977,7 @@
     },
     "/vrack/{serviceName}/ipv6": {
       "get": {
-        "summary": "List blocks. Returns the Additional IPv6 blocks attached to the vRack.",
+        "summary": "List attached Additional IPv6 blocks",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4015,7 +4032,7 @@
         "x-expanded-response": "VrackIpv6"
       },
       "post": {
-        "summary": "Attach a block. Attaches an Additional IPv6 block to the vRack. Returns the task that performs it.",
+        "summary": "Attach an Additional IPv6 block",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4091,7 +4108,7 @@
     },
     "/vrack/{serviceName}/ipv6/{ipv6}": {
       "delete": {
-        "summary": "Detach a block. Removes the Additional IPv6 block from the vRack. Returns the task that performs it.",
+        "summary": "Detach an Additional IPv6 block",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4151,7 +4168,7 @@
         ]
       },
       "get": {
-        "summary": "Get a block. Returns the attached Additional IPv6 block.",
+        "summary": "Get an attached Additional IPv6 block",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4213,7 +4230,7 @@
     },
     "/vrack/{serviceName}/ipv6/{ipv6}/bridgedSubrange": {
       "get": {
-        "summary": "List bridged subranges. Returns the subranges of the block bridged in the vRack.",
+        "summary": "List bridged IPv6 subranges",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4279,7 +4296,7 @@
     },
     "/vrack/{serviceName}/ipv6/{ipv6}/bridgedSubrange/{bridgedSubrange}": {
       "get": {
-        "summary": "Get a bridged subrange. Returns the subrange, its gateway and whether SLAAC is enabled.",
+        "summary": "Get a bridged IPv6 subrange",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4430,7 +4447,7 @@
     },
     "/vrack/{serviceName}/ipv6/{ipv6}/routedSubrange": {
       "get": {
-        "summary": "List routed subranges. Returns the subranges of the block routed in the vRack.",
+        "summary": "List routed IPv6 subranges",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4494,8 +4511,8 @@
         "x-expanded-response": "VrackRoutedSubrange"
       },
       "post": {
-        "summary": "Route a subrange",
-        "description": "Route a subrange. Routes a subrange of the block to a next hop. The next hop must belong to a bridged subrange. Returns the task that performs it.",
+        "summary": "Route an IPv6 subrange",
+        "description": "Route an IPv6 subrange. Routes a subrange of the block to a next hop. The next hop must belong to a bridged subrange. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4585,7 +4602,7 @@
     },
     "/vrack/{serviceName}/ipv6/{ipv6}/routedSubrange/{routedSubrange}": {
       "delete": {
-        "summary": "Unroute a subrange. Removes the route of the subrange. Returns the task that performs it.",
+        "summary": "Unroute an IPv6 subrange",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4658,7 +4675,7 @@
         ]
       },
       "get": {
-        "summary": "Get a routed subrange. Returns the subrange and its next hop.",
+        "summary": "Get a routed IPv6 subrange",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -4729,7 +4746,7 @@
     },
     "/vrack/{serviceName}/legacyVrack": {
       "get": {
-        "summary": "List legacy vRacks (deprecated). Returns the legacy vRacks (vrackXXXX) bridged in the vRack.",
+        "summary": "List attached legacy vRacks (deprecated)",
         "deprecated": true,
         "x-deprecation-date": "2026-09-07T00:00:00Z",
         "x-deletion-date": "2026-10-07T00:00:00Z",
@@ -4930,7 +4947,7 @@
         ]
       },
       "get": {
-        "summary": "Get a legacy vRack (deprecated). Returns the bridged legacy vRack.",
+        "summary": "Get an attached legacy vRack (deprecated)",
         "deprecated": true,
         "x-deprecation-date": "2026-09-07T00:00:00Z",
         "x-deletion-date": "2026-10-07T00:00:00Z",
@@ -4995,7 +5012,7 @@
     },
     "/vrack/{serviceName}/ovhCloudConnect": {
       "get": {
-        "summary": "List services. Returns the identifiers of the OVHcloud Connect services attached to the vRack.",
+        "summary": "List attached OVHcloud Connect services",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5051,8 +5068,8 @@
         "x-expanded-response": "VrackOvhCloudConnect"
       },
       "post": {
-        "summary": "Attach a service",
-        "description": "Attach a service. Attaches an OVHcloud Connect service to the vRack. Returns the task that performs it.",
+        "summary": "Attach an OVHcloud Connect service",
+        "description": "Attach an OVHcloud Connect service. Attaches an OVHcloud Connect service to the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5129,8 +5146,8 @@
     },
     "/vrack/{serviceName}/ovhCloudConnect/{ovhCloudConnect}": {
       "delete": {
-        "summary": "Detach a service",
-        "description": "Detach a service. Detaches the OVHcloud Connect service from the vRack. Returns the task that performs it.",
+        "summary": "Detach an OVHcloud Connect service",
+        "description": "Detach an OVHcloud Connect service. Detaches the OVHcloud Connect service from the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5191,7 +5208,7 @@
         ]
       },
       "get": {
-        "summary": "Get a service. Returns the attached OVHcloud Connect service and its vRack.",
+        "summary": "Get an attached OVHcloud Connect service",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5319,7 +5336,7 @@
     },
     "/vrack/{serviceName}/publicRoutingPriority": {
       "get": {
-        "summary": "List priorities. Returns the identifiers of the 3-AZ failover priorities of the vRack.",
+        "summary": "List 3-AZ failover priorities",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5654,7 +5671,7 @@
     },
     "/vrack/{serviceName}/serviceInfos": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get service information",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5706,7 +5723,7 @@
     },
     "/vrack/{serviceName}/task": {
       "get": {
-        "summary": "List tasks. Returns the identifiers of the tasks run on the vRack.",
+        "summary": "List vRack tasks",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5762,7 +5779,7 @@
     },
     "/vrack/{serviceName}/task/{taskId}": {
       "get": {
-        "summary": "Get a task. Returns the function, status, target and dates of the task.",
+        "summary": "Get a vRack task",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5875,7 +5892,7 @@
     },
     "/vrack/{serviceName}/vmwareCloudDirectorVirtualDataCenter": {
       "get": {
-        "summary": "List datacenters. Returns the Public VCF as-a-Service virtual datacenters attached to the vRack.",
+        "summary": "List attached Public VCF virtual datacenters",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -5930,8 +5947,8 @@
         "x-expanded-response": "VrackVmwareCloudDirectorVirtualDataCenter"
       },
       "post": {
-        "summary": "Attach a datacenter",
-        "description": "Attach a datacenter. Attaches a Public VCF as-a-Service virtual datacenter to the vRack. Returns the task that performs it.",
+        "summary": "Attach a Public VCF virtual datacenter",
+        "description": "Attach a Public VCF virtual datacenter. Attaches a Public VCF as-a-Service virtual datacenter to the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -6007,8 +6024,8 @@
     },
     "/vrack/{serviceName}/vmwareCloudDirectorVirtualDataCenter/{vmwareCloudDirectorVirtualDataCenter}": {
       "delete": {
-        "summary": "Detach a datacenter",
-        "description": "Detach a datacenter. Detaches the Public VCF virtual datacenter from the vRack. Returns the task that performs it.",
+        "summary": "Detach a Public VCF virtual datacenter",
+        "description": "Detach a Public VCF virtual datacenter. Detaches the Public VCF virtual datacenter from the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -6068,7 +6085,7 @@
         ]
       },
       "get": {
-        "summary": "Get a datacenter. Returns the attached Public VCF virtual datacenter and its vRack.",
+        "summary": "Get an attached Public VCF virtual datacenter",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -6130,7 +6147,7 @@
     },
     "/vrack/{serviceName}/vrackServices": {
       "get": {
-        "summary": "List vRack Services. Returns the vRack Services attached to the vRack.",
+        "summary": "List attached vRack Services",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -6323,7 +6340,7 @@
         ]
       },
       "get": {
-        "summary": "Get a vRack Services. Returns the attached vRack Services and its vRack.",
+        "summary": "Get an attached vRack Services",
         "security": [
           {
             "oAuth2AuthCode": []

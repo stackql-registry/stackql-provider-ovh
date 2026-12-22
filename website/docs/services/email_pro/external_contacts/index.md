@@ -193,14 +193,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-external_email_address"><code>external_email_address</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns the email address, names, state and Global Address List visibility of the external contact. (Alpha version)</td>
+    <td>Returns the email address, names, state and Global Address List visibility of the external contact.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service"><code>service</code></a></td>
     <td><a href="#parameter-display_name"><code>display_name</code></a>, <a href="#parameter-external_email_address"><code>external_email_address</code></a>, <a href="#parameter-first_name"><code>first_name</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-last_name"><code>last_name</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the email addresses of the external contacts of the service. Filter them by `externalEmailAddress`, `firstName`, `lastName`, `displayName` or `id`. (Alpha version)</td>
+    <td>Returns the email addresses of the external contacts of the service. Filter them by `externalEmailAddress`, `firstName`, `lastName`, `displayName` or `id`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -298,7 +298,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the email address, names, state and Global Address List visibility of the external contact. (Alpha version)
+Returns the email address, names, state and Global Address List visibility of the external contact.
 
 ```sql
 SELECT
@@ -320,7 +320,7 @@ AND service = '{{ service }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the email addresses of the external contacts of the service. Filter them by `externalEmailAddress`, `firstName`, `lastName`, `displayName` or `id`. (Alpha version)
+Returns the email addresses of the external contacts of the service. Filter them by `externalEmailAddress`, `firstName`, `lastName`, `displayName` or `id`.
 
 ```sql
 SELECT

@@ -162,6 +162,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-iam_tags"><code>iam_tags</code></a></td>
     <td>Returns the web hostings of the account. (Beta version)</td>
 </tr>
+<tr>
+    <td><a href="#regenerate_ssh_key"><CopyableCode code="regenerate_ssh_key" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-name"><code>name</code></a></td>
+    <td></td>
+    <td>Replaces the SSH key of the hosting with a new ED25519 key and returns its public key. The previous key stops working immediately. Add the new public key to your Git repositories before the next deployment. Deployments from HTTPS repository URLs do not use this key. Returns 404 when the hosting has no SSH key yet. (Beta version)</td>
+</tr>
 </tbody>
 </table>
 
@@ -248,6 +255,29 @@ FROM ovh.webhosting.resources
 WHERE x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
 AND iam_tags = '{{ iam_tags }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="regenerate_ssh_key"
+    values={[
+        { label: 'regenerate_ssh_key', value: 'regenerate_ssh_key' }
+    ]}
+>
+<TabItem value="regenerate_ssh_key">
+
+Replaces the SSH key of the hosting with a new ED25519 key and returns its public key. The previous key stops working immediately. Add the new public key to your Git repositories before the next deployment. Deployments from HTTPS repository URLs do not use this key. Returns 404 when the hosting has no SSH key yet. (Beta version)
+
+```sql
+EXEC ovh.webhosting.resources.regenerate_ssh_key 
+@name='{{ name }}' --required
 ;
 ```
 </TabItem>

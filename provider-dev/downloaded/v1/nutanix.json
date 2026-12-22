@@ -1134,12 +1134,189 @@
       },
       "nutanix.statusEnum": {
         "type": "string",
-        "description": "Cluster status",
+        "description": "Status of a cluster. `Active`: the cluster is installed. `Deploying`: the installation is in progress. `Error`: the last installation failed. `PendingInstall`: the cluster is delivered and its installation has not been requested yet.",
         "enum": [
           "Active",
           "Deploying",
-          "Error"
+          "Error",
+          "PendingInstall"
         ]
+      },
+      "nutanix.task.FunctionEnum": {
+        "type": "string",
+        "description": "Function of a cluster task. `nutanixDeployment`: change of the cluster deployment, used for the first installation, a redeployment, a scale-out and a scale-in.",
+        "enum": [
+          "nutanixDeployment"
+        ]
+      },
+      "nutanix.task.NodeProgress": {
+        "type": "object",
+        "description": "Installation stage of a node of the cluster",
+        "properties": {
+          "comment": {
+            "type": "string",
+            "description": "Label of the current installation stage, as returned by the installation status of the server. Empty when the server gives none",
+            "readOnly": true
+          },
+          "currentStage": {
+            "type": "integer",
+            "description": "Position of the current installation stage, from 1 to totalStages",
+            "readOnly": true
+          },
+          "nodeType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/nutanix.task.NodeTypeEnum"
+              }
+            ],
+            "description": "Role of the node in the installation",
+            "readOnly": true
+          },
+          "server": {
+            "type": "string",
+            "description": "Name of the server being installed",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/nutanix.task.NodeStatusEnum"
+              }
+            ],
+            "description": "Status of the current installation stage. done once the installation of the server is finished",
+            "readOnly": true
+          },
+          "totalStages": {
+            "type": "integer",
+            "description": "Number of installation stages",
+            "readOnly": true
+          }
+        }
+      },
+      "nutanix.task.NodeStatusEnum": {
+        "type": "string",
+        "description": "Status of the current installation stage of a server, as returned by the installation status of the server. `idle`: installation not started. `pending`: installation queued. `todo`: stage not started. `doing`: stage running. `done`: stage finished. `error`: stage failed. `stopping`: installation being stopped. `expired`: installation expired.",
+        "enum": [
+          "doing",
+          "done",
+          "error",
+          "expired",
+          "idle",
+          "pending",
+          "stopping",
+          "todo"
+        ]
+      },
+      "nutanix.task.NodeTypeEnum": {
+        "type": "string",
+        "description": "Role of a node in the installation. `orchestrator`: node that creates the cluster. `single`: node installed on its own, then added to the cluster.",
+        "enum": [
+          "orchestrator",
+          "single"
+        ]
+      },
+      "nutanix.task.PhaseEnum": {
+        "type": "string",
+        "description": "Phase of a cluster task. `configuration`: preparation of the configuration and of the license. `networkSetup`: checks of the cluster, the vRack and the Load Balancer. `vrackSetup`: addition of the servers, the Additional IP blocks and the Load Balancer to the vRack. `clusterDeployment`: installation of the nodes and creation of the cluster. `finalization`: last configuration and notification. `other`: step not attached to a phase yet.",
+        "enum": [
+          "clusterDeployment",
+          "configuration",
+          "finalization",
+          "networkSetup",
+          "other",
+          "vrackSetup"
+        ]
+      },
+      "nutanix.task.StatusEnum": {
+        "type": "string",
+        "description": "Status of a task. `init`: task created. `todo`: task waiting to start. `doing`: task running, including while it waits for the installation of the servers. `done`: task finished. `cancelled`: task canceled. `customerError`: task stopped by an error the customer must fix. `ovhError`: task stopped by an OVHcloud error.",
+        "enum": [
+          "cancelled",
+          "customerError",
+          "doing",
+          "done",
+          "init",
+          "ovhError",
+          "todo"
+        ]
+      },
+      "nutanix.task.Task": {
+        "type": "object",
+        "description": "Task of a Nutanix cluster",
+        "properties": {
+          "currentStep": {
+            "type": "integer",
+            "description": "Position of the current step, from 1 to totalSteps. 0 when the step is unknown.",
+            "readOnly": true
+          },
+          "doneDate": {
+            "type": "string",
+            "description": "Completion date of the task. Null until the task is done.",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "function": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/nutanix.task.FunctionEnum"
+              }
+            ],
+            "description": "Function of the task: what the task does on the cluster",
+            "readOnly": true
+          },
+          "lastUpdate": {
+            "type": "string",
+            "description": "Last update of the task",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "nodesProgress": {
+            "type": "array",
+            "description": "Installation stage of each node of the cluster, the orchestrator first. Null outside the clusterDeployment phase.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/nutanix.task.NodeProgress"
+            },
+            "readOnly": true
+          },
+          "phase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/nutanix.task.PhaseEnum"
+              }
+            ],
+            "description": "Phase of the current step. finalization once the task is done, other for a step not attached to a phase yet",
+            "readOnly": true
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Start date of the task. Null when unknown.",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/nutanix.task.StatusEnum"
+              }
+            ],
+            "description": "Status of the task",
+            "readOnly": true
+          },
+          "taskId": {
+            "type": "integer",
+            "description": "Unique identifier of the task",
+            "readOnly": true
+          },
+          "totalSteps": {
+            "type": "integer",
+            "description": "Number of steps of the task",
+            "readOnly": true
+          }
+        }
       },
       "nutanix.vrack": {
         "type": "object",
@@ -1410,6 +1587,7 @@
   "paths": {
     "/nutanix": {
       "get": {
+        "operationId": "getAllNutanixClusters",
         "summary": "Get list of owned Nutanix Clusters",
         "security": [
           {
@@ -1470,6 +1648,7 @@
     },
     "/nutanix/availabilities": {
       "get": {
+        "operationId": "getNutanixAvailabilities",
         "summary": "Fetch the availabilities for a given cluster configuration",
         "parameters": [
           {
@@ -1575,6 +1754,7 @@
     },
     "/nutanix/availabilities/raw": {
       "get": {
+        "operationId": "getNutanixRawAvailabilities",
         "summary": "List the raw availability for Nutanix cluster",
         "security": [
           {
@@ -1717,6 +1897,7 @@
     },
     "/nutanix/availableVersions": {
       "get": {
+        "operationId": "getNutanixAvailableVersions",
         "summary": "Fetch the available Nutanix versions to install",
         "parameters": [
           {
@@ -1759,6 +1940,7 @@
     },
     "/nutanix/requirements": {
       "get": {
+        "operationId": "getNutanixRequirements",
         "summary": "Fetch the requirements for a given cluster configuration",
         "parameters": [
           {
@@ -1814,6 +1996,7 @@
     },
     "/nutanix/{serviceName}": {
       "get": {
+        "operationId": "getNutanixCluster",
         "summary": "Get nutanix cluster info",
         "security": [
           {
@@ -1863,6 +2046,7 @@
         ]
       },
       "put": {
+        "operationId": "editNutanixCluster",
         "summary": "Update nutanix cluster info",
         "security": [
           {
@@ -1940,6 +2124,7 @@
     },
     "/nutanix/{serviceName}/changeContact": {
       "post": {
+        "operationId": "changeNutanixContact",
         "summary": "Launch a contact change procedure",
         "security": [
           {
@@ -2004,6 +2189,7 @@
     },
     "/nutanix/{serviceName}/confirmTermination": {
       "post": {
+        "operationId": "confirmNutanixTermination",
         "summary": "Confirm service termination",
         "security": [
           {
@@ -2065,6 +2251,7 @@
     },
     "/nutanix/{serviceName}/nodes": {
       "get": {
+        "operationId": "getAllNutanixNodes",
         "summary": "Get all nodes in a cluster",
         "security": [
           {
@@ -2121,6 +2308,7 @@
     },
     "/nutanix/{serviceName}/nodes/{server}": {
       "get": {
+        "operationId": "getNutanixNode",
         "summary": "Get a node details in a cluster",
         "security": [
           {
@@ -2180,6 +2368,7 @@
         "x-response-identifier": "server"
       },
       "put": {
+        "operationId": "editNutanixNode",
         "summary": "Reinstall a node in a cluster",
         "security": [
           {
@@ -2243,6 +2432,7 @@
     },
     "/nutanix/{serviceName}/nodes/{server}/deploy": {
       "put": {
+        "operationId": "editNutanixNodeDeploy",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2305,6 +2495,7 @@
     },
     "/nutanix/{serviceName}/nodes/{server}/terminate": {
       "post": {
+        "operationId": "terminateNutanixNode",
         "summary": "Terminate a node",
         "security": [
           {
@@ -2358,6 +2549,7 @@
     },
     "/nutanix/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getNutanixServiceInfos",
         "summary": "Get service information",
         "security": [
           {
@@ -2407,6 +2599,7 @@
         ]
       },
       "put": {
+        "operationId": "editNutanixServiceInfos",
         "summary": "Update service information",
         "security": [
           {
@@ -2459,8 +2652,137 @@
         ]
       }
     },
+    "/nutanix/{serviceName}/task": {
+      "get": {
+        "operationId": "getAllNutanixTasks",
+        "summary": "List the tasks of the cluster",
+        "description": "Returns the identifiers of the tasks of the cluster that are not archived, most recent first: installation, redeployment, scale-out and scale-in. Can be filtered by status.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "description": "Filter the tasks by status",
+            "schema": {
+              "$ref": "#/components/schemas/nutanix.task.StatusEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Nutanix@@@19"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nutanix:apiovh:task/get",
+            "required": true
+          }
+        ],
+        "x-expanded-response": "NutanixTaskTask"
+      }
+    },
+    "/nutanix/{serviceName}/task/{taskId}": {
+      "get": {
+        "operationId": "getNutanixTask",
+        "summary": "Get a task of the cluster",
+        "description": "Returns a task of the cluster with its status, its dates and its progress: current step, number of steps and phase. During the deployment of the cluster, it also returns the installation stage of each node.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "description": "Task ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/nutanix.task.Task"
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Nutanix@@@20"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nutanix:apiovh:task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "taskId"
+      }
+    },
     "/nutanix/{serviceName}/terminate": {
       "post": {
+        "operationId": "terminateNutanix",
         "summary": "Ask for the termination of your service",
         "security": [
           {
@@ -2512,6 +2834,7 @@
     },
     "/nutanix/{serviceName}/vrack": {
       "put": {
+        "operationId": "editNutanixVrack",
         "security": [
           {
             "oAuth2AuthCode": []

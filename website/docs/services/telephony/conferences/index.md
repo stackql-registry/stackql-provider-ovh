@@ -133,35 +133,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a conference service</td>
+    <td>Get a conference service. Returns the conference service: description and offers. Settings, rooms and participants have their own routes.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List conference services</td>
+    <td>List conference services. Returns the conference services of the billing account. A conference service hosts calls between several participants.</td>
 </tr>
 <tr>
     <td><a href="#announce_upload"><CopyableCode code="announce_upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-documentId"><code>documentId</code></a></td>
     <td></td>
-    <td>Upload the welcome announcement</td>
+    <td>Upload the welcome announcement. Uploads the sound played to participants when they join the conference.</td>
 </tr>
 <tr>
     <td><a href="#lock"><CopyableCode code="lock" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Lock the conference room</td>
+    <td>Lock the conference room. Locks the conference room. No new participant can join. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#unlock"><CopyableCode code="unlock" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Unlock the conference room</td>
+    <td>Unlock the conference room. Unlocks the conference room. New participants can join again. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -223,7 +223,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a conference service
+Get a conference service. Returns the conference service: description and offers. Settings, rooms and participants have their own routes.
 
 ```sql
 SELECT
@@ -239,7 +239,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List conference services
+List conference services. Returns the conference services of the billing account. A conference service hosts calls between several participants.
 
 ```sql
 SELECT
@@ -270,7 +270,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="announce_upload">
 
-Upload the welcome announcement
+Upload the welcome announcement. Uploads the sound played to participants when they join the conference.
 
 ```sql
 EXEC ovh.telephony.conferences.announce_upload 
@@ -285,7 +285,7 @@ EXEC ovh.telephony.conferences.announce_upload
 </TabItem>
 <TabItem value="lock">
 
-Lock the conference room
+Lock the conference room. Locks the conference room. No new participant can join. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conferences.lock 
@@ -296,7 +296,7 @@ EXEC ovh.telephony.conferences.lock
 </TabItem>
 <TabItem value="unlock">
 
-Unlock the conference room
+Unlock the conference room. Unlocks the conference room. New participants can join again. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conferences.unlock 

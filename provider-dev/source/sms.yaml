@@ -398,6 +398,7 @@ paths:
       operationId: put_v1_sms_service_name
   /sms/{serviceName}/batches:
     get:
+      operationId: getAllSmsBatches
       summary: List batches
       description: Returns the batches of the SMS account.
       security:
@@ -415,7 +416,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_sms_service_name_batchesResponse'
+                $ref: '#/components/schemas/GetAllSmsBatchesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - SMS
@@ -428,13 +429,13 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: SmsBatch
-      operationId: get_v1_sms_service_name_batches
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_sms_service_name_batches
-        wrapperName: Get_v1_sms_service_name_batchesResponse
+        wrapperKey: sms_batches
+        wrapperName: GetAllSmsBatchesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createSmsBatch
       summary: Create a batch
       description: Creates a batch that sends one message to a list of receivers or to a receiver list. Set a sender, or ask for one that allows replies. Sending can be deferred to a later date.
       security:
@@ -469,9 +470,9 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:batches/create
           required: true
-      operationId: post_v1_sms_service_name_batches
   /sms/{serviceName}/batches/{id}:
     delete:
+      operationId: deleteSmsBatch
       summary: Delete a batch
       description: Deletes the batch.
       security:
@@ -503,8 +504,8 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:batches/delete
           required: true
-      operationId: delete_v1_sms_service_name_batches_id
     get:
+      operationId: getSmsBatch
       summary: Get a batch
       description: 'Returns the batch: message, sender, receivers, status, estimated credits and errors.'
       security:
@@ -541,8 +542,8 @@ paths:
         - name: sms:apiovh:batches/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_sms_service_name_batches_id
     put:
+      operationId: editSmsBatch
       summary: Update a batch
       description: Updates the batch name.
       security:
@@ -584,9 +585,9 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:batches/edit
           required: true
-      operationId: put_v1_sms_service_name_batches_id
   /sms/{serviceName}/batches/{id}/cancel:
     post:
+      operationId: cancelSmsBatch
       summary: Cancel a deferred batch
       description: Cancels a batch scheduled for later. Only possible if no SMS of the batch has been sent yet.
       security:
@@ -622,9 +623,9 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:batches/cancel
           required: true
-      operationId: post_v1_sms_service_name_batches_id_cancel
   /sms/{serviceName}/batches/{id}/statistics:
     get:
+      operationId: getSmsBatchStatistics
       summary: Get batch statistics
       description: 'Returns the batch statistics: delivered, sent, pending, failed and stoplisted SMS, and the credits used.'
       security:
@@ -660,7 +661,6 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:batches/statistics/get
           required: true
-      operationId: get_v1_sms_service_name_batches_id_statistics
   /sms/{serviceName}/blacklists:
     get:
       summary: List blacklisted numbers
@@ -1389,6 +1389,7 @@ paths:
       operationId: get_v1_sms_service_name_jobs_id
   /sms/{serviceName}/outgoing:
     get:
+      operationId: getAllSmsOutgoings
       summary: List sent SMS
       description: Returns the identifiers of the SMS sent from the account.
       security:
@@ -1467,7 +1468,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_sms_service_name_outgoingResponse'
+                $ref: '#/components/schemas/GetAllSmsOutgoingsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - SMS
@@ -1479,14 +1480,14 @@ paths:
         - name: sms:apiovh:outgoing/get
           required: true
       x-expanded-response: SmsOutgoing
-      operationId: get_v1_sms_service_name_outgoing
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_sms_service_name_outgoing
-        wrapperName: Get_v1_sms_service_name_outgoingResponse
+        wrapperKey: sms_outgoings
+        wrapperName: GetAllSmsOutgoingsResponse
         mediaType: application/json
         scalar: false
   /sms/{serviceName}/outgoing/{id}:
     delete:
+      operationId: deleteSmsOutgoing
       summary: Delete a sent SMS
       description: Deletes the sent SMS from the history.
       security:
@@ -1517,8 +1518,8 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:outgoing/delete
           required: true
-      operationId: delete_v1_sms_service_name_outgoing_id
     get:
+      operationId: getSmsOutgoing
       summary: Get a sent SMS
       description: 'Returns the sent SMS: receiver, message, delivery status, number of SMS parts and credits used.'
       security:
@@ -1553,7 +1554,6 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:outgoing/get
           required: true
-      operationId: get_v1_sms_service_name_outgoing_id
   /sms/{serviceName}/outgoing/{id}/hlr:
     get:
       summary: Get the receiver operator
@@ -3016,6 +3016,7 @@ paths:
       operationId: put_v1_sms_service_name_service_infos
   /sms/{serviceName}/smpp/allowedIPs:
     get:
+      operationId: getSmsSmppAllowedIps
       summary: List SMPP allowed IPs
       description: Returns the IP addresses allowed to connect to the SMPP account.
       security:
@@ -3033,7 +3034,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_sms_service_name_smpp_allowed_i_psResponse'
+                $ref: '#/components/schemas/GetSmsSmppAllowedIpsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - SMS
@@ -3044,14 +3045,14 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:smpp/allowedIPs/get
           required: true
-      operationId: get_v1_sms_service_name_smpp_allowed_i_ps
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_sms_service_name_smpp_allowed_i_psResponse
+        wrapperName: GetSmsSmppAllowedIpsResponse
         mediaType: application/json
         scalar: true
         columnName: value
     put:
+      operationId: editSmsSmppAllowedIps
       summary: Add or remove SMPP allowed IPs
       description: Adds or removes IP addresses allowed to connect to the SMPP account, depending on the action.
       security:
@@ -3075,7 +3076,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Put_v1_sms_service_name_smpp_allowed_i_psResponse'
+                $ref: '#/components/schemas/EditSmsSmppAllowedIpsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - SMS
@@ -3086,14 +3087,14 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:smpp/allowedIPs/edit
           required: true
-      operationId: put_v1_sms_service_name_smpp_allowed_i_ps
       x-stackql-bare-array-wrap:
-        wrapperKey: put_v1_sms_service_name_smpp_allowed_i_ps
-        wrapperName: Put_v1_sms_service_name_smpp_allowed_i_psResponse
+        wrapperKey: edit_sms_smpp_allowed_ips
+        wrapperName: EditSmsSmppAllowedIpsResponse
         mediaType: application/json
         scalar: false
   /sms/{serviceName}/smpp/password:
     post:
+      operationId: renewSmsSmppPassword
       summary: Renew the SMPP password
       description: Generates a new password for the SMPP account.
       security:
@@ -3118,9 +3119,9 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:smpp/password/create
           required: true
-      operationId: post_v1_sms_service_name_smpp_password
   /sms/{serviceName}/smpp/settings:
     get:
+      operationId: getSmsSmppSettings
       summary: Get the SMPP settings
       description: 'Returns the SMPP settings: TLS and non-TLS endpoints, system ID, status, throughput and windowing.'
       security:
@@ -3149,7 +3150,6 @@ paths:
       x-iam-actions:
         - name: sms:apiovh:smpp/settings/get
           required: true
-      operationId: get_v1_sms_service_name_smpp_settings
   /sms/{serviceName}/task:
     get:
       summary: List tasks
@@ -5664,6 +5664,7 @@ components:
         - lv
         - ly
         - ma
+        - mc
         - md
         - me
         - mg
@@ -5883,6 +5884,7 @@ components:
             - lv
             - ly
             - ma
+            - mc
             - md
             - me
             - mg
@@ -6115,6 +6117,7 @@ components:
             - lv
             - ly
             - ma
+            - mc
             - md
             - me
             - mg
@@ -8070,7 +8073,7 @@ components:
         - email
         - sms
         - voice
-    Get_v1_sms_service_name_smpp_allowed_i_psResponse:
+    GetSmsSmppAllowedIpsResponse:
       type: object
       properties:
         items:
@@ -8101,10 +8104,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/sms.VirtualNumberGenericServiceWithIAM'
-    Get_v1_sms_service_name_batchesResponse:
+    GetAllSmsBatchesResponse:
       type: object
       properties:
-        v1_sms_service_name_batches:
+        sms_batches:
           type: array
           items:
             $ref: '#/components/schemas/sms.Batch'
@@ -8143,10 +8146,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/sms.Job'
-    Get_v1_sms_service_name_outgoingResponse:
+    GetAllSmsOutgoingsResponse:
       type: object
       properties:
-        v1_sms_service_name_outgoing:
+        sms_outgoings:
           type: array
           items:
             $ref: '#/components/schemas/sms.Outgoing'
@@ -8199,10 +8202,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/sms.SenderAvailable'
-    Put_v1_sms_service_name_smpp_allowed_i_psResponse:
+    EditSmsSmppAllowedIpsResponse:
       type: object
       properties:
-        put_v1_sms_service_name_smpp_allowed_i_ps:
+        edit_sms_smpp_allowed_ips:
           type: array
           items:
             $ref: '#/components/schemas/ip'

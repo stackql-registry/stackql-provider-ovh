@@ -173,42 +173,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Get a managed Kubernetes cluster (Beta version)</td>
+    <td>Get a managed Kubernetes cluster</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>List managed Kubernetes clusters (Beta version)</td>
+    <td>List managed Kubernetes clusters</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Create a managed Kubernetes cluster (Beta version)</td>
+    <td>Create a managed Kubernetes cluster</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Update a managed Kubernetes cluster (Beta version)</td>
+    <td>Update a managed Kubernetes cluster</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Delete a managed Kubernetes cluster (Beta version)</td>
+    <td>Delete a managed Kubernetes cluster</td>
 </tr>
 <tr>
     <td><a href="#restart"><CopyableCode code="restart" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-managedKubernetesId"><code>managedKubernetesId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Restart the control plane of a managed Kubernetes cluster (Beta version)</td>
+    <td>Restart the control plane of a managed Kubernetes cluster</td>
 </tr>
 </tbody>
 </table>
@@ -270,7 +270,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a managed Kubernetes cluster (Beta version)
+Get a managed Kubernetes cluster
 
 ```sql
 SELECT
@@ -290,7 +290,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-List managed Kubernetes clusters (Beta version)
+List managed Kubernetes clusters
 
 ```sql
 SELECT
@@ -323,7 +323,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Create a managed Kubernetes cluster (Beta version)
+Create a managed Kubernetes cluster
 
 ```sql
 INSERT INTO ovh.public_cloud_kubernetes.managed_kubernetes (
@@ -424,6 +424,7 @@ updated_at
                 ip: "{{ ip }}"
             loadBalancerSubnetId: "{{ loadBalancerSubnetId }}"
             privateNetworkId: "{{ privateNetworkId }}"
+            publicNetworkingDisabled: {{ publicNetworkingDisabled }}
             subnetId: "{{ subnetId }}"
         plan: "{{ plan }}"
         region: "{{ region }}"
@@ -444,7 +445,7 @@ updated_at
 >
 <TabItem value="update">
 
-Update a managed Kubernetes cluster (Beta version)
+Update a managed Kubernetes cluster
 
 ```sql
 UPDATE ovh.public_cloud_kubernetes.managed_kubernetes
@@ -479,7 +480,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Delete a managed Kubernetes cluster (Beta version)
+Delete a managed Kubernetes cluster
 
 ```sql
 DELETE FROM ovh.public_cloud_kubernetes.managed_kubernetes
@@ -503,16 +504,12 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="restart">
 
-Restart the control plane of a managed Kubernetes cluster (Beta version)
+Restart the control plane of a managed Kubernetes cluster
 
 ```sql
 EXEC ovh.public_cloud_kubernetes.managed_kubernetes.restart 
 @managedKubernetesId='{{ managedKubernetesId }}' --required, 
-@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
-@@json=
-'{
-"force": {{ force }}
-}'
+@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
 ;
 ```
 </TabItem>

@@ -8,6 +8,7 @@ info:
 paths:
   /capabilities/containerRegistry:
     get:
+      operationId: getCloudCapabilitiesContainerRegistry
       summary: List container registry capabilities per region
       security:
         - oAuth2AuthCode: []
@@ -18,22 +19,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_capabilities_container_registryResponse'
+                $ref: '#/components/schemas/GetCloudCapabilitiesContainerRegistryResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:capabilities/containerRegistry/get
           required: true
-      operationId: get_v1_cloud_project_service_name_capabilities_container_registry
       description: List container registry capabilities per region
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_capabilities_container_registry
-        wrapperName: Get_v1_cloud_project_service_name_capabilities_container_registryResponse
+        wrapperKey: cloud_capabilities_container_registry
+        wrapperName: GetCloudCapabilitiesContainerRegistryResponse
         mediaType: application/json
         scalar: false
   /containerRegistry:
     get:
+      operationId: getAllCloudContainerRegistries
       summary: List registries of the project
       security:
         - oAuth2AuthCode: []
@@ -44,7 +45,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_container_registryResponse'
+                $ref: '#/components/schemas/GetAllCloudContainerRegistriesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -53,14 +54,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudContainerRegistryRegistry
-      operationId: get_v1_cloud_project_service_name_container_registry
       description: List registries of the project
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_container_registry
-        wrapperName: Get_v1_cloud_project_service_name_container_registryResponse
+        wrapperKey: cloud_container_registries
+        wrapperName: GetAllCloudContainerRegistriesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudContainerRegistry
       summary: Create a new registry
       security:
         - oAuth2AuthCode: []
@@ -84,10 +85,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/create
           required: true
-      operationId: post_v1_cloud_project_service_name_container_registry
       description: Create a new registry
   /containerRegistry/{registryID}:
     delete:
+      operationId: deleteCloudContainerRegistry
       summary: Delete a registry
       security:
         - oAuth2AuthCode: []
@@ -107,9 +108,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_container_registry_registry_id
       description: Delete a registry
     get:
+      operationId: getCloudContainerRegistry
       summary: Get the registry information
       security:
         - oAuth2AuthCode: []
@@ -134,9 +135,9 @@ paths:
         - name: publicCloudProject:apiovh:containerRegistry/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_container_registry_registry_id
       description: Get the registry information
     put:
+      operationId: editCloudContainerRegistry
       summary: Update the registry
       security:
         - oAuth2AuthCode: []
@@ -162,10 +163,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_container_registry_registry_id
       description: Update the registry
   /containerRegistry/{registryID}/capabilities/plan:
     get:
+      operationId: getCloudContainerRegistryCapabilitiesPlans
       summary: Get available plans for the current registry.
       security:
         - oAuth2AuthCode: []
@@ -182,22 +183,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_container_registry_registry_id_capabilities_planResponse'
+                $ref: '#/components/schemas/GetCloudContainerRegistryCapabilitiesPlansResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/capabilities/plan/get
           required: true
-      operationId: get_v1_cloud_project_service_name_container_registry_registry_id_capabilities_plan
       description: Get available plans for the current registry.
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_container_registry_registry_id_capabilities_plan
-        wrapperName: Get_v1_cloud_project_service_name_container_registry_registry_id_capabilities_planResponse
+        wrapperKey: cloud_container_registry_capabilities_plans
+        wrapperName: GetCloudContainerRegistryCapabilitiesPlansResponse
         mediaType: application/json
         scalar: false
   /containerRegistry/{registryID}/iam:
     delete:
+      operationId: deleteCloudContainerRegistryIam
       summary: Disable Ovhcloud IAM
       security:
         - oAuth2AuthCode: []
@@ -217,9 +218,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/iam/disable
           required: true
-      operationId: delete_v1_cloud_project_service_name_container_registry_registry_id_iam
       description: Disable Ovhcloud IAM
     post:
+      operationId: enableCloudContainerRegistryIam
       summary: Enable OVHcloud IAM
       security:
         - oAuth2AuthCode: []
@@ -245,10 +246,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/iam/enable
           required: true
-      operationId: post_v1_cloud_project_service_name_container_registry_registry_id_iam
       description: Enable OVHcloud IAM
   /containerRegistry/{registryID}/ipRestrictions/management:
     get:
+      operationId: getCloudContainerRegistryManagementIpRestrictions
       summary: List your IP restrictions applied on Harbor UI and API
       security:
         - oAuth2AuthCode: []
@@ -265,21 +266,21 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_managementResponse'
+                $ref: '#/components/schemas/GetCloudContainerRegistryManagementIpRestrictionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/ipRestrictions/management/get
           required: true
-      operationId: get_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_management
       description: List your IP restrictions applied on Harbor UI and API
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_management
-        wrapperName: Get_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_managementResponse
+        wrapperKey: cloud_container_registry_management_ip_restrictions
+        wrapperName: GetCloudContainerRegistryManagementIpRestrictionsResponse
         mediaType: application/json
         scalar: false
     put:
+      operationId: editCloudContainerRegistryManagementIpRestrictions
       summary: Replace IP restrictions applied on Harbor UI and API
       security:
         - oAuth2AuthCode: []
@@ -304,22 +305,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_managementResponse'
+                $ref: '#/components/schemas/EditCloudContainerRegistryManagementIpRestrictionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/ipRestrictions/management/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_management
       description: Replace IP restrictions applied on Harbor UI and API
       x-stackql-bare-array-wrap:
-        wrapperKey: put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_management
-        wrapperName: Put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_managementResponse
+        wrapperKey: edit_cloud_container_registry_management_ip_restrictions
+        wrapperName: EditCloudContainerRegistryManagementIpRestrictionsResponse
         mediaType: application/json
         scalar: false
   /containerRegistry/{registryID}/ipRestrictions/registry:
     get:
+      operationId: getCloudContainerRegistryRegistryIpRestrictions
       summary: List your IP restrictions applied on artifact manager component
       security:
         - oAuth2AuthCode: []
@@ -336,21 +337,21 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registryResponse'
+                $ref: '#/components/schemas/GetCloudContainerRegistryRegistryIpRestrictionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/ipRestrictions/registry/get
           required: true
-      operationId: get_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registry
       description: List your IP restrictions applied on artifact manager component
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registry
-        wrapperName: Get_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registryResponse
+        wrapperKey: cloud_container_registry_registry_ip_restrictions
+        wrapperName: GetCloudContainerRegistryRegistryIpRestrictionsResponse
         mediaType: application/json
         scalar: false
     put:
+      operationId: editCloudContainerRegistryRegistryIpRestrictions
       summary: Replace IP restrictions applied on artifact manager component (Docker, Helm, etc...)
       security:
         - oAuth2AuthCode: []
@@ -375,22 +376,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registryResponse'
+                $ref: '#/components/schemas/EditCloudContainerRegistryRegistryIpRestrictionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/ipRestrictions/registry/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registry
       description: Replace IP restrictions applied on artifact manager component (Docker, Helm, etc...)
       x-stackql-bare-array-wrap:
-        wrapperKey: put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registry
-        wrapperName: Put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registryResponse
+        wrapperKey: edit_cloud_container_registry_registry_ip_restrictions
+        wrapperName: EditCloudContainerRegistryRegistryIpRestrictionsResponse
         mediaType: application/json
         scalar: false
   /containerRegistry/{registryID}/openIdConnect:
     delete:
+      operationId: deleteCloudContainerRegistryOpenIdConnect
       summary: Delete the registry's OIDC Configuration
       security:
         - oAuth2AuthCode: []
@@ -410,9 +411,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/openIdConnect/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_container_registry_registry_id_open_id_connect
       description: Delete the registry's OIDC Configuration
     get:
+      operationId: getCloudContainerRegistryOpenIdConnect
       summary: Get the registry's OIDC configuration
       security:
         - oAuth2AuthCode: []
@@ -436,9 +437,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/openIdConnect/get
           required: true
-      operationId: get_v1_cloud_project_service_name_container_registry_registry_id_open_id_connect
       description: Get the registry's OIDC configuration
     post:
+      operationId: createCloudContainerRegistryOpenIdConnect
       summary: Add or replace the registry's OIDC configuration
       security:
         - oAuth2AuthCode: []
@@ -464,9 +465,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/openIdConnect/upsert
           required: true
-      operationId: post_v1_cloud_project_service_name_container_registry_registry_id_open_id_connect
       description: Add or replace the registry's OIDC configuration
     put:
+      operationId: editCloudContainerRegistryOpenIdConnect
       summary: Edit the registry's OIDC configuration
       security:
         - oAuth2AuthCode: []
@@ -492,10 +493,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/openIdConnect/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_container_registry_registry_id_open_id_connect
       description: Edit the registry's OIDC configuration
   /containerRegistry/{registryID}/plan:
     get:
+      operationId: getCloudContainerRegistryPlan
       summary: Show the actual plan of the registry.
       security:
         - oAuth2AuthCode: []
@@ -519,9 +520,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/plan/get
           required: true
-      operationId: get_v1_cloud_project_service_name_container_registry_registry_id_plan
       description: Show the actual plan of the registry.
     put:
+      operationId: editCloudContainerRegistryPlan
       summary: Update the plan of a registry.
       security:
         - oAuth2AuthCode: []
@@ -547,10 +548,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/plan/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_container_registry_registry_id_plan
       description: Update the plan of a registry.
   /containerRegistry/{registryID}/users:
     get:
+      operationId: getAllCloudContainerRegistryUsers
       summary: List registry user
       security:
         - oAuth2AuthCode: []
@@ -567,7 +568,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_container_registry_registry_id_usersResponse'
+                $ref: '#/components/schemas/GetAllCloudContainerRegistryUsersResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -576,14 +577,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudContainerRegistryUser
-      operationId: get_v1_cloud_project_service_name_container_registry_registry_id_users
       description: List registry user
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_container_registry_registry_id_users
-        wrapperName: Get_v1_cloud_project_service_name_container_registry_registry_id_usersResponse
+        wrapperKey: cloud_container_registry_users
+        wrapperName: GetAllCloudContainerRegistryUsersResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudContainerRegistryUser
       summary: Create a new registry user
       security:
         - oAuth2AuthCode: []
@@ -613,10 +614,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/users/create
           required: true
-      operationId: post_v1_cloud_project_service_name_container_registry_registry_id_users
       description: Create a new registry user
   /containerRegistry/{registryID}/users/{userID}:
     delete:
+      operationId: deleteCloudContainerRegistryUser
       summary: Delete a registry user
       security:
         - oAuth2AuthCode: []
@@ -642,9 +643,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/users/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_container_registry_registry_id_users_user_id
       description: Delete a registry user
     get:
+      operationId: getCloudContainerRegistryUser
       summary: Get registry user
       security:
         - oAuth2AuthCode: []
@@ -675,10 +676,10 @@ paths:
         - name: publicCloudProject:apiovh:containerRegistry/users/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_container_registry_registry_id_users_user_id
       description: Get registry user
   /containerRegistry/{registryID}/users/{userID}/setAsAdmin:
     put:
+      operationId: setCloudContainerRegistryUserAsAdmin
       summary: Set the user as Admin
       security:
         - oAuth2AuthCode: []
@@ -704,7 +705,6 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:containerRegistry/users/setAsAdmin
           required: true
-      operationId: put_v1_cloud_project_service_name_container_registry_registry_id_users_user_id_set_as_admin
       description: Set the user as Admin
 components:
   schemas:
@@ -1204,59 +1204,59 @@ components:
         - PATCHING
         - READY
         - UPDATING
-    Get_v1_cloud_project_service_name_capabilities_container_registryResponse:
+    GetCloudCapabilitiesContainerRegistryResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_capabilities_container_registry:
+        cloud_capabilities_container_registry:
           type: array
           items:
             $ref: '#/components/schemas/cloud.containerRegistry.Capability'
-    Get_v1_cloud_project_service_name_container_registryResponse:
+    GetAllCloudContainerRegistriesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_container_registry:
+        cloud_container_registries:
           type: array
           items:
             $ref: '#/components/schemas/cloud.containerRegistry.Registry'
-    Get_v1_cloud_project_service_name_container_registry_registry_id_capabilities_planResponse:
+    GetCloudContainerRegistryCapabilitiesPlansResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_container_registry_registry_id_capabilities_plan:
+        cloud_container_registry_capabilities_plans:
           type: array
           items:
             $ref: '#/components/schemas/cloud.containerRegistry.Plan'
-    Get_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_managementResponse:
+    GetCloudContainerRegistryManagementIpRestrictionsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_management:
+        cloud_container_registry_management_ip_restrictions:
           type: array
           items:
             $ref: '#/components/schemas/cloud.containerRegistry.IPRestrictions'
-    Put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_managementResponse:
+    EditCloudContainerRegistryManagementIpRestrictionsResponse:
       type: object
       properties:
-        put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_management:
+        edit_cloud_container_registry_management_ip_restrictions:
           type: array
           items:
             $ref: '#/components/schemas/cloud.containerRegistry.IPRestrictions'
-    Get_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registryResponse:
+    GetCloudContainerRegistryRegistryIpRestrictionsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registry:
+        cloud_container_registry_registry_ip_restrictions:
           type: array
           items:
             $ref: '#/components/schemas/cloud.containerRegistry.IPRestrictions'
-    Put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registryResponse:
+    EditCloudContainerRegistryRegistryIpRestrictionsResponse:
       type: object
       properties:
-        put_v1_cloud_project_service_name_container_registry_registry_id_ip_restrictions_registry:
+        edit_cloud_container_registry_registry_ip_restrictions:
           type: array
           items:
             $ref: '#/components/schemas/cloud.containerRegistry.IPRestrictions'
-    Get_v1_cloud_project_service_name_container_registry_registry_id_usersResponse:
+    GetAllCloudContainerRegistryUsersResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_container_registry_registry_id_users:
+        cloud_container_registry_users:
           type: array
           items:
             $ref: '#/components/schemas/cloud.containerRegistry.User'

@@ -54,7 +54,7 @@ Capability definition for a specific database engine
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Engine name</td>
+    <td>Engine name (CLICKHOUSE, GRAFANA, KAFKA, KAFKA_CONNECT, KAFKA_MIRROR_MAKER, MONGODB, MYSQL, OPENSEARCH, POSTGRESQL, VALKEY)</td>
 </tr>
 <tr>
     <td><CopyableCode code="category" /></td>
@@ -126,7 +126,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the available Databases engines with their versions, default version and supported TLS modes. (Beta version)</td>
+    <td>Returns the available Databases engines with their versions, default version and supported TLS modes.</td>
 </tr>
 </tbody>
 </table>
@@ -177,7 +177,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns the available Databases engines with their versions, default version and supported TLS modes. (Beta version)
+Returns the available Databases engines with their versions, default version and supported TLS modes.
 
 ```sql
 SELECT

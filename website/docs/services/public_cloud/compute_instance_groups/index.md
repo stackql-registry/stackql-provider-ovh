@@ -169,7 +169,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td>### List instance groups&lt;br /&gt;&lt;br /&gt;Lists all instance groups (placement groups) in the project, each with the same shape as the `GET` route (scheduling `policy` and members).&lt;br /&gt;&lt;br /&gt;### Immutable by design&lt;br /&gt;Instance groups cannot be modified after creation. There is deliberately no `PUT` / update route, and membership is fixed at *instance* creation time via the instance's `targetSpec.group` field. See the `GET` route for details.</td>
 </tr>
 <tr>
@@ -183,8 +183,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-instance_group_id"><code>instance_group_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>### Delete an instance group&lt;br /&gt;&lt;br /&gt;Deletes an instance group (placement group). Deletion is asynchronous: the resource transitions to `DELETING` and the backend then removes it.&lt;br /&gt;&lt;br /&gt;A group is normally removed once it is empty (has no member instances). Because membership is fixed at *instance* creation time and cannot be edited on an existing group, freeing a group means deleting or recreating its member instances first. Deleting the group tears down only the placement grouping. It does not delete the instances themselves. A delete already in progress is reported as `ResourceAlreadyBeingDeleted`.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the instance group asynchronously. It is always deleted. It is removed from its instances, and the instances are kept. While a deletion is already in progress, a new one is refused with a 409.</td>
 </tr>
 </tbody>
 </table>
@@ -216,6 +216,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -275,6 +285,7 @@ FROM ovh.public_cloud.compute_instance_groups
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -346,12 +357,13 @@ target_spec
 >
 <TabItem value="delete">
 
-### Delete an instance group&lt;br /&gt;&lt;br /&gt;Deletes an instance group (placement group). Deletion is asynchronous: the resource transitions to `DELETING` and the backend then removes it.&lt;br /&gt;&lt;br /&gt;A group is normally removed once it is empty (has no member instances). Because membership is fixed at *instance* creation time and cannot be edited on an existing group, freeing a group means deleting or recreating its member instances first. Deleting the group tears down only the placement grouping. It does not delete the instances themselves. A delete already in progress is reported as `ResourceAlreadyBeingDeleted`.
+Deletes the instance group asynchronously. It is always deleted. It is removed from its instances, and the instances are kept. While a deletion is already in progress, a new one is refused with a 409.
 
 ```sql
 DELETE FROM ovh.public_cloud.compute_instance_groups
 WHERE instance_group_id = '{{ instance_group_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

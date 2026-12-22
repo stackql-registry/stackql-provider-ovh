@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List current order IDs</td>
+    <td>List current order IDs. Returns the identifiers of the telephony orders of the customer that are still in progress.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +115,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List current order IDs
+List current order IDs. Returns the identifiers of the telephony orders of the customer that are still in progress.
 
 ```sql
 SELECT

@@ -153,21 +153,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-task_id"><code>task_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the status of the task and, when it failed, its error trace. (Beta version)</td>
+    <td>Returns the status of the task and, when it failed, its error trace.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the tasks of the connector with their status. (Beta version)</td>
+    <td>Returns the tasks of the connector with their status.</td>
 </tr>
 <tr>
     <td><a href="#restart"><CopyableCode code="restart" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-connectorId"><code>connectorId</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-taskId"><code>taskId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Restarts the task and returns it with its new status. (Beta version)</td>
+    <td>Restarts the task and returns it with its new status.</td>
 </tr>
 </tbody>
 </table>
@@ -249,7 +249,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the status of the task and, when it failed, its error trace. (Beta version)
+Returns the status of the task and, when it failed, its error trace.
 
 ```sql
 SELECT
@@ -269,7 +269,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the tasks of the connector with their status. (Beta version)
+Returns the tasks of the connector with their status.
 
 ```sql
 SELECT
@@ -303,7 +303,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="restart">
 
-Restarts the task and returns it with its new status. (Beta version)
+Restarts the task and returns it with its new status.
 
 ```sql
 EXEC ovh.public_cloud_analytics.kafka_connect_connector_tasks.restart 

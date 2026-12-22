@@ -130,7 +130,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td>Returns the services that can be reached through a private endpoint, with their tiers. Filter by region to restrict services and their tiers to it. (Beta version)</td>
+    <td>Returns the services that can be reached through a private endpoint, with their tiers. Filter by one or more regions to restrict services and their tiers to them. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -165,8 +165,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
-    <td><code>string</code></td>
-    <td>Optional region filter. When set, only services offering a tier in this region are returned and each service's tiers are restricted to that region. When omitted, services are listed with their tiers across all regions. An unknown region is rejected.</td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. Only the services offering a tier in these regions are kept, each with its tiers in these regions. A region that does not exist is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -207,7 +207,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the services that can be reached through a private endpoint, with their tiers. Filter by region to restrict services and their tiers to it. (Beta version)
+Returns the services that can be reached through a private endpoint, with their tiers. Filter by one or more regions to restrict services and their tiers to them. (Beta version)
 
 ```sql
 SELECT

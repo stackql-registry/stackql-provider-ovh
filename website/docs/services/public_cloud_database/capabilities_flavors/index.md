@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the compute flavors available for Databases services, with their technical specifications and lifecycle. (Beta version)</td>
+    <td>Returns the compute flavors available for Databases services, with their technical specifications and lifecycle.</td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns the compute flavors available for Databases services, with their technical specifications and lifecycle. (Beta version)
+Returns the compute flavors available for Databases services, with their technical specifications and lifecycle.
 
 ```sql
 SELECT

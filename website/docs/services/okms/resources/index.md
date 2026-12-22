@@ -274,7 +274,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-okmsId"><code>okmsId</code></a>, <a href="#parameter-kind"><code>kind</code></a></td>
     <td></td>
-    <td>Returns a temporary signed URL for read-only access to the logs of the given kind. The link expires. (Beta version)</td>
+    <td>Returns a temporary signed URL for read-only access to the logs of the given kind. The link expires.</td>
 </tr>
 </tbody>
 </table>
@@ -450,7 +450,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="log_url">
 
-Returns a temporary signed URL for read-only access to the logs of the given kind. The link expires. (Beta version)
+Returns a temporary signed URL for read-only access to the logs of the given kind. The link expires.
 
 ```sql
 EXEC ovh.okms.resources.log_url 

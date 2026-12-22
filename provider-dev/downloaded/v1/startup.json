@@ -840,6 +840,7 @@
   "paths": {
     "/startup": {
       "get": {
+        "operationId": "getStartup",
         "summary": "Get startup status",
         "security": [
           {
@@ -907,6 +908,7 @@
         ]
       },
       "post": {
+        "operationId": "registerStartup",
         "summary": "Register a startup",
         "security": [
           {

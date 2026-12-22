@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a></td>
     <td></td>
-    <td>Get the orderable CPanel versions</td>
+    <td>Get the orderable cPanel versions. Returns the versions that can be ordered for the given IP, grouped by service type.</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get the orderable CPanel versions
+Get the orderable cPanel versions. Returns the versions that can be ordered for the given IP, grouped by service type.
 
 ```sql
 SELECT

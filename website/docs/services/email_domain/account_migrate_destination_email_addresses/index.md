@@ -113,21 +113,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-account_name"><code>account_name</code></a>, <a href="#parameter-destination_email_address"><code>destination_email_address</code></a>, <a href="#parameter-destination_service_name"><code>destination_service_name</code></a>, <a href="#parameter-domain"><code>domain</code></a></td>
     <td></td>
-    <td>Get a destination email account. Returns the email address and maximum size of the destination account. (Beta version)</td>
+    <td>Get a destination email account. Returns the email address and maximum size of the destination account.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-account_name"><code>account_name</code></a>, <a href="#parameter-destination_service_name"><code>destination_service_name</code></a>, <a href="#parameter-domain"><code>domain</code></a></td>
     <td><a href="#parameter-quota"><code>quota</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List destination email accounts. Returns the email addresses of the destination service the email account can be migrated to. Filter them by minimum size with `quota`. (Beta version)</td>
+    <td>List destination email accounts. Returns the email addresses of the destination service the email account can be migrated to. Filter them by minimum size with `quota`.</td>
 </tr>
 <tr>
     <td><a href="#migrate"><CopyableCode code="migrate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-accountName"><code>accountName</code></a>, <a href="#parameter-destinationEmailAddress"><code>destinationEmailAddress</code></a>, <a href="#parameter-destinationServiceName"><code>destinationServiceName</code></a>, <a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-password"><code>password</code></a></td>
     <td></td>
-    <td>Migrate an email account. Migrates the email account to the destination account and returns the task. `password` is the new password used for the migration. (Beta version)</td>
+    <td>Migrate an email account. Migrates the email account to the destination account and returns the task. `password` is the new password used for the migration.</td>
 </tr>
 </tbody>
 </table>
@@ -209,7 +209,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a destination email account. Returns the email address and maximum size of the destination account. (Beta version)
+Get a destination email account. Returns the email address and maximum size of the destination account.
 
 ```sql
 SELECT
@@ -225,7 +225,7 @@ AND domain = '{{ domain }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List destination email accounts. Returns the email addresses of the destination service the email account can be migrated to. Filter them by minimum size with `quota`. (Beta version)
+List destination email accounts. Returns the email addresses of the destination service the email account can be migrated to. Filter them by minimum size with `quota`.
 
 ```sql
 SELECT
@@ -255,7 +255,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="migrate">
 
-Migrate an email account. Migrates the email account to the destination account and returns the task. `password` is the new password used for the migration. (Beta version)
+Migrate an email account. Migrates the email account to the destination account and returns the task. `password` is the new password used for the migration.
 
 ```sql
 EXEC ovh.email_domain.account_migrate_destination_email_addresses.migrate 

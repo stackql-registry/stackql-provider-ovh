@@ -176,6 +176,9 @@ paths:
         - - Web Cloud
           - Domains
           - AllDom@@@10
+        - - DNS
+          - Domains
+          - AllDom@@@10
       x-badges:
         - color: blue
           label: Beta version
@@ -253,6 +256,9 @@ paths:
         - - Web Cloud
           - Domains
           - AllDom@@@20
+        - - DNS
+          - Domains
+          - AllDom@@@20
       x-badges:
         - color: blue
           label: Beta version
@@ -307,6 +313,9 @@ paths:
                   summary: Response returned when listing all the Alldom's tasks
       x-developer-hub-navigation:
         - - Web Cloud
+          - Domains
+          - AllDom@@@30
+        - - DNS
           - Domains
           - AllDom@@@30
       x-badges:
@@ -367,6 +376,9 @@ paths:
                   summary: Retrieve a specific task
       x-developer-hub-navigation:
         - - Web Cloud
+          - Domains
+          - AllDom@@@40
+        - - DNS
           - Domains
           - AllDom@@@40
       x-badges:
@@ -687,6 +699,8 @@ paths:
       x-developer-hub-navigation:
         - - Web Cloud
           - Domains@@@10
+        - - DNS
+          - Domains@@@10
       x-badges:
         - color: blue
           label: Beta version
@@ -883,6 +897,8 @@ paths:
                   summary: Retrieve the given domain name
       x-developer-hub-navigation:
         - - Web Cloud
+          - Domains@@@20
+        - - DNS
           - Domains@@@20
       x-badges:
         - color: blue
@@ -1106,6 +1122,8 @@ paths:
       x-developer-hub-navigation:
         - - Web Cloud
           - Domains@@@30
+        - - DNS
+          - Domains@@@30
       x-badges:
         - color: blue
           label: Beta version
@@ -1205,6 +1223,9 @@ paths:
         - - Web Cloud
           - Domains
           - Tasks@@@10
+        - - DNS
+          - Domains
+          - Tasks@@@10
       x-badges:
         - color: blue
           label: Beta version
@@ -1298,6 +1319,9 @@ paths:
         - - Web Cloud
           - Domains
           - Tasks@@@20
+        - - DNS
+          - Domains
+          - Tasks@@@20
       x-badges:
         - color: blue
           label: Beta version
@@ -1384,6 +1408,9 @@ paths:
         - - Web Cloud
           - Domains
           - Tasks@@@30
+        - - DNS
+          - Domains
+          - Tasks@@@30
       x-badges:
         - color: blue
           label: Beta version
@@ -1462,6 +1489,9 @@ paths:
         - - Web Cloud
           - Domains
           - Transfers@@@10
+        - - DNS
+          - Domains
+          - Transfers@@@10
       x-badges:
         - color: blue
           label: Beta version
@@ -1530,6 +1560,9 @@ paths:
         - - Web Cloud
           - Domains
           - Transfers@@@20
+        - - DNS
+          - Domains
+          - Transfers@@@20
       x-badges:
         - color: blue
           label: Beta version
@@ -1571,6 +1604,9 @@ paths:
           description: successful operation
       x-developer-hub-navigation:
         - - Web Cloud
+          - Domains
+          - Transfers@@@30
+        - - DNS
           - Domains
           - Transfers@@@30
       x-badges:

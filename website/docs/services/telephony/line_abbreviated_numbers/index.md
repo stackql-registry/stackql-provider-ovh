@@ -133,35 +133,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a speed dial number</td>
+    <td>Get a speed dial number. Returns the speed dial number of the line: short code, destination number, name and surname. The short code starts with 2 and has 3 or 4 digits.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List speed dial numbers</td>
+    <td>List speed dial numbers. Returns the speed dial numbers of the line. A speed dial number is a short code of 3 or 4 digits, starting with 2, that calls a destination.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-destination_number"><code>destination_number</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-surname"><code>surname</code></a></td>
     <td></td>
-    <td>Create a speed dial number</td>
+    <td>Create a speed dial number. Creates a speed dial number: a short code that calls a full number from the line.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a speed dial number</td>
+    <td>Update a speed dial number. Updates the speed dial number of the line: destination number, name and surname. The short code starts with 2 and has 3 or 4 digits.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a speed dial number</td>
+    <td>Delete a speed dial number. Deletes the speed dial number of the line. Its short code no longer calls the destination number.</td>
 </tr>
 </tbody>
 </table>
@@ -218,7 +218,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a speed dial number
+Get a speed dial number. Returns the speed dial number of the line: short code, destination number, name and surname. The short code starts with 2 and has 3 or 4 digits.
 
 ```sql
 SELECT
@@ -235,7 +235,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List speed dial numbers
+List speed dial numbers. Returns the speed dial numbers of the line. A speed dial number is a short code of 3 or 4 digits, starting with 2, that calls a destination.
 
 ```sql
 SELECT
@@ -264,7 +264,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a speed dial number
+Create a speed dial number. Creates a speed dial number: a short code that calls a full number from the line.
 
 ```sql
 INSERT INTO ovh.telephony.line_abbreviated_numbers (
@@ -329,7 +329,7 @@ surname
 >
 <TabItem value="update">
 
-Update a speed dial number
+Update a speed dial number. Updates the speed dial number of the line: destination number, name and surname. The short code starts with 2 and has 3 or 4 digits.
 
 ```sql
 UPDATE ovh.telephony.line_abbreviated_numbers
@@ -356,7 +356,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a speed dial number
+Delete a speed dial number. Deletes the speed dial number of the line. Its short code no longer calls the destination number.
 
 ```sql
 DELETE FROM ovh.telephony.line_abbreviated_numbers

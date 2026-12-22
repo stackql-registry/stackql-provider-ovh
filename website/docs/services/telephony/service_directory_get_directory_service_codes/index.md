@@ -101,7 +101,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ape_code"><code>ape_code</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the directory service code</td>
+    <td>Get the directory service code. Returns the directory service codes for an APE code (main business activity code).</td>
 </tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get the directory service code
+Get the directory service code. Returns the directory service codes for an APE code (main business activity code).
 
 ```sql
 SELECT

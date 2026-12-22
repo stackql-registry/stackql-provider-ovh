@@ -123,14 +123,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-period"><code>period</code></a></td>
-    <td>Returns the values of a metric for each node of the service, over the requested period. (Beta version)</td>
+    <td>Returns the values of a metric for each node of the service, over the requested period.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-extended"><code>extended</code></a></td>
-    <td>Returns the metrics available for the service. Set extended to true to include engine-specific metrics. (Beta version)</td>
+    <td>Returns the metrics available for the service. Set extended to true to include engine-specific metrics.</td>
 </tr>
 </tbody>
 </table>
@@ -202,7 +202,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the values of a metric for each node of the service, over the requested period. (Beta version)
+Returns the values of a metric for each node of the service, over the requested period.
 
 ```sql
 SELECT
@@ -219,7 +219,7 @@ AND period = '{{ period }}'
 </TabItem>
 <TabItem value="list">
 
-Returns the metrics available for the service. Set extended to true to include engine-specific metrics. (Beta version)
+Returns the metrics available for the service. Set extended to true to include engine-specific metrics.
 
 ```sql
 SELECT

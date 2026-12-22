@@ -153,35 +153,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-uid"><code>uid</code></a></td>
     <td></td>
-    <td>Get a scheduler event</td>
+    <td>Get a scheduler event. Returns the scheduler event: title, description, start and end dates, and category.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-categories"><code>categories</code></a>, <a href="#parameter-date_end.from"><code>date_end.from</code></a>, <a href="#parameter-date_end.to"><code>date_end.to</code></a>, <a href="#parameter-date_start.from"><code>date_start.from</code></a>, <a href="#parameter-date_start.to"><code>date_start.to</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List scheduler events</td>
+    <td>List scheduler events. Returns the identifiers of the events of the scheduler. Get an event for its dates, category and description.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-category"><code>category</code></a>, <a href="#parameter-date_end"><code>date_end</code></a>, <a href="#parameter-date_start"><code>date_start</code></a>, <a href="#parameter-title"><code>title</code></a></td>
     <td></td>
-    <td>Create a scheduler event</td>
+    <td>Create a scheduler event. Creates an event in the scheduler, such as a closing day, with a title, start and end dates and a category (holidays or scheduler1 to scheduler3).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-uid"><code>uid</code></a></td>
     <td></td>
-    <td>Update a scheduler event</td>
+    <td>Update a scheduler event. Updates the scheduler event: title, description, start and end dates, and category.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-uid"><code>uid</code></a></td>
     <td></td>
-    <td>Delete a scheduler event</td>
+    <td>Delete a scheduler event. Deletes the scheduler event. It no longer applies to the calls of the service.</td>
 </tr>
 </tbody>
 </table>
@@ -263,7 +263,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a scheduler event
+Get a scheduler event. Returns the scheduler event: title, description, start and end dates, and category.
 
 ```sql
 SELECT
@@ -282,7 +282,7 @@ AND uid = '{{ uid }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List scheduler events
+List scheduler events. Returns the identifiers of the events of the scheduler. Get an event for its dates, category and description.
 
 ```sql
 SELECT
@@ -318,7 +318,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a scheduler event
+Create a scheduler event. Creates an event in the scheduler, such as a closing day, with a title, start and end dates and a category (holidays or scheduler1 to scheduler3).
 
 ```sql
 INSERT INTO ovh.telephony.scheduler_events (
@@ -395,7 +395,7 @@ SELECT
 >
 <TabItem value="update">
 
-Update a scheduler event
+Update a scheduler event. Updates the scheduler event: title, description, start and end dates, and category.
 
 ```sql
 UPDATE ovh.telephony.scheduler_events
@@ -424,7 +424,7 @@ AND uid = '{{ uid }}' --required;
 >
 <TabItem value="delete">
 
-Delete a scheduler event
+Delete a scheduler event. Deletes the scheduler event. It no longer applies to the calls of the service.
 
 ```sql
 DELETE FROM ovh.telephony.scheduler_events

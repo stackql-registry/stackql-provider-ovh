@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-datacenter"><code>datacenter</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List target vRacks. Returns the vRacks the Private Cloud datacenter can be moved to.</td>
+    <td>List vRacks a datacenter can move to</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List target vRacks. Returns the vRacks the Private Cloud datacenter can be moved to.
+List vRacks a datacenter can move to
 
 ```sql
 SELECT

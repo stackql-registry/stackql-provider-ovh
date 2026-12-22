@@ -18,7 +18,7 @@ order service documentation.
 
 :::info[Service Summary]
 
-total resources: __372__  
+total resources: __400__  
 
 :::
 
@@ -44,6 +44,7 @@ total resources: __372__
 <a href="/services/order/cart_cephaas_options/">cart_cephaas_options</a><br />
 <a href="/services/order/cart_checkouts/">cart_checkouts</a><br />
 <a href="/services/order/cart_cloud_dbs/">cart_cloud_dbs</a><br />
+<a href="/services/order/cart_cloud_hsms/">cart_cloud_hsms</a><br />
 <a href="/services/order/cart_cloud_options/">cart_cloud_options</a><br />
 <a href="/services/order/cart_clouds/">cart_clouds</a><br />
 <a href="/services/order/cart_cloudweb_options/">cart_cloudweb_options</a><br />
@@ -168,6 +169,7 @@ total resources: __372__
 <a href="/services/order/cart_service_option_private_clouds/">cart_service_option_private_clouds</a><br />
 <a href="/services/order/cart_service_option_sharepoints/">cart_service_option_sharepoints</a><br />
 <a href="/services/order/cart_service_option_sms/">cart_service_option_sms</a><br />
+<a href="/services/order/cart_service_option_snc_cloud_platforms/">cart_service_option_snc_cloud_platforms</a><br />
 <a href="/services/order/cart_service_option_snc_network_services/">cart_service_option_snc_network_services</a><br />
 <a href="/services/order/cart_service_option_ssl_gateways/">cart_service_option_ssl_gateways</a><br />
 <a href="/services/order/cart_service_option_vcda_migrations/">cart_service_option_vcda_migrations</a><br />
@@ -210,9 +212,7 @@ total resources: __372__
 <a href="/services/order/cart_vmware_cloud_directors/">cart_vmware_cloud_directors</a><br />
 <a href="/services/order/cart_vps/">cart_vps</a><br />
 <a href="/services/order/cart_vps_options/">cart_vps_options</a><br />
-<a href="/services/order/cart_vrack_options/">cart_vrack_options</a>
-</div>
-<div class="providerDocColumn">
+<a href="/services/order/cart_vrack_options/">cart_vrack_options</a><br />
 <a href="/services/order/cart_vrack_resellers/">cart_vrack_resellers</a><br />
 <a href="/services/order/cart_vrack_services/">cart_vrack_services</a><br />
 <a href="/services/order/cart_vrack_services_options/">cart_vrack_services_options</a><br />
@@ -224,29 +224,54 @@ total resources: __372__
 <a href="/services/order/cart_zimbra_options/">cart_zimbra_options</a><br />
 <a href="/services/order/cart_zimbras/">cart_zimbras</a><br />
 <a href="/services/order/carts/">carts</a><br />
-<a href="/services/order/catalog_formatted_baremetal_servers/">catalog_formatted_baremetal_servers</a><br />
+<a href="/services/order/catalog_formatted_baremetal_servers/">catalog_formatted_baremetal_servers</a>
+</div>
+<div class="providerDocColumn">
 <a href="/services/order/catalog_formatted_bring_your_own_ips/">catalog_formatted_bring_your_own_ips</a><br />
+<a href="/services/order/catalog_formatted_cdn/">catalog_formatted_cdn</a><br />
+<a href="/services/order/catalog_formatted_cloud_dbs/">catalog_formatted_cloud_dbs</a><br />
+<a href="/services/order/catalog_formatted_cloud_plans/">catalog_formatted_cloud_plans</a><br />
 <a href="/services/order/catalog_formatted_dedicateds/">catalog_formatted_dedicateds</a><br />
 <a href="/services/order/catalog_formatted_discovers/">catalog_formatted_discovers</a><br />
+<a href="/services/order/catalog_formatted_dns/">catalog_formatted_dns</a><br />
+<a href="/services/order/catalog_formatted_domain_addons/">catalog_formatted_domain_addons</a><br />
 <a href="/services/order/catalog_formatted_domain_alternative_names/">catalog_formatted_domain_alternative_names</a><br />
+<a href="/services/order/catalog_formatted_domain_highlighteds/">catalog_formatted_domain_highlighteds</a><br />
 <a href="/services/order/catalog_formatted_domains/">catalog_formatted_domains</a><br />
 <a href="/services/order/catalog_formatted_ecos/">catalog_formatted_ecos</a><br />
+<a href="/services/order/catalog_formatted_emailpros/">catalog_formatted_emailpros</a><br />
+<a href="/services/order/catalog_formatted_exchange_enterprises/">catalog_formatted_exchange_enterprises</a><br />
+<a href="/services/order/catalog_formatted_exchanges/">catalog_formatted_exchanges</a><br />
+<a href="/services/order/catalog_formatted_ip_loadbalancings/">catalog_formatted_ip_loadbalancings</a><br />
 <a href="/services/order/catalog_formatted_ips/">catalog_formatted_ips</a><br />
+<a href="/services/order/catalog_formatted_isp_publics/">catalog_formatted_isp_publics</a><br />
 <a href="/services/order/catalog_formatted_license_hycus/">catalog_formatted_license_hycus</a><br />
 <a href="/services/order/catalog_formatted_license_plesks/">catalog_formatted_license_plesks</a><br />
 <a href="/services/order/catalog_formatted_license_sql_servers/">catalog_formatted_license_sql_servers</a><br />
 <a href="/services/order/catalog_formatted_license_windows/">catalog_formatted_license_windows</a><br />
 <a href="/services/order/catalog_formatted_licensec_panels/">catalog_formatted_licensec_panels</a><br />
 <a href="/services/order/catalog_formatted_logs/">catalog_formatted_logs</a><br />
+<a href="/services/order/catalog_formatted_managed_cms/">catalog_formatted_managed_cms</a><br />
+<a href="/services/order/catalog_formatted_office_prepaids/">catalog_formatted_office_prepaids</a><br />
+<a href="/services/order/catalog_formatted_otbs/">catalog_formatted_otbs</a><br />
 <a href="/services/order/catalog_formatted_private_cloud_cdis/">catalog_formatted_private_cloud_cdis</a><br />
 <a href="/services/order/catalog_formatted_private_cloud_dcs/">catalog_formatted_private_cloud_dcs</a><br />
 <a href="/services/order/catalog_formatted_private_cloud_reseller_enterprises/">catalog_formatted_private_cloud_reseller_enterprises</a><br />
 <a href="/services/order/catalog_formatted_private_cloud_resellers/">catalog_formatted_private_cloud_resellers</a><br />
 <a href="/services/order/catalog_formatted_private_cloud_sddcs/">catalog_formatted_private_cloud_sddcs</a><br />
 <a href="/services/order/catalog_formatted_private_clouds/">catalog_formatted_private_clouds</a><br />
+<a href="/services/order/catalog_formatted_private_sqls/">catalog_formatted_private_sqls</a><br />
 <a href="/services/order/catalog_formatted_resellers/">catalog_formatted_resellers</a><br />
+<a href="/services/order/catalog_formatted_telephonies/">catalog_formatted_telephonies</a><br />
+<a href="/services/order/catalog_formatted_videocenters/">catalog_formatted_videocenters</a><br />
+<a href="/services/order/catalog_formatted_vps_plans/">catalog_formatted_vps_plans</a><br />
+<a href="/services/order/catalog_formatted_web_hosting_addons/">catalog_formatted_web_hosting_addons</a><br />
 <a href="/services/order/catalog_formatted_web_hostings/">catalog_formatted_web_hostings</a><br />
+<a href="/services/order/catalog_formatted_zimbras/">catalog_formatted_zimbras</a><br />
 <a href="/services/order/catalog_formatteds/">catalog_formatteds</a><br />
+<a href="/services/order/catalog_licences/">catalog_licences</a><br />
+<a href="/services/order/catalog_lists/">catalog_lists</a><br />
+<a href="/services/order/catalog_plancodes_lists/">catalog_plancodes_lists</a><br />
 <a href="/services/order/catalog_private_domain_resellers/">catalog_private_domain_resellers</a><br />
 <a href="/services/order/catalog_private_ip_sncs/">catalog_private_ip_sncs</a><br />
 <a href="/services/order/catalog_private_plans/">catalog_private_plans</a><br />
@@ -259,6 +284,7 @@ total resources: __372__
 <a href="/services/order/catalog_public_baremetal_servers/">catalog_public_baremetal_servers</a><br />
 <a href="/services/order/catalog_public_cephaas/">catalog_public_cephaas</a><br />
 <a href="/services/order/catalog_public_cloud_dbs/">catalog_public_cloud_dbs</a><br />
+<a href="/services/order/catalog_public_cloud_hsms/">catalog_public_cloud_hsms</a><br />
 <a href="/services/order/catalog_public_clouds/">catalog_public_clouds</a><br />
 <a href="/services/order/catalog_public_dns/">catalog_public_dns</a><br />
 <a href="/services/order/catalog_public_domain_plans/">catalog_public_domain_plans</a><br />
@@ -298,6 +324,8 @@ total resources: __372__
 <a href="/services/order/catalog_public_web_hostings/">catalog_public_web_hostings</a><br />
 <a href="/services/order/catalog_public_web_paa_s/">catalog_public_web_paa_s</a><br />
 <a href="/services/order/catalog_public_zimbras/">catalog_public_zimbras</a><br />
+<a href="/services/order/catalog_tokens_prices/">catalog_tokens_prices</a><br />
+<a href="/services/order/catalog_tokens_specs/">catalog_tokens_specs</a><br />
 <a href="/services/order/cdn_dedicated_backends/">cdn_dedicated_backends</a><br />
 <a href="/services/order/cdn_dedicated_cache_rules/">cdn_dedicated_cache_rules</a><br />
 <a href="/services/order/cdn_dedicated_news/">cdn_dedicated_news</a><br />

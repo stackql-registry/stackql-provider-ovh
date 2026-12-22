@@ -2223,6 +2223,11 @@
             "Web Cloud",
             "Domains",
             "AllDom@@@10"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "AllDom@@@10"
           ]
         ],
         "x-badges": [
@@ -2334,6 +2339,11 @@
             "Web Cloud",
             "Domains",
             "AllDom@@@20"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "AllDom@@@20"
           ]
         ],
         "x-badges": [
@@ -2426,6 +2436,11 @@
             "Web Cloud",
             "Domains",
             "AllDom@@@30"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "AllDom@@@30"
           ]
         ],
         "x-badges": [
@@ -2507,6 +2522,11 @@
         "x-developer-hub-navigation": [
           [
             "Web Cloud",
+            "Domains",
+            "AllDom@@@40"
+          ],
+          [
+            "DNS",
             "Domains",
             "AllDom@@@40"
           ]
@@ -3007,6 +3027,10 @@
           [
             "Web Cloud",
             "Domains@@@10"
+          ],
+          [
+            "DNS",
+            "Domains@@@10"
           ]
         ],
         "x-badges": [
@@ -3304,6 +3328,10 @@
         "x-developer-hub-navigation": [
           [
             "Web Cloud",
+            "Domains@@@20"
+          ],
+          [
+            "DNS",
             "Domains@@@20"
           ]
         ],
@@ -3651,6 +3679,10 @@
           [
             "Web Cloud",
             "Domains@@@30"
+          ],
+          [
+            "DNS",
+            "Domains@@@30"
           ]
         ],
         "x-badges": [
@@ -3804,6 +3836,11 @@
             "Web Cloud",
             "Domains",
             "Tasks@@@10"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "Tasks@@@10"
           ]
         ],
         "x-badges": [
@@ -3930,6 +3967,11 @@
             "Web Cloud",
             "Domains",
             "Tasks@@@20"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "Tasks@@@20"
           ]
         ],
         "x-badges": [
@@ -4048,6 +4090,11 @@
         "x-developer-hub-navigation": [
           [
             "Web Cloud",
+            "Domains",
+            "Tasks@@@30"
+          ],
+          [
+            "DNS",
             "Domains",
             "Tasks@@@30"
           ]
@@ -4172,6 +4219,11 @@
             "Web Cloud",
             "Domains",
             "Transfers@@@10"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "Transfers@@@10"
           ]
         ],
         "x-badges": [
@@ -4268,6 +4320,11 @@
             "Web Cloud",
             "Domains",
             "Transfers@@@20"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "Transfers@@@20"
           ]
         ],
         "x-badges": [
@@ -4334,6 +4391,11 @@
         "x-developer-hub-navigation": [
           [
             "Web Cloud",
+            "Domains",
+            "Transfers@@@30"
+          ],
+          [
+            "DNS",
             "Domains",
             "Transfers@@@30"
           ]

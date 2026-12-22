@@ -113,42 +113,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a></td>
     <td></td>
-    <td>Get a phonebook</td>
+    <td>Get a phonebook. Returns the name and the identifier (bookKey) of the phonebook shared by the billing account.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List phonebooks</td>
+    <td>List phonebooks. Returns the identifiers (bookKey) of the phonebooks shared by the billing account. A phonebook stores contacts with their phone numbers.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Create a phonebook</td>
+    <td>Create a phonebook. Creates a phonebook shared by the billing account. Returns its identifier (bookKey).</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a></td>
     <td></td>
-    <td>Update a phonebook</td>
+    <td>Update a phonebook. Updates the name of the phonebook shared by the billing account. Contacts are updated one by one.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a></td>
     <td></td>
-    <td>Delete a phonebook</td>
+    <td>Delete a phonebook. Deletes the phonebook shared by the billing account and its contacts. Export the contacts first to keep a copy.</td>
 </tr>
 <tr>
     <td><a href="#import"><CopyableCode code="import" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-bookKey"><code>bookKey</code></a>, <a href="#parameter-documentId"><code>documentId</code></a></td>
     <td></td>
-    <td>Import contacts</td>
+    <td>Import contacts. Imports contacts into the phonebook from an Excel (.xls, .xlsx) or CSV file in /me/document. Returns the task that performs the import.</td>
 </tr>
 </tbody>
 </table>
@@ -210,7 +210,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a phonebook
+Get a phonebook. Returns the name and the identifier (bookKey) of the phonebook shared by the billing account.
 
 ```sql
 SELECT
@@ -224,7 +224,7 @@ AND book_key = '{{ book_key }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List phonebooks
+List phonebooks. Returns the identifiers (bookKey) of the phonebooks shared by the billing account. A phonebook stores contacts with their phone numbers.
 
 ```sql
 SELECT
@@ -250,7 +250,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a phonebook
+Create a phonebook. Creates a phonebook shared by the billing account. Returns its identifier (bookKey).
 
 ```sql
 INSERT INTO ovh.telephony.phonebooks (
@@ -291,7 +291,7 @@ SELECT
 >
 <TabItem value="update">
 
-Update a phonebook
+Update a phonebook. Updates the name of the phonebook shared by the billing account. Contacts are updated one by one.
 
 ```sql
 UPDATE ovh.telephony.phonebooks
@@ -315,7 +315,7 @@ AND book_key = '{{ book_key }}' --required;
 >
 <TabItem value="delete">
 
-Delete a phonebook
+Delete a phonebook. Deletes the phonebook shared by the billing account and its contacts. Export the contacts first to keep a copy.
 
 ```sql
 DELETE FROM ovh.telephony.phonebooks
@@ -339,7 +339,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="import">
 
-Import contacts
+Import contacts. Imports contacts into the phonebook from an Excel (.xls, .xlsx) or CSV file in /me/document. Returns the task that performs the import.
 
 ```sql
 EXEC ovh.telephony.phonebooks.import 

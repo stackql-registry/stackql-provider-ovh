@@ -15,7 +15,7 @@
 //   - INSERT / UPDATE / DELETE lifecycles with their exact wire bodies,
 //     snake_case keys resolving to camelCase wire names, INSERT ... RETURNING
 //   - hoisted EXEC actions with and without a body
-//   - API v2: header page-size pushdown, PATCH as UPDATE, PUT as EXEC replace
+//   - API v2: header page-size pushdown, PATCH as UPDATE, PUT as REPLACE
 //   - the vendor's 404 error body surfaced
 //
 // The vendor server template is https-only and cannot address the mock, so
@@ -221,7 +221,7 @@ try {
   r = await runSql(`SELECT id FROM ${P}.iam.policies WHERE policy_id = 'does-not-exist'`);
   check('404: the vendor error body is surfaced and no row is returned', (r.rows === null || r.rows.length === 0) && /404/.test(r.stderr) && /Client::NotFound/.test(r.stderr), r.stderr || 'no diagnostic');
 
-  // --- API v2 project scope; PATCH is UPDATE, PUT is EXEC replace
+  // --- API v2 project scope; PATCH is UPDATE, PUT is REPLACE
   mark = log.length;
   r = await runSql(`SELECT id, resource_status FROM ${P}.public_cloud_database.mysqls`);
   check('v2 scoped list (project_id from OVH_CLOUD_PROJECT_SERVICE)', r.rows && r.rows.length === 1 && r.rows[0].id === MYSQL_ID && calls(mark, 'GET', `/v2/publicCloud/project/${PROJECT_ID}/managedDatabase/mysql`).length === 1, r.err || paths(mark));
@@ -233,9 +233,9 @@ try {
   const patch = calls(mark, 'PATCH', `/v2/publicCloud/project/${PROJECT_ID}/managedDatabase/mysql/${MYSQL_ID}`);
   check('v2 UPDATE is the PATCH (partial) with a nested object body', !r.err && patch.length === 1 && patch[0].body?.targetSpec?.description === 'patched' && state.mysql.get(MYSQL_ID).targetSpec.plan === 'essential', r.err || paths(mark));
   mark = log.length;
-  r = await runSql(`EXEC ${P}.public_cloud_database.mysqls.replace @service_id = '${MYSQL_ID}', @target_spec = '{"description": "replaced", "plan": "essential", "flavor": "db1-4", "version": "8", "nodesNumber": 1, "region": "GRA"}'`);
+  r = await runSql(`REPLACE ${P}.public_cloud_database.mysqls SET target_spec = '{"description": "replaced", "plan": "essential", "flavor": "db1-4", "version": "8", "nodesNumber": 1, "region": "GRA"}' WHERE service_id = '${MYSQL_ID}'`);
   const replace = calls(mark, 'PUT', `/v2/publicCloud/project/${PROJECT_ID}/managedDatabase/mysql/${MYSQL_ID}`);
-  check('v2 EXEC replace is the PUT (full) with the whole object', !r.err && replace.length === 1 && replace[0].body?.targetSpec?.description === 'replaced' && replace[0].body?.targetSpec?.nodesNumber === 1, r.err || JSON.stringify(replace.map((c) => c.body)));
+  check('v2 REPLACE is the PUT (full) with the whole object', !r.err && replace.length === 1 && replace[0].body?.targetSpec?.description === 'replaced' && replace[0].body?.targetSpec?.nodesNumber === 1, r.err || JSON.stringify(replace.map((c) => c.body)));
 
   check('no request reached the API without a bearer token', state.authFailures === 0, `${state.authFailures} unauthenticated request(s)`);
 } finally {

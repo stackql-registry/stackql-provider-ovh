@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List allowed rate codes</td>
+    <td>List allowed rate codes. Returns the rate codes the premium rate number can use, with the price per minute and per call without tax of each.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List allowed rate codes
+List allowed rate codes. Returns the rate codes the premium rate number can use, with the price per minute and per call without tax of each.
 
 ```sql
 SELECT

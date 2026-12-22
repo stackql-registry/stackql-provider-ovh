@@ -954,6 +954,7 @@
     },
     "/metrics/{serviceName}/changeContact": {
       "post": {
+        "operationId": "changeMetricsContact",
         "summary": "Launch a contact change procedure",
         "deprecated": true,
         "x-deprecation-date": "2026-10-17T00:00:00Z",
@@ -1015,6 +1016,7 @@
     },
     "/metrics/{serviceName}/confirmTermination": {
       "post": {
+        "operationId": "confirmMetricsTermination",
         "summary": "Confirm service termination",
         "deprecated": true,
         "x-deprecation-date": "2026-10-17T00:00:00Z",
@@ -1251,6 +1253,7 @@
     },
     "/metrics/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getMetricsServiceInfos",
         "summary": "Get service information",
         "deprecated": true,
         "x-deprecation-date": "2026-10-17T00:00:00Z",
@@ -1297,6 +1300,7 @@
         ]
       },
       "put": {
+        "operationId": "editMetricsServiceInfos",
         "summary": "Update service information",
         "deprecated": true,
         "x-deprecation-date": "2026-10-17T00:00:00Z",
@@ -1348,6 +1352,7 @@
     },
     "/metrics/{serviceName}/terminate": {
       "post": {
+        "operationId": "terminateMetrics",
         "summary": "Ask for the termination of your service",
         "deprecated": true,
         "x-deprecation-date": "2026-10-17T00:00:00Z",

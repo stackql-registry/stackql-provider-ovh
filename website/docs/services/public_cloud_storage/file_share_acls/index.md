@@ -193,7 +193,7 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-acl_id"><code>acl_id</code></a>, <a href="#parameter-file_storage_id"><code>file_storage_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes the ACL and revokes the access it granted.</td>
 </tr>
 </tbody>
@@ -231,6 +231,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the ACL.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -375,6 +380,7 @@ DELETE FROM ovh.public_cloud_storage.file_share_acls
 WHERE acl_id = '{{ acl_id }}' --required
 AND file_storage_id = '{{ file_storage_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

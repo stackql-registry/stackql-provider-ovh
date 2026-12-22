@@ -18,7 +18,7 @@ me service documentation.
 
 :::info[Service Summary]
 
-total resources: __143__  
+total resources: __144__  
 
 :::
 
@@ -103,6 +103,7 @@ total resources: __143__
 <a href="/services/me/fidelity_accounts/">fidelity_accounts</a><br />
 <a href="/services/me/identity_group_users/">identity_group_users</a><br />
 <a href="/services/me/identity_groups/">identity_groups</a><br />
+<a href="/services/me/identity_provider_saml_service_provider_infos/">identity_provider_saml_service_provider_infos</a><br />
 <a href="/services/me/identity_providers/">identity_providers</a><br />
 <a href="/services/me/identity_user_tokens/">identity_user_tokens</a><br />
 <a href="/services/me/identity_users/">identity_users</a><br />

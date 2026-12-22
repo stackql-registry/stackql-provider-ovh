@@ -133,21 +133,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a vRack. Returns the name and description of the vRack.</td>
+    <td>Get a vRack</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List vRacks. Returns the service names of the vRacks of the account.</td>
+    <td>List vRacks</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a vRack. Updates the name or description of the vRack.</td>
+    <td>Update a vRack</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
@@ -218,7 +218,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a vRack. Returns the name and description of the vRack.
+Get a vRack
 
 ```sql
 SELECT
@@ -233,7 +233,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List vRacks. Returns the service names of the vRacks of the account.
+List vRacks
 
 ```sql
 SELECT
@@ -260,7 +260,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a vRack. Updates the name or description of the vRack.
+Update a vRack
 
 ```sql
 UPDATE ovh.vrack.vracks

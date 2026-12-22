@@ -123,14 +123,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bridged_subrange"><code>bridged_subrange</code></a>, <a href="#parameter-ipv_6"><code>ipv_6</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a bridged subrange. Returns the subrange, its gateway and whether SLAAC is enabled.</td>
+    <td>Get a bridged IPv6 subrange</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ipv_6"><code>ipv_6</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List bridged subranges. Returns the subranges of the block bridged in the vRack.</td>
+    <td>List bridged IPv6 subranges</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -194,7 +194,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a bridged subrange. Returns the subrange, its gateway and whether SLAAC is enabled.
+Get a bridged IPv6 subrange
 
 ```sql
 SELECT
@@ -210,7 +210,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List bridged subranges. Returns the subranges of the block bridged in the vRack.
+List bridged IPv6 subranges
 
 ```sql
 SELECT

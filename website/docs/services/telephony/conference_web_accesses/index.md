@@ -123,28 +123,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a web access</td>
+    <td>Get a web access. Returns the public web access to the conference: its type (read or write) and its URL.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List web accesses</td>
+    <td>List web accesses. Returns the identifiers of the public web accesses to the conference. A web access gives a read or write URL to follow the conference.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Create a web access</td>
+    <td>Create a web access. Creates a public web access to follow and manage the conference. Returns its URL.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a web access</td>
+    <td>Delete a web access. Deletes the public web access. Its URL no longer gives access to the conference.</td>
 </tr>
 </tbody>
 </table>
@@ -201,7 +201,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a web access
+Get a web access. Returns the public web access to the conference: its type (read or write) and its URL.
 
 ```sql
 SELECT
@@ -217,7 +217,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List web accesses
+List web accesses. Returns the identifiers of the public web accesses to the conference. A web access gives a read or write URL to follow the conference.
 
 ```sql
 SELECT
@@ -245,7 +245,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a web access
+Create a web access. Creates a public web access to follow and manage the conference. Returns its URL.
 
 ```sql
 INSERT INTO ovh.telephony.conference_web_accesses (
@@ -296,7 +296,7 @@ url
 >
 <TabItem value="delete">
 
-Delete a web access
+Delete a web access. Deletes the public web access. Its URL no longer gives access to the conference.
 
 ```sql
 DELETE FROM ovh.telephony.conference_web_accesses

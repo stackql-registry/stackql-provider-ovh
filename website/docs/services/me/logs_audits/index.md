@@ -82,6 +82,46 @@ An audit Log
     <td>IP associated to this event (example: 192.0.2.0)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="keystone_client_created_details" /></td>
+    <td><code>object</code></td>
+    <td>specific fields for KEYSTONE_CLIENT_CREATED events (wire: keystoneClientCreatedDetails)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="keystone_client_deleted_details" /></td>
+    <td><code>object</code></td>
+    <td>specific fields for KEYSTONE_CLIENT_DELETED events (wire: keystoneClientDeletedDetails)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="keystone_trust_created_details" /></td>
+    <td><code>object</code></td>
+    <td>specific fields for KEYSTONE_TRUST_CREATED events (wire: keystoneTrustCreatedDetails)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="keystone_trust_deleted_details" /></td>
+    <td><code>object</code></td>
+    <td>specific fields for KEYSTONE_TRUST_DELETED events (wire: keystoneTrustDeletedDetails)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="keystone_user_created_details" /></td>
+    <td><code>object</code></td>
+    <td>specific fields for KEYSTONE_USER_CREATED events (wire: keystoneUserCreatedDetails)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="keystone_user_deleted_details" /></td>
+    <td><code>object</code></td>
+    <td>specific fields for KEYSTONE_USER_DELETED events (wire: keystoneUserDeletedDetails)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="keystone_user_modified_details" /></td>
+    <td><code>object</code></td>
+    <td>specific fields for KEYSTONE_USER_MODIFIED events (wire: keystoneUserModifiedDetails)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="keystone_user_password_reset_details" /></td>
+    <td><code>object</code></td>
+    <td>specific fields for KEYSTONE_USER_PASSWORD_RESET events (wire: keystoneUserPasswordResetDetails)</td>
+</tr>
+<tr>
     <td><CopyableCode code="login_success_details" /></td>
     <td><code>object</code></td>
     <td>specific fields for LOGIN_SUCCESS events (wire: loginSuccessDetails)</td>
@@ -149,7 +189,7 @@ An audit Log
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>type of event (ACCOUNT_PASSWORD_CHANGED, GROUP_CREATED, GROUP_DELETED, GROUP_MODIFIED, LOGIN_SUCCESS, POLICY_CREATED, POLICY_DELETED, POLICY_MODIFIED, PROVIDER_CREATED, PROVIDER_DELETED, PROVIDER_MODIFIED, RESOURCE_GROUP_CREATED, RESOURCE_GROUP_DELETED, RESOURCE_GROUP_MODIFIED, TOKEN_CREATED, TOKEN_DELETED, TOKEN_MODIFIED, USER_CREATED, USER_DELETED, USER_MODIFIED, USER_PASSWORD_CHANGED)</td>
+    <td>type of event (ACCOUNT_PASSWORD_CHANGED, GROUP_CREATED, GROUP_DELETED, GROUP_MODIFIED, KEYSTONE_CLIENT_CREATED, KEYSTONE_CLIENT_DELETED, KEYSTONE_TRUST_CREATED, KEYSTONE_TRUST_DELETED, KEYSTONE_USER_CREATED, KEYSTONE_USER_DELETED, KEYSTONE_USER_MODIFIED, KEYSTONE_USER_PASSWORD_RESET, LOGIN_SUCCESS, POLICY_CREATED, POLICY_DELETED, POLICY_MODIFIED, PROVIDER_CREATED, PROVIDER_DELETED, PROVIDER_MODIFIED, RESOURCE_GROUP_CREATED, RESOURCE_GROUP_DELETED, RESOURCE_GROUP_MODIFIED, TOKEN_CREATED, TOKEN_DELETED, TOKEN_MODIFIED, USER_CREATED, USER_DELETED, USER_MODIFIED, USER_PASSWORD_CHANGED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="user_created_details" /></td>
@@ -249,6 +289,14 @@ group_created_details,
 group_deleted_details,
 group_modified_details,
 ip,
+keystone_client_created_details,
+keystone_client_deleted_details,
+keystone_trust_created_details,
+keystone_trust_deleted_details,
+keystone_user_created_details,
+keystone_user_deleted_details,
+keystone_user_modified_details,
+keystone_user_password_reset_details,
 login_success_details,
 policy_created_details,
 policy_deleted_details,

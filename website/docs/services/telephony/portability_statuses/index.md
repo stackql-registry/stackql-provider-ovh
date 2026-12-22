@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get the porting status</td>
+    <td>Get the porting status. Returns the status of the number porting, step by step: name, description, status, completion date and duration of each step.</td>
 </tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get the porting status
+Get the porting status. Returns the status of the number porting, step by step: name, description, status, completion date and duration of each step.
 
 ```sql
 SELECT

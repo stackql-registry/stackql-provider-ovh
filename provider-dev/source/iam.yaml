@@ -15,17 +15,6 @@ paths:
         Returns, per resource, which actions are authorized and which are not.
       security:
         - oAuth2AuthCode: []
-      parameters:
-        - in: header
-          name: X-Pagination-Cursor
-          description: Pagination cursor
-          schema:
-            type: string
-        - in: header
-          name: X-Pagination-Size
-          description: Pagination size
-          schema:
-            type: integer
       requestBody:
         required: true
         content:

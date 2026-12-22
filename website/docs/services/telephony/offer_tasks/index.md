@@ -143,21 +143,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
-    <td>Get an offer task</td>
+    <td>Get an offer task. Returns the offer operation: type, action such as termination or upgrade, planned execution date and status.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-action"><code>action</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List offer tasks</td>
+    <td>List offer tasks. Returns the identifiers of the scheduled offer operations of the billing account, such as an offer change or a termination.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
-    <td>Update an offer task</td>
+    <td>Update an offer task. Updates the scheduled offer operation. Only its planned execution date can be changed.</td>
 </tr>
 </tbody>
 </table>
@@ -224,7 +224,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an offer task
+Get an offer task. Returns the offer operation: type, action such as termination or upgrade, planned execution date and status.
 
 ```sql
 SELECT
@@ -241,7 +241,7 @@ AND task_id = '{{ task_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List offer tasks
+List offer tasks. Returns the identifiers of the scheduled offer operations of the billing account, such as an offer change or a termination.
 
 ```sql
 SELECT
@@ -272,7 +272,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update an offer task
+Update an offer task. Updates the scheduled offer operation. Only its planned execution date can be changed.
 
 ```sql
 UPDATE ovh.telephony.offer_tasks

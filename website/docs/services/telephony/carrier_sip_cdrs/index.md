@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-month"><code>month</code></a></td>
-    <td>Get call detail records</td>
+    <td>Get call detail records. Returns the call detail records (CDR) of the Carrier SIP service for a month (YYYY-MM), the current month by default, as a document.</td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get call detail records
+Get call detail records. Returns the call detail records (CDR) of the Carrier SIP service for a month (YYYY-MM), the current month by default, as a document.
 
 ```sql
 SELECT

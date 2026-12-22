@@ -101,7 +101,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get simultaneous channels details</td>
+    <td>Get simultaneous channels details. Returns the simultaneous call channels of the line: current, basic, extra, to be deleted and maximum.</td>
 </tr>
 </tbody>
 </table>
@@ -147,7 +147,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get simultaneous channels details
+Get simultaneous channels details. Returns the simultaneous call channels of the line: current, basic, extra, to be deleted and maximum.
 
 ```sql
 SELECT

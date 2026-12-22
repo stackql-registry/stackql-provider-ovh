@@ -203,14 +203,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-task_id"><code>task_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Get a specific task related to a managed Kubernetes cluster nodepool (Beta version)</td>
+    <td>Get a specific task related to a managed Kubernetes cluster nodepool</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>List all tasks related to a managed Kubernetes cluster nodepool (Beta version)</td>
+    <td>List all tasks related to a managed Kubernetes cluster nodepool</td>
 </tr>
 </tbody>
 </table>
@@ -277,7 +277,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a specific task related to a managed Kubernetes cluster nodepool (Beta version)
+Get a specific task related to a managed Kubernetes cluster nodepool
 
 ```sql
 SELECT
@@ -302,7 +302,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-List all tasks related to a managed Kubernetes cluster nodepool (Beta version)
+List all tasks related to a managed Kubernetes cluster nodepool
 
 ```sql
 SELECT

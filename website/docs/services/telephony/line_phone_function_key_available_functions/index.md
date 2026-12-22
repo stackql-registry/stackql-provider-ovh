@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-key_num"><code>key_num</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List available functions</td>
+    <td>List available functions. Returns the functions that can be set on the function key. Set one with the function and parameter of the key.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List available functions
+List available functions. Returns the functions that can be set on the function key. Set one with the function and parameter of the key.
 
 ```sql
 SELECT

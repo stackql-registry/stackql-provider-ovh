@@ -123,35 +123,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get an agent position in a queue</td>
+    <td>Get an agent position in a queue. Returns the position of the agent in the queue. The position sets the order in which agents receive calls, depending on the queue strategy.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List the queues of an agent</td>
+    <td>List the queues of an agent. Returns the identifiers of the queues the agent belongs to. Get an agent position in a queue to see its order in that queue.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-position"><code>position</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a></td>
     <td></td>
-    <td>Assign an agent to a queue</td>
+    <td>Assign an agent to a queue. Adds an agent to a queue, with a position. The position sets the order in which agents receive calls, depending on the queue strategy.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update an agent position in a queue</td>
+    <td>Update an agent position in a queue. Updates the position of the agent in the queue. The position sets the order in which agents receive calls, depending on the queue strategy.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Remove an agent from a queue</td>
+    <td>Remove an agent from a queue. Removes the agent from the queue. The agent no longer receives calls from this queue but stays assigned to its other queues.</td>
 </tr>
 </tbody>
 </table>
@@ -213,7 +213,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an agent position in a queue
+Get an agent position in a queue. Returns the position of the agent in the queue. The position sets the order in which agents receive calls, depending on the queue strategy.
 
 ```sql
 SELECT
@@ -230,7 +230,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List the queues of an agent
+List the queues of an agent. Returns the identifiers of the queues the agent belongs to. Get an agent position in a queue to see its order in that queue.
 
 ```sql
 SELECT
@@ -259,7 +259,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Assign an agent to a queue
+Assign an agent to a queue. Adds an agent to a queue, with a position. The position sets the order in which agents receive calls, depending on the queue strategy.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_hunting_agent_queues (
@@ -320,7 +320,7 @@ position
 >
 <TabItem value="update">
 
-Update an agent position in a queue
+Update an agent position in a queue. Updates the position of the agent in the queue. The position sets the order in which agents receive calls, depending on the queue strategy.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_hunting_agent_queues
@@ -346,7 +346,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Remove an agent from a queue
+Remove an agent from a queue. Removes the agent from the queue. The agent no longer receives calls from this queue but stays assigned to its other queues.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_hunting_agent_queues

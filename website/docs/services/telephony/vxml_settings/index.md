@@ -86,21 +86,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the VXML settings</td>
+    <td>Get the VXML settings. Returns the VXML settings: URL of the VXML application and URL used for recordings.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the VXML settings</td>
+    <td>Update the VXML settings. Updates the URL of the VXML application and the URL used for recordings of the VXML service.</td>
 </tr>
 <tr>
     <td><a href="#logs"><CopyableCode code="logs" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Generate a logs URL</td>
+    <td>Generate a logs URL. Generates a temporary URL to download the logs of the VXML service. Returns the URL and its expiration date.</td>
 </tr>
 </tbody>
 </table>
@@ -156,7 +156,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the VXML settings
+Get the VXML settings. Returns the VXML settings: URL of the VXML application and URL used for recordings.
 
 ```sql
 SELECT
@@ -181,7 +181,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the VXML settings
+Update the VXML settings. Updates the URL of the VXML application and the URL used for recordings of the VXML service.
 
 ```sql
 UPDATE ovh.telephony.vxml_settings
@@ -208,7 +208,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="logs">
 
-Generate a logs URL
+Generate a logs URL. Generates a temporary URL to download the logs of the VXML service. Returns the URL and its expiration date.
 
 ```sql
 EXEC ovh.telephony.vxml_settings.logs 

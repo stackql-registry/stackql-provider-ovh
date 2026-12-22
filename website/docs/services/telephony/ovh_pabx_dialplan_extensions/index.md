@@ -143,35 +143,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get an extension</td>
+    <td>Get an extension. Returns the extension: position in the dialplan, status, scheduler category and screen list type.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List extensions</td>
+    <td>List extensions. Returns the identifiers of the extensions of the dialplan. An extension is a step that applies rules when its conditions match.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-enable"><code>enable</code></a>, <a href="#parameter-position"><code>position</code></a></td>
     <td></td>
-    <td>Create an extension</td>
+    <td>Create an extension. Creates an extension in the dialplan at a position, enabled or not, with a scheduler category and a screen list type. Extensions run in order.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update an extension</td>
+    <td>Update an extension. Updates the position of the extension in the dialplan, its status, its scheduler category and its screen list type.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete an extension</td>
+    <td>Delete an extension. Deletes the extension from the dialplan. The extension and its rules no longer apply to the calls received.</td>
 </tr>
 </tbody>
 </table>
@@ -233,7 +233,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an extension
+Get an extension. Returns the extension: position in the dialplan, status, scheduler category and screen list type.
 
 ```sql
 SELECT
@@ -252,7 +252,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List extensions
+List extensions. Returns the identifiers of the extensions of the dialplan. An extension is a step that applies rules when its conditions match.
 
 ```sql
 SELECT
@@ -283,7 +283,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create an extension
+Create an extension. Creates an extension in the dialplan at a position, enabled or not, with a scheduler category and a screen list type. Extensions run in order.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_dialplan_extensions (
@@ -360,7 +360,7 @@ screen_list_type
 >
 <TabItem value="update">
 
-Update an extension
+Update an extension. Updates the position of the extension in the dialplan, its status, its scheduler category and its screen list type.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_dialplan_extensions
@@ -389,7 +389,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete an extension
+Delete an extension. Deletes the extension from the dialplan. The extension and its rules no longer apply to the calls received.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_dialplan_extensions

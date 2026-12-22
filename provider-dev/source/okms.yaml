@@ -930,7 +930,7 @@ paths:
     get:
       operationId: getAllOkmsLogKinds
       summary: List log kinds
-      description: Returns the names of the log kinds the service emits, which can be forwarded to a stream. (Beta version)
+      description: Returns the names of the log kinds the service emits, which can be forwarded to a stream.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -965,8 +965,8 @@ paths:
           - Key and Secret Manager
           - Observability@@@10
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: okms:apiovh:log/kind/get
           required: true
@@ -981,7 +981,7 @@ paths:
     get:
       operationId: getOkmsLogKind
       summary: Get a log kind
-      description: Returns a log kind and the additional fields its logs carry. (Beta version)
+      description: Returns a log kind and the additional fields its logs carry.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1012,8 +1012,8 @@ paths:
           - Key and Secret Manager
           - Observability@@@30
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: okms:apiovh:log/kind/get
           required: true
@@ -1022,7 +1022,7 @@ paths:
     get:
       operationId: getAllOkmsLogSubscriptions
       summary: List log subscriptions
-      description: Returns the identifiers of the log subscriptions of the service. Filter them by log kind with the `kind` parameter. (Beta version)
+      description: Returns the identifiers of the log subscriptions of the service. Filter them by log kind with the `kind` parameter.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1062,8 +1062,8 @@ paths:
           - Key and Secret Manager
           - Observability@@@20
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: okms:apiovh:log/subscription/get
           required: true
@@ -1077,7 +1077,7 @@ paths:
     post:
       operationId: createOkmsLogSubscription
       summary: Create a log subscription
-      description: Forwards the logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier. (Beta version)
+      description: Forwards the logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1108,8 +1108,8 @@ paths:
           - Key and Secret Manager
           - Observability@@@50
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: okms:apiovh:log/subscription/create
           required: true
@@ -1120,7 +1120,7 @@ paths:
     delete:
       operationId: deleteOkmsLogSubscription
       summary: Delete a log subscription
-      description: Deletes the subscription and stops forwarding logs to the stream. The deletion runs asynchronously and the response returns the operation identifier. (Beta version)
+      description: Deletes the subscription and stops forwarding logs to the stream. The deletion runs asynchronously and the response returns the operation identifier.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1152,15 +1152,15 @@ paths:
           - Key and Secret Manager
           - Observability@@@70
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: okms:apiovh:log/subscription/delete
           required: true
     get:
       operationId: getOkmsLogSubscription
       summary: Get a log subscription
-      description: Returns the log kind and the destination stream of a subscription. (Beta version)
+      description: Returns the log kind and the destination stream of a subscription.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1192,8 +1192,8 @@ paths:
           - Key and Secret Manager
           - Observability@@@40
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: okms:apiovh:log/subscription/get
           required: true
@@ -1202,7 +1202,7 @@ paths:
     post:
       operationId: createOkmsLogUrl
       summary: Generate a temporary log URL
-      description: Returns a temporary signed URL for read-only access to the logs of the given kind. The link expires. (Beta version)
+      description: Returns a temporary signed URL for read-only access to the logs of the given kind. The link expires.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1233,8 +1233,8 @@ paths:
           - Key and Secret Manager
           - Observability@@@60
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: okms:apiovh:log/url/create
           required: true

@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List available services</td>
+    <td>List your SQL Server licenses. Returns the names of the SQL Server licenses of the account; each name is the service name used by the other calls.</td>
 </tr>
 </tbody>
 </table>
@@ -160,7 +160,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List available services
+List your SQL Server licenses. Returns the names of the SQL Server licenses of the account; each name is the service name used by the other calls.
 
 ```sql
 SELECT

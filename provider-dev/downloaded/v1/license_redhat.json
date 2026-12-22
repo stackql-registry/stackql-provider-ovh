@@ -580,7 +580,8 @@
   "paths": {
     "/license/redhat": {
       "get": {
-        "summary": "List available services",
+        "summary": "List your Red Hat licenses",
+        "description": "List your Red Hat licenses. Returns the names of the Red Hat licenses of the account; each name is the service name used by the other calls.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -640,7 +641,8 @@
     },
     "/license/redhat/{serviceName}": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get a Red Hat license",
+        "description": "Get a Red Hat license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -689,7 +691,8 @@
         ]
       },
       "put": {
-        "summary": "Alter this object properties",
+        "summary": "Update a Red Hat license",
+        "description": "Update a Red Hat license. Changes the settings that can be modified: the automatic deletion at expiration.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -931,7 +934,8 @@
     },
     "/license/redhat/{serviceName}/tasks": {
       "get": {
-        "summary": "tasks linked to this license",
+        "summary": "List the tasks of a Red Hat license",
+        "description": "List the tasks of a Red Hat license. Returns the IDs of the tasks linked to the license, which can be filtered by status and action.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1002,7 +1006,8 @@
     },
     "/license/redhat/{serviceName}/tasks/{taskId}": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get a license task",
+        "description": "Get a license task. Returns the action, status, creation date, completion date and last update of a task linked to a license.",
         "security": [
           {
             "oAuth2AuthCode": []

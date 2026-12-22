@@ -340,7 +340,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List Managed VMware vSphere services. Returns the names of your services. Filter by IAM tags with `iamTags`.</td>
+    <td>List Managed VMware vSphere services. Returns the names of the services of the account. Filter by IAM tags with `iamTags`.</td>
 </tr>
 <tr>
     <td><a href="#change_contact"><CopyableCode code="change_contact" /></a></td>
@@ -509,7 +509,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List Managed VMware vSphere services. Returns the names of your services. Filter by IAM tags with `iamTags`.
+List Managed VMware vSphere services. Returns the names of the services of the account. Filter by IAM tags with `iamTags`.
 
 ```sql
 SELECT

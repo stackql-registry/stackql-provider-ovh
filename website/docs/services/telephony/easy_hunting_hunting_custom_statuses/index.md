@@ -133,28 +133,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a custom status</td>
+    <td>Get a custom status. Returns the custom status: name, short description and color displayed on the agent banner web application.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List custom statuses</td>
+    <td>List custom statuses. Returns the identifiers of the custom statuses agents can set, such as a break. Each status has a name, a description and a color.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Create a custom status</td>
+    <td>Create a custom status. Creates a custom status agents can set, such as a break. Sets its name, short description and the color shown on the agent banner.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a custom status</td>
+    <td>Delete a custom status. Deletes the custom status. Agents can no longer select it on the agent banner web application.</td>
 </tr>
 </tbody>
 </table>
@@ -211,7 +211,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a custom status
+Get a custom status. Returns the custom status: name, short description and color displayed on the agent banner web application.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List custom statuses
+List custom statuses. Returns the identifiers of the custom statuses agents can set, such as a break. Each status has a name, a description and a color.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a custom status
+Create a custom status. Creates a custom status agents can set, such as a break. Sets its name, short description and the color shown on the agent banner.
 
 ```sql
 INSERT INTO ovh.telephony.easy_hunting_hunting_custom_statuses (
@@ -320,7 +320,7 @@ description
 >
 <TabItem value="delete">
 
-Delete a custom status
+Delete a custom status. Deletes the custom status. Agents can no longer select it on the agent banner web application.
 
 ```sql
 DELETE FROM ovh.telephony.easy_hunting_hunting_custom_statuses

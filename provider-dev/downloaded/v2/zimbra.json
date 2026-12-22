@@ -72,53 +72,6 @@
           "WAITING_USER_INPUT"
         ]
       },
-      "common.Event": {
-        "type": "object",
-        "description": "Represents an event for an async envelope",
-        "properties": {
-          "createdAt": {
-            "type": "string",
-            "description": "Creation date of the event",
-            "format": "date-time",
-            "readOnly": true
-          },
-          "kind": {
-            "type": "string",
-            "description": "Nature of the event",
-            "readOnly": true
-          },
-          "link": {
-            "type": "string",
-            "description": "Link to the event related resource",
-            "nullable": true,
-            "readOnly": true
-          },
-          "message": {
-            "type": "string",
-            "description": "Description of what happened on the event",
-            "readOnly": true
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/common.EventTypeEnum"
-              }
-            ],
-            "description": "Type of the event",
-            "readOnly": true
-          }
-        }
-      },
-      "common.EventTypeEnum": {
-        "type": "string",
-        "description": "Nature of an event",
-        "enum": [
-          "TARGET_SPEC_UPDATE",
-          "TASK_ERROR",
-          "TASK_START",
-          "TASK_SUCCESS"
-        ]
-      },
       "common.ResourceStatusEnum": {
         "type": "string",
         "description": "Current status of a resource",
@@ -1893,185 +1846,6 @@
           }
         }
       },
-      "zimbra.MailingList": {
-        "type": "object",
-        "description": "Object representing mailing list",
-        "properties": {
-          "defaultReplyTo": {
-            "type": "string",
-            "description": "Configuration of the default ReplyTo",
-            "readOnly": true
-          },
-          "email": {
-            "type": "string",
-            "description": "Email address of the mailing list",
-            "readOnly": true
-          },
-          "language": {
-            "type": "string",
-            "description": "Language used on the mailing list correspondence",
-            "readOnly": true
-          },
-          "members": {
-            "type": "array",
-            "description": "Members of the mailing list",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true
-          },
-          "moderationOption": {
-            "type": "string",
-            "description": "What moderation option is picked. TBD : detail moderation options.",
-            "readOnly": true
-          },
-          "organizationId": {
-            "type": "string",
-            "description": "ID of the organization to which the mailing list belongs",
-            "format": "uuid",
-            "readOnly": true
-          },
-          "organizationLabel": {
-            "type": "string",
-            "description": "Label of the organization to which the mailing list belongs",
-            "readOnly": true
-          },
-          "owner": {
-            "type": "string",
-            "description": "ID of the account that owns the mailing list",
-            "format": "uuid",
-            "readOnly": true
-          }
-        }
-      },
-      "zimbra.MailingListBase": {
-        "type": "object",
-        "description": "Base object of a mailing list",
-        "properties": {
-          "defaultReplyTo": {
-            "type": "string",
-            "description": "Configuration of the default ReplyTo"
-          },
-          "email": {
-            "type": "string",
-            "description": "Email address of the mailing list"
-          },
-          "language": {
-            "type": "string",
-            "description": "Language used on the mailing list correspondence"
-          },
-          "members": {
-            "type": "array",
-            "description": "Members of the mailing list",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          "moderationOption": {
-            "type": "string",
-            "description": "What moderation option is picked. TBD : detail moderation options."
-          },
-          "organizationId": {
-            "type": "string",
-            "description": "Organization in which mailing list is",
-            "format": "uuid"
-          },
-          "owner": {
-            "type": "string",
-            "description": "Id of the account that owns the mailing list",
-            "format": "uuid"
-          }
-        }
-      },
-      "zimbra.MailingListPostPayload": {
-        "type": "object",
-        "description": "Object representing POST mailing list route payload",
-        "properties": {
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.MailingListBase"
-              }
-            ],
-            "description": "Target organization specification"
-          }
-        },
-        "required": [
-          "targetSpec"
-        ]
-      },
-      "zimbra.MailingListPutPayload": {
-        "type": "object",
-        "description": "Object representing PUT mailing list route payload",
-        "properties": {
-          "checksum": {
-            "type": "string",
-            "description": "Known checksum of the resource, allowing to prevent unwanted side effects"
-          },
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.MailingListBase"
-              }
-            ],
-            "description": "Target mailing list specification"
-          }
-        }
-      },
-      "zimbra.MailingListResponse": {
-        "type": "object",
-        "description": "Response for get mailing list",
-        "properties": {
-          "checksum": {
-            "type": "string",
-            "description": "Checksum hash in MD5 representation",
-            "readOnly": true
-          },
-          "currentState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.MailingList"
-              }
-            ],
-            "description": "Object representing mailing list",
-            "readOnly": true
-          },
-          "currentTasks": {
-            "type": "array",
-            "description": "An array containing tasks responses pending on resource extends AsyncResourceBase object",
-            "items": {
-              "$ref": "#/components/schemas/common.CurrentTask"
-            },
-            "readOnly": true
-          },
-          "id": {
-            "type": "string",
-            "description": "Resource identifier in UUID representation",
-            "format": "uuid",
-            "readOnly": true
-          },
-          "resourceStatus": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/common.ResourceStatusEnum"
-              }
-            ],
-            "description": "Current resource status",
-            "readOnly": true
-          },
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.MailingList"
-              }
-            ],
-            "description": "Object representing mailing list",
-            "readOnly": true
-          }
-        }
-      },
       "zimbra.OfferEnum": {
         "type": "string",
         "description": "Commercial name of the offer",
@@ -2325,41 +2099,6 @@
           }
         }
       },
-      "zimbra.PlatformPostPayload": {
-        "type": "object",
-        "description": "Object representing POST platform route payload",
-        "properties": {
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.PlatformPostTargetSpec"
-              }
-            ],
-            "description": "Target organization specification"
-          }
-        },
-        "required": [
-          "targetSpec"
-        ]
-      },
-      "zimbra.PlatformPostTargetSpec": {
-        "type": "object",
-        "description": "Object representing platform",
-        "properties": {
-          "description": {
-            "type": "string",
-            "description": "Description of the platform"
-          },
-          "name": {
-            "type": "string",
-            "description": "Name of the platform"
-          }
-        },
-        "required": [
-          "description",
-          "name"
-        ]
-      },
       "zimbra.PlatformPutPayload": {
         "type": "object",
         "description": "Object representing Put platform route payload",
@@ -2505,146 +2244,6 @@
               }
             ],
             "description": "Object representing platform",
-            "readOnly": true
-          }
-        }
-      },
-      "zimbra.Project": {
-        "type": "object",
-        "description": "Object representing project",
-        "properties": {
-          "description": {
-            "type": "string",
-            "description": "Description of the project",
-            "readOnly": true
-          },
-          "name": {
-            "type": "string",
-            "description": "Name of the project",
-            "readOnly": true
-          },
-          "numberOfPlatforms": {
-            "type": "integer",
-            "description": "Total number of created platforms for wholesale end-customers by wholesale customer",
-            "readOnly": true
-          },
-          "totalStorage": {
-            "type": "integer",
-            "description": "Total storage used by end-customers in bytes",
-            "readOnly": true
-          }
-        }
-      },
-      "zimbra.ProjectResponse": {
-        "type": "object",
-        "description": "Response for get project",
-        "properties": {
-          "checksum": {
-            "type": "string",
-            "description": "Checksum hash in MD5 representation",
-            "readOnly": true
-          },
-          "currentState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.Project"
-              }
-            ],
-            "description": "Object representing project",
-            "readOnly": true
-          },
-          "currentTasks": {
-            "type": "array",
-            "description": "An array containing tasks responses pending on resource extends AsyncResourceBase object",
-            "items": {
-              "$ref": "#/components/schemas/common.CurrentTask"
-            },
-            "readOnly": true
-          },
-          "id": {
-            "type": "string",
-            "description": "Resource identifier in UUID representation",
-            "format": "uuid",
-            "readOnly": true
-          },
-          "resourceStatus": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/common.ResourceStatusEnum"
-              }
-            ],
-            "description": "Current resource status",
-            "readOnly": true
-          },
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.Project"
-              }
-            ],
-            "description": "Object representing project",
-            "readOnly": true
-          }
-        }
-      },
-      "zimbra.ProjectResponseWithIAM": {
-        "type": "object",
-        "description": "Response for get project",
-        "properties": {
-          "checksum": {
-            "type": "string",
-            "description": "Checksum hash in MD5 representation",
-            "readOnly": true
-          },
-          "currentState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.Project"
-              }
-            ],
-            "description": "Object representing project",
-            "readOnly": true
-          },
-          "currentTasks": {
-            "type": "array",
-            "description": "An array containing tasks responses pending on resource extends AsyncResourceBase object",
-            "items": {
-              "$ref": "#/components/schemas/common.CurrentTask"
-            },
-            "readOnly": true
-          },
-          "iam": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/iam.ResourceMetadata"
-              }
-            ],
-            "description": "IAM resource metadata",
-            "nullable": true,
-            "readOnly": true
-          },
-          "id": {
-            "type": "string",
-            "description": "Resource identifier in UUID representation",
-            "format": "uuid",
-            "readOnly": true
-          },
-          "resourceStatus": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/common.ResourceStatusEnum"
-              }
-            ],
-            "description": "Current resource status",
-            "readOnly": true
-          },
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zimbra.Project"
-              }
-            ],
-            "description": "Object representing project",
             "readOnly": true
           }
         }
@@ -4598,22 +4197,6 @@
         ],
         "parameters": [
           {
-            "in": "header",
-            "name": "X-Pagination-Cursor",
-            "description": "Pagination cursor",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "header",
-            "name": "X-Pagination-Size",
-            "description": "Pagination size",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
             "in": "path",
             "name": "platformId",
             "description": "Platform ID",
@@ -6021,8 +5604,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -6122,8 +5705,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -6181,8 +5764,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -6280,8 +5863,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -6381,6 +5964,14 @@
             "in": "query",
             "name": "billingStatus",
             "description": "Filter by the billing status of the slots",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "domainPromotionLink",
+            "description": "Filter by domain's promotion.",
             "schema": {
               "type": "string"
             }

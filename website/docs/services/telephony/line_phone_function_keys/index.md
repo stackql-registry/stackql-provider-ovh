@@ -153,21 +153,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-key_num"><code>key_num</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a function key</td>
+    <td>Get a function key. Returns the function key of the phone: number, label, type, default function, active function and its parameter.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List function keys</td>
+    <td>List function keys. Returns the numbers (keyNum) of the function keys of the phone. Get a function key for its label, type and active function.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-key_num"><code>key_num</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a function key</td>
+    <td>Update a function key. Updates the function active on the key and its parameter. The available functions are listed for each key.</td>
 </tr>
 </tbody>
 </table>
@@ -224,7 +224,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a function key
+Get a function key. Returns the function key of the phone: number, label, type, default function, active function and its parameter.
 
 ```sql
 SELECT
@@ -243,7 +243,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List function keys
+List function keys. Returns the numbers (keyNum) of the function keys of the phone. Get a function key for its label, type and active function.
 
 ```sql
 SELECT
@@ -273,7 +273,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a function key
+Update a function key. Updates the function active on the key and its parameter. The available functions are listed for each key.
 
 ```sql
 UPDATE ovh.telephony.line_phone_function_keys

@@ -151,28 +151,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the voicemail settings</td>
+    <td>Get the voicemail settings. Returns the voicemail settings: greeting, email notification, audio format and other options.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the voicemail settings</td>
+    <td>Update the voicemail settings. Updates the voicemail settings: greetings, sender of the notification emails, notified addresses, audio format, and message recording and storage.</td>
 </tr>
 <tr>
     <td><a href="#change_password"><CopyableCode code="change_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-password"><code>password</code></a></td>
     <td></td>
-    <td>Change the voicemail password</td>
+    <td>Change the voicemail password. Changes the password used to access the voicemail panel. The password must be 4 digits.</td>
 </tr>
 <tr>
     <td><a href="#change_routing"><CopyableCode code="change_routing" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-routing"><code>routing</code></a></td>
     <td></td>
-    <td>Enable or disable the voicemail</td>
+    <td>Enable or disable the voicemail. Routes the calls of the line to the voicemail or to the fax. Available only on a line with fax capabilities.</td>
 </tr>
 </tbody>
 </table>
@@ -228,7 +228,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the voicemail settings
+Get the voicemail settings. Returns the voicemail settings: greeting, email notification, audio format and other options.
 
 ```sql
 SELECT
@@ -266,7 +266,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the voicemail settings
+Update the voicemail settings. Updates the voicemail settings: greetings, sender of the notification emails, notified addresses, audio format, and message recording and storage.
 
 ```sql
 UPDATE ovh.telephony.voicemail_settings
@@ -304,7 +304,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_password">
 
-Change the voicemail password
+Change the voicemail password. Changes the password used to access the voicemail panel. The password must be 4 digits.
 
 ```sql
 EXEC ovh.telephony.voicemail_settings.change_password 
@@ -319,7 +319,7 @@ EXEC ovh.telephony.voicemail_settings.change_password
 </TabItem>
 <TabItem value="change_routing">
 
-Enable or disable the voicemail
+Enable or disable the voicemail. Routes the calls of the line to the voicemail or to the fax. Available only on a line with fax capabilities.
 
 ```sql
 EXEC ovh.telephony.voicemail_settings.change_routing 

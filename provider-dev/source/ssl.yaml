@@ -8,6 +8,7 @@ info:
 paths:
   /ssl:
     get:
+      operationId: getAllSsls
       summary: List SSL certificates
       description: Returns the identifiers of the SSL certificates of the account.
       security:
@@ -35,7 +36,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_sslResponse'
+                $ref: '#/components/schemas/GetAllSslsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - SSL certificates
@@ -47,14 +48,14 @@ paths:
         - name: ssl:apiovh:get
           required: true
       x-expanded-response: SslCertificateWithIAM
-      operationId: get_v1_ssl
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ssl
-        wrapperName: Get_v1_sslResponse
+        wrapperKey: ssls
+        wrapperName: GetAllSslsResponse
         mediaType: application/json
         scalar: false
   /ssl/{serviceName}:
     get:
+      operationId: getSsl
       summary: Get an SSL certificate
       description: 'Returns an SSL certificate: status, type (DV, OV or EV), issuing authority, common name, alternative names, validity dates, and the certificate and its issuer chain once issued.'
       security:
@@ -83,9 +84,9 @@ paths:
       x-iam-actions:
         - name: ssl:apiovh:get
           required: true
-      operationId: get_v1_ssl_service_name
   /ssl/{serviceName}/serviceInfos:
     get:
+      operationId: getSslServiceInfos
       summary: Get subscription
       description: 'Returns the subscription of an SSL certificate: creation and expiration dates, and contacts.'
       security:
@@ -114,8 +115,8 @@ paths:
       x-iam-actions:
         - name: ssl:apiovh:serviceInfos/get
           required: true
-      operationId: get_v1_ssl_service_name_service_infos
     put:
+      operationId: editSslServiceInfos
       summary: Update subscription
       description: Updates the subscription of an SSL certificate. Certificates are not renewed automatically.
       security:
@@ -146,9 +147,9 @@ paths:
       x-iam-actions:
         - name: ssl:apiovh:serviceInfos/edit
           required: true
-      operationId: put_v1_ssl_service_name_service_infos
   /ssl/{serviceName}/tasks:
     get:
+      operationId: getAllSslTasks
       summary: List tasks
       description: Returns the identifiers of the tasks of an SSL certificate.
       security:
@@ -173,7 +174,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ssl_service_name_tasksResponse'
+                $ref: '#/components/schemas/GetAllSslTasksResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - SSL certificates
@@ -185,14 +186,14 @@ paths:
         - name: ssl:apiovh:tasks/get
           required: true
       x-expanded-response: SslOperation
-      operationId: get_v1_ssl_service_name_tasks
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ssl_service_name_tasks
-        wrapperName: Get_v1_ssl_service_name_tasksResponse
+        wrapperKey: ssl_tasks
+        wrapperName: GetAllSslTasksResponse
         mediaType: application/json
         scalar: false
   /ssl/{serviceName}/tasks/{taskId}:
     get:
+      operationId: getSslTask
       summary: Get a task
       description: 'Returns a task of an SSL certificate: function, status (todo, doing, done, error or cancelled), and creation, update and completion dates.'
       security:
@@ -227,7 +228,6 @@ paths:
       x-iam-actions:
         - name: ssl:apiovh:tasks/get
           required: true
-      operationId: get_v1_ssl_service_name_tasks_task_id
 components:
   schemas:
     iam.resource.TagFilter:
@@ -619,17 +619,17 @@ components:
         - IN_CREATION
         - OK
         - SUSPENDED
-    Get_v1_sslResponse:
+    GetAllSslsResponse:
       type: object
       properties:
-        v1_ssl:
+        ssls:
           type: array
           items:
             $ref: '#/components/schemas/ssl.CertificateWithIAM'
-    Get_v1_ssl_service_name_tasksResponse:
+    GetAllSslTasksResponse:
       type: object
       properties:
-        v1_ssl_service_name_tasks:
+        ssl_tasks:
           type: array
           items:
             $ref: '#/components/schemas/ssl.Operation'

@@ -257,35 +257,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a line</td>
+    <td>Get a line. Returns the line: description, offer, number of simultaneous lines, infrastructure, diagnostic notification settings and position on its phone.</td>
 </tr>
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a line or trunk</td>
+    <td>Get a line or trunk. Returns the line or trunk service, without its billing account. Use it to find a service across all billing accounts.</td>
 </tr>
 <tr>
     <td><a href="#list_by_billing_account"><CopyableCode code="list_by_billing_account" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List lines</td>
+    <td>List lines. Returns the lines of the billing account. Get a line for its settings, phone, options and simultaneous calls.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List lines</td>
+    <td>List lines. Returns the lines of the customer, across all billing accounts. Get a line or trunk for the service without its billing account.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a line</td>
+    <td>Update a line. Updates the description of the line and the notifications sent about its diagnostic reports.</td>
 </tr>
 <tr>
     <td><a href="#change_contact"><CopyableCode code="change_contact" /></a></td>
@@ -299,63 +299,70 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Activate a new phone</td>
+    <td>Activate a new phone. Activates the new phone on the line, after a phone switch. Check first that a new phone is waiting to be activated.</td>
 </tr>
 <tr>
     <td><a href="#associate_device"><CopyableCode code="associate_device" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-macAddress"><code>macAddress</code></a></td>
     <td></td>
-    <td>Associate a device</td>
+    <td>Associate a device. Associates a phone with the line, using the phone MAC address (AABBCCDDEEFF), its public IP address and the slot of the line on the phone.</td>
 </tr>
 <tr>
     <td><a href="#block"><CopyableCode code="block" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Block the line</td>
+    <td>Block the line. Blocks the incoming calls, the outgoing calls or both, depending on the mode. Without a mode, both directions are blocked.</td>
 </tr>
 <tr>
     <td><a href="#cancel_convert_to_number"><CopyableCode code="cancel_convert_to_number" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Cancel a scheduled conversion to number</td>
+    <td>Cancel a scheduled conversion to number. Cancels the scheduled conversion of the line to a number without a phone.</td>
 </tr>
 <tr>
     <td><a href="#change_password"><CopyableCode code="change_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Change the SIP password</td>
+    <td>Change the SIP password. Changes the SIP password of the line, used by the phone or softphone to register. The new password is given in the password parameter.</td>
 </tr>
 <tr>
     <td><a href="#click2_call"><CopyableCode code="click2_call" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-calledNumber"><code>calledNumber</code></a></td>
     <td></td>
-    <td>Start a call from the line</td>
+    <td>Start a call from the line. Calls a number from the line: the line rings first, then the call is placed. Intercom mode can pick up and enable the speaker automatically.</td>
 </tr>
 <tr>
     <td><a href="#convert_to_number"><CopyableCode code="convert_to_number" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Schedule a conversion to number</td>
+    <td>Schedule a conversion to number. Schedules the conversion of the line to a number without a phone. Returns the offer task.</td>
 </tr>
 <tr>
     <td><a href="#dissociate_device"><CopyableCode code="dissociate_device" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-macAddress"><code>macAddress</code></a></td>
     <td></td>
-    <td>Dissociate a device</td>
+    <td>Dissociate a device. Dissociates a phone from the line, using the phone MAC address (AABBCCDDEEFF) and its public IP address.</td>
+</tr>
+<tr>
+    <td><a href="#move_device"><CopyableCode code="move_device" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-macAddress"><code>macAddress</code></a></td>
+    <td></td>
+    <td>Move a phone onto this line. If the line already has a phone, the two phones swap lines. A moved phone keeps only its new line: its other lines are left without a phone, and its function keys, phonebooks and settings are reset. You need the right to move a phone</td>
 </tr>
 <tr>
     <td><a href="#remove_simultaneous_lines"><CopyableCode code="remove_simultaneous_lines" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-quantityRemove"><code>quantityRemove</code></a></td>
     <td></td>
-    <td>Remove extra simultaneous lines</td>
+    <td>Remove extra simultaneous lines. Removes the given quantity of extra simultaneous lines from the line. The extra channels are listed in the simultaneous channels details.</td>
 </tr>
 <tr>
     <td><a href="#softphone_token"><CopyableCode code="softphone_token" /></a></td>
@@ -369,7 +376,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Unblock the line</td>
+    <td>Unblock the line. Unblocks the line and removes every incoming and outgoing block set with the block call.</td>
 </tr>
 </tbody>
 </table>
@@ -438,7 +445,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_by_service_name">
 
-Get a line
+Get a line. Returns the line: description, offer, number of simultaneous lines, infrastructure, diagnostic notification settings and position on its phone.
 
 ```sql
 SELECT
@@ -461,7 +468,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="get">
 
-Get a line or trunk
+Get a line or trunk. Returns the line or trunk service, without its billing account. Use it to find a service across all billing accounts.
 
 ```sql
 SELECT
@@ -474,7 +481,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list_by_billing_account">
 
-List lines
+List lines. Returns the lines of the billing account. Get a line for its settings, phone, options and simultaneous calls.
 
 ```sql
 SELECT
@@ -497,7 +504,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </TabItem>
 <TabItem value="list">
 
-List lines
+List lines. Returns the lines of the customer, across all billing accounts. Get a line or trunk for the service without its billing account.
 
 ```sql
 SELECT
@@ -522,7 +529,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a line
+Update a line. Updates the description of the line and the notifications sent about its diagnostic reports.
 
 ```sql
 UPDATE ovh.telephony.lines
@@ -553,6 +560,7 @@ EXEC variables use wire (API) names.
         { label: 'click2_call', value: 'click2_call' },
         { label: 'convert_to_number', value: 'convert_to_number' },
         { label: 'dissociate_device', value: 'dissociate_device' },
+        { label: 'move_device', value: 'move_device' },
         { label: 'remove_simultaneous_lines', value: 'remove_simultaneous_lines' },
         { label: 'softphone_token', value: 'softphone_token' },
         { label: 'unblock', value: 'unblock' }
@@ -576,7 +584,7 @@ EXEC ovh.telephony.lines.change_contact
 </TabItem>
 <TabItem value="activate_new_phone">
 
-Activate a new phone
+Activate a new phone. Activates the new phone on the line, after a phone switch. Check first that a new phone is waiting to be activated.
 
 ```sql
 EXEC ovh.telephony.lines.activate_new_phone 
@@ -587,7 +595,7 @@ EXEC ovh.telephony.lines.activate_new_phone
 </TabItem>
 <TabItem value="associate_device">
 
-Associate a device
+Associate a device. Associates a phone with the line, using the phone MAC address (AABBCCDDEEFF), its public IP address and the slot of the line on the phone.
 
 ```sql
 EXEC ovh.telephony.lines.associate_device 
@@ -604,7 +612,7 @@ EXEC ovh.telephony.lines.associate_device
 </TabItem>
 <TabItem value="block">
 
-Block the line
+Block the line. Blocks the incoming calls, the outgoing calls or both, depending on the mode. Without a mode, both directions are blocked.
 
 ```sql
 EXEC ovh.telephony.lines.block 
@@ -619,7 +627,7 @@ EXEC ovh.telephony.lines.block
 </TabItem>
 <TabItem value="cancel_convert_to_number">
 
-Cancel a scheduled conversion to number
+Cancel a scheduled conversion to number. Cancels the scheduled conversion of the line to a number without a phone.
 
 ```sql
 EXEC ovh.telephony.lines.cancel_convert_to_number 
@@ -630,7 +638,7 @@ EXEC ovh.telephony.lines.cancel_convert_to_number
 </TabItem>
 <TabItem value="change_password">
 
-Change the SIP password
+Change the SIP password. Changes the SIP password of the line, used by the phone or softphone to register. The new password is given in the password parameter.
 
 ```sql
 EXEC ovh.telephony.lines.change_password 
@@ -645,7 +653,7 @@ EXEC ovh.telephony.lines.change_password
 </TabItem>
 <TabItem value="click2_call">
 
-Start a call from the line
+Start a call from the line. Calls a number from the line: the line rings first, then the call is placed. Intercom mode can pick up and enable the speaker automatically.
 
 ```sql
 EXEC ovh.telephony.lines.click2_call 
@@ -662,7 +670,7 @@ EXEC ovh.telephony.lines.click2_call
 </TabItem>
 <TabItem value="convert_to_number">
 
-Schedule a conversion to number
+Schedule a conversion to number. Schedules the conversion of the line to a number without a phone. Returns the offer task.
 
 ```sql
 EXEC ovh.telephony.lines.convert_to_number 
@@ -673,7 +681,7 @@ EXEC ovh.telephony.lines.convert_to_number
 </TabItem>
 <TabItem value="dissociate_device">
 
-Dissociate a device
+Dissociate a device. Dissociates a phone from the line, using the phone MAC address (AABBCCDDEEFF) and its public IP address.
 
 ```sql
 EXEC ovh.telephony.lines.dissociate_device 
@@ -687,9 +695,26 @@ EXEC ovh.telephony.lines.dissociate_device
 ;
 ```
 </TabItem>
+<TabItem value="move_device">
+
+Move a phone onto this line. If the line already has a phone, the two phones swap lines. A moved phone keeps only its new line: its other lines are left without a phone, and its function keys, phonebooks and settings are reset. You need the right to move a phone
+
+```sql
+EXEC ovh.telephony.lines.move_device 
+@billingAccount='{{ billingAccount }}' --required, 
+@serviceName='{{ serviceName }}' --required 
+@@json=
+'{
+"fromServiceName": "{{ fromServiceName }}", 
+"ipAddress": "{{ ipAddress }}", 
+"macAddress": "{{ macAddress }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="remove_simultaneous_lines">
 
-Remove extra simultaneous lines
+Remove extra simultaneous lines. Removes the given quantity of extra simultaneous lines from the line. The extra channels are listed in the simultaneous channels details.
 
 ```sql
 EXEC ovh.telephony.lines.remove_simultaneous_lines 
@@ -719,7 +744,7 @@ EXEC ovh.telephony.lines.softphone_token
 </TabItem>
 <TabItem value="unblock">
 
-Unblock the line
+Unblock the line. Unblocks the line and removes every incoming and outgoing block set with the block call.
 
 ```sql
 EXEC ovh.telephony.lines.unblock 

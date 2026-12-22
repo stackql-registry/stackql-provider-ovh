@@ -163,42 +163,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns the license ID, number of licenses, status, and creation and last update dates of the subscription. (Alpha version)</td>
+    <td>Returns the license ID, number of licenses, status, and creation and last update dates of the subscription.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the IDs of the subscriptions of the tenant. (Alpha version)</td>
+    <td>Returns the IDs of the subscriptions of the tenant.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-license_id"><code>license_id</code></a>, <a href="#parameter-quantity"><code>quantity</code></a></td>
     <td></td>
-    <td>Creates a subscription for `quantity` licenses of the license `licenseId`, and returns the task. Get the license IDs from orderableLicenses. (Alpha version)</td>
+    <td>Creates a subscription for `quantity` licenses of the license `licenseId`, and returns the task. Get the license IDs from orderableLicenses.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Deletes the subscription from the tenant and returns the task. (Alpha version)</td>
+    <td>Deletes the subscription from the tenant and returns the task.</td>
 </tr>
 <tr>
     <td><a href="#change_quantity"><CopyableCode code="change_quantity" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-quantity"><code>quantity</code></a></td>
     <td></td>
-    <td>Sets the number of seats of the subscription to `quantity`, and returns the task. (Alpha version)</td>
+    <td>Sets the number of seats of the subscription to `quantity`, and returns the task.</td>
 </tr>
 <tr>
     <td><a href="#order_addon"><CopyableCode code="order_addon" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-licenseId"><code>licenseId</code></a>, <a href="#parameter-quantity"><code>quantity</code></a></td>
     <td></td>
-    <td>Creates an add-on subscription for the subscription, with `quantity` seats of the license `licenseId`, and returns the task. Get the license IDs from availableAddonLicenses. (Alpha version)</td>
+    <td>Creates an add-on subscription for the subscription, with `quantity` seats of the license `licenseId`, and returns the task. Get the license IDs from availableAddonLicenses.</td>
 </tr>
 </tbody>
 </table>
@@ -255,7 +255,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the license ID, number of licenses, status, and creation and last update dates of the subscription. (Alpha version)
+Returns the license ID, number of licenses, status, and creation and last update dates of the subscription.
 
 ```sql
 SELECT
@@ -274,7 +274,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the IDs of the subscriptions of the tenant. (Alpha version)
+Returns the IDs of the subscriptions of the tenant.
 
 ```sql
 SELECT
@@ -305,7 +305,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Creates a subscription for `quantity` licenses of the license `licenseId`, and returns the task. Get the license IDs from orderableLicenses. (Alpha version)
+Creates a subscription for `quantity` licenses of the license `licenseId`, and returns the task. Get the license IDs from orderableLicenses.
 
 ```sql
 INSERT INTO ovh.saas_csp2.subscriptions (
@@ -358,7 +358,7 @@ todo_date
 >
 <TabItem value="delete">
 
-Deletes the subscription from the tenant and returns the task. (Alpha version)
+Deletes the subscription from the tenant and returns the task.
 
 ```sql
 DELETE FROM ovh.saas_csp2.subscriptions
@@ -383,7 +383,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_quantity">
 
-Sets the number of seats of the subscription to `quantity`, and returns the task. (Alpha version)
+Sets the number of seats of the subscription to `quantity`, and returns the task.
 
 ```sql
 EXEC ovh.saas_csp2.subscriptions.change_quantity 
@@ -398,7 +398,7 @@ EXEC ovh.saas_csp2.subscriptions.change_quantity
 </TabItem>
 <TabItem value="order_addon">
 
-Creates an add-on subscription for the subscription, with `quantity` seats of the license `licenseId`, and returns the task. Get the license IDs from availableAddonLicenses. (Alpha version)
+Creates an add-on subscription for the subscription, with `quantity` seats of the license `licenseId`, and returns the task. Get the license IDs from availableAddonLicenses.
 
 ```sql
 EXEC ovh.saas_csp2.subscriptions.order_addon 

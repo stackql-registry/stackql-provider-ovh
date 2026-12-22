@@ -75,7 +75,7 @@ successful operation
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
-    <td>Current cluster's status (Active, Deploying, Error)</td>
+    <td>Current cluster's status (Active, Deploying, Error, PendingInstall)</td>
 </tr>
 <tr>
     <td><CopyableCode code="target_spec" /></td>
@@ -121,7 +121,7 @@ Nutanix Cluster State
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
-    <td>Current cluster's status (Active, Deploying, Error)</td>
+    <td>Current cluster's status (Active, Deploying, Error, PendingInstall)</td>
 </tr>
 <tr>
     <td><CopyableCode code="target_spec" /></td>

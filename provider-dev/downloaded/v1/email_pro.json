@@ -2234,6 +2234,7 @@
   "paths": {
     "/email/pro": {
       "get": {
+        "operationId": "getAllEmailPros",
         "summary": "List Email Pro services",
         "description": "Returns the names of the Email Pro services of the account. Filter them by IAM tags with `iamTags`.",
         "security": [
@@ -2283,8 +2284,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2298,6 +2299,7 @@
     },
     "/email/pro/{service}": {
       "get": {
+        "operationId": "getEmailPro",
         "summary": "Get the Email Pro service",
         "description": "Returns the state, offer, hostname and web interface URL of the service, its message size limits, its password and lockout policy, and its spam and virus configuration.",
         "security": [
@@ -2339,8 +2341,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2409,6 +2411,7 @@
     },
     "/email/pro/{service}/account": {
       "get": {
+        "operationId": "getAllEmailProAccounts",
         "summary": "List email accounts",
         "description": "Returns the email addresses of the email accounts of the service. Filter them by `primaryEmailAddress` or `id`.",
         "security": [
@@ -2469,8 +2472,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2546,6 +2549,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProAccount",
         "summary": "Get an email account",
         "description": "Returns the login, names, domain, state, quota and usage of the email account, its renewal and expiration settings, and its spam and virus configuration.",
         "security": [
@@ -2596,8 +2600,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2676,6 +2680,7 @@
     },
     "/email/pro/{service}/account/{email}/alias": {
       "get": {
+        "operationId": "getAllEmailProAccountAliases",
         "summary": "List account aliases",
         "description": "Returns the aliases of the email account: extra addresses that deliver to the same mailbox.",
         "security": [
@@ -2729,8 +2734,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2896,6 +2901,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProAccountAlias",
         "summary": "Get an account alias",
         "description": "Returns the alias address, its creation date and the ID of its pending task, if any (`taskPendingId`).",
         "security": [
@@ -2955,8 +2961,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3053,6 +3059,7 @@
     },
     "/email/pro/{service}/account/{email}/diagnostics": {
       "get": {
+        "operationId": "getEmailProAccountDiagnostics",
         "summary": "Get the account diagnosis",
         "description": "Returns the results of the last diagnosis of the email account: account locked, suspended or flagged as spammer, login with its credentials, MX and SRV records, and sending and receiving of emails.",
         "security": [
@@ -3103,8 +3110,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3198,6 +3205,7 @@
     },
     "/email/pro/{service}/account/{email}/fullAccess": {
       "get": {
+        "operationId": "getAllEmailProAccountFullAccesses",
         "summary": "List full access permissions",
         "description": "Returns the IDs of the accounts that have full access to the email account.",
         "security": [
@@ -3251,8 +3259,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3418,6 +3426,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProAccountFullAccess",
         "summary": "Get a full access permission",
         "description": "Returns the ID of the account that has full access to the email account, and the creation date of the permission.",
         "security": [
@@ -3477,8 +3486,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3491,6 +3500,7 @@
     },
     "/email/pro/{service}/account/{email}/sendAs": {
       "get": {
+        "operationId": "getAllEmailProAccountSendAs",
         "summary": "List send as permissions",
         "description": "Returns the IDs of the accounts allowed to send emails as the email account.",
         "security": [
@@ -3544,8 +3554,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3711,6 +3721,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProAccountSendAs",
         "summary": "Get a send as permission",
         "description": "Returns the ID of the account allowed to send emails as the email account, and the creation date of the permission.",
         "security": [
@@ -3770,8 +3781,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3784,6 +3795,7 @@
     },
     "/email/pro/{service}/account/{email}/sendOnBehalfTo": {
       "get": {
+        "operationId": "getAllEmailProAccountSendOnBehalfTos",
         "summary": "List send on behalf permissions",
         "description": "Returns the IDs of the accounts allowed to send emails on behalf of the email account.",
         "security": [
@@ -3837,8 +3849,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4004,6 +4016,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProAccountSendOnBehalfTo",
         "summary": "Get a send on behalf permission",
         "description": "Returns the ID of the account allowed to send emails on behalf of the email account, and the creation date of the permission.",
         "security": [
@@ -4063,8 +4076,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4077,6 +4090,7 @@
     },
     "/email/pro/{service}/account/{email}/tasks": {
       "get": {
+        "operationId": "getAllEmailProAccountTasks",
         "summary": "List email account tasks",
         "description": "Returns the IDs of the tasks of the email account. Read one with `GET /email/pro/{service}/task/{id}`.",
         "security": [
@@ -4130,8 +4144,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4145,6 +4159,7 @@
     },
     "/email/pro/{service}/account/{email}/tasks/{id}": {
       "get": {
+        "operationId": "getEmailProAccountTask",
         "summary": "Get a task",
         "description": "Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled.",
         "security": [
@@ -4204,8 +4219,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4282,6 +4297,7 @@
     },
     "/email/pro/{service}/billingMigrated": {
       "get": {
+        "operationId": "getEmailProBillingMigrated",
         "summary": "Get the billing migration status",
         "description": "Returns `true` when the service is billed by the new OVHcloud billing system.",
         "security": [
@@ -4323,8 +4339,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4337,6 +4353,7 @@
     },
     "/email/pro/{service}/billingPlan": {
       "get": {
+        "operationId": "getEmailProBillingPlan",
         "summary": "Get the billing plan",
         "description": "Returns the name of the billing plan of the service.",
         "security": [
@@ -4378,8 +4395,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4474,6 +4491,7 @@
     },
     "/email/pro/{service}/domain": {
       "get": {
+        "operationId": "getAllEmailProDomains",
         "summary": "List domains",
         "description": "Returns the names of the domains attached to the service. Filter them by `state`, such as ok or suspended.",
         "security": [
@@ -4526,8 +4544,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4704,6 +4722,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProDomain",
         "summary": "Get a domain",
         "description": "Returns the type and state of the domain, its MX, SRV and SPF records with their validation status, the expected records, its DKIM diagnostics, its MX relay and its aliases.",
         "security": [
@@ -4754,8 +4773,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4896,6 +4915,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProDomainDisclaimer",
         "summary": "Get the disclaimer",
         "description": "Returns the content of the disclaimer added at the bottom of the emails of the domain, and whether it is added only to external emails.",
         "security": [
@@ -4946,8 +4966,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -5110,6 +5130,7 @@
     },
     "/email/pro/{service}/domain/{domainName}/disclaimerAttribute": {
       "get": {
+        "operationId": "getEmailProDomainDisclaimerAttributes",
         "summary": "List disclaimer attributes",
         "description": "Returns the Active Directory attributes that can be substituted in the disclaimer content, such as DisplayName, Email or PhoneNumber. Insert one in the disclaimer content as `%%AttributeName%%`.",
         "security": [
@@ -5163,8 +5184,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -5177,6 +5198,7 @@
     },
     "/email/pro/{service}/domain/{domainName}/dkim": {
       "get": {
+        "operationId": "getAllEmailProDomainDkims",
         "summary": "List DKIM selectors",
         "description": "Returns the names of the DKIM selectors of the domain. Get one to read its DNS record and its status.",
         "security": [
@@ -5230,8 +5252,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -5405,6 +5427,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProDomainDkim",
         "summary": "Get a DKIM selector",
         "description": "Returns the status of the DKIM selector, the CNAME record to add to the DNS zone with its target and validation status, and the header used for the DKIM signature.",
         "security": [
@@ -5464,8 +5487,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -5692,6 +5715,7 @@
     },
     "/email/pro/{service}/externalContact": {
       "get": {
+        "operationId": "getAllEmailProExternalContacts",
         "summary": "List external contacts",
         "description": "Returns the email addresses of the external contacts of the service. Filter them by `externalEmailAddress`, `firstName`, `lastName`, `displayName` or `id`.",
         "security": [
@@ -5776,8 +5800,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -5945,6 +5969,7 @@
         ]
       },
       "get": {
+        "operationId": "getEmailProExternalContact",
         "summary": "Get an external contact",
         "description": "Returns the email address, names, state and Global Address List visibility of the external contact.",
         "security": [
@@ -5995,8 +6020,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -6075,6 +6100,7 @@
     },
     "/email/pro/{service}/server": {
       "get": {
+        "operationId": "getEmailProServer",
         "summary": "Get the server",
         "description": "Returns the state, IPv4 and IPv6 addresses, version and disk usage of the server, and whether its A, AAAA and PTR DNS records are valid.",
         "security": [
@@ -6116,8 +6142,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -6241,6 +6267,7 @@
     },
     "/email/pro/{service}/task": {
       "get": {
+        "operationId": "getAllEmailProTasks",
         "summary": "List service tasks",
         "description": "Returns the IDs of the tasks of the service. Get one to follow its function, status and dates.",
         "security": [
@@ -6285,8 +6312,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -6300,6 +6327,7 @@
     },
     "/email/pro/{service}/task/{id}": {
       "get": {
+        "operationId": "getEmailProTask",
         "summary": "Get a task",
         "description": "Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled.",
         "security": [
@@ -6350,8 +6378,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [

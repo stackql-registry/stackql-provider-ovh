@@ -665,6 +665,7 @@
   "paths": {
     "/partner": {
       "get": {
+        "operationId": "getPartner",
         "summary": "Get partner status",
         "security": [
           {
@@ -761,6 +762,7 @@
         ]
       },
       "post": {
+        "operationId": "registerPartner",
         "summary": "Register as a partner",
         "security": [
           {

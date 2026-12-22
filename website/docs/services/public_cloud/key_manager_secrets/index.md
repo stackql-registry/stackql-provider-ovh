@@ -179,7 +179,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td>Returns the secrets of the project, without their payload. Relies on the OpenStack Barbican component.</td>
 </tr>
 <tr>
@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-secret_id"><code>secret_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the secret and its payload. Relies on the OpenStack Barbican component.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the secret and its payload. Its consumers are always deleted with it.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate, or while a key manager container holds it. The error lists these listeners and containers, and nothing is deleted. With `force` set to true, these listeners are changed to stop using it, the secret is removed from these containers, and the listeners and containers are kept.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the secret is the last certificate of a listener, or when a container that holds it is used by a listener. The error lists that listener and container. Change or delete them first.&lt;br /&gt;&lt;br /&gt;The deletion is asynchronous. The secret stays listed with `resourceStatus` `DELETING` until it is gone.</td>
 </tr>
 <tr>
     <td><a href="#payload"><CopyableCode code="payload" /></a></td>
@@ -245,6 +245,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="secret_id" /></td>
     <td><code>string (uuid)</code></td>
     <td>Secret ID (wire: secretId)</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to change the load balancer listeners that use the secret to stop using it, remove it from the key manager containers that hold it, and keep them. When omitted or false, the deletion is refused while a listener uses it or a container holds it.</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -306,6 +316,7 @@ FROM ovh.public_cloud.key_manager_secrets
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -420,12 +431,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the secret and its payload. Relies on the OpenStack Barbican component.
+Deletes the secret and its payload. Its consumers are always deleted with it.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate, or while a key manager container holds it. The error lists these listeners and containers, and nothing is deleted. With `force` set to true, these listeners are changed to stop using it, the secret is removed from these containers, and the listeners and containers are kept.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the secret is the last certificate of a listener, or when a container that holds it is used by a listener. The error lists that listener and container. Change or delete them first.&lt;br /&gt;&lt;br /&gt;The deletion is asynchronous. The secret stays listed with `resourceStatus` `DELETING` until it is gone.
 
 ```sql
 DELETE FROM ovh.public_cloud.key_manager_secrets
 WHERE secret_id = '{{ secret_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

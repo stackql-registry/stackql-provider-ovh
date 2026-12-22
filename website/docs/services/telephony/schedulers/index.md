@@ -113,28 +113,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a scheduler</td>
+    <td>Get a scheduler. Returns the scheduler of the service and its timezone. The scheduler holds calendar events, such as closing days.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List schedulers</td>
+    <td>List schedulers. Returns the services of the billing account that have a scheduler. A scheduler holds calendar events, such as closing days.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a scheduler</td>
+    <td>Update a scheduler. Updates the scheduler of the service. Only its timezone can be changed, the events are managed separately.</td>
 </tr>
 <tr>
     <td><a href="#import_ics_calendar"><CopyableCode code="import_ics_calendar" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-url"><code>url</code></a></td>
     <td></td>
-    <td>Import an ICS calendar</td>
+    <td>Import an ICS calendar. Imports scheduler events from a calendar file in ICS format, given by its URL. Returns the task that performs the import.</td>
 </tr>
 </tbody>
 </table>
@@ -196,7 +196,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a scheduler
+Get a scheduler. Returns the scheduler of the service and its timezone. The scheduler holds calendar events, such as closing days.
 
 ```sql
 SELECT
@@ -210,7 +210,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List schedulers
+List schedulers. Returns the services of the billing account that have a scheduler. A scheduler holds calendar events, such as closing days.
 
 ```sql
 SELECT
@@ -235,7 +235,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a scheduler
+Update a scheduler. Updates the scheduler of the service. Only its timezone can be changed, the events are managed separately.
 
 ```sql
 UPDATE ovh.telephony.schedulers
@@ -261,7 +261,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="import_ics_calendar">
 
-Import an ICS calendar
+Import an ICS calendar. Imports scheduler events from a calendar file in ICS format, given by its URL. Returns the task that performs the import.
 
 ```sql
 EXEC ovh.telephony.schedulers.import_ics_calendar 

@@ -784,7 +784,7 @@ version
       value: "{{ version }}"
       description: |
         Kubernetes version to install
-      valid_values: ['1.32', '1.33', '1.34', '1.35']
+      valid_values: ['1.32', '1.33', '1.34', '1.35', '1.36']
 `}</CodeBlock>
 
 </TabItem>

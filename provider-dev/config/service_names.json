@@ -528,6 +528,11 @@
       "prefix": "/v2/backupServices"
     },
     {
+      "pathRegex": "^/v2/cloudHSM(/|$)",
+      "service": "cloud_hsm",
+      "prefix": "/v2/cloudHSM"
+    },
+    {
       "pathRegex": "^/v2/commercialCatalog(/|$)",
       "service": "commercial_catalog",
       "prefix": "/v2/commercialCatalog"
@@ -539,9 +544,19 @@
       "root": "servers"
     },
     {
+      "pathRegex": "^/v2/dns(/|$)",
+      "service": "dns",
+      "prefix": "/v2/dns"
+    },
+    {
       "pathRegex": "^/v2/domain(/|$)",
       "service": "domain_v2",
       "prefix": "/v2/domain"
+    },
+    {
+      "pathRegex": "^/v2/financialDocument(/|$)",
+      "service": "financial_document",
+      "prefix": "/v2/financialDocument"
     },
     {
       "pathRegex": "^/v2/finops(/|$)",
@@ -578,6 +593,11 @@
       "pathRegex": "^/v2/okms(/|$)",
       "service": "okms",
       "prefix": "/v2/okms"
+    },
+    {
+      "pathRegex": "^/v2/privateVCFaaS(/|$)",
+      "service": "private_vcfaas",
+      "prefix": "/v2/privateVCFaaS"
     },
     {
       "pathRegex": "^/v2/videocenter(/|$)",
@@ -641,6 +661,10 @@
     "cloud_database": {
       "title": "Public Cloud Databases",
       "description": "Managed databases for a Public Cloud project (MySQL, PostgreSQL, MongoDB, Valkey, Kafka, OpenSearch and others): clusters, users, backups, integrations and capabilities."
+    },
+    "cloud_hsm": {
+      "title": "Cloud HSM",
+      "description": "Cloud HSM (hardware security module) services and the regions that offer them (beta)."
     },
     "cloud_kube": {
       "title": "Public Cloud Managed Kubernetes",
@@ -706,6 +730,10 @@
       "title": "Dedicated Servers (v2)",
       "description": "Dedicated servers through API v2."
     },
+    "dns": {
+      "title": "DNS GSLB",
+      "description": "DNS global server load balancing (GSLB): hosted zones, record sets, health checks and their status (alpha)."
+    },
     "domain": {
       "title": "Domain Names",
       "description": "Domain names and DNS zones: domains, name servers, DNSSEC, contacts, zones, records, redirections and tasks."
@@ -729,6 +757,10 @@
     "email_pro": {
       "title": "Email Pro",
       "description": "Email Pro services: accounts, domains, external contacts and tasks."
+    },
+    "financial_document": {
+      "title": "Financial Documents",
+      "description": "Financial documents issued to the account, with their UBL 2.1 XML rendering (beta)."
     },
     "finops": {
       "title": "FinOps",
@@ -849,6 +881,10 @@
     "okms": {
       "title": "Key Management Service",
       "description": "OVHcloud Key Management Service (OKMS): resources, service keys, credentials and secrets."
+    },
+    "private_vcfaas": {
+      "title": "Private VCF as a Service",
+      "description": "VMware Cloud Foundation as a service: workload domains, clusters, edge clusters, hosts, log subscriptions, network ACLs, service users and tasks (beta)."
     },
     "order": {
       "title": "Orders",

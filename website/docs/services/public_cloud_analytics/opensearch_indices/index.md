@@ -173,14 +173,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-index_id"><code>index_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the document count, the size in bytes and the primary and replica shard counts of the index. (Beta version)</td>
+    <td>Returns the document count, the size in bytes and the primary and replica shard counts of the index.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the indexes of the service with their document count, size and shards. (Beta version)</td>
+    <td>Returns the indexes of the service with their document count, size and shards.</td>
+</tr>
+<tr>
+    <td><a href="#delete"><CopyableCode code="delete" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-index_id"><code>index_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
+    <td></td>
+    <td>Permanently deletes the index and its documents. The `.kibana_1` index cannot be deleted.</td>
 </tr>
 </tbody>
 </table>
@@ -242,7 +249,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the document count, the size in bytes and the primary and replica shard counts of the index. (Beta version)
+Returns the document count, the size in bytes and the primary and replica shard counts of the index.
 
 ```sql
 SELECT
@@ -263,7 +270,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the indexes of the service with their document count, size and shards. (Beta version)
+Returns the indexes of the service with their document count, size and shards.
 
 ```sql
 SELECT
@@ -280,6 +287,29 @@ WHERE service_id = '{{ service_id }}' -- required
 AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## `DELETE` examples
+
+<Tabs
+    defaultValue="delete"
+    values={[
+        { label: 'delete', value: 'delete' }
+    ]}
+>
+<TabItem value="delete">
+
+Permanently deletes the index and its documents. The `.kibana_1` index cannot be deleted.
+
+```sql
+DELETE FROM ovh.public_cloud_analytics.opensearch_indices
+WHERE index_id = '{{ index_id }}' --required
+AND service_id = '{{ service_id }}' --required
+AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
 ;
 ```
 </TabItem>

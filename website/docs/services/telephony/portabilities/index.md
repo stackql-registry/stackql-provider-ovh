@@ -223,35 +223,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get a number porting</td>
+    <td>Get a number porting. Returns the number porting: numbers, current operator, desired execution date, redirection, error codes, customer information and RIO (France only).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List number portings</td>
+    <td>List number portings. Returns the identifiers of the number portings. A number porting transfers a number from another operator.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Cancel the porting</td>
+    <td>Cancel the porting. Requests the cancellation of the number porting, with a reason. Check first that the porting can still be canceled.</td>
 </tr>
 <tr>
     <td><a href="#change_date"><CopyableCode code="change_date" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-date"><code>date</code></a></td>
     <td></td>
-    <td>Change the porting date</td>
+    <td>Change the porting date. Requests a new date for the number porting. Check first that the porting date can still be changed.</td>
 </tr>
 <tr>
     <td><a href="#execute"><CopyableCode code="execute" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Execute the porting</td>
+    <td>Execute the porting. Executes the number porting now, without waiting for the planned date. Check first that the porting can be executed.</td>
 </tr>
 </tbody>
 </table>
@@ -308,7 +308,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a number porting
+Get a number porting. Returns the number porting: numbers, current operator, desired execution date, redirection, error codes, customer information and RIO (France only).
 
 ```sql
 SELECT
@@ -333,7 +333,7 @@ AND id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List number portings
+List number portings. Returns the identifiers of the number portings. A number porting transfers a number from another operator.
 
 ```sql
 SELECT
@@ -373,7 +373,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="cancel">
 
-Cancel the porting
+Cancel the porting. Requests the cancellation of the number porting, with a reason. Check first that the porting can still be canceled.
 
 ```sql
 EXEC ovh.telephony.portabilities.cancel 
@@ -388,7 +388,7 @@ EXEC ovh.telephony.portabilities.cancel
 </TabItem>
 <TabItem value="change_date">
 
-Change the porting date
+Change the porting date. Requests a new date for the number porting. Check first that the porting date can still be changed.
 
 ```sql
 EXEC ovh.telephony.portabilities.change_date 
@@ -403,7 +403,7 @@ EXEC ovh.telephony.portabilities.change_date
 </TabItem>
 <TabItem value="execute">
 
-Execute the porting
+Execute the porting. Executes the number porting now, without waiting for the planned date. Check first that the porting can be executed.
 
 ```sql
 EXEC ovh.telephony.portabilities.execute 

@@ -163,14 +163,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-account_name"><code>account_name</code></a>, <a href="#parameter-destination_service_name"><code>destination_service_name</code></a>, <a href="#parameter-domain"><code>domain</code></a></td>
     <td></td>
-    <td>Get a migration destination. Returns the offer type, creation and expiration dates, and admin, tech and billing contacts of the destination service. (Beta version)</td>
+    <td>Get a migration destination. Returns the offer type, creation and expiration dates, and admin, tech and billing contacts of the destination service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-account_name"><code>account_name</code></a>, <a href="#parameter-domain"><code>domain</code></a></td>
     <td><a href="#parameter-type"><code>type</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List migration destinations. Returns the names of the services the email account can be migrated to. Filter them by `type`: Email Pro, hosted, private or provider Exchange. (Beta version)</td>
+    <td>List migration destinations. Returns the names of the services the email account can be migrated to. Filter them by `type`: Email Pro, hosted, private or provider Exchange.</td>
 </tr>
 </tbody>
 </table>
@@ -232,7 +232,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a migration destination. Returns the offer type, creation and expiration dates, and admin, tech and billing contacts of the destination service. (Beta version)
+Get a migration destination. Returns the offer type, creation and expiration dates, and admin, tech and billing contacts of the destination service.
 
 ```sql
 SELECT
@@ -252,7 +252,7 @@ AND domain = '{{ domain }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List migration destinations. Returns the names of the services the email account can be migrated to. Filter them by `type`: Email Pro, hosted, private or provider Exchange. (Beta version)
+List migration destinations. Returns the names of the services the email account can be migrated to. Filter them by `type`: Email Pro, hosted, private or provider Exchange.
 
 ```sql
 SELECT

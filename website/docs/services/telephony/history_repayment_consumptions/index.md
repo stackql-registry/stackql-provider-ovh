@@ -133,21 +133,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-date"><code>date</code></a></td>
     <td></td>
-    <td>Get a repayment bill</td>
+    <td>Get a repayment bill. Returns the repayment bill: date, amount repaid, bill number and status of the repayment.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List repayment bills</td>
+    <td>List repayment bills. Returns the dates of the repayment bills. Get a repayment bill for its amount, bill number and status.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Request a repayment</td>
+    <td>Request a repayment. Requests a repayment for the repayable calls, with the number of the bill. Returns the repayment bill.</td>
 </tr>
 </tbody>
 </table>
@@ -199,7 +199,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a repayment bill
+Get a repayment bill. Returns the repayment bill: date, amount repaid, bill number and status of the repayment.
 
 ```sql
 SELECT
@@ -215,7 +215,7 @@ AND date = '{{ date }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List repayment bills
+List repayment bills. Returns the dates of the repayment bills. Get a repayment bill for its amount, bill number and status.
 
 ```sql
 SELECT
@@ -243,7 +243,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Request a repayment
+Request a repayment. Requests a repayment for the repayable calls, with the number of the bill. Returns the repayment bill.
 
 ```sql
 INSERT INTO ovh.telephony.history_repayment_consumptions (

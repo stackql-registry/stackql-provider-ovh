@@ -3519,8 +3519,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3588,8 +3588,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3674,8 +3674,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3742,8 +3742,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3815,8 +3815,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3881,8 +3881,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3950,8 +3950,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [

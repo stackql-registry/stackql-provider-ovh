@@ -1055,16 +1055,6 @@ paths:
       security:
         - oAuth2AuthCode: []
       parameters:
-        - in: header
-          name: X-Pagination-Cursor
-          description: Pagination cursor
-          schema:
-            type: string
-        - in: header
-          name: X-Pagination-Size
-          description: Pagination size
-          schema:
-            type: integer
         - in: path
           name: platformId
           description: Platform ID
@@ -1878,7 +1868,7 @@ paths:
     get:
       operationId: getAllZimbraRedirections
       summary: List redirections
-      description: Returns the redirections of the platform with their current state. Filter them by `source`, `destination`, `domainId` or `organizationId`. (Beta version)
+      description: Returns the redirections of the platform with their current state. Filter them by `source`, `destination`, `domainId` or `organizationId`.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1955,8 +1945,8 @@ paths:
           - Zimbra
           - Redirections@@@10
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: zimbra:apiovh:platform/redirection/get
           required: true
@@ -1970,7 +1960,7 @@ paths:
     post:
       operationId: createZimbraRedirection
       summary: Create a redirection
-      description: Creates a redirection from a `source` email address to a `destination` email address. (Beta version)
+      description: Creates a redirection from a `source` email address to a `destination` email address.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2023,8 +2013,8 @@ paths:
           - Zimbra
           - Redirections@@@30
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: zimbra:apiovh:platform/redirection/create
           required: true
@@ -2032,7 +2022,7 @@ paths:
     delete:
       operationId: deleteZimbraRedirection
       summary: Delete a redirection
-      description: Deletes the redirection. (Beta version)
+      description: Deletes the redirection.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2059,15 +2049,15 @@ paths:
           - Zimbra
           - Redirections@@@40
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: zimbra:apiovh:platform/redirection/delete
           required: true
     get:
       operationId: getZimbraRedirection
       summary: Get a redirection
-      description: Returns the source and destination email addresses of the redirection, with its domain and organization. (Beta version)
+      description: Returns the source and destination email addresses of the redirection, with its domain and organization.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2121,8 +2111,8 @@ paths:
           - Zimbra
           - Redirections@@@20
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: zimbra:apiovh:platform/redirection/get
           required: true
@@ -2182,6 +2172,11 @@ paths:
         - in: query
           name: billingStatus
           description: Filter by the billing status of the slots
+          schema:
+            type: string
+        - in: query
+          name: domainPromotionLink
+          description: Filter by domain's promotion.
           schema:
             type: string
         - in: query

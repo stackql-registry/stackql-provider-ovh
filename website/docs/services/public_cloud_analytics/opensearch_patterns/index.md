@@ -153,28 +153,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-pattern_id"><code>pattern_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the glob pattern and the maximum number of indexes it keeps. (Beta version)</td>
+    <td>Returns the glob pattern and the maximum number of indexes it keeps.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the index patterns of the service with their maximum number of indexes. (Beta version)</td>
+    <td>Returns the index patterns of the service with their maximum number of indexes.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-maximum_index_count"><code>maximum_index_count</code></a>, <a href="#parameter-pattern"><code>pattern</code></a></td>
     <td></td>
-    <td>Creates a glob pattern matching index names, with a maximum number of matching indexes. When the limit is reached, the oldest indexes are deleted. (Beta version)</td>
+    <td>Creates a glob pattern matching index names, with a maximum number of matching indexes. When the limit is reached, the oldest indexes are deleted.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-pattern_id"><code>pattern_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the index pattern and the indexes matching it. (Beta version)</td>
+    <td>Deletes the index pattern and the indexes matching it.</td>
 </tr>
 </tbody>
 </table>
@@ -236,7 +236,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the glob pattern and the maximum number of indexes it keeps. (Beta version)
+Returns the glob pattern and the maximum number of indexes it keeps.
 
 ```sql
 SELECT
@@ -255,7 +255,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the index patterns of the service with their maximum number of indexes. (Beta version)
+Returns the index patterns of the service with their maximum number of indexes.
 
 ```sql
 SELECT
@@ -287,7 +287,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a glob pattern matching index names, with a maximum number of matching indexes. When the limit is reached, the oldest indexes are deleted. (Beta version)
+Creates a glob pattern matching index names, with a maximum number of matching indexes. When the limit is reached, the oldest indexes are deleted.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.opensearch_patterns (
@@ -346,7 +346,7 @@ updated_at
 >
 <TabItem value="delete">
 
-Deletes the index pattern and the indexes matching it. (Beta version)
+Deletes the index pattern and the indexes matching it.
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.opensearch_patterns

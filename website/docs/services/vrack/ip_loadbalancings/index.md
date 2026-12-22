@@ -113,28 +113,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ip_loadbalancing"><code>ip_loadbalancing</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a load balancer. Returns the attached IP Load Balancer service and its vRack.</td>
+    <td>Get an attached IP Load Balancer service</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List load balancers. Returns the IP Load Balancer services attached to the vRack.</td>
+    <td>List attached IP Load Balancer services</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-ip_loadbalancing"><code>ip_loadbalancing</code></a></td>
     <td></td>
-    <td>Attach a load balancer. Attaches an IP Load Balancer service to the vRack. Returns the task that performs it.</td>
+    <td>Attach an IP Load Balancer service. Attaches an IP Load Balancer service to the vRack. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-ip_loadbalancing"><code>ip_loadbalancing</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Detach a load balancer. Detaches the IP Load Balancer service from the vRack. Returns the task that performs it.</td>
+    <td>Detach an IP Load Balancer service. Detaches the IP Load Balancer service from the vRack. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -186,7 +186,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a load balancer. Returns the attached IP Load Balancer service and its vRack.
+Get an attached IP Load Balancer service
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List load balancers. Returns the IP Load Balancer services attached to the vRack.
+List attached IP Load Balancer services
 
 ```sql
 SELECT
@@ -226,7 +226,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Attach a load balancer. Attaches an IP Load Balancer service to the vRack. Returns the task that performs it.
+Attach an IP Load Balancer service. Attaches an IP Load Balancer service to the vRack. Returns the task that performs it.
 
 ```sql
 INSERT INTO ovh.vrack.ip_loadbalancings (
@@ -276,7 +276,7 @@ todo_date
 >
 <TabItem value="delete">
 
-Detach a load balancer. Detaches the IP Load Balancer service from the vRack. Returns the task that performs it.
+Detach an IP Load Balancer service. Detaches the IP Load Balancer service from the vRack. Returns the task that performs it.
 
 ```sql
 DELETE FROM ovh.vrack.ip_loadbalancings

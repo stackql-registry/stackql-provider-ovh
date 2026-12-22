@@ -396,6 +396,82 @@
         "format": "mac-address",
         "example": "00:00:5e:00:53:01"
       },
+      "ovhCloudConnect.AvailablePlan": {
+        "type": "object",
+        "description": "OVHcloud Connect plan, compared with the current plan of the service",
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether the plan can be ordered now",
+            "readOnly": true
+          },
+          "bandwidth": {
+            "type": "string",
+            "description": "Bandwidth of the plan, as in the plan code (for example `500m` or `10g`)",
+            "readOnly": true
+          },
+          "capacity": {
+            "type": "integer",
+            "description": "Bandwidth of the plan in Mbps",
+            "readOnly": true
+          },
+          "change": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhCloudConnect.availablePlan.ChangeEnum"
+              }
+            ],
+            "description": "Position of the plan against the current plan. `current`: the plan in use. `downgrade`: a lower bandwidth. `upgrade`: a higher bandwidth.",
+            "readOnly": true
+          },
+          "planCode": {
+            "type": "string",
+            "description": "Plan code to order",
+            "readOnly": true
+          },
+          "productName": {
+            "type": "string",
+            "description": "Name of the OVHcloud Connect product delivered with the plan",
+            "readOnly": true
+          },
+          "reason": {
+            "type": "string",
+            "description": "Human-readable reason why the plan is not available. The wording may change. Null when the plan is available.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "reasonCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhCloudConnect.availablePlan.ReasonCodeEnum"
+              }
+            ],
+            "description": "Code of the reason why the plan is not available. `bandwidthChangeDelay`: the last bandwidth change is less than 12 hours old. `commitment`: the service is under commitment and cannot lower its bandwidth before the end of the commitment. `nniCapacity`: the provider interconnection does not have enough free capacity for the increase. `sameBandwidth`: the plan has the current bandwidth. `vxcRateLimit`: the rate limit of the customer Megaport VXC is above the bandwidth of the plan. Lower it first. Null when the plan is available.",
+            "nullable": true,
+            "readOnly": true
+          }
+        }
+      },
+      "ovhCloudConnect.availablePlan.ChangeEnum": {
+        "type": "string",
+        "description": "Change of an available plan against the current plan",
+        "enum": [
+          "current",
+          "downgrade",
+          "upgrade"
+        ]
+      },
+      "ovhCloudConnect.availablePlan.ReasonCodeEnum": {
+        "type": "string",
+        "description": "Code of the reason why a plan is not available",
+        "enum": [
+          "bandwidthChangeDelay",
+          "commitment",
+          "nniCapacity",
+          "sameBandwidth",
+          "vxcRateLimit"
+        ]
+      },
       "ovhcloudconnect.Circuit": {
         "type": "object",
         "description": "OVHcloud Connect Circuit",
@@ -2062,6 +2138,7 @@
   "paths": {
     "/ovhCloudConnect": {
       "get": {
+        "operationId": "getAllOvhCloudConnects",
         "summary": "List services",
         "description": "Returns the UUIDs of your OVHcloud Connect services, filterable by IAM tags.",
         "security": [
@@ -2125,6 +2202,7 @@
     },
     "/ovhCloudConnect/{serviceName}": {
       "get": {
+        "operationId": "getOvhCloudConnect",
         "summary": "Get service",
         "description": "Returns the service's provider, PoP, bandwidth, port count, vRack and status.",
         "security": [
@@ -2177,6 +2255,7 @@
         ]
       },
       "put": {
+        "operationId": "editOvhCloudConnect",
         "summary": "Update service description",
         "description": "Changes the service's free-text description, its only editable field.",
         "security": [
@@ -2232,8 +2311,68 @@
         ]
       }
     },
+    "/ovhCloudConnect/{serviceName}/availablePlans": {
+      "get": {
+        "operationId": "getOvhCloudConnectAvailablePlans",
+        "summary": "List available plans",
+        "description": "Returns the current plan of the service and the plans it can move to. Each plan gives its bandwidth, its change against the current plan and whether it can be ordered now. When it cannot, it gives the reason. Only Megaport services and OVHcloud Connect Direct services at 1 Gbps or 10 Gbps can change plan. Any other service, or a service that is not active, gets an HTTP 400 error.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ovhCloudConnect.AvailablePlan"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@60"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:availablePlans/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "planCode"
+      }
+    },
     "/ovhCloudConnect/{serviceName}/changeContact": {
       "post": {
+        "operationId": "changeOvhCloudConnectContact",
         "summary": "Change contacts",
         "description": "Starts the change of the admin, tech or billing contact and returns the request IDs.",
         "security": [
@@ -2301,6 +2440,7 @@
     },
     "/ovhCloudConnect/{serviceName}/circuit": {
       "get": {
+        "operationId": "getAllOvhCloudConnectCircuits",
         "summary": "List circuits",
         "description": "Returns the IDs of the circuits created from Google pairing keys.",
         "security": [
@@ -2359,6 +2499,7 @@
     },
     "/ovhCloudConnect/{serviceName}/circuit/{id}": {
       "delete": {
+        "operationId": "deleteOvhCloudConnectCircuit",
         "summary": "Delete circuit",
         "description": "Dissociates the pairing key and removes the circuit (async task).",
         "security": [
@@ -2420,6 +2561,7 @@
         ]
       },
       "get": {
+        "operationId": "getOvhCloudConnectCircuit",
         "summary": "Get circuit",
         "description": "Returns the circuit's pairing key, status and operational status.",
         "security": [
@@ -2484,6 +2626,7 @@
     },
     "/ovhCloudConnect/{serviceName}/config/pop": {
       "get": {
+        "operationId": "getAllOvhCloudConnectPops",
         "summary": "List PoP configurations",
         "description": "Returns the IDs of the PoP configurations.",
         "security": [
@@ -2540,6 +2683,7 @@
         "x-expanded-response": "OvhcloudconnectPopConfig"
       },
       "post": {
+        "operationId": "createOvhCloudConnectPop",
         "summary": "Create PoP configuration",
         "description": "Sets configuration for an interface from `interfaceList`; Provided settings depends on type L2 or L3 (async task).",
         "security": [
@@ -2604,6 +2748,7 @@
     },
     "/ovhCloudConnect/{serviceName}/config/pop/{popId}": {
       "delete": {
+        "operationId": "deleteOvhCloudConnectPop",
         "summary": "Delete PoP configuration",
         "description": "Removes the PoP configuration from its interface (async task).",
         "security": [
@@ -2665,6 +2810,7 @@
         ]
       },
       "get": {
+        "operationId": "getOvhCloudConnectPop",
         "summary": "Get PoP configuration",
         "description": "Returns the configuration's type, interface, subnet, AS numbers and status.",
         "security": [
@@ -2729,6 +2875,7 @@
     },
     "/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter": {
       "get": {
+        "operationId": "getAllOvhCloudConnectPopDatacenters",
         "summary": "List availability zone configurations",
         "description": "Returns the IDs of the availability zones connected through this PoP configuration.",
         "security": [
@@ -2794,6 +2941,7 @@
         "x-expanded-response": "OvhcloudconnectDatacenterConfig"
       },
       "post": {
+        "operationId": "createOvhCloudConnectPopDatacenter",
         "summary": "Create availability zone configuration",
         "description": "Connects an availability zone to this PoP configuration; L3 also needs a /28 subnet and the OVHcloud AS (async task).",
         "security": [
@@ -2867,6 +3015,7 @@
     },
     "/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}": {
       "delete": {
+        "operationId": "deleteOvhCloudConnectPopDatacenter",
         "summary": "Delete availability zone configuration",
         "description": "Disconnects the availability zone from this PoP configuration (async task).",
         "security": [
@@ -2937,6 +3086,7 @@
         ]
       },
       "get": {
+        "operationId": "getOvhCloudConnectPopDatacenter",
         "summary": "Get availability zone configuration",
         "description": "Returns the linked availability zone, subnet, OVHcloud AS and status.",
         "security": [
@@ -3010,6 +3160,7 @@
     },
     "/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}/extra": {
       "get": {
+        "operationId": "getAllOvhCloudConnectPopDatacenterExtras",
         "summary": "List routing configurations",
         "description": "Returns the IDs of the BGP peers and static routes of this availability zone configuration.",
         "security": [
@@ -3084,6 +3235,7 @@
         "x-expanded-response": "OvhcloudconnectDatacenterExtraConfig"
       },
       "post": {
+        "operationId": "createOvhCloudConnectPopDatacenterExtra",
         "summary": "Create routing configuration",
         "description": "Adds a BGP peer (`bgp`) or a static route (`network`) to this availability zone configuration (async task).",
         "security": [
@@ -3166,6 +3318,7 @@
     },
     "/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}/extra/{extraId}": {
       "delete": {
+        "operationId": "deleteOvhCloudConnectPopDatacenterExtra",
         "summary": "Delete routing configuration",
         "description": "Removes the BGP peer or static route (async task).",
         "security": [
@@ -3245,6 +3398,7 @@
         ]
       },
       "get": {
+        "operationId": "getOvhCloudConnectPopDatacenterExtra",
         "summary": "Get routing configuration",
         "description": "Returns the route type, its BGP peer or static subnet and next hop, and its status.",
         "security": [
@@ -3327,6 +3481,7 @@
     },
     "/ovhCloudConnect/{serviceName}/config/pop/{popId}/statistics": {
       "get": {
+        "operationId": "getOvhCloudConnectPopStatistics",
         "summary": "Get BGP prefix statistics",
         "description": "Returns accepted BGP prefixes and the prefix limit over time for this PoP configuration.",
         "security": [
@@ -3411,6 +3566,7 @@
     },
     "/ovhCloudConnect/{serviceName}/config/pop/{popId}/status": {
       "get": {
+        "operationId": "getOvhCloudConnectPopStatus",
         "summary": "Get BGP session status",
         "description": "Returns whether the L3 BGP session is up or down, with its flap count and last changes.",
         "security": [
@@ -3474,6 +3630,7 @@
     },
     "/ovhCloudConnect/{serviceName}/confirmTermination": {
       "post": {
+        "operationId": "confirmOvhCloudConnectTermination",
         "summary": "Confirm termination",
         "description": "Confirms the termination with the emailed token and records your reason.",
         "security": [
@@ -3538,6 +3695,7 @@
     },
     "/ovhCloudConnect/{serviceName}/datacenter": {
       "get": {
+        "operationId": "getAllOvhCloudConnectDatacenters",
         "summary": "List availability zones",
         "description": "Returns the IDs of the availability zones this service can connect to.",
         "security": [
@@ -3596,6 +3754,7 @@
     },
     "/ovhCloudConnect/{serviceName}/datacenter/{id}": {
       "get": {
+        "operationId": "getOvhCloudConnectDatacenter",
         "summary": "Get availability zone",
         "description": "Returns the availability zone's name, region, 1-AZ or 3-AZ type, and whether it accepts a new configuration.",
         "security": [
@@ -3660,6 +3819,7 @@
     },
     "/ovhCloudConnect/{serviceName}/diagnostic": {
       "get": {
+        "operationId": "getAllOvhCloudConnectDiagnostics",
         "summary": "List diagnostics",
         "description": "Returns the IDs of the diagnostics run on the service.",
         "security": [
@@ -3716,6 +3876,7 @@
         "x-expanded-response": "OvhcloudconnectDiagnostic"
       },
       "post": {
+        "operationId": "runOvhCloudConnectDiagnostic",
         "summary": "Run diagnostic",
         "description": "Checks BGP peering, routes or MAC addresses on a configuration; runs per 24 h are capped.",
         "security": [
@@ -3780,6 +3941,7 @@
     },
     "/ovhCloudConnect/{serviceName}/diagnostic/{id}": {
       "get": {
+        "operationId": "getOvhCloudConnectDiagnostic",
         "summary": "Get diagnostic",
         "description": "Returns the diagnostic status and the equipment output (BGP state, routes or MACs).",
         "security": [
@@ -3842,8 +4004,197 @@
         "x-response-identifier": "id"
       }
     },
+    "/ovhCloudConnect/{serviceName}/edge": {
+      "get": {
+        "operationId": "getAllOvhCloudConnectEdges",
+        "summary": "List Edges",
+        "description": "Returns the IDs of the OCC Edge accesses linked to the service.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Edge@@@10"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:edge/get",
+            "required": true
+          }
+        ],
+        "x-expanded-response": "OvhcloudconnectEdge"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/edge/{id}": {
+      "get": {
+        "operationId": "getOvhCloudConnectEdge",
+        "summary": "Get Edge",
+        "description": "Returns the Edge's operator, access name and address, and uCPE.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Edge"
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Edge@@@20"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:edge/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/edge/{id}/resetEdgeConfig": {
+      "post": {
+        "operationId": "resetOvhCloudConnectEdgeConfig",
+        "summary": "Reset Edge configuration",
+        "description": "Resets the configuration of the Edge's uCPE (async task).",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Edge@@@30"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:edge/ucpe/resetEdgeConfig",
+            "required": true
+          }
+        ]
+      }
+    },
     "/ovhCloudConnect/{serviceName}/incident": {
       "get": {
+        "operationId": "getAllOvhCloudConnectIncidents",
         "summary": "List incidents",
         "description": "Returns the IDs of the incidents and planned maintenances affecting the service.",
         "security": [
@@ -3902,6 +4253,7 @@
     },
     "/ovhCloudConnect/{serviceName}/incident/{id}": {
       "get": {
+        "operationId": "getOvhCloudConnectIncident",
         "summary": "Get incident",
         "description": "Returns whether it is an incident or a maintenance, with its start and end dates.",
         "security": [
@@ -3966,6 +4318,7 @@
     },
     "/ovhCloudConnect/{serviceName}/interface": {
       "get": {
+        "operationId": "getAllOvhCloudConnectInterfaces",
         "summary": "List interfaces",
         "description": "Returns the IDs of the service's physical ports.",
         "security": [
@@ -4024,6 +4377,7 @@
     },
     "/ovhCloudConnect/{serviceName}/interface/{id}": {
       "get": {
+        "operationId": "getOvhCloudConnectInterface",
         "summary": "Get interface",
         "description": "Returns the port's location, patch panel, status, connector type and optical light levels.",
         "security": [
@@ -4088,6 +4442,7 @@
     },
     "/ovhCloudConnect/{serviceName}/interface/{id}/lock": {
       "post": {
+        "operationId": "lockOvhCloudConnectInterface",
         "summary": "Lock interface",
         "description": "Blocks all traffic on the port until it is unlocked (async task).",
         "security": [
@@ -4151,6 +4506,7 @@
     },
     "/ovhCloudConnect/{serviceName}/interface/{id}/statistics": {
       "get": {
+        "operationId": "getOvhCloudConnectInterfaceStatistics",
         "summary": "Get interface statistics",
         "description": "Returns a time series of traffic, errors or optical levels for the chosen period.",
         "security": [
@@ -4235,6 +4591,7 @@
     },
     "/ovhCloudConnect/{serviceName}/interface/{id}/status": {
       "get": {
+        "operationId": "getOvhCloudConnectInterfaceStatus",
         "summary": "Get interface status",
         "description": "Returns whether the port is up or down, with its last up, down and change times.",
         "security": [
@@ -4298,6 +4655,7 @@
     },
     "/ovhCloudConnect/{serviceName}/interface/{id}/unlock": {
       "post": {
+        "operationId": "unlockOvhCloudConnectInterface",
         "summary": "Unlock interface",
         "description": "Restores traffic on a locked port (async task).",
         "security": [
@@ -4361,6 +4719,7 @@
     },
     "/ovhCloudConnect/{serviceName}/loa": {
       "post": {
+        "operationId": "generateOvhCloudConnectLoa",
         "summary": "Generate LOA",
         "description": "Generates the Letter of Authorization the PoP operator needs to set up your cross-connect.",
         "security": [
@@ -4415,6 +4774,7 @@
     },
     "/ovhCloudConnect/{serviceName}/log/kind": {
       "get": {
+        "operationId": "getAllOvhCloudConnectLogKinds",
         "summary": "List log kinds",
         "description": "Returns the names of the log kinds OVHcloud Connect emits, which can be forwarded to a stream.",
         "security": [
@@ -4473,6 +4833,7 @@
     },
     "/ovhCloudConnect/{serviceName}/log/kind/{name}": {
       "get": {
+        "operationId": "getOvhCloudConnectLogKind",
         "summary": "Get a log kind",
         "description": "Returns a log kind and the additional fields its logs carry.",
         "security": [
@@ -4537,6 +4898,7 @@
     },
     "/ovhCloudConnect/{serviceName}/log/subscription": {
       "get": {
+        "operationId": "getAllOvhCloudConnectLogSubscriptions",
         "summary": "List log subscriptions",
         "description": "Returns the identifiers of the OVHcloud Connect log subscriptions. Set `kind` to restrict the list to one log kind.",
         "security": [
@@ -4602,6 +4964,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createOvhCloudConnectLogSubscription",
         "summary": "Create a log subscription",
         "description": "Forwards OVHcloud Connect logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
         "security": [
@@ -4671,6 +5034,7 @@
     },
     "/ovhCloudConnect/{serviceName}/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteOvhCloudConnectLogSubscription",
         "summary": "Delete a log subscription",
         "description": "Deletes the subscription and stops forwarding OVHcloud Connect logs to the stream.",
         "security": [
@@ -4733,6 +5097,7 @@
         ]
       },
       "get": {
+        "operationId": "getOvhCloudConnectLogSubscription",
         "summary": "Get a log subscription",
         "description": "Returns the log kind and the destination stream of a subscription.",
         "security": [
@@ -4798,6 +5163,7 @@
     },
     "/ovhCloudConnect/{serviceName}/log/url": {
       "post": {
+        "operationId": "createOvhCloudConnectLogUrl",
         "summary": "Generate a temporary log URL",
         "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
         "security": [
@@ -4862,6 +5228,7 @@
     },
     "/ovhCloudConnect/{serviceName}/migration": {
       "get": {
+        "operationId": "getOvhCloudConnectMigration",
         "summary": "Get migration",
         "description": "Returns the migration type (repricing or total), product, status and dates.",
         "security": [
@@ -4915,6 +5282,7 @@
         "x-response-identifier": "id"
       },
       "post": {
+        "operationId": "startOvhCloudConnectMigration",
         "summary": "Start migration",
         "description": "Starts the migration of the service to its new offer.",
         "security": [
@@ -4955,6 +5323,7 @@
     },
     "/ovhCloudConnect/{serviceName}/monitoring": {
       "delete": {
+        "operationId": "deleteOvhCloudConnectMonitoring",
         "summary": "Disable all notifications",
         "description": "Turns off every alert of the service.",
         "security": [
@@ -5000,6 +5369,7 @@
         ]
       },
       "get": {
+        "operationId": "getOvhCloudConnectMonitoring",
         "summary": "List notifications",
         "description": "Returns each alert type available on the service and whether it is active.",
         "security": [
@@ -5056,6 +5426,7 @@
         "x-response-identifier": "type"
       },
       "post": {
+        "operationId": "setOvhCloudConnectMonitoring",
         "summary": "Set notifications",
         "description": "Activates exactly the alert types listed; any type left out is turned off.",
         "security": [
@@ -5113,6 +5484,7 @@
     },
     "/ovhCloudConnect/{serviceName}/pairingKey": {
       "post": {
+        "operationId": "associateOvhCloudConnectPairingKey",
         "summary": "Associate pairing key",
         "description": "Consumes a Google Cloud Partner Interconnect pairing key to create a circuit; the service needs a vRack (async task).",
         "security": [
@@ -5176,6 +5548,7 @@
     },
     "/ovhCloudConnect/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getOvhCloudConnectServiceInfos",
         "summary": "Get subscription",
         "description": "Returns contacts, creation and expiration dates, and renewal settings.",
         "security": [
@@ -5228,6 +5601,7 @@
         ]
       },
       "put": {
+        "operationId": "editOvhCloudConnectServiceInfos",
         "summary": "Update renewal settings",
         "description": "Changes how the service renews; `renew` is the only editable field.",
         "security": [
@@ -5285,6 +5659,7 @@
     },
     "/ovhCloudConnect/{serviceName}/serviceKey": {
       "get": {
+        "operationId": "getAllOvhCloudConnectServiceKeys",
         "summary": "List service keys",
         "description": "Returns the IDs of all service keys generated for the provider, current and past.",
         "security": [
@@ -5343,6 +5718,7 @@
     },
     "/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}": {
       "get": {
+        "operationId": "getOvhCloudConnectServiceKey",
         "summary": "Get service key",
         "description": "Returns the key value, its provider and its status.",
         "security": [
@@ -5407,6 +5783,7 @@
     },
     "/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}/regenerate": {
       "post": {
+        "operationId": "regenerateOvhCloudConnectServiceKey",
         "summary": "Regenerate service key",
         "description": "Generates a new key that the provider uses to set up the connection; previous service key is no longer active.",
         "security": [
@@ -5470,6 +5847,7 @@
     },
     "/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}/send": {
       "post": {
+        "operationId": "sendOvhCloudConnectServiceKey",
         "summary": "Send service key",
         "description": "Emails the key value to the given address.",
         "security": [
@@ -5543,6 +5921,7 @@
     },
     "/ovhCloudConnect/{serviceName}/task": {
       "get": {
+        "operationId": "getAllOvhCloudConnectTasks",
         "summary": "List tasks",
         "description": "Returns the IDs of the service's asynchronous operations.",
         "security": [
@@ -5601,6 +5980,7 @@
     },
     "/ovhCloudConnect/{serviceName}/task/{id}": {
       "get": {
+        "operationId": "getOvhCloudConnectTask",
         "summary": "Get task",
         "description": "Returns the task function, status and the ID of the resource it created.",
         "security": [
@@ -5665,6 +6045,7 @@
     },
     "/ovhCloudConnect/{serviceName}/terminate": {
       "post": {
+        "operationId": "terminateOvhCloudConnect",
         "summary": "Request termination",
         "description": "Emails a termination token to the admin contact, to use with *Confirm termination*.",
         "security": [

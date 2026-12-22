@@ -223,21 +223,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-query_pid"><code>query_pid</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a></td>
-    <td>Returns the SQL text, state and duration of a running query, identified by its process ID. (Beta version)</td>
+    <td>Returns the SQL text, state and duration of a running query, identified by its process ID.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the queries running on the service, with their client, user, state and duration. (Beta version)</td>
+    <td>Returns the queries running on the service, with their client, user, state and duration.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-queryPid"><code>queryPid</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Cancels a running query gracefully. Set terminate to true to force its termination instead. (Beta version)</td>
+    <td>Cancels a running query gracefully. Set terminate to true to force its termination instead.</td>
 </tr>
 </tbody>
 </table>
@@ -319,7 +319,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the SQL text, state and duration of a running query, identified by its process ID. (Beta version)
+Returns the SQL text, state and duration of a running query, identified by its process ID.
 
 ```sql
 SELECT
@@ -347,7 +347,7 @@ AND offset = '{{ offset }}'
 </TabItem>
 <TabItem value="list">
 
-Returns the queries running on the service, with their client, user, state and duration. (Beta version)
+Returns the queries running on the service, with their client, user, state and duration.
 
 ```sql
 SELECT
@@ -387,7 +387,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="cancel">
 
-Cancels a running query gracefully. Set terminate to true to force its termination instead. (Beta version)
+Cancels a running query gracefully. Set terminate to true to force its termination instead.
 
 ```sql
 EXEC ovh.public_cloud_database.mysql_current_queries.cancel 

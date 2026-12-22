@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns the start and end dates of the current billing period and, for each license, the maximum count of simultaneously activated licenses. (Alpha version)</td>
+    <td>Returns the start and end dates of the current billing period and, for each license, the maximum count of simultaneously activated licenses.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the start and end dates of the current billing period and, for each license, the maximum count of simultaneously activated licenses. (Alpha version)
+Returns the start and end dates of the current billing period and, for each license, the maximum count of simultaneously activated licenses.
 
 ```sql
 SELECT

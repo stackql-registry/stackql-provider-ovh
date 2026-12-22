@@ -153,28 +153,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a traffic extract</td>
+    <td>Get a traffic extract. Returns the traffic extract: start and end dates, status, and the URL and size of the PCAP file.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List traffic extracts</td>
+    <td>List traffic extracts. Returns the identifiers of the SIP traffic extracts of the line. A traffic extract is a PCAP capture of the SIP traffic over a time range.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-date_end"><code>date_end</code></a>, <a href="#parameter-date_start"><code>date_start</code></a></td>
     <td></td>
-    <td>Start a traffic extract</td>
+    <td>Start a traffic extract. Starts capturing the SIP traffic of the line between a start date and an end date. The result is a PCAP file.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a traffic extract</td>
+    <td>Delete a traffic extract. Deletes the traffic extract and its PCAP file of the SIP traffic of the line.</td>
 </tr>
 </tbody>
 </table>
@@ -231,7 +231,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a traffic extract
+Get a traffic extract. Returns the traffic extract: start and end dates, status, and the URL and size of the PCAP file.
 
 ```sql
 SELECT
@@ -250,7 +250,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List traffic extracts
+List traffic extracts. Returns the identifiers of the SIP traffic extracts of the line. A traffic extract is a PCAP capture of the SIP traffic over a time range.
 
 ```sql
 SELECT
@@ -281,7 +281,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Start a traffic extract
+Start a traffic extract. Starts capturing the SIP traffic of the line between a start date and an end date. The result is a PCAP file.
 
 ```sql
 INSERT INTO ovh.telephony.line_traffic_extracts (
@@ -340,7 +340,7 @@ status
 >
 <TabItem value="delete">
 
-Delete a traffic extract
+Delete a traffic extract. Deletes the traffic extract and its PCAP file of the SIP traffic of the line.
 
 ```sql
 DELETE FROM ovh.telephony.line_traffic_extracts

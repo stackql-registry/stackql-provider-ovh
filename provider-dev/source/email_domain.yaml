@@ -2044,7 +2044,7 @@ paths:
   /email/domain/{domain}/account/{accountName}/migrate:
     get:
       summary: List migration destinations
-      description: 'List migration destinations. Returns the names of the services the email account can be migrated to. Filter them by `type`: Email Pro, hosted, private or provider Exchange. (Beta version)'
+      description: 'List migration destinations. Returns the names of the services the email account can be migrated to. Filter them by `type`: Email Pro, hosted, private or provider Exchange.'
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2086,8 +2086,8 @@ paths:
           - Roundcube platform
           - Accounts@@@110
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:account/migrate/get
           required: true
@@ -2101,7 +2101,7 @@ paths:
   /email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}:
     get:
       summary: Get a migration destination
-      description: Get a migration destination. Returns the offer type, creation and expiration dates, and admin, tech and billing contacts of the destination service. (Beta version)
+      description: Get a migration destination. Returns the offer type, creation and expiration dates, and admin, tech and billing contacts of the destination service.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2137,8 +2137,8 @@ paths:
           - Roundcube platform
           - Accounts@@@120
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:account/migrate/get
           required: true
@@ -2146,7 +2146,7 @@ paths:
   /email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress:
     get:
       summary: List destination email accounts
-      description: List destination email accounts. Returns the email addresses of the destination service the email account can be migrated to. Filter them by minimum size with `quota`. (Beta version)
+      description: List destination email accounts. Returns the email addresses of the destination service the email account can be migrated to. Filter them by minimum size with `quota`.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2194,8 +2194,8 @@ paths:
           - Roundcube platform
           - Accounts@@@130
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:account/migrate/destinationEmailAddress/get
           required: true
@@ -2209,7 +2209,7 @@ paths:
   /email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress/{destinationEmailAddress}:
     get:
       summary: Get a destination email account
-      description: Get a destination email account. Returns the email address and maximum size of the destination account. (Beta version)
+      description: Get a destination email account. Returns the email address and maximum size of the destination account.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2251,8 +2251,8 @@ paths:
           - Roundcube platform
           - Accounts@@@140
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:account/migrate/destinationEmailAddress/get
           required: true
@@ -2260,7 +2260,7 @@ paths:
   /email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress/{destinationEmailAddress}/checkMigrate:
     get:
       summary: Check an email account migration
-      description: Check an email account migration. Returns the errors and warnings found for the migration to the destination account, and the aliases, filters and forwards found. (Beta version)
+      description: Check an email account migration. Returns the errors and warnings found for the migration to the destination account, and the aliases, filters and forwards found.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2302,8 +2302,8 @@ paths:
           - Roundcube platform
           - Accounts@@@150
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:account/migrate/destinationEmailAddress/checkMigrate/get
           required: true
@@ -2311,7 +2311,7 @@ paths:
   /email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress/{destinationEmailAddress}/migrate:
     post:
       summary: Migrate an email account
-      description: Migrate an email account. Migrates the email account to the destination account and returns the task. `password` is the new password used for the migration. (Beta version)
+      description: Migrate an email account. Migrates the email account to the destination account and returns the task. `password` is the new password used for the migration.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2366,8 +2366,8 @@ paths:
           - Roundcube platform
           - Accounts@@@160
       x-badges:
-        - color: blue
-          label: Beta version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:account/migrate/destinationEmailAddress/migrate
           required: true
@@ -3850,8 +3850,9 @@ paths:
         scalar: false
   /email/domain/{domain}/redirection:
     get:
+      operationId: getAllEmailDomainRedirections
       summary: List redirections
-      description: Returns the IDs of the redirections of the domain. Filter them by `from` or `to` address. (Alpha version)
+      description: Returns the IDs of the redirections of the domain. Filter them by `from` or `to` address.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -3884,7 +3885,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_domain_domain_redirectionResponse'
+                $ref: '#/components/schemas/GetAllEmailDomainRedirectionsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -3897,21 +3898,21 @@ paths:
           - Zimbra platform
           - Redirections@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:redirection/get
           required: true
       x-expanded-response: EmailDomainRedirectionGlobal
-      operationId: get_v1_email_domain_domain_redirection
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_domain_domain_redirection
-        wrapperName: Get_v1_email_domain_domain_redirectionResponse
+        wrapperKey: email_domain_redirections
+        wrapperName: GetAllEmailDomainRedirectionsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createEmailDomainRedirection
       summary: Create a redirection
-      description: Creates a redirection from the `from` address to the `to` address, and returns the task. Set `localCopy` to true to keep a local copy. (Alpha version)
+      description: Creates a redirection from the `from` address to the `to` address, and returns the task. Set `localCopy` to true to keep a local copy.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -3946,16 +3947,16 @@ paths:
           - Zimbra platform
           - Redirections@@@30
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:redirection/create
           required: true
-      operationId: post_v1_email_domain_domain_redirection
   /email/domain/{domain}/redirection/{id}:
     delete:
+      operationId: deleteEmailDomainRedirection
       summary: Delete a redirection
-      description: Deletes the redirection and returns the task. (Alpha version)
+      description: Deletes the redirection and returns the task.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -3990,15 +3991,15 @@ paths:
           - Zimbra platform
           - Redirections@@@40
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:redirection/delete
           required: true
-      operationId: delete_v1_email_domain_domain_redirection_id
     get:
+      operationId: getEmailDomainRedirection
       summary: Get a redirection
-      description: Returns the ID, the source address (`from`) and the target address (`to`) of the redirection. (Alpha version)
+      description: Returns the ID, the source address (`from`) and the target address (`to`) of the redirection.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -4033,16 +4034,16 @@ paths:
           - Zimbra platform
           - Redirections@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:redirection/get
           required: true
-      operationId: get_v1_email_domain_domain_redirection_id
   /email/domain/{domain}/redirection/{id}/changeRedirection:
     post:
+      operationId: changeEmailDomainRedirection
       summary: Change a redirection target
-      description: Sets the new target address (`to`) of the redirection and returns the task. (Alpha version)
+      description: Sets the new target address (`to`) of the redirection and returns the task.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -4083,12 +4084,11 @@ paths:
           - Zimbra platform
           - Redirections@@@50
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailDomain:apiovh:redirection/changeRedirection
           required: true
-      operationId: post_v1_email_domain_domain_redirection_id_change_redirection
   /email/domain/{domain}/responder:
     get:
       summary: List responders
@@ -4786,6 +4786,7 @@ paths:
       operationId: get_v1_email_domain_domain_task_mailinglist_id
   /email/domain/{domain}/task/redirection:
     get:
+      operationId: getAllEmailDomainRedirectionTasks
       summary: List redirection tasks
       description: Returns the IDs of the pending redirection tasks of the domain. Filter them by `account`. (Alpha version)
       security:
@@ -4815,7 +4816,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_domain_domain_task_redirectionResponse'
+                $ref: '#/components/schemas/GetAllEmailDomainRedirectionTasksResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -4834,14 +4835,14 @@ paths:
         - name: emailDomain:apiovh:task/redirection/get
           required: true
       x-expanded-response: EmailDomainTaskSpecialAccount
-      operationId: get_v1_email_domain_domain_task_redirection
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_domain_domain_task_redirection
-        wrapperName: Get_v1_email_domain_domain_task_redirectionResponse
+        wrapperKey: email_domain_redirection_tasks
+        wrapperName: GetAllEmailDomainRedirectionTasksResponse
         mediaType: application/json
         scalar: false
   /email/domain/{domain}/task/redirection/{id}:
     get:
+      operationId: getEmailDomainRedirectionTask
       summary: Get a redirection task
       description: Returns the account, type, action and creation date of the task. (Alpha version)
       security:
@@ -4883,7 +4884,6 @@ paths:
       x-iam-actions:
         - name: emailDomain:apiovh:task/redirection/get
           required: true
-      operationId: get_v1_email_domain_domain_task_redirection_id
   /email/domain/{domain}/task/responder:
     get:
       summary: List responder tasks
@@ -5421,6 +5421,16 @@ components:
         isBlocked:
           type: boolean
           description: If true your account is blocked
+          readOnly: true
+        isInactive:
+          type: boolean
+          description: If true your account is inactive
+          readOnly: true
+        lastLogin:
+          type: string
+          description: Date of last account activity
+          nullable: true
+          format: date-time
           readOnly: true
         size:
           type: integer
@@ -6412,10 +6422,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/email.domain.Record'
-    Get_v1_email_domain_domain_redirectionResponse:
+    GetAllEmailDomainRedirectionsResponse:
       type: object
       properties:
-        v1_email_domain_domain_redirection:
+        email_domain_redirections:
           type: array
           items:
             $ref: '#/components/schemas/email.domain.RedirectionGlobal'
@@ -6454,10 +6464,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/email.domain.TaskMl'
-    Get_v1_email_domain_domain_task_redirectionResponse:
+    GetAllEmailDomainRedirectionTasksResponse:
       type: object
       properties:
-        v1_email_domain_domain_task_redirection:
+        email_domain_redirection_tasks:
           type: array
           items:
             $ref: '#/components/schemas/email.domain.TaskSpecialAccount'

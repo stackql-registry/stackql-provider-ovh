@@ -143,21 +143,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-label"><code>label</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get this object properties</td>
+    <td>Get an option of a license. Returns the label, version, quantity, expiration date and whether the option can be released.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-label"><code>label</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Options linked to this license</td>
+    <td>List the options of a Virtuozzo license. Returns the labels of the options attached to the license; get an option for its version, quantity and expiration date.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-label"><code>label</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>release this Option</td>
+    <td>Release an option from a license. Removes the option from the license and returns the task that performs the release.</td>
 </tr>
 </tbody>
 </table>
@@ -214,7 +214,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get this object properties
+Get an option of a license. Returns the label, version, quantity, expiration date and whether the option can be released.
 
 ```sql
 SELECT
@@ -231,7 +231,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Options linked to this license
+List the options of a Virtuozzo license. Returns the labels of the options attached to the license; get an option for its version, quantity and expiration date.
 
 ```sql
 SELECT
@@ -260,7 +260,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="delete">
 
-release this Option
+Release an option from a license. Removes the option from the license and returns the task that performs the release.
 
 ```sql
 DELETE FROM ovh.license_virtuozzo.options

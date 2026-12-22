@@ -18,7 +18,7 @@ telephony service documentation.
 
 :::info[Service Summary]
 
-total resources: __205__  
+total resources: __207__  
 
 :::
 
@@ -103,6 +103,7 @@ total resources: __205__
 <a href="/services/telephony/line_last_registrations/">line_last_registrations</a><br />
 <a href="/services/telephony/line_list_associable_phones/">line_list_associable_phones</a><br />
 <a href="/services/telephony/line_maximum_available_simultaneous_lines/">line_maximum_available_simultaneous_lines</a><br />
+<a href="/services/telephony/line_movable_devices/">line_movable_devices</a><br />
 <a href="/services/telephony/line_offer_phones/">line_offer_phones</a><br />
 <a href="/services/telephony/line_offers/">line_offers</a><br />
 <a href="/services/telephony/line_options/">line_options</a><br />
@@ -112,6 +113,7 @@ total resources: __205__
 <a href="/services/telephony/line_phone_function_key_available_functions/">line_phone_function_key_available_functions</a><br />
 <a href="/services/telephony/line_phone_function_keys/">line_phone_function_keys</a><br />
 <a href="/services/telephony/line_phone_merchandise_availables/">line_phone_merchandise_availables</a><br />
+<a href="/services/telephony/line_phone_move_targets/">line_phone_move_targets</a><br />
 <a href="/services/telephony/line_phone_phonebook_exports/">line_phone_phonebook_exports</a><br />
 <a href="/services/telephony/line_phone_phonebook_phonebook_contacts/">line_phone_phonebook_phonebook_contacts</a><br />
 <a href="/services/telephony/line_phone_phonebooks/">line_phone_phonebooks</a><br />
@@ -126,10 +128,10 @@ total resources: __205__
 <a href="/services/telephony/line_softphone_statuses/">line_softphone_statuses</a><br />
 <a href="/services/telephony/line_softphone_themes/">line_softphone_themes</a><br />
 <a href="/services/telephony/line_statistics/">line_statistics</a><br />
-<a href="/services/telephony/line_tones/">line_tones</a><br />
-<a href="/services/telephony/line_traffic_extracts/">line_traffic_extracts</a>
+<a href="/services/telephony/line_tones/">line_tones</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/telephony/line_traffic_extracts/">line_traffic_extracts</a><br />
 <a href="/services/telephony/lines/">lines</a><br />
 <a href="/services/telephony/lines_service_infos/">lines_service_infos</a><br />
 <a href="/services/telephony/number_convert_to_line_available_offers/">number_convert_to_line_available_offers</a><br />

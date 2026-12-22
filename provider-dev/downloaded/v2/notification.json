@@ -815,7 +815,7 @@
           },
           "rules": {
             "type": "array",
-            "description": "Type of the contact mean",
+            "description": "Rules of the routing",
             "items": {
               "$ref": "#/components/schemas/notification.routing.Rule"
             }
@@ -836,14 +836,14 @@
           },
           "contactMeans": {
             "type": "array",
-            "description": "Contact means to route the nofitications to",
+            "description": "Contact means to route the notifications to",
             "items": {
               "$ref": "#/components/schemas/notification.routing.RuleContactMean"
             }
           },
           "continue": {
             "type": "boolean",
-            "description": "Wheter the processing stops at this rule, if it matches"
+            "description": "Whether processing goes on to the next rule when this rule matches"
           }
         },
         "required": [
@@ -854,23 +854,96 @@
       },
       "notification.routing.RuleCondition": {
         "type": "object",
-        "description": "A routing",
+        "description": "A routing condition",
         "properties": {
           "category": {
             "type": "array",
-            "description": "Notification categories, the rule will be valid if one of the categories matches, if not empty",
+            "description": "Notification categories to match. The condition matches when one of them matches. When empty, any category matches. Omit it when `operator` is set.",
+            "nullable": true,
             "items": {
               "type": "string"
             }
           },
+          "operands": {
+            "type": "array",
+            "description": "Conditions the operator applies to. Required when `operator` is set. At least 1.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/notification.routing.RuleCondition"
+            }
+          },
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.routing.RuleConditionOperatorEnum"
+              }
+            ],
+            "description": "Operator applied to the conditions in `operands`. When set, `category`, `priority` and `tag` must be omitted.",
+            "nullable": true
+          },
           "priority": {
             "type": "array",
-            "description": "Notification priorities, the rule will be valid if one of the priorities matches, if not empty",
+            "description": "Notification priorities to match. The condition matches when one of them matches. When empty, any priority matches. Omit it when `operator` is set.",
+            "nullable": true,
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/notification.history.NotificationPriorityEnum"
+            }
+          },
+          "tag": {
+            "type": "array",
+            "description": "Notification tag conditions to match. The condition matches when one of them matches. When empty, tags are not checked. Omit it when `operator` is set.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/notification.routing.RuleConditionTag"
             }
           }
         }
+      },
+      "notification.routing.RuleConditionOperatorEnum": {
+        "type": "string",
+        "description": "Logical operator of a routing condition. `AND`: every operand matches. `OR`: at least one operand matches. `NOT`: no operand matches.",
+        "enum": [
+          "AND",
+          "NOT",
+          "OR"
+        ]
+      },
+      "notification.routing.RuleConditionTag": {
+        "type": "object",
+        "description": "A notification tag condition",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.routing.RuleConditionTagOperatorEnum"
+              }
+            ],
+            "description": "Comparison applied to the notification tag"
+          },
+          "tag": {
+            "type": "string",
+            "description": "Notification tag name"
+          },
+          "value": {
+            "type": "string",
+            "description": "Expected value of the notification tag. Ignored when `operator` is `EXISTS` or `NEXISTS`.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "operator",
+          "tag"
+        ]
+      },
+      "notification.routing.RuleConditionTagOperatorEnum": {
+        "type": "string",
+        "description": "Operator of a notification tag condition. `EQ`: the tag equals `value`. `NEQ`: the tag differs from `value`. `EXISTS`: the tag is set. `NEXISTS`: the tag is not set.",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "NEQ",
+          "NEXISTS"
+        ]
       },
       "notification.routing.RuleContactMean": {
         "type": "object",
@@ -3021,14 +3094,27 @@
                     "rules": [
                       {
                         "condition": {
-                          "category": [
-                            "BILLING",
-                            "LEGAL"
+                          "operands": [
+                            {
+                              "category": [
+                                "BILLING"
+                              ],
+                              "priority": [
+                                "LOW",
+                                "HIGH"
+                              ]
+                            },
+                            {
+                              "category": [
+                                "PRODUCT"
+                              ],
+                              "priority": [
+                                "LOW",
+                                "HIGH"
+                              ]
+                            }
                           ],
-                          "priority": [
-                            "LOW",
-                            "HIGH"
-                          ]
+                          "operator": "AND"
                         },
                         "contactMeans": [
                           {
@@ -3063,14 +3149,27 @@
                       "rules": [
                         {
                           "condition": {
-                            "category": [
-                              "BILLING",
-                              "LEGAL"
+                            "operands": [
+                              {
+                                "category": [
+                                  "BILLING"
+                                ],
+                                "priority": [
+                                  "LOW",
+                                  "HIGH"
+                                ]
+                              },
+                              {
+                                "category": [
+                                  "PRODUCT"
+                                ],
+                                "priority": [
+                                  "LOW",
+                                  "HIGH"
+                                ]
+                              }
                             ],
-                            "priority": [
-                              "LOW",
-                              "HIGH"
-                            ]
+                            "operator": "AND"
                           },
                           "contactMeans": [
                             {
@@ -3236,6 +3335,12 @@
                             "priority": [
                               "LOW",
                               "HIGH"
+                            ],
+                            "tag": [
+                              {
+                                "operator": "EXISTS",
+                                "tag": "observabilityResourceName"
+                              }
                             ]
                           },
                           "contactMeans": [

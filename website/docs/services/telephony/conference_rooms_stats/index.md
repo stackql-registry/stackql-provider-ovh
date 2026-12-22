@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get live room statistics</td>
+    <td>Get live room statistics. Returns live statistics for all the rooms of the conference service: number of rooms, active rooms and participants.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get live room statistics
+Get live room statistics. Returns live statistics for all the rooms of the conference service: number of rooms, active rooms and participants.
 
 ```sql
 SELECT

@@ -5361,40 +5361,6 @@
           "MACAddress"
         ]
       },
-      "xdsl.modem.mesh.put": {
-        "type": "object",
-        "description": "xdsl.modem.mesh.put",
-        "properties": {
-          "wifiMesh": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/xdsl.ServiceStatusEnum"
-              }
-            ],
-            "description": "Status of the mesh"
-          }
-        },
-        "required": [
-          "wifiMesh"
-        ]
-      },
-      "xdsl.modem.onessid.put": {
-        "type": "object",
-        "description": "xdsl.modem.onessid.put",
-        "properties": {
-          "wifiOneSsid": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/xdsl.ServiceStatusEnum"
-              }
-            ],
-            "description": "Status of the onessid"
-          }
-        },
-        "required": [
-          "wifiOneSsid"
-        ]
-      },
       "xdsl.modem.portMappings.post": {
         "type": "object",
         "description": "xdsl.modem.portMappings.post",
@@ -6101,142 +6067,6 @@
           "relaunchWithoutPortability"
         ]
       },
-      "xdsl.wifiRadio": {
-        "type": "object",
-        "description": "Wifi Radio Configuration of the Modem",
-        "properties": {
-          "channel": {
-            "type": "integer",
-            "description": "Current radio channel"
-          },
-          "channelBandwidth": {
-            "type": "string",
-            "description": "Current bandwidth of operating channel",
-            "readOnly": true
-          },
-          "channelMode": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/xdsl.xdslModemConfig.ChannelModeEnum"
-              }
-            ],
-            "description": "Change channel selection mode (auto | manual)"
-          },
-          "enabled": {
-            "type": "boolean",
-            "description": "Wifi Radio state",
-            "readOnly": true
-          },
-          "frequency": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/xdsl.xdslModemConfig.FrequencyEnum"
-              }
-            ],
-            "description": "Frequency (2.4GHz | 5GHz)",
-            "readOnly": true
-          },
-          "maxBitRate": {
-            "type": "integer",
-            "description": "The maximum bitrate supported by this interface in Mbps",
-            "readOnly": true
-          },
-          "radioName": {
-            "type": "string",
-            "description": "Name of the Wifi Radio",
-            "readOnly": true
-          },
-          "standards": {
-            "type": "string",
-            "description": "Current radio IEEE 802.11 standards",
-            "readOnly": true
-          },
-          "supportedChannels": {
-            "type": "array",
-            "description": "Supported channels by this radio",
-            "items": {
-              "type": "integer"
-            },
-            "readOnly": true
-          },
-          "supportedPowers": {
-            "type": "array",
-            "description": "Supported transmit power levels as percentage of full power",
-            "items": {
-              "type": "integer"
-            },
-            "readOnly": true
-          },
-          "supportedStandards": {
-            "type": "array",
-            "description": "Supported IEEE 802.11 standards by this radio",
-            "items": {
-              "type": "string"
-            },
-            "readOnly": true
-          },
-          "transmitPower": {
-            "type": "integer",
-            "description": "Current transmit power level",
-            "readOnly": true
-          }
-        }
-      },
-      "xdsl.wifiRadio.ssid": {
-        "type": "object",
-        "description": "Wifi Ssid Configuration of the Modem",
-        "properties": {
-          "advertised": {
-            "type": "boolean",
-            "description": "Indicates whether SSID is advertised",
-            "readOnly": true
-          },
-          "enabled": {
-            "type": "boolean",
-            "description": "Wifi SSID state"
-          },
-          "guest": {
-            "type": "boolean",
-            "description": "Indicates whether SSID is a guest network",
-            "readOnly": true
-          },
-          "isolated": {
-            "type": "boolean",
-            "description": "Indicates whether clients are restricted to access LAN",
-            "readOnly": true
-          },
-          "securityKey": {
-            "type": "string",
-            "description": "SSID security key",
-            "format": "password"
-          },
-          "securityMode": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/xdsl.xdslModemConfig.SecurityTypeWPAEnum"
-              }
-            ],
-            "description": "SSID security mode"
-          },
-          "ssid": {
-            "type": "string",
-            "description": "SSID"
-          },
-          "supportedSecurityMode": {
-            "type": "array",
-            "description": "Possible security mode for the selected SSID",
-            "items": {
-              "$ref": "#/components/schemas/xdsl.xdslModemConfig.SecurityTypeWPAEnum"
-            },
-            "readOnly": true
-          },
-          "wifiName": {
-            "type": "string",
-            "description": "Name of the SSID",
-            "readOnly": true
-          }
-        }
-      },
       "xdsl.xdslEmailPro": {
         "type": "object",
         "description": "XDSL Email Pro",
@@ -6527,15 +6357,6 @@
           "WPA3",
           "WPAandWPA2"
         ]
-      },
-      "xdsl.xdslModemConfig.SecurityTypeWPAEnum": {
-        "type": "string",
-        "description": "Type of WLAN security protection",
-        "enum": [
-          "WPA2",
-          "WPA2andWPA3",
-          "WPA3"
-        ]
       }
     },
     "securitySchemes": {
@@ -6561,6 +6382,7 @@
   "paths": {
     "/xdsl": {
       "get": {
+        "operationId": "getAllXdsls",
         "summary": "List xDSL accesses",
         "description": "Returns the names of the xDSL accesses of the account. Each name is the serviceName used by the other xDSL calls.",
         "security": [
@@ -6623,6 +6445,7 @@
     },
     "/xdsl/email/pro": {
       "get": {
+        "operationId": "getAllXdslEmailPros",
         "summary": "List xDSL Email Pro accounts",
         "description": "Returns the email addresses of the Email Pro accounts provided with the xDSL accesses.",
         "security": [
@@ -6685,6 +6508,7 @@
     },
     "/xdsl/email/pro/{email}": {
       "delete": {
+        "operationId": "deleteXdslEmailPro",
         "summary": "Delete an xDSL Email Pro account",
         "description": "Deletes the Email Pro account and its mailbox.",
         "security": [
@@ -6729,6 +6553,7 @@
         ]
       },
       "get": {
+        "operationId": "getXdslEmailPro",
         "summary": "Get an xDSL Email Pro account",
         "description": "Returns the login, names, primary address, quota and usage, state and last logon and logoff dates of an Email Pro account.",
         "security": [
@@ -6780,6 +6605,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdslEmailPro",
         "summary": "Update an xDSL Email Pro account",
         "description": "Changes the first name, last name, initials and display name of the Email Pro account.",
         "security": [
@@ -6900,6 +6726,7 @@
     },
     "/xdsl/incidents": {
       "get": {
+        "operationId": "getAllXdslIncidents",
         "summary": "List the xDSL incidents",
         "description": "Returns the IDs of the incidents impacting xDSL accesses. Filter on the creation and end dates.",
         "parameters": [
@@ -6954,6 +6781,7 @@
     },
     "/xdsl/incidents/{id}": {
       "get": {
+        "operationId": "getXdslIncident",
         "summary": "Get an xDSL incident",
         "description": "Returns an incident with its estimated start and end dates, impacted operators, NRA and departments, and comment.",
         "parameters": [
@@ -6995,6 +6823,7 @@
     },
     "/xdsl/spare": {
       "get": {
+        "operationId": "getAllXdslSpares",
         "summary": "List the xDSL spares",
         "description": "Returns the names of the spare modems of the account.",
         "security": [
@@ -7058,6 +6887,7 @@
     },
     "/xdsl/spare/brands": {
       "get": {
+        "operationId": "getXdslSpareBrands",
         "summary": "List the brands of xDSL spares",
         "description": "Returns the modem brands available as spares.",
         "security": [
@@ -7098,6 +6928,7 @@
     },
     "/xdsl/spare/{spare}": {
       "delete": {
+        "operationId": "deleteXdslSpare",
         "summary": "Delete an xDSL spare",
         "description": "Removes the spare modem from the account, as if it no longer belonged to OVHcloud.",
         "security": [
@@ -7143,6 +6974,7 @@
         ]
       },
       "get": {
+        "operationId": "getXdslSpare",
         "summary": "Get an xDSL spare",
         "description": "Returns the brand and MAC address of a spare modem.",
         "security": [
@@ -7197,6 +7029,7 @@
     },
     "/xdsl/spare/{spare}/compatibleReplacement": {
       "get": {
+        "operationId": "getXdslSpareCompatibleReplacements",
         "summary": "List the replacement brands of a spare",
         "description": "Returns the modem brands the spare is compatible with as a replacement.",
         "security": [
@@ -7312,6 +7145,7 @@
     },
     "/xdsl/spare/{spare}/returnMerchandise": {
       "post": {
+        "operationId": "returnXdslSpareMerchandise",
         "summary": "Return a broken spare",
         "description": "Returns the broken spare modem with an instant refund.",
         "security": [
@@ -7359,6 +7193,7 @@
     },
     "/xdsl/spare/{spare}/serviceInfos": {
       "get": {
+        "operationId": "getXdslSpareServiceInfos",
         "summary": "Get service information",
         "description": "Returns the service status, creation and expiration dates, renewal settings and contacts of the spare.",
         "security": [
@@ -7411,6 +7246,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdslSpareServiceInfos",
         "summary": "Update service information",
         "description": "Changes the renewal settings of the spare: automatic renewal, renewal period and deletion at expiration.",
         "security": [
@@ -7730,6 +7566,7 @@
     },
     "/xdsl/{serviceName}": {
       "get": {
+        "operationId": "getXdsl",
         "summary": "Get an xDSL access",
         "description": "Returns the access type, address, status, provider, NRA, pack name, IPv6 and mail sending status, monitoring, LNS rate limit, mean time to repair and capabilities.",
         "security": [
@@ -7781,6 +7618,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdsl",
         "summary": "Update an xDSL access",
         "description": "Changes the settings that can be modified: the customer description, the monitoring and the LNS rate limit.",
         "security": [
@@ -7837,6 +7675,7 @@
     },
     "/xdsl/{serviceName}/addressMove/extraIpRange": {
       "get": {
+        "operationId": "getXdslAddressMoveExtraIpRange",
         "summary": "Get the extra IP range move of an xDSL access",
         "description": "Returns the extra IP range of the access, the access it will be moved to and the date of the move.",
         "security": [
@@ -7891,6 +7730,7 @@
     },
     "/xdsl/{serviceName}/addressMove/extraIpRangeMove": {
       "post": {
+        "operationId": "moveXdslExtraIpRange",
         "summary": "Move the extra IP range of an xDSL access",
         "description": "Starts the move of the extra IP range of the access to its new access after an address move. Returns the task that performs the change.",
         "security": [
@@ -7945,6 +7785,7 @@
     },
     "/xdsl/{serviceName}/antiSpams": {
       "get": {
+        "operationId": "getAllXdslAntiSpams",
         "summary": "List the anti-spam entries of an xDSL access",
         "description": "Returns the IPs of the access detected as sending spam.",
         "security": [
@@ -8003,6 +7844,7 @@
     },
     "/xdsl/{serviceName}/antiSpams/{ip}": {
       "get": {
+        "operationId": "getXdslAntiSpam",
         "summary": "Get an anti-spam entry of an xDSL access",
         "description": "Returns the anti-spam status of an IP of the access, with its detection date and last spam detection date.",
         "security": [
@@ -8066,6 +7908,7 @@
     },
     "/xdsl/{serviceName}/antiSpams/{ip}/evidences": {
       "get": {
+        "operationId": "getXdslAntiSpamEvidences",
         "summary": "Get the spam evidences of an IP",
         "description": "Returns, as an asynchronous task, the evidences of spam stored for an IP of the access.",
         "security": [
@@ -8194,6 +8037,7 @@
     },
     "/xdsl/{serviceName}/canCancelResiliation": {
       "get": {
+        "operationId": "getXdslCanCancelResiliation",
         "summary": "Get whether a resiliation can be canceled",
         "description": "Returns whether the ongoing resiliation of the access can still be canceled.",
         "security": [
@@ -8248,6 +8092,7 @@
     },
     "/xdsl/{serviceName}/cancelResiliation": {
       "post": {
+        "operationId": "cancelXdslResiliation",
         "summary": "Cancel the resiliation of an xDSL access",
         "description": "Cancels the ongoing resiliation of the access. Check first that it can be canceled with canCancelResiliation.",
         "security": [
@@ -8363,6 +8208,7 @@
     },
     "/xdsl/{serviceName}/diagnostic": {
       "get": {
+        "operationId": "getXdslDiagnostic",
         "summary": "Get the diagnostic of an xDSL access",
         "description": "Returns the last diagnostic of the access: modem connection, ping, LNS activity, ongoing incident or maintenance, line details, available tests and remaining diagnostics.",
         "security": [
@@ -8415,6 +8261,7 @@
         ]
       },
       "post": {
+        "operationId": "runXdslDiagnostic",
         "summary": "Run a diagnostic on an xDSL access",
         "description": "Starts a diagnostic of the access. Returns the task that performs the change.",
         "security": [
@@ -8469,6 +8316,7 @@
     },
     "/xdsl/{serviceName}/fiberEligibilities": {
       "get": {
+        "operationId": "getAllXdslFiberEligibilities",
         "summary": "List the fiber eligibilities of an xDSL access",
         "description": "Returns the IDs of the fiber eligibility checks of the access address. Filter by status: eligible, not_eligible, not_yet_eligible or no_building.",
         "security": [
@@ -8535,6 +8383,7 @@
     },
     "/xdsl/{serviceName}/fiberEligibilities/{id}": {
       "get": {
+        "operationId": "getXdslFiberEligibility",
         "summary": "Get a fiber eligibility of an xDSL access",
         "description": "Returns the fiber offer, provider, status, building and availability date of the access address, and the copper network closure schedule.",
         "security": [
@@ -8598,6 +8447,7 @@
     },
     "/xdsl/{serviceName}/incident": {
       "get": {
+        "operationId": "getXdslCurrentIncident",
         "summary": "Get the incident of an xDSL access",
         "description": "Returns the generic incident that impacts the access, if any, with its estimated start and end dates, operators, NRA and departments.",
         "security": [
@@ -8652,6 +8502,7 @@
     },
     "/xdsl/{serviceName}/ips": {
       "get": {
+        "operationId": "getAllXdslIps",
         "summary": "List the IPs of an xDSL access",
         "description": "Returns the IP addresses of the access. Get an IP for its version, range, status and DNS servers.",
         "security": [
@@ -8708,6 +8559,7 @@
         "x-expanded-response": "XdslIP"
       },
       "post": {
+        "operationId": "orderXdslIp",
         "summary": "Order an extra /29 IPv4 range",
         "description": "Orders an extra range of eight IPv4 addresses (/29) for the access. Returns the task that performs the change.",
         "security": [
@@ -8762,6 +8614,7 @@
     },
     "/xdsl/{serviceName}/ips/{ip}": {
       "delete": {
+        "operationId": "deleteXdslIp",
         "summary": "Delete an extra IPv4 range",
         "description": "Stops renewing the extra IPv4 option of the access.",
         "security": [
@@ -8816,6 +8669,7 @@
         ]
       },
       "get": {
+        "operationId": "getXdslIp",
         "summary": "Get an IP of an xDSL access",
         "description": "Returns an IP address or block of the access with its version, range, status and DNS servers.",
         "security": [
@@ -8944,6 +8798,7 @@
     },
     "/xdsl/{serviceName}/lines": {
       "get": {
+        "operationId": "getAllXdslLines",
         "summary": "List the lines of an xDSL access",
         "description": "Returns the numbers of the copper lines of the access.",
         "security": [
@@ -9002,6 +8857,7 @@
     },
     "/xdsl/{serviceName}/lines/{number}": {
       "get": {
+        "operationId": "getXdslLine",
         "summary": "Get a line of an xDSL access",
         "description": "Returns the line number, distance and sections to the DSLAM, synchronization rates, mitigation, deconsolidation, portability and fault repair time.",
         "security": [
@@ -9065,6 +8921,7 @@
     },
     "/xdsl/{serviceName}/lines/{number}/diagnostic/cancel": {
       "post": {
+        "operationId": "cancelXdslLineDiagnostic",
         "summary": "Cancel the diagnostic of a line",
         "description": "Cancels the ongoing advanced diagnostic of the line, when it can still be canceled.",
         "security": [
@@ -9195,6 +9052,7 @@
     },
     "/xdsl/{serviceName}/lines/{number}/dslamPort": {
       "get": {
+        "operationId": "getXdslLineDslamPort",
         "summary": "Get the DSLAM port of a line",
         "description": "Returns the status and profile of the DSLAM port of the line, with its last synchronization and desynchronization dates.",
         "security": [
@@ -9258,6 +9116,7 @@
     },
     "/xdsl/{serviceName}/lines/{number}/dslamPort/availableProfiles": {
       "get": {
+        "operationId": "getXdslLineDslamPortAvailableProfiles",
         "summary": "List the profiles of a DSLAM port",
         "description": "Returns the profiles that can be applied to the DSLAM port of the line, and which one is current.",
         "security": [
@@ -9398,6 +9257,7 @@
     },
     "/xdsl/{serviceName}/lines/{number}/dslamPort/logs": {
       "get": {
+        "operationId": "getXdslLineDslamPortLogs",
         "summary": "List the logs of a DSLAM port",
         "description": "Returns the messages the DSLAM emitted for the port of the line, with their date, last occurrence and number of occurrences.",
         "security": [
@@ -9472,6 +9332,7 @@
     },
     "/xdsl/{serviceName}/lines/{number}/dslamPort/reset": {
       "post": {
+        "operationId": "resetXdslLineDslamPort",
         "summary": "Reset a DSLAM port",
         "description": "Resets the port of the line on the DSLAM. Returns the task that performs the change.",
         "security": [
@@ -9535,6 +9396,7 @@
     },
     "/xdsl/{serviceName}/lines/{number}/statistics": {
       "get": {
+        "operationId": "getXdslLineStatistics",
         "summary": "Get the statistics of a line",
         "description": "Returns the values of one line metric (attenuation, SNR, synchronization or CRC, FEC and HEC errors) over a daily, weekly, monthly or yearly period, with their unit.",
         "security": [
@@ -9614,6 +9476,7 @@
     },
     "/xdsl/{serviceName}/log/kind": {
       "get": {
+        "operationId": "getAllXdslLogKinds",
         "summary": "List log kinds",
         "description": "Returns the names of the log kinds an xDSL access emits, which can be forwarded to a stream.",
         "security": [
@@ -9672,6 +9535,7 @@
     },
     "/xdsl/{serviceName}/log/kind/{name}": {
       "get": {
+        "operationId": "getXdslLogKind",
         "summary": "Get a log kind",
         "description": "Returns a log kind and the additional fields its logs carry.",
         "security": [
@@ -9736,6 +9600,7 @@
     },
     "/xdsl/{serviceName}/log/subscription": {
       "get": {
+        "operationId": "getAllXdslLogSubscriptions",
         "summary": "List log subscriptions",
         "description": "Returns the identifiers of the xDSL access log subscriptions. Set `kind` to restrict the list to one log kind.",
         "security": [
@@ -9801,6 +9666,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createXdslLogSubscription",
         "summary": "Create a log subscription",
         "description": "Forwards xDSL access logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
         "security": [
@@ -9870,6 +9736,7 @@
     },
     "/xdsl/{serviceName}/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteXdslLogSubscription",
         "summary": "Delete a log subscription",
         "description": "Deletes the subscription and stops forwarding xDSL access logs to the stream.",
         "security": [
@@ -9932,6 +9799,7 @@
         ]
       },
       "get": {
+        "operationId": "getXdslLogSubscription",
         "summary": "Get a log subscription",
         "description": "Returns the log kind and the destination stream of a subscription.",
         "security": [
@@ -9997,6 +9865,7 @@
     },
     "/xdsl/{serviceName}/log/url": {
       "post": {
+        "operationId": "createXdslLogUrl",
         "summary": "Generate a temporary log URL",
         "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
         "security": [
@@ -10126,6 +9995,7 @@
     },
     "/xdsl/{serviceName}/modem": {
       "get": {
+        "operationId": "getXdslModem",
         "summary": "Get the modem of an xDSL access",
         "description": "Returns the modem brand, model, serial and MAC address, its bridge and DMZ settings, MTU, firewall level, IPv6 support, ACS backend and capabilities.",
         "security": [
@@ -10178,6 +10048,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdslModem",
         "summary": "Update the modem of an xDSL access",
         "description": "Changes the settings that can be modified: management by OVHcloud, bridge mode, DMZ IP, MTU size and ACS backend.",
         "security": [
@@ -10235,6 +10106,7 @@
     },
     "/xdsl/{serviceName}/modem/availableACSBackend": {
       "get": {
+        "operationId": "getXdslModemAvailableAcsBackends",
         "summary": "List the ACS backends of the modem",
         "description": "Returns the ACS backends the modem of the access can use.",
         "security": [
@@ -10292,6 +10164,7 @@
     },
     "/xdsl/{serviceName}/modem/availableWLANChannel": {
       "get": {
+        "operationId": "getXdslModemAvailableWlanChannels",
         "summary": "List the WiFi channels of the modem",
         "description": "Returns the WiFi channels the modem of the access can use on the 2.4GHz or 5GHz frequency.",
         "security": [
@@ -10717,6 +10590,7 @@
     },
     "/xdsl/{serviceName}/modem/connectedDevices": {
       "get": {
+        "operationId": "getAllXdslModemConnectedDevices",
         "summary": "List the devices connected to the modem",
         "description": "Returns the MAC addresses of the devices connected to the modem of the access.",
         "security": [
@@ -10776,6 +10650,7 @@
     },
     "/xdsl/{serviceName}/modem/connectedDevices/{macAddress}": {
       "get": {
+        "operationId": "getXdslModemConnectedDevice",
         "summary": "Get a device connected to the modem",
         "description": "Returns the host name, IP address, interface, DHCP lease time and state of a device connected to the modem.",
         "security": [
@@ -11078,6 +10953,7 @@
     },
     "/xdsl/{serviceName}/modem/firmwareAvailable": {
       "get": {
+        "operationId": "getXdslModemAvailableFirmwares",
         "summary": "List the firmware versions of the modem",
         "description": "Returns the firmware versions that can be installed on the modem of the access.",
         "security": [
@@ -11375,6 +11251,7 @@
     },
     "/xdsl/{serviceName}/modem/lan": {
       "get": {
+        "operationId": "getAllXdslModemLans",
         "summary": "List the LANs of the modem",
         "description": "Returns the names of the LANs configured on the modem of the access.",
         "security": [
@@ -11434,6 +11311,7 @@
     },
     "/xdsl/{serviceName}/modem/lan/{lanName}": {
       "get": {
+        "operationId": "getXdslModemLan",
         "summary": "Get a LAN of the modem",
         "description": "Returns the IP address, subnet mask and addressing type of a LAN of the modem.",
         "security": [
@@ -11496,6 +11374,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdslModemLan",
         "summary": "Update a LAN of the modem",
         "description": "Changes the IP address, subnet mask and addressing type of a LAN of the modem.",
         "security": [
@@ -11563,6 +11442,7 @@
     },
     "/xdsl/{serviceName}/modem/lan/{lanName}/dhcp": {
       "get": {
+        "operationId": "getAllXdslModemLanDhcps",
         "summary": "List the DHCP servers of a LAN",
         "description": "Returns the names of the DHCP servers configured on a LAN of the modem.",
         "security": [
@@ -11631,6 +11511,7 @@
     },
     "/xdsl/{serviceName}/modem/lan/{lanName}/dhcp/{dhcpName}": {
       "get": {
+        "operationId": "getXdslModemLanDhcp",
         "summary": "Get a DHCP server of a LAN",
         "description": "Returns the state, address range, subnet mask, gateway, DNS servers, domain name and lease time of a DHCP server of the modem.",
         "security": [
@@ -11702,6 +11583,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdslModemLanDhcp",
         "summary": "Update a DHCP server of a LAN",
         "description": "Changes the state, address range, subnet mask, gateway, DNS servers, domain name or lease time of a DHCP server of the modem.",
         "security": [
@@ -12570,6 +12452,7 @@
     },
     "/xdsl/{serviceName}/modem/reconfigureVoip": {
       "post": {
+        "operationId": "reconfigureXdslModemVoip",
         "summary": "Reconfigure the VoIP line of the modem",
         "description": "Pushes the VoIP line configuration again to the modem of the access.",
         "security": [
@@ -12618,6 +12501,7 @@
     },
     "/xdsl/{serviceName}/modem/refreshConnectedDevices": {
       "post": {
+        "operationId": "refreshXdslModemConnectedDevices",
         "summary": "Refresh the devices connected to the modem",
         "description": "Reads again from the modem of the access the devices connected to it. Returns the task that performs the change.",
         "security": [
@@ -12739,6 +12623,7 @@
     },
     "/xdsl/{serviceName}/modem/resetPortMappingConfig": {
       "post": {
+        "operationId": "resetXdslModemPortMappings",
         "summary": "Delete all the port mappings of the modem",
         "description": "Removes every port mapping rule of the modem of the access.",
         "security": [
@@ -12787,6 +12672,7 @@
     },
     "/xdsl/{serviceName}/modem/retrieveInfo": {
       "post": {
+        "operationId": "retrieveXdslModemInfo",
         "summary": "Retrieve the modem information",
         "description": "Reads the general information of the modem of the access. Returns an asynchronous task holding the modem information.",
         "security": [
@@ -13082,6 +12968,7 @@
     },
     "/xdsl/{serviceName}/modem/wifi": {
       "get": {
+        "operationId": "getAllXdslModemWifis",
         "summary": "List the WLANs of the modem",
         "description": "Returns the names of the WiFi networks of the modem of the access.",
         "security": [
@@ -13141,6 +13028,7 @@
     },
     "/xdsl/{serviceName}/modem/wifi/{wifiName}": {
       "get": {
+        "operationId": "getXdslModemWifi",
         "summary": "Get a WLAN of the modem",
         "description": "Returns the SSID, state, visibility, frequency, channel, security type and key of a WiFi network, and whether it is a guest network.",
         "security": [
@@ -13203,6 +13091,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdslModemWifi",
         "summary": "Update a WLAN of the modem",
         "description": "Changes the SSID, state, visibility, channel, channel mode, security type or security key of a WiFi network.",
         "security": [
@@ -13270,6 +13159,7 @@
     },
     "/xdsl/{serviceName}/modem/wifi/{wifiName}/qrCode": {
       "get": {
+        "operationId": "getXdslModemWifiQrCode",
         "summary": "Get the WiFi QR code of the modem",
         "description": "Returns, as a base64 image, the QR code to connect to the WiFi network of the modem, when the modem supports it.",
         "security": [
@@ -13640,6 +13530,7 @@
     },
     "/xdsl/{serviceName}/ont": {
       "get": {
+        "operationId": "getXdslOnt",
         "summary": "Get the ONT of an xDSL access",
         "description": "Returns the serial and MAC address of the optical network terminal of the access.",
         "security": [
@@ -13694,6 +13585,7 @@
     },
     "/xdsl/{serviceName}/orderFollowup": {
       "get": {
+        "operationId": "getXdslOrderFollowUp",
         "summary": "Get the status of the order of this access",
         "description": "**Deprecated**: use `/pack/xdsl/{packName}/orderFollowup` instead. This endpoint will be deleted on 2027-01-01.",
         "deprecated": true,
@@ -13813,6 +13705,7 @@
     },
     "/xdsl/{serviceName}/pendingAction": {
       "get": {
+        "operationId": "getXdslPendingAction",
         "summary": "Get the pending action of an xDSL access",
         "description": "Returns the action scheduled on the access, if any, and the date it will be performed.",
         "security": [
@@ -13867,6 +13760,7 @@
     },
     "/xdsl/{serviceName}/radiusConnectionLogs": {
       "get": {
+        "operationId": "getXdslRadiusConnectionLogs",
         "summary": "List the RADIUS connection logs of an xDSL access",
         "description": "Returns the RADIUS authentication attempts of the access with their date, login, state and message.",
         "security": [
@@ -13924,6 +13818,7 @@
     },
     "/xdsl/{serviceName}/requestPPPLoginMail": {
       "post": {
+        "operationId": "sendXdslPppLoginMail",
         "summary": "Send the PPP login information",
         "description": "Renews the PPP password of the access and sends the PPP login information to the email address of the admin contact.",
         "security": [
@@ -14101,6 +13996,7 @@
     },
     "/xdsl/{serviceName}/resiliationFollowup": {
       "get": {
+        "operationId": "getXdslResiliationFollowUp",
         "summary": "Get the resiliation follow-up of an xDSL access",
         "description": "Returns the status of the ongoing resiliation of the access, its effective date and whether the modem must be returned.",
         "security": [
@@ -14155,6 +14051,7 @@
     },
     "/xdsl/{serviceName}/resiliationTerms": {
       "get": {
+        "operationId": "getXdslResiliationTerms",
         "summary": "Get the resiliation terms of an xDSL access",
         "description": "Returns, for a resiliation date, the amount due, the engagement end date, the minimum resiliation date and the available resiliation reasons.",
         "security": [
@@ -14218,6 +14115,7 @@
     },
     "/xdsl/{serviceName}/rma": {
       "get": {
+        "operationId": "getAllXdslRmas",
         "summary": "List the RMAs of an xDSL access",
         "description": "Returns the IDs of the return merchandise authorizations of the access.",
         "security": [
@@ -14276,6 +14174,7 @@
     },
     "/xdsl/{serviceName}/rma/{id}": {
       "delete": {
+        "operationId": "deleteXdslRma",
         "summary": "Delete an RMA of an xDSL access",
         "description": "Cancels the return merchandise authorization, when it is still cancellable.",
         "security": [
@@ -14330,6 +14229,7 @@
         ]
       },
       "get": {
+        "operationId": "getXdslRma",
         "summary": "Get an RMA of an xDSL access",
         "description": "Returns a return merchandise authorization with its type, process, status and steps, the returned and new equipment, the shipping contact and its dates.",
         "security": [
@@ -14391,6 +14291,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdslRma",
         "summary": "Update an RMA of an xDSL access",
         "description": "Changes the process or the shipping contact of a return merchandise authorization.",
         "security": [
@@ -14524,6 +14425,7 @@
     },
     "/xdsl/{serviceName}/searchOrderMeetings": {
       "post": {
+        "operationId": "searchXdslOrderMeetings",
         "summary": "Search the installation meeting slots of an order",
         "description": "Returns, as an asynchronous task, the available time slots for the line creation meeting of the access order.",
         "security": [
@@ -14578,6 +14480,7 @@
     },
     "/xdsl/{serviceName}/sendOrderToProvider": {
       "post": {
+        "operationId": "sendXdslOrderToProvider",
         "summary": "Unlock an order waiting for the customer",
         "description": "Sends to the provider an order in waitingCustomer status. Only applies to orders whose modem was sent before anything was forwarded to the provider.",
         "security": [
@@ -14625,6 +14528,7 @@
     },
     "/xdsl/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getXdslServiceInfos",
         "summary": "Get service information",
         "description": "Returns the service status, creation and expiration dates, renewal settings, engagement and contacts of the access.",
         "security": [
@@ -14677,6 +14581,7 @@
         ]
       },
       "put": {
+        "operationId": "editXdslServiceInfos",
         "summary": "Update service information",
         "description": "Changes the renewal settings of the access: automatic renewal, renewal period and deletion at expiration.",
         "security": [
@@ -14734,6 +14639,7 @@
     },
     "/xdsl/{serviceName}/statistics": {
       "get": {
+        "operationId": "getXdslStatistics",
         "summary": "Get the statistics of an xDSL access",
         "description": "Returns the ping or download and upload traffic values of the access over a daily, weekly, monthly or yearly period, with their unit.",
         "security": [
@@ -14804,6 +14710,7 @@
     },
     "/xdsl/{serviceName}/tasks": {
       "get": {
+        "operationId": "getAllXdslTasks",
         "summary": "List the tasks of an xDSL access",
         "description": "Returns the IDs of the tasks scheduled on the access. Filter by function or status, and include archived tasks; 20 results by default, 50 at most.",
         "security": [
@@ -14894,6 +14801,7 @@
     },
     "/xdsl/{serviceName}/tasks/{id}": {
       "get": {
+        "operationId": "getXdslTask",
         "summary": "Get a task of an xDSL access",
         "description": "Returns the function, status, archive flag and the planned, completion and last update dates of a task.",
         "security": [
@@ -14957,6 +14865,7 @@
     },
     "/xdsl/{serviceName}/tasks/{id}/archive": {
       "post": {
+        "operationId": "archiveXdslTask",
         "summary": "Archive a task in problem state",
         "description": "Removes the task in problem state from the task results. Archived tasks are listed again with includeArchived.",
         "security": [
@@ -15013,6 +14922,7 @@
     },
     "/xdsl/{serviceName}/totalDeconsolidationTerms": {
       "get": {
+        "operationId": "getXdslTotalDeconsolidationTerms",
         "summary": "Get the total deconsolidation terms of an xDSL access",
         "description": "Returns the price, the monthly price and the engagement duration to switch the access to total deconsolidation.",
         "security": [

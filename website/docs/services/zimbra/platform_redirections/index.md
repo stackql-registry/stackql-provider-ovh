@@ -153,28 +153,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-platform_id"><code>platform_id</code></a>, <a href="#parameter-redirection_id"><code>redirection_id</code></a></td>
     <td></td>
-    <td>Returns the source and destination email addresses of the redirection, with its domain and organization. (Beta version)</td>
+    <td>Returns the source and destination email addresses of the redirection, with its domain and organization.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-platform_id"><code>platform_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-destination"><code>destination</code></a>, <a href="#parameter-domain_id"><code>domain_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-source"><code>source</code></a></td>
-    <td>Returns the redirections of the platform with their current state. Filter them by `source`, `destination`, `domainId` or `organizationId`. (Beta version)</td>
+    <td>Returns the redirections of the platform with their current state. Filter them by `source`, `destination`, `domainId` or `organizationId`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-platform_id"><code>platform_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Creates a redirection from a `source` email address to a `destination` email address. (Beta version)</td>
+    <td>Creates a redirection from a `source` email address to a `destination` email address.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-platform_id"><code>platform_id</code></a>, <a href="#parameter-redirection_id"><code>redirection_id</code></a></td>
     <td></td>
-    <td>Deletes the redirection. (Beta version)</td>
+    <td>Deletes the redirection.</td>
 </tr>
 </tbody>
 </table>
@@ -251,7 +251,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the source and destination email addresses of the redirection, with its domain and organization. (Beta version)
+Returns the source and destination email addresses of the redirection, with its domain and organization.
 
 ```sql
 SELECT
@@ -269,7 +269,7 @@ AND redirection_id = '{{ redirection_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the redirections of the platform with their current state. Filter them by `source`, `destination`, `domainId` or `organizationId`. (Beta version)
+Returns the redirections of the platform with their current state. Filter them by `source`, `destination`, `domainId` or `organizationId`.
 
 ```sql
 SELECT
@@ -304,7 +304,7 @@ AND source = '{{ source }}'
 >
 <TabItem value="create">
 
-Creates a redirection from a `source` email address to a `destination` email address. (Beta version)
+Creates a redirection from a `source` email address to a `destination` email address.
 
 ```sql
 INSERT INTO ovh.zimbra.platform_redirections (
@@ -354,7 +354,7 @@ target_spec
 >
 <TabItem value="delete">
 
-Deletes the redirection. (Beta version)
+Deletes the redirection.
 
 ```sql
 DELETE FROM ovh.zimbra.platform_redirections

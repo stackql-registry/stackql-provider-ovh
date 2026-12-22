@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-email"><code>email</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled. (Alpha version)</td>
+    <td>Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-email"><code>email</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the IDs of the tasks of the email account. Read one with `GET /email/pro/&#123;service&#125;/task/&#123;id&#125;`. (Alpha version)</td>
+    <td>Returns the IDs of the tasks of the email account. Read one with `GET /email/pro/&#123;service&#125;/task/&#123;id&#125;`.</td>
 </tr>
 </tbody>
 </table>
@@ -207,7 +207,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled. (Alpha version)
+Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled.
 
 ```sql
 SELECT
@@ -225,7 +225,7 @@ AND service = '{{ service }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the IDs of the tasks of the email account. Read one with `GET /email/pro/&#123;service&#125;/task/&#123;id&#125;`. (Alpha version)
+Returns the IDs of the tasks of the email account. Read one with `GET /email/pro/&#123;service&#125;/task/&#123;id&#125;`.
 
 ```sql
 SELECT

@@ -10,7 +10,7 @@ paths:
     get:
       operationId: getGateways
       summary: List gateways
-      description: Returns the gateways of the project. Filter by region with the `region` query parameter.
+      description: Returns the gateways of the project. Filter them by region with `region`, which can be repeated. A region that does not exist or is not activated on the project is rejected with a 400.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -26,9 +26,11 @@ paths:
             type: integer
         - in: query
           name: region
-          description: Optional region filter
+          description: Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.
           schema:
-            type: string
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: successful operation
@@ -129,10 +131,18 @@ paths:
     delete:
       operationId: deleteGateway
       summary: Delete a gateway
-      description: Deletes the gateway.
+      description: |-
+        Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.
+
+        Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to detach the resources that use the gateway and keep them. When omitted or false, the deletion is refused while another resource uses the gateway.
+          schema:
+            type: boolean
         - in: path
           name: gatewayId
           description: Gateway ID
@@ -189,6 +199,10 @@ paths:
                   value:
                     class: Client::Conflict::ResourceInInvalidState
                     message: Resource cannot be modified in its current state
+                Client::Conflict::ResourceInUse:
+                  value:
+                    class: Client::Conflict::ResourceInUse
+                    message: This resource is used by {{.blockers}}. {{.action}}
       tags:
         - Network
       x-developer-hub-navigation:
@@ -392,7 +406,7 @@ paths:
               type: string
         - in: query
           name: region
-          description: Filter by load balancer region. An unavailable region is rejected. Repeatable.
+          description: Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.
           schema:
             type: array
             items:
@@ -445,7 +459,7 @@ paths:
     post:
       operationId: createLoadBalancer
       summary: Create a load balancer
-      description: Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet.
+      description: 'Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet (`targetSpec.network` with `subnetId`). With `interfaceId`, an existing interface becomes the VIP port: `subnetId` must be the subnet of that interface, and `ip` is not allowed.'
       security:
         - oAuth2AuthCode: []
       parameters: []
@@ -504,6 +518,10 @@ paths:
                   value:
                     class: Client::NotFound::FlavorDoesNotExist
                     message: Flavor not found
+                Client::NotFound::InterfaceDoesNotExist:
+                  value:
+                    class: Client::NotFound::InterfaceDoesNotExist
+                    message: Network interface not found
         '409':
           description: Error 409 response
           content:
@@ -519,10 +537,18 @@ paths:
                     type: string
                     description: Error message
               examples:
+                Client::Conflict::IPAddressAlreadyInUse:
+                  value:
+                    class: Client::Conflict::IPAddressAlreadyInUse
+                    message: This IP address is already in use
                 Client::Conflict::RegionInMaintenance:
                   value:
                     class: Client::Conflict::RegionInMaintenance
                     message: This region is currently in maintenance
+                Client::Conflict::ResourceInInvalidState:
+                  value:
+                    class: Client::Conflict::ResourceInInvalidState
+                    message: Resource cannot be modified in its current state
       tags:
         - Loadbalancer
       x-developer-hub-navigation:
@@ -542,10 +568,15 @@ paths:
     delete:
       operationId: deleteLoadBalancer
       summary: Delete a load balancer
-      description: Deletes the load balancer.
+      description: Deletes the load balancer. Its listeners, pools, members, L7 policies, L7 rules and health monitors are always deleted with it. A floating IP on its virtual IP is detached and kept.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.
+          schema:
+            type: boolean
         - in: path
           name: loadbalancerId
           description: Loadbalancer ID
@@ -617,7 +648,7 @@ paths:
     get:
       operationId: getLoadBalancer
       summary: Get a load balancer
-      description: Returns the load balancer, including its VIP network and operating status.
+      description: Returns the load balancer, including its VIP network, the interface of its VIP port and its operating status.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -670,7 +701,14 @@ paths:
     put:
       operationId: editLoadBalancer
       summary: Update a load balancer
-      description: 'Updates the load balancer''s name, description or flavor. A flavor other than the current one resizes the load balancer in place: it is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic. The VIP network is immutable after creation.'
+      description: |-
+        Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.
+
+        When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.
+
+        An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.
+
+        When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -713,6 +751,10 @@ paths:
                   value:
                     class: Client::BadRequest::InvalidParameter
                     message: Invalid parameter in the request
+                Client::BadRequest::RegionDoesNotSupportFeature:
+                  value:
+                    class: Client::BadRequest::RegionDoesNotSupportFeature
+                    message: This feature is not available in the selected region
         '404':
           description: Error 404 response
           content:
@@ -751,6 +793,10 @@ paths:
                   value:
                     class: Client::Conflict::ChecksumMismatch
                     message: Checksum mismatch — a concurrent update was detected. Refresh the resource and retry
+                Client::Conflict::IPAddressAlreadyInUse:
+                  value:
+                    class: Client::Conflict::IPAddressAlreadyInUse
+                    message: This IP address is already in use
                 Client::Conflict::ResourceInInvalidState:
                   value:
                     class: Client::Conflict::ResourceInInvalidState
@@ -767,6 +813,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:loadbalancer/edit
           required: true
+        - name: publicCloudProject:apiovh:loadbalancer/usePublicIP
+          description: Required when network carries an IP outside the subnet CIDR, which designates an existing floating IP to associate with the VIP port
+          required: false
   /loadbalancer/{loadbalancerId}/listener:
     get:
       operationId: getLoadBalancerListeners
@@ -957,10 +1006,15 @@ paths:
     delete:
       operationId: deleteLoadBalancerListener
       summary: Delete a listener
-      description: Deletes the listener.
+      description: Deletes the listener. Its L7 policies are always deleted with it. Its default pool is kept.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.
+          schema:
+            type: boolean
         - in: path
           name: listenerId
           description: Listener ID
@@ -1428,10 +1482,15 @@ paths:
     delete:
       operationId: deleteLoadBalancerL7Policy
       summary: Delete an L7 policy
-      description: Deletes the L7 policy.
+      description: Deletes the L7 policy. Its L7 rules are always deleted with it.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.
+          schema:
+            type: boolean
         - in: path
           name: l7PolicyId
           description: L7 policy ID
@@ -1857,10 +1916,20 @@ paths:
     delete:
       operationId: deleteLoadBalancerPool
       summary: Delete a pool
-      description: Deletes the pool.
+      description: |-
+        Deletes the pool. Its members and its health monitor are always deleted with it.
+
+        Without `force`, the deletion is refused with a 409 `ResourceInUse` while an L7 policy of any listener redirects to the pool. The error lists those L7 policies, and nothing is deleted. With `force` set to true, those L7 policies are deleted, then the pool.
+
+        A listener that uses it as default pool is kept and runs without it.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to delete the L7 policies that redirect to the pool, then the pool. When omitted or false, the deletion is refused while an L7 policy redirects to the pool.
+          schema:
+            type: boolean
         - in: path
           name: loadbalancerId
           description: Loadbalancer ID
@@ -1924,6 +1993,10 @@ paths:
                   value:
                     class: Client::Conflict::ResourceInInvalidState
                     message: Resource cannot be modified in its current state
+                Client::Conflict::ResourceInUse:
+                  value:
+                    class: Client::Conflict::ResourceInUse
+                    message: This resource is used by {{.blockers}}. {{.action}}
       tags:
         - Loadbalancer
       x-developer-hub-navigation:
@@ -2341,6 +2414,11 @@ paths:
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.
+          schema:
+            type: boolean
         - in: path
           name: loadbalancerId
           description: Loadbalancer ID
@@ -2640,7 +2718,7 @@ paths:
     get:
       operationId: getNetworks
       summary: List networks
-      description: Returns the networks of the project. Filter by region with the `region` query parameter.
+      description: Returns the networks of the project. Filter them by region with `region`, which can be repeated. A region that does not exist or is not activated on the project is rejected with a 400.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2656,9 +2734,11 @@ paths:
             type: integer
         - in: query
           name: region
-          description: Optional region filter
+          description: Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.
           schema:
-            type: string
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: successful operation
@@ -2740,10 +2820,20 @@ paths:
     delete:
       operationId: deleteNetwork
       summary: Delete a network
-      description: Deletes the network.
+      description: |-
+        Deletes the network. Its subnets are always deleted with it.
+
+        Without `force`, the deletion is refused with a 409 while one of its subnets is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnets and kept, and the instance interfaces on the network are deleted. The load balancer members, the other interfaces and the unused interfaces on the subnets are deleted.
+
+        A load balancer whose virtual IP is on one of its subnets, or a share network or a private endpoint on one of its subnets, blocks the deletion with a 409 in both modes. Delete them first.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to detach or delete the resources that use the subnets of the network, and delete their unused interfaces. When omitted or false, the deletion is refused while another resource uses them or while they hold an unused interface.
+          schema:
+            type: boolean
         - in: path
           name: networkId
           description: Network ID
@@ -2800,6 +2890,10 @@ paths:
                   value:
                     class: Client::Conflict::ResourceInInvalidState
                     message: Resource cannot be modified in its current state
+                Client::Conflict::ResourceInUse:
+                  value:
+                    class: Client::Conflict::ResourceInUse
+                    message: This resource is used by {{.blockers}}. {{.action}}
       tags:
         - Network
       x-developer-hub-navigation:
@@ -3075,10 +3169,20 @@ paths:
     delete:
       operationId: deleteSubnet
       summary: Delete a subnet
-      description: Deletes the subnet.
+      description: |-
+        Deletes the subnet.
+
+        Without `force`, the deletion is refused with a 409 while the subnet is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnet and kept. An instance interface that also has an address on another subnet only loses its address on this one, and the other instance interfaces on the subnet are deleted. The load balancer members and the other interfaces on the subnet are deleted. An unused interface is deleted when all its addresses are on the subnet. An unused interface that also has an address on another subnet only loses its address on this one, and is kept.
+
+        A load balancer whose virtual IP is on the subnet, or a share network or a private endpoint on the subnet, blocks the deletion with a 409 in both modes. Delete them first.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to detach or delete the resources that use the subnet, and delete its unused interfaces. When omitted or false, the deletion is refused while another resource uses the subnet or while it holds an unused interface.
+          schema:
+            type: boolean
         - in: path
           name: networkId
           description: Network ID
@@ -3142,6 +3246,10 @@ paths:
                   value:
                     class: Client::Conflict::ResourceInInvalidState
                     message: Resource cannot be modified in its current state
+                Client::Conflict::ResourceInUse:
+                  value:
+                    class: Client::Conflict::ResourceInUse
+                    message: This resource is used by {{.blockers}}. {{.action}}
       tags:
         - Network
       x-developer-hub-navigation:
@@ -3335,6 +3443,13 @@ paths:
           description: Pagination size
           schema:
             type: integer
+        - in: query
+          name: region
+          description: Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: successful operation
@@ -3419,6 +3534,10 @@ paths:
                     type: string
                     description: Error message
               examples:
+                Client::Conflict::IPAddressAlreadyInUse:
+                  value:
+                    class: Client::Conflict::IPAddressAlreadyInUse
+                    message: This IP address is already in use
                 Client::Conflict::RegionInMaintenance:
                   value:
                     class: Client::Conflict::RegionInMaintenance
@@ -3443,10 +3562,15 @@ paths:
     delete:
       operationId: deletePrivateEndpoint
       summary: Delete a private endpoint
-      description: Deletes the private endpoint. (Beta version)
+      description: Deletes the private endpoint. The network objects it created are always deleted with it. (Beta version)
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.
+          schema:
+            type: boolean
         - in: path
           name: privateEndpointId
           description: Private endpoint ID
@@ -3803,6 +3927,13 @@ paths:
           description: Pagination size
           schema:
             type: integer
+        - in: query
+          name: region
+          description: Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: successful operation
@@ -3834,10 +3965,15 @@ paths:
     delete:
       operationId: deleteExtNetIp
       summary: Delete an Ext-Net IP
-      description: Deletes the Ext-Net IP. If it's associated with a resource, it is disassociated automatically.
+      description: Deletes the Ext-Net IP. It is always deleted. It is first detached from the instance that uses it, and the instance is kept. The Ext-Net IP of a gateway cannot be deleted here. The request is refused with a 400.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to force the deletion. It has no effect on this resource. The Ext-Net IP of a gateway is refused in both modes.
+          schema:
+            type: boolean
         - in: path
           name: id
           description: Id
@@ -3916,6 +4052,13 @@ paths:
           description: Pagination size
           schema:
             type: integer
+        - in: query
+          name: region
+          description: Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: successful operation
@@ -3980,10 +4123,15 @@ paths:
     delete:
       operationId: deleteFloatingIp
       summary: Delete a floating IP
-      description: Deletes the floating IP. If it's associated with a resource, it is disassociated automatically.
+      description: Deletes the floating IP. It is always deleted, even while an instance or a load balancer uses it. That resource is kept and no longer uses it.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.
+          schema:
+            type: boolean
         - in: path
           name: id
           description: Id
@@ -4151,6 +4299,13 @@ paths:
           description: Pagination size
           schema:
             type: integer
+        - in: query
+          name: region
+          description: Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: successful operation
@@ -4232,10 +4387,15 @@ paths:
     delete:
       operationId: deleteSecurityGroup
       summary: Delete a security group
-      description: Deletes the security group. Deletion is not blocked for a group still attached to interfaces or the project's default group.
+      description: Deletes the security group. Its rules are always deleted with it. It is removed from the instances and the interfaces that use it, even when it is their only security group, and they are kept. The rules of other security groups that refer to it are deleted. The project's default security group cannot be deleted.
       security:
         - oAuth2AuthCode: []
       parameters:
+        - in: query
+          name: force
+          description: Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.
+          schema:
+            type: boolean
         - in: path
           name: securityGroupId
           description: Security group ID
@@ -4802,6 +4962,11 @@ components:
                   description: Identifier of the private network the VIP port lives in
                   format: uuid
                   readOnly: true
+                interfaceId:
+                  type: string
+                  description: Identifier of the interface of the VIP port
+                  format: uuid
+                  readOnly: true
                 subnetId:
                   type: string
                   description: Identifier of the subnet the VIP port draws its fixed address from
@@ -4895,7 +5060,7 @@ components:
               type: string
               description: Load balancer name
             network:
-              description: 'Frontend network of the load balancer: the private network and subnet the virtual IP port is created in, and therefore the network its listeners are reachable from. The optional IP either pins the fixed VIP address (address inside the subnet CIDR) or designates an EXISTING floating IP to associate with the VIP port (address outside it). A public address requires the optional loadbalancer/usePublicIP IAM action. Immutable after creation.'
+              description: 'Frontend network of the load balancer: the private network and subnet the virtual IP port is created in, and therefore the network its listeners are reachable from. With `interfaceId`, an existing interface of that subnet becomes the virtual IP port. The optional IP either pins the fixed VIP address (address inside the subnet CIDR) or designates an existing floating IP to associate with the VIP port (address outside it). A public address requires the optional loadbalancer/usePublicIP IAM action. The network, the subnet, the fixed VIP address and the VIP interface are immutable after creation. The floating IP can be associated, replaced or dissociated on update.'
               type: object
               properties:
                 id:
@@ -4903,15 +5068,20 @@ components:
                   description: Identifier of the private network the VIP port is created in. This is the load balancer frontend network, from which its listeners are reachable. When omitted, the network of subnetId is used. Immutable after creation.
                   nullable: true
                   format: uuid
+                interfaceId:
+                  type: string
+                  description: Identifier of an existing interface that becomes the VIP port. `subnetId` must be the subnet of that interface, and `ip` is not allowed. The interface must not be attached to another resource. Immutable after creation.
+                  nullable: true
+                  format: uuid
                 ip:
-                  description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an EXISTING floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted, the fixed VIP address is assigned by IPAM. Immutable after creation.'
+                  description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an existing floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted at creation, the fixed VIP address is assigned by IPAM. On update, the fixed VIP address cannot change. An existing floating IP is associated with the VIP port and replaces the current one, if any. When omitted on update, or equal to the fixed VIP address, the floating IP is dissociated.'
                   nullable: true
                   type: string
                   format: ipv4
                   example: 192.0.2.0
                 subnetId:
                   type: string
-                  description: Identifier of the subnet the VIP port draws its fixed address from. When id is given, the subnet must belong to that network. Immutable after creation.
+                  description: Identifier of the subnet the VIP port draws its fixed address from. When `interfaceId` is given, it must be the subnet of that interface. When `id` is given, the subnet must belong to that network. Immutable after creation.
                   format: uuid
               required:
                 - subnetId
@@ -4968,7 +5138,7 @@ components:
               type: string
               description: Load balancer name
             network:
-              description: 'Frontend network of the load balancer: the private network and subnet the virtual IP port is created in, and therefore the network its listeners are reachable from. The optional IP either pins the fixed VIP address (address inside the subnet CIDR) or designates an EXISTING floating IP to associate with the VIP port (address outside it). A public address requires the optional loadbalancer/usePublicIP IAM action. Immutable after creation.'
+              description: 'Frontend network of the load balancer: the private network and subnet the virtual IP port is created in, and therefore the network its listeners are reachable from. With `interfaceId`, an existing interface of that subnet becomes the virtual IP port. The optional IP either pins the fixed VIP address (address inside the subnet CIDR) or designates an existing floating IP to associate with the VIP port (address outside it). A public address requires the optional loadbalancer/usePublicIP IAM action. The network, the subnet, the fixed VIP address and the VIP interface are immutable after creation. The floating IP can be associated, replaced or dissociated on update.'
               type: object
               properties:
                 id:
@@ -4976,15 +5146,20 @@ components:
                   description: Identifier of the private network the VIP port is created in. This is the load balancer frontend network, from which its listeners are reachable. When omitted, the network of subnetId is used. Immutable after creation.
                   nullable: true
                   format: uuid
+                interfaceId:
+                  type: string
+                  description: Identifier of an existing interface that becomes the VIP port. `subnetId` must be the subnet of that interface, and `ip` is not allowed. The interface must not be attached to another resource. Immutable after creation.
+                  nullable: true
+                  format: uuid
                 ip:
-                  description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an EXISTING floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted, the fixed VIP address is assigned by IPAM. Immutable after creation.'
+                  description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an existing floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted at creation, the fixed VIP address is assigned by IPAM. On update, the fixed VIP address cannot change. An existing floating IP is associated with the VIP port and replaces the current one, if any. When omitted on update, or equal to the fixed VIP address, the floating IP is dissociated.'
                   nullable: true
                   type: string
                   format: ipv4
                   example: 192.0.2.0
                 subnetId:
                   type: string
-                  description: Identifier of the subnet the VIP port draws its fixed address from. When id is given, the subnet must belong to that network. Immutable after creation.
+                  description: Identifier of the subnet the VIP port draws its fixed address from. When `interfaceId` is given, it must be the subnet of that interface. When `id` is given, the subnet must belong to that network. Immutable after creation.
                   format: uuid
               required:
                 - subnetId
@@ -5029,6 +5204,33 @@ components:
             name:
               type: string
               description: Load balancer name
+            network:
+              description: Frontend network of the load balancer. When omitted, the network and its floating IP are kept. `subnetId` must equal the current subnet. `id`, when given, must equal the current network. The fixed VIP address never changes, and `ip` only controls the floating IP of the VIP port. An existing floating IP of the project, outside the subnet CIDR, is associated with the VIP port and replaces the floating IP already associated, if any. A public address requires the optional loadbalancer/usePublicIP IAM action. When `ip` is omitted or equals the fixed VIP address, the floating IP is dissociated from the VIP port. Any other address inside the subnet CIDR is rejected.
+              nullable: true
+              type: object
+              properties:
+                id:
+                  type: string
+                  description: Identifier of the private network the VIP port is created in. This is the load balancer frontend network, from which its listeners are reachable. When omitted, the network of subnetId is used. Immutable after creation.
+                  nullable: true
+                  format: uuid
+                interfaceId:
+                  type: string
+                  description: Identifier of an existing interface that becomes the VIP port. `subnetId` must be the subnet of that interface, and `ip` is not allowed. The interface must not be attached to another resource. Immutable after creation.
+                  nullable: true
+                  format: uuid
+                ip:
+                  description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an existing floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted at creation, the fixed VIP address is assigned by IPAM. On update, the fixed VIP address cannot change. An existing floating IP is associated with the VIP port and replaces the current one, if any. When omitted on update, or equal to the fixed VIP address, the floating IP is dissociated.'
+                  nullable: true
+                  type: string
+                  format: ipv4
+                  example: 192.0.2.0
+                subnetId:
+                  type: string
+                  description: Identifier of the subnet the VIP port draws its fixed address from. When `interfaceId` is given, it must be the subnet of that interface. When `id` is given, the subnet must belong to that network. Immutable after creation.
+                  format: uuid
+              required:
+                - subnetId
           required:
             - name
       required:
@@ -7585,6 +7787,8 @@ components:
                   enum:
                     - GATEWAY
                     - INSTANCE
+                    - LOADBALANCER
+                    - NAT_GATEWAY
             block:
               description: IP block the additional IP belongs to
               nullable: true
@@ -7664,6 +7868,8 @@ components:
                   enum:
                     - GATEWAY
                     - INSTANCE
+                    - LOADBALANCER
+                    - NAT_GATEWAY
             id:
               type: string
               description: Identifier of the underlying OpenStack resource
@@ -7790,6 +7996,8 @@ components:
                   enum:
                     - GATEWAY
                     - INSTANCE
+                    - LOADBALANCER
+                    - NAT_GATEWAY
             description:
               type: string
               description: Floating IP description
@@ -8406,6 +8614,11 @@ components:
               description: Identifier of the private network the VIP port lives in
               format: uuid
               readOnly: true
+            interfaceId:
+              type: string
+              description: Identifier of the interface of the VIP port
+              format: uuid
+              readOnly: true
             subnetId:
               type: string
               description: Identifier of the subnet the VIP port draws its fixed address from
@@ -8472,7 +8685,7 @@ components:
           type: string
           description: Load balancer name
         network:
-          description: 'Frontend network of the load balancer: the private network and subnet the virtual IP port is created in, and therefore the network its listeners are reachable from. The optional IP either pins the fixed VIP address (address inside the subnet CIDR) or designates an EXISTING floating IP to associate with the VIP port (address outside it). A public address requires the optional loadbalancer/usePublicIP IAM action. Immutable after creation.'
+          description: 'Frontend network of the load balancer: the private network and subnet the virtual IP port is created in, and therefore the network its listeners are reachable from. With `interfaceId`, an existing interface of that subnet becomes the virtual IP port. The optional IP either pins the fixed VIP address (address inside the subnet CIDR) or designates an existing floating IP to associate with the VIP port (address outside it). A public address requires the optional loadbalancer/usePublicIP IAM action. The network, the subnet, the fixed VIP address and the VIP interface are immutable after creation. The floating IP can be associated, replaced or dissociated on update.'
           type: object
           properties:
             id:
@@ -8480,15 +8693,20 @@ components:
               description: Identifier of the private network the VIP port is created in. This is the load balancer frontend network, from which its listeners are reachable. When omitted, the network of subnetId is used. Immutable after creation.
               nullable: true
               format: uuid
+            interfaceId:
+              type: string
+              description: Identifier of an existing interface that becomes the VIP port. `subnetId` must be the subnet of that interface, and `ip` is not allowed. The interface must not be attached to another resource. Immutable after creation.
+              nullable: true
+              format: uuid
             ip:
-              description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an EXISTING floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted, the fixed VIP address is assigned by IPAM. Immutable after creation.'
+              description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an existing floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted at creation, the fixed VIP address is assigned by IPAM. On update, the fixed VIP address cannot change. An existing floating IP is associated with the VIP port and replaces the current one, if any. When omitted on update, or equal to the fixed VIP address, the floating IP is dissociated.'
               nullable: true
               type: string
               format: ipv4
               example: 192.0.2.0
             subnetId:
               type: string
-              description: Identifier of the subnet the VIP port draws its fixed address from. When id is given, the subnet must belong to that network. Immutable after creation.
+              description: Identifier of the subnet the VIP port draws its fixed address from. When `interfaceId` is given, it must be the subnet of that interface. When `id` is given, the subnet must belong to that network. Immutable after creation.
               format: uuid
           required:
             - subnetId
@@ -8523,6 +8741,33 @@ components:
         name:
           type: string
           description: Load balancer name
+        network:
+          description: Frontend network of the load balancer. When omitted, the network and its floating IP are kept. `subnetId` must equal the current subnet. `id`, when given, must equal the current network. The fixed VIP address never changes, and `ip` only controls the floating IP of the VIP port. An existing floating IP of the project, outside the subnet CIDR, is associated with the VIP port and replaces the floating IP already associated, if any. A public address requires the optional loadbalancer/usePublicIP IAM action. When `ip` is omitted or equals the fixed VIP address, the floating IP is dissociated from the VIP port. Any other address inside the subnet CIDR is rejected.
+          nullable: true
+          type: object
+          properties:
+            id:
+              type: string
+              description: Identifier of the private network the VIP port is created in. This is the load balancer frontend network, from which its listeners are reachable. When omitted, the network of subnetId is used. Immutable after creation.
+              nullable: true
+              format: uuid
+            interfaceId:
+              type: string
+              description: Identifier of an existing interface that becomes the VIP port. `subnetId` must be the subnet of that interface, and `ip` is not allowed. The interface must not be attached to another resource. Immutable after creation.
+              nullable: true
+              format: uuid
+            ip:
+              description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an existing floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted at creation, the fixed VIP address is assigned by IPAM. On update, the fixed VIP address cannot change. An existing floating IP is associated with the VIP port and replaces the current one, if any. When omitted on update, or equal to the fixed VIP address, the floating IP is dissociated.'
+              nullable: true
+              type: string
+              format: ipv4
+              example: 192.0.2.0
+            subnetId:
+              type: string
+              description: Identifier of the subnet the VIP port draws its fixed address from. When `interfaceId` is given, it must be the subnet of that interface. When `id` is given, the subnet must belong to that network. Immutable after creation.
+              format: uuid
+          required:
+            - subnetId
       required:
         - name
     publicCloud.loadbalancer.ListenerCurrentState:
@@ -10069,6 +10314,8 @@ components:
               enum:
                 - GATEWAY
                 - INSTANCE
+                - LOADBALANCER
+                - NAT_GATEWAY
         block:
           description: IP block the additional IP belongs to
           nullable: true
@@ -10108,6 +10355,8 @@ components:
               enum:
                 - GATEWAY
                 - INSTANCE
+                - LOADBALANCER
+                - NAT_GATEWAY
         id:
           type: string
           description: Identifier of the underlying OpenStack resource
@@ -10187,6 +10436,8 @@ components:
               enum:
                 - GATEWAY
                 - INSTANCE
+                - LOADBALANCER
+                - NAT_GATEWAY
         description:
           type: string
           description: Floating IP description
@@ -10476,6 +10727,11 @@ components:
           description: Identifier of the private network the VIP port lives in
           format: uuid
           readOnly: true
+        interfaceId:
+          type: string
+          description: Identifier of the interface of the VIP port
+          format: uuid
+          readOnly: true
         subnetId:
           type: string
           description: Identifier of the subnet the VIP port draws its fixed address from
@@ -10503,22 +10759,27 @@ components:
         - PENDING_UPDATE
     publicCloud.loadbalancer.LoadbalancerNetworkRef:
       type: object
-      description: 'Load balancer VIP network reference (desired). User-controlled declaration of the load balancer frontend network: the private network and subnet the virtual IP (VIP) port is created in, and therefore the network the listeners are reachable from. subnetId is mandatory. id is optional: when omitted, the network of the subnet is used, and when given, the subnet must belong to it. The optional IP refines how the VIP is addressed: * omitted. The fixed VIP address is assigned by IPAM inside the subnet. * an address inside the subnet CIDR. Pins the fixed VIP address to that value. * an address outside the subnet CIDR. Designates an EXISTING floating IP to associate with the VIP port. No address is ever allocated on your behalf. The VIP network is set at creation and is IMMUTABLE afterward: it is not part of the update target spec, and neither the network, the subnet, nor the IP can be changed on a load balancer that already exists.'
+      description: 'Load balancer VIP network reference (desired). User-controlled declaration of the load balancer frontend network: the private network and subnet the virtual IP (VIP) port is created in, and therefore the network the listeners are reachable from. With `interfaceId`, an existing interface (POST /interface) becomes the VIP port: `subnetId` must be the subnet of that interface, and `ip` is not allowed. When `id` is omitted, the network of the subnet is used. When `id` is given, the subnet must belong to it. When `ip` is omitted at creation, the fixed VIP address is assigned by IPAM inside the subnet. An address inside the subnet CIDR pins the fixed VIP address to that value. An address outside the subnet CIDR designates an existing floating IP to associate with the VIP port. No address is ever allocated on your behalf. The network, the subnet, the fixed VIP address and the VIP interface are immutable after creation. On update, `ip` only associates, replaces or dissociates the floating IP of the VIP port.'
       properties:
         id:
           type: string
           description: Identifier of the private network the VIP port is created in. This is the load balancer frontend network, from which its listeners are reachable. When omitted, the network of subnetId is used. Immutable after creation.
           nullable: true
           format: uuid
+        interfaceId:
+          type: string
+          description: Identifier of an existing interface that becomes the VIP port. `subnetId` must be the subnet of that interface, and `ip` is not allowed. The interface must not be attached to another resource. Immutable after creation.
+          nullable: true
+          format: uuid
         ip:
-          description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an EXISTING floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted, the fixed VIP address is assigned by IPAM. Immutable after creation.'
+          description: 'Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an existing floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted at creation, the fixed VIP address is assigned by IPAM. On update, the fixed VIP address cannot change. An existing floating IP is associated with the VIP port and replaces the current one, if any. When omitted on update, or equal to the fixed VIP address, the floating IP is dissociated.'
           nullable: true
           type: string
           format: ipv4
           example: 192.0.2.0
         subnetId:
           type: string
-          description: Identifier of the subnet the VIP port draws its fixed address from. When id is given, the subnet must belong to that network. Immutable after creation.
+          description: Identifier of the subnet the VIP port draws its fixed address from. When `interfaceId` is given, it must be the subnet of that interface. When `id` is given, the subnet must belong to that network. Immutable after creation.
           format: uuid
       required:
         - subnetId
@@ -11056,6 +11317,8 @@ components:
           enum:
             - GATEWAY
             - INSTANCE
+            - LOADBALANCER
+            - NAT_GATEWAY
     publicCloud.publicIp.IPVersionEnum:
       type: integer
       description: IP protocol version of a Public Cloud public IP
@@ -11321,10 +11584,12 @@ components:
         - UDP
     publicCloud.publicIp.PublicIPAssociatedResourceTypeEnum:
       type: string
-      description: Type of resource associated with a public IP
+      description: 'Type of resource associated with a public IP or a network interface. `GATEWAY`: a gateway. `INSTANCE`: an instance. `LOADBALANCER`: a load balancer. `NAT_GATEWAY`: a NAT gateway.'
       enum:
         - GATEWAY
         - INSTANCE
+        - LOADBALANCER
+        - NAT_GATEWAY
     publicCloud.securityGroup.TrafficFlowEnum:
       type: string
       description: Flow rule of traffic for a security group rule

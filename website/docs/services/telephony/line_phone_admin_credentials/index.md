@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the phone admin credentials</td>
+    <td>Get the phone admin credentials. Returns the administration login and password of the phone. Available to VIP customers only.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the phone admin credentials
+Get the phone admin credentials. Returns the administration login and password of the phone. Available to VIP customers only.
 
 ```sql
 SELECT

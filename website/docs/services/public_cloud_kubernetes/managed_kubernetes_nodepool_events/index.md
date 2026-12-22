@@ -101,7 +101,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
-    <td>List all events related to a managed Kubernetes cluster nodepool (Beta version)</td>
+    <td>List all events related to a managed Kubernetes cluster nodepool</td>
 </tr>
 </tbody>
 </table>
@@ -167,7 +167,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List all events related to a managed Kubernetes cluster nodepool (Beta version)
+List all events related to a managed Kubernetes cluster nodepool
 
 ```sql
 SELECT

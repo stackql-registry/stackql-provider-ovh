@@ -123,35 +123,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a TTS prompt</td>
+    <td>Get a TTS prompt. Returns the text to speech prompt: the text played and the voice that reads it (Helene, Loic, Jenny or Bruce).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List TTS prompts</td>
+    <td>List TTS prompts. Returns the identifiers of the text to speech prompts of the PBX. A prompt is a text read by a synthetic voice.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-text"><code>text</code></a></td>
     <td></td>
-    <td>Create a TTS prompt</td>
+    <td>Create a TTS prompt. Creates a text to speech prompt: a text read by a synthetic voice. The voice is Helene, Loic, Jenny or Bruce.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a TTS prompt</td>
+    <td>Update a TTS prompt. Updates the text to speech prompt: the text played and the voice that reads it (Helene, Loic, Jenny or Bruce).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a TTS prompt</td>
+    <td>Delete a TTS prompt. Deletes the text to speech prompt. It can no longer be played by the voice menus of the PBX.</td>
 </tr>
 </tbody>
 </table>
@@ -208,7 +208,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a TTS prompt
+Get a TTS prompt. Returns the text to speech prompt: the text played and the voice that reads it (Helene, Loic, Jenny or Bruce).
 
 ```sql
 SELECT
@@ -224,7 +224,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List TTS prompts
+List TTS prompts. Returns the identifiers of the text to speech prompts of the PBX. A prompt is a text read by a synthetic voice.
 
 ```sql
 SELECT
@@ -252,7 +252,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a TTS prompt
+Create a TTS prompt. Creates a text to speech prompt: a text read by a synthetic voice. The voice is Helene, Loic, Jenny or Bruce.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_tts (
@@ -303,7 +303,7 @@ SELECT
 >
 <TabItem value="update">
 
-Update a TTS prompt
+Update a TTS prompt. Updates the text to speech prompt: the text played and the voice that reads it (Helene, Loic, Jenny or Bruce).
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_tts
@@ -329,7 +329,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a TTS prompt
+Delete a TTS prompt. Deletes the text to speech prompt. It can no longer be played by the voice menus of the PBX.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_tts

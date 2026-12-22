@@ -75,7 +75,7 @@ successful operation
 <tr>
     <td><CopyableCode code="rules" /></td>
     <td><code>array</code></td>
-    <td>Type of the contact mean</td>
+    <td>Rules of the routing</td>
 </tr>
 </tbody>
 </table>
@@ -116,7 +116,7 @@ A routing
 <tr>
     <td><CopyableCode code="rules" /></td>
     <td><code>array</code></td>
-    <td>Type of the contact mean</td>
+    <td>Rules of the routing</td>
 </tr>
 </tbody>
 </table>
@@ -309,8 +309,19 @@ rules
         - condition:
             category:
               - "{{ category }}"
+            operands:
+              - category: "{{ category }}"
+                operands: "{{ operands }}"
+                operator: "{{ operator }}"
+                priority: "{{ priority }}"
+                tag: "{{ tag }}"
+            operator: "{{ operator }}"
             priority:
               - "{{ priority }}"
+            tag:
+              - operator: "{{ operator }}"
+                tag: "{{ tag }}"
+                value: "{{ value }}"
           contactMeans: "{{ contactMeans }}"
           continue: {{ continue }}
 `}</CodeBlock>

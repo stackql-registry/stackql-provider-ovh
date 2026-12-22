@@ -1289,7 +1289,8 @@
   "paths": {
     "/license/cpanel": {
       "get": {
-        "summary": "List available services",
+        "summary": "List your cPanel licenses",
+        "description": "List your cPanel licenses. Returns the names of the cPanel licenses of the account; each name is the service name used by the other calls.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1349,7 +1350,8 @@
     },
     "/license/cpanel/orderableVersions": {
       "get": {
-        "summary": "Get the orderable CPanel versions",
+        "summary": "Get the orderable cPanel versions",
+        "description": "Get the orderable cPanel versions. Returns the versions that can be ordered for the given IP, grouped by service type.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1403,7 +1405,8 @@
     },
     "/license/cpanel/{serviceName}": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get a cPanel license",
+        "description": "Get a cPanel license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1452,7 +1455,8 @@
         ]
       },
       "put": {
-        "summary": "Alter this object properties",
+        "summary": "Update a cPanel license",
+        "description": "Update a cPanel license. Changes the settings that can be modified: the automatic deletion at expiration.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1506,7 +1510,8 @@
     },
     "/license/cpanel/{serviceName}/allowedDestinationIp": {
       "get": {
-        "summary": "Returns an array of ips where the license can be moved to",
+        "summary": "List the IPs a cPanel license can be moved to",
+        "description": "List the IPs a cPanel license can be moved to. Returns the IP blocks that can receive the license, so you can pick the destination of a move.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1560,7 +1565,8 @@
     },
     "/license/cpanel/{serviceName}/canLicenseBeMovedTo": {
       "get": {
-        "summary": "Will tell if the ip can accept the license",
+        "summary": "Check whether a cPanel license can be moved to an IP",
+        "description": "Check whether a cPanel license can be moved to an IP. Returns whether the destination IP can receive the license, with the reason when it cannot.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1620,7 +1626,8 @@
     },
     "/license/cpanel/{serviceName}/changeIp": {
       "post": {
-        "summary": "Move this license to another Ip",
+        "summary": "Move a cPanel license to another IP",
+        "description": "Move a cPanel license to another IP. Starts the move of the license to the given IP and returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1878,7 +1885,8 @@
     },
     "/license/cpanel/{serviceName}/tasks": {
       "get": {
-        "summary": "tasks linked to this license",
+        "summary": "List the tasks of a cPanel license",
+        "description": "List the tasks of a cPanel license. Returns the IDs of the tasks linked to the license, each task records an action such as a version upgrade or an IP change.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1949,7 +1957,8 @@
     },
     "/license/cpanel/{serviceName}/tasks/{taskId}": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get a license task",
+        "description": "Get a license task. Returns the action, status, creation date, completion date and last update of a task linked to a license.",
         "security": [
           {
             "oAuth2AuthCode": []

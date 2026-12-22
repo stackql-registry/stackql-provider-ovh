@@ -179,7 +179,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td>Returns the secret containers of the project. A container groups secrets used together, such as a certificate and its private key. Relies on the OpenStack Barbican component.</td>
 </tr>
 <tr>
@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-container_id"><code>container_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the container. Relies on the OpenStack Barbican component.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the secret container. Its consumers are always deleted with it. The secrets it references are kept.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate. The error lists these listeners and nothing is deleted. With `force` set to true, these listeners are changed to stop using it and are kept.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the secret container is the last certificate of a listener. The error lists that listener. Change or delete the listener first.&lt;br /&gt;&lt;br /&gt;The deletion is asynchronous. The secret container stays listed with `resourceStatus` `DELETING` until it is gone.</td>
 </tr>
 </tbody>
 </table>
@@ -233,6 +233,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to change the load balancer listeners that use the secret container to stop using it, and keep them. When omitted or false, the deletion is refused while a listener uses it.</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -294,6 +304,7 @@ FROM ovh.public_cloud.key_manager_containers
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -405,12 +416,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the container. Relies on the OpenStack Barbican component.
+Deletes the secret container. Its consumers are always deleted with it. The secrets it references are kept.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate. The error lists these listeners and nothing is deleted. With `force` set to true, these listeners are changed to stop using it and are kept.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the secret container is the last certificate of a listener. The error lists that listener. Change or delete the listener first.&lt;br /&gt;&lt;br /&gt;The deletion is asynchronous. The secret container stays listed with `resourceStatus` `DELETING` until it is gone.
 
 ```sql
 DELETE FROM ovh.public_cloud.key_manager_containers
 WHERE container_id = '{{ container_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

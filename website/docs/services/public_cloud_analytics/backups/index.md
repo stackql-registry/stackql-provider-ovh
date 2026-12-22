@@ -193,14 +193,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-backup_id"><code>backup_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the backup type, size, status and storage regions, and the date until which point-in-time recovery is available. (Beta version)</td>
+    <td>Returns the backup type, size, status and storage regions, and the date until which point-in-time recovery is available.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-service_id"><code>service_id</code></a></td>
-    <td>Returns the backups of all analytics services of the project, across engines. Filter them by service with the serviceId parameter. (Beta version)</td>
+    <td>Returns the backups of all analytics services of the project, across engines. Filter them by service with the serviceId parameter.</td>
 </tr>
 </tbody>
 </table>
@@ -262,7 +262,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the backup type, size, status and storage regions, and the date until which point-in-time recovery is available. (Beta version)
+Returns the backup type, size, status and storage regions, and the date until which point-in-time recovery is available.
 
 ```sql
 SELECT
@@ -284,7 +284,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the backups of all analytics services of the project, across engines. Filter them by service with the serviceId parameter. (Beta version)
+Returns the backups of all analytics services of the project, across engines. Filter them by service with the serviceId parameter.
 
 ```sql
 SELECT

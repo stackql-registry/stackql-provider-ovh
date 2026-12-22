@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-format"><code>format</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Export contacts</td>
+    <td>Export contacts. Exports the contacts of the phonebook to a file in CSV format. Returns the file to download.</td>
 </tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Export contacts
+Export contacts. Exports the contacts of the phonebook to a file in CSV format. Returns the file to download.
 
 ```sql
 SELECT

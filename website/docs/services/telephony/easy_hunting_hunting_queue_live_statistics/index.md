@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get queue live statistics</td>
+    <td>Get queue live statistics. Returns the live statistics of the queue since the last reset at midnight: total, answered and lost calls, and total waiting and call durations.</td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get queue live statistics
+Get queue live statistics. Returns the live statistics of the queue since the last reset at midnight: total, answered and lost calls, and total waiting and call durations.
 
 ```sql
 SELECT

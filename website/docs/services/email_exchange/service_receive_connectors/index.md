@@ -187,18 +187,18 @@ The following methods are available for this resource:
     <td>Updates only the given properties and returns the task: the others keep their value, and an omitted `enabled` leaves the status unchanged. At least one property must be given. The default receive connector accepts `enabled` only.</td>
 </tr>
 <tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a>, <a href="#parameter-enabled"><code>enabled</code></a>, <a href="#parameter-max_message_size"><code>max_message_size</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-remote_ip_ranges"><code>remote_ip_ranges</code></a>, <a href="#parameter-require_tls"><code>require_tls</code></a></td>
+    <td></td>
+    <td>Replaces the whole configuration of the receive connector and returns the task. `name`, `remoteIpRanges`, `requireTls` and `enabled` are all required: use PATCH to change only some of them. The default receive connector accepts `enabled` only, so it always refuses a PUT.</td>
+</tr>
+<tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a></td>
     <td><a href="#parameter-enable_default_receive_connector"><code>enable_default_receive_connector</code></a></td>
     <td>Deletes the receive connector and returns the task. The default receive connector cannot be deleted. When the last non-default connector is deleted, the default one is enabled again unless `enableDefaultReceiveConnector` is false.</td>
-</tr>
-<tr>
-    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-exchangeService"><code>exchangeService</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-organizationName"><code>organizationName</code></a>, <a href="#parameter-enabled"><code>enabled</code></a>, <a href="#parameter-maxMessageSize"><code>maxMessageSize</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-remoteIpRanges"><code>remoteIpRanges</code></a>, <a href="#parameter-requireTls"><code>requireTls</code></a></td>
-    <td></td>
-    <td>Replaces the whole configuration of the receive connector and returns the task. `name`, `remoteIpRanges`, `requireTls` and `enabled` are all required: use PATCH to change only some of them. The default receive connector accepts `enabled` only, so it always refuses a PUT.</td>
 </tr>
 </tbody>
 </table>
@@ -221,11 +221,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The OVHcloud API host. Selected by OVH_ENDPOINT (ovh-eu, ovh-ca or ovh-us; default ovh-eu). (default: api.eu.ovhcloud.com, x-stackQL-envVarSelector: &#123;"envVar":"OVH_ENDPOINT","default":"ovh-eu","values":&#123;"ovh-eu":"api.eu.ovhcloud.com","ovh-ca":"api.ca.ovhcloud.com","ovh-us":"api.us.ovhcloud.com"&#125;&#125;)</td>
 </tr>
-<tr id="parameter-exchangeService">
-    <td><CopyableCode code="exchangeService" /></td>
-    <td><code>string</code></td>
-    <td>The internal name of your exchange service</td>
-</tr>
 <tr id="parameter-exchange_service">
     <td><CopyableCode code="exchange_service" /></td>
     <td><code>string</code></td>
@@ -235,11 +230,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="id" /></td>
     <td><code>integer</code></td>
     <td>Id</td>
-</tr>
-<tr id="parameter-organizationName">
-    <td><CopyableCode code="organizationName" /></td>
-    <td><code>string</code></td>
-    <td>The internal name of your exchange organization</td>
 </tr>
 <tr id="parameter-organization_name">
     <td><CopyableCode code="organization_name" /></td>
@@ -424,6 +414,46 @@ status;
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="replace"
+    values={[
+        { label: 'replace', value: 'replace' }
+    ]}
+>
+<TabItem value="replace">
+
+Replaces the whole configuration of the receive connector and returns the task. `name`, `remoteIpRanges`, `requireTls` and `enabled` are all required: use PATCH to change only some of them. The default receive connector accepts `enabled` only, so it always refuses a PUT.
+
+```sql
+REPLACE ovh.email_exchange.service_receive_connectors
+SET 
+enabled = {{ enabled }},
+max_message_size = {{ max_message_size }},
+name = '{{ name }}',
+remote_ip_ranges = '{{ remote_ip_ranges }}',
+require_tls = {{ require_tls }}
+WHERE 
+exchange_service = '{{ exchange_service }}' --required
+AND id = '{{ id }}' --required
+AND organization_name = '{{ organization_name }}' --required
+AND enabled = {{ enabled }} --required
+AND max_message_size = '{{ max_message_size }}' --required
+AND name = '{{ name }}' --required
+AND remote_ip_ranges = '{{ remote_ip_ranges }}' --required
+AND require_tls = {{ require_tls }} --required
+RETURNING
+id,
+completed_at,
+created_at,
+function,
+status;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -442,39 +472,6 @@ WHERE exchange_service = '{{ exchange_service }}' --required
 AND id = '{{ id }}' --required
 AND organization_name = '{{ organization_name }}' --required
 AND enable_default_receive_connector = '{{ enable_default_receive_connector }}'
-;
-```
-</TabItem>
-</Tabs>
-
-
-## Lifecycle Methods
-
-EXEC variables use wire (API) names.
-
-<Tabs
-    defaultValue="replace"
-    values={[
-        { label: 'replace', value: 'replace' }
-    ]}
->
-<TabItem value="replace">
-
-Replaces the whole configuration of the receive connector and returns the task. `name`, `remoteIpRanges`, `requireTls` and `enabled` are all required: use PATCH to change only some of them. The default receive connector accepts `enabled` only, so it always refuses a PUT.
-
-```sql
-EXEC ovh.email_exchange.service_receive_connectors.replace 
-@exchangeService='{{ exchangeService }}' --required, 
-@id='{{ id }}' --required, 
-@organizationName='{{ organizationName }}' --required 
-@@json=
-'{
-"enabled": {{ enabled }}, 
-"maxMessageSize": {{ maxMessageSize }}, 
-"name": "{{ name }}", 
-"remoteIpRanges": "{{ remoteIpRanges }}", 
-"requireTls": {{ requireTls }}
-}'
 ;
 ```
 </TabItem>

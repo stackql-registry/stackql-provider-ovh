@@ -179,7 +179,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-instance_id"><code>instance_id</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td>Returns the snapshots of the project.</td>
 </tr>
 <tr>
@@ -193,8 +193,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-snapshot_id"><code>snapshot_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the snapshot image.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the instance snapshot and its image.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while volume snapshots were made for it. The error lists these volume snapshots and nothing is deleted. With `force` set to true, these volume snapshots are deleted with the instance snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, while a volume created from one of these volume snapshots is still linked to it.</td>
 </tr>
 </tbody>
 </table>
@@ -227,10 +227,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (uuid)</code></td>
     <td>Snapshot ID (wire: snapshotId)</td>
 </tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to delete the volume snapshots made for the instance snapshot with it. When omitted or false, the deletion is refused while such volume snapshots exist. A volume created from one of these volume snapshots blocks the deletion in both modes.</td>
+</tr>
 <tr id="parameter-instance_id">
     <td><CopyableCode code="instance_id" /></td>
     <td><code>string (uuid)</code></td>
     <td>Filter by source instance ID (wire: instanceId)</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -293,6 +303,7 @@ WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVI
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
 AND instance_id = '{{ instance_id }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -366,12 +377,13 @@ updated_at
 >
 <TabItem value="delete">
 
-Deletes the snapshot image.
+Deletes the instance snapshot and its image.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while volume snapshots were made for it. The error lists these volume snapshots and nothing is deleted. With `force` set to true, these volume snapshots are deleted with the instance snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, while a volume created from one of these volume snapshots is still linked to it.
 
 ```sql
 DELETE FROM ovh.public_cloud.compute_snapshots
 WHERE snapshot_id = '{{ snapshot_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

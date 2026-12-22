@@ -133,35 +133,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a time condition</td>
+    <td>Get a time condition. Returns the time condition of the extension: day of the week and the start and end times when the extension runs.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List time conditions</td>
+    <td>List time conditions. Returns the identifiers of the time conditions of the extension. The extension runs on the days and time slots they define.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-time_from"><code>time_from</code></a>, <a href="#parameter-time_to"><code>time_to</code></a>, <a href="#parameter-week_day"><code>week_day</code></a></td>
     <td></td>
-    <td>Create a time condition</td>
+    <td>Create a time condition. Creates a time condition on the extension: a day of the week and the start and end times when the extension runs.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a time condition</td>
+    <td>Update a time condition. Updates the day of the week and the start and end times when the extension of the dialplan runs.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a time condition</td>
+    <td>Delete a time condition. Deletes the time condition of the extension. Its day and time slot no longer restrict when the extension runs.</td>
 </tr>
 </tbody>
 </table>
@@ -228,7 +228,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a time condition
+Get a time condition. Returns the time condition of the extension: day of the week and the start and end times when the extension runs.
 
 ```sql
 SELECT
@@ -247,7 +247,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List time conditions
+List time conditions. Returns the identifiers of the time conditions of the extension. The extension runs on the days and time slots they define.
 
 ```sql
 SELECT
@@ -278,7 +278,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a time condition
+Create a time condition. Creates a time condition on the extension: a day of the week and the start and end times when the extension runs.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_dialplan_extension_condition_times (
@@ -352,7 +352,7 @@ week_day
 >
 <TabItem value="update">
 
-Update a time condition
+Update a time condition. Updates the day of the week and the start and end times when the extension of the dialplan runs.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_dialplan_extension_condition_times
@@ -381,7 +381,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a time condition
+Delete a time condition. Deletes the time condition of the extension. Its day and time slot no longer restrict when the extension runs.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_dialplan_extension_condition_times

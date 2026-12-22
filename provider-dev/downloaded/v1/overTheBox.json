@@ -697,6 +697,7 @@
         "enum": [
           "overthebox",
           "overthebox-legacy",
+          "upath",
           "wireguard"
         ]
       },
@@ -759,26 +760,26 @@
       },
       "otb.service.wg.peer": {
         "type": "object",
-        "description": "Service Wiregard peer details",
+        "description": "Service WireGuard peer details",
         "properties": {
           "active": {
             "type": "boolean",
-            "description": "Wireguard peer status",
+            "description": "WireGuard peer status",
             "readOnly": true
           },
           "description": {
             "type": "string",
-            "description": "Wireguard peer description",
+            "description": "WireGuard peer description",
             "readOnly": true
           },
           "name": {
             "type": "string",
-            "description": "Wireguard peer name",
+            "description": "WireGuard peer name",
             "readOnly": true
           },
           "peerId": {
             "type": "string",
-            "description": "Wireguard peer id",
+            "description": "WireGuard peer id",
             "readOnly": true
           },
           "privateIpv4": {
@@ -787,27 +788,33 @@
                 "$ref": "#/components/schemas/ipv4Block"
               }
             ],
-            "description": "Wireguard peer private IP",
+            "description": "WireGuard peer private IP",
+            "readOnly": true
+          },
+          "privateKey": {
+            "type": "string",
+            "description": "WireGuard peer private key",
+            "nullable": true,
             "readOnly": true
           },
           "publicKey": {
             "type": "string",
-            "description": "Wireguard peer public key",
+            "description": "WireGuard peer public key",
             "readOnly": true
           }
         }
       },
       "otb.service.wg.peer.create": {
         "type": "object",
-        "description": "Service Wiregard peer creation details",
+        "description": "Service WireGuard peer creation details",
         "properties": {
           "description": {
             "type": "string",
-            "description": "Wireguard peer description"
+            "description": "WireGuard peer description"
           },
           "name": {
             "type": "string",
-            "description": "Wireguard peer name"
+            "description": "WireGuard peer name"
           },
           "privateIpv4": {
             "allOf": [
@@ -815,35 +822,40 @@
                 "$ref": "#/components/schemas/ipv4Block"
               }
             ],
-            "description": "Wireguard peer private IP"
+            "description": "WireGuard peer private IP"
+          },
+          "privateKey": {
+            "type": "string",
+            "description": "Private key of the WireGuard peer. The public key is derived from it. When both keys are omitted, a key pair is generated.",
+            "nullable": true
           },
           "publicKey": {
             "type": "string",
-            "description": "Wireguard peer public key"
+            "description": "WireGuard peer public key",
+            "nullable": true
           }
         },
         "required": [
           "description",
           "name",
-          "privateIpv4",
-          "publicKey"
+          "privateIpv4"
         ]
       },
       "otb.service.wg.peer.edit": {
         "type": "object",
-        "description": "Service Wiregard peer edition details",
+        "description": "Service WireGuard peer edition details",
         "properties": {
           "active": {
             "type": "boolean",
-            "description": "Wireguard peer status"
+            "description": "WireGuard peer status"
           },
           "description": {
             "type": "string",
-            "description": "Wireguard peer description"
+            "description": "WireGuard peer description"
           },
           "name": {
             "type": "string",
-            "description": "Wireguard peer name"
+            "description": "WireGuard peer name"
           },
           "privateIpv4": {
             "allOf": [
@@ -851,17 +863,33 @@
                 "$ref": "#/components/schemas/ipv4Block"
               }
             ],
-            "description": "Wireguard peer private IP"
+            "description": "WireGuard peer private IP",
+            "nullable": true
+          },
+          "privateKey": {
+            "type": "string",
+            "description": "WireGuard peer private key. If provided, the public key is derived from it"
           },
           "publicKey": {
             "type": "string",
-            "description": "Wireguard peer public key"
+            "description": "WireGuard peer public key"
+          }
+        }
+      },
+      "otb.service.wg.peer.qrcode": {
+        "type": "object",
+        "description": "QR code of a WireGuard peer configuration",
+        "properties": {
+          "qrcode": {
+            "type": "string",
+            "description": "Full WireGuard configuration of the peer encoded as a base64 PNG QRCode",
+            "readOnly": true
           }
         }
       },
       "otb.service.wg.server": {
         "type": "object",
-        "description": "Service Wiregard server details",
+        "description": "Service WireGuard server details",
         "properties": {
           "endpoint": {
             "allOf": [
@@ -869,7 +897,7 @@
                 "$ref": "#/components/schemas/otb.service.wg.server.endpoint"
               }
             ],
-            "description": "Wireguard server connection endpoint",
+            "description": "WireGuard server connection endpoint",
             "readOnly": true
           },
           "maxPeerActive": {
@@ -888,19 +916,19 @@
                 "$ref": "#/components/schemas/ipv4Block"
               }
             ],
-            "description": "Wireguard server private IP block",
+            "description": "WireGuard server private IP block",
             "readOnly": true
           },
           "publicKey": {
             "type": "string",
-            "description": "Wireguard server public key",
+            "description": "WireGuard server public key",
             "readOnly": true
           }
         }
       },
       "otb.service.wg.server.endpoint": {
         "type": "object",
-        "description": "Service Wiregard server connection details",
+        "description": "Service WireGuard server connection details",
         "properties": {
           "ipv4": {
             "allOf": [
@@ -908,12 +936,12 @@
                 "$ref": "#/components/schemas/ipv4"
               }
             ],
-            "description": "Wireguard server IPv4 connection endpoint",
+            "description": "WireGuard server IPv4 connection endpoint",
             "readOnly": true
           },
           "port": {
             "type": "integer",
-            "description": "Wireguard server connection port",
+            "description": "WireGuard server connection port",
             "readOnly": true
           }
         }
@@ -1544,6 +1572,7 @@
         "enum": [
           "overthebox",
           "overthebox-legacy",
+          "upath",
           "wireguard"
         ]
       },
@@ -2172,6 +2201,7 @@
   "paths": {
     "/overTheBox": {
       "get": {
+        "operationId": "getAllOverTheBoxes",
         "summary": "List OverTheBox services",
         "description": "Returns the names of the OverTheBox services of the account. Each name is the serviceName used by the other OverTheBox calls.",
         "security": [
@@ -2528,6 +2558,7 @@
         ]
       },
       "get": {
+        "operationId": "getOverTheBox",
         "summary": "Get an OverTheBox service",
         "description": "Returns the service status, offer and bandwidth, its operation, tunnel and configuration modes, release channel, IPv6, autoMTU and auto upgrade settings, and the endpoint to query its metrics.",
         "security": [
@@ -3713,6 +3744,7 @@
     },
     "/overTheBox/{serviceName}/ips": {
       "get": {
+        "operationId": "getAllOverTheBoxIps",
         "summary": "List the IPs of an OverTheBox service",
         "description": "Returns the IP addresses attached to the OverTheBox service. Get an IP for its version, prefix, status and geolocation.",
         "security": [
@@ -3756,8 +3788,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3771,6 +3803,7 @@
     },
     "/overTheBox/{serviceName}/ips/{ip}": {
       "get": {
+        "operationId": "getOverTheBoxIp",
         "summary": "Get an IP of an OverTheBox service",
         "description": "Returns an IP address of the OverTheBox service with its version (v4 or v6), CIDR prefix, status and geolocation.",
         "security": [
@@ -3820,8 +3853,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -3894,8 +3927,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -4038,6 +4071,7 @@
     },
     "/overTheBox/{serviceName}/log/kind": {
       "get": {
+        "operationId": "getAllOverTheBoxLogKinds",
         "summary": "List log kinds",
         "description": "Returns the names of the log kinds OverTheBox emits, which can be forwarded to a stream.",
         "security": [
@@ -4096,6 +4130,7 @@
     },
     "/overTheBox/{serviceName}/log/kind/{name}": {
       "get": {
+        "operationId": "getOverTheBoxLogKind",
         "summary": "Get a log kind",
         "description": "Returns a log kind and the additional fields its logs carry.",
         "security": [
@@ -4160,6 +4195,7 @@
     },
     "/overTheBox/{serviceName}/log/subscription": {
       "get": {
+        "operationId": "getAllOverTheBoxLogSubscriptions",
         "summary": "List log subscriptions",
         "description": "Returns the identifiers of the OverTheBox log subscriptions. Set `kind` to restrict the list to one log kind.",
         "security": [
@@ -4225,6 +4261,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createOverTheBoxLogSubscription",
         "summary": "Create a log subscription",
         "description": "Forwards OverTheBox logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
         "security": [
@@ -4294,6 +4331,7 @@
     },
     "/overTheBox/{serviceName}/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteOverTheBoxLogSubscription",
         "summary": "Delete a log subscription",
         "description": "Deletes the subscription and stops forwarding OverTheBox logs to the stream.",
         "security": [
@@ -4356,6 +4394,7 @@
         ]
       },
       "get": {
+        "operationId": "getOverTheBoxLogSubscription",
         "summary": "Get a log subscription",
         "description": "Returns the log kind and the destination stream of a subscription.",
         "security": [
@@ -4421,6 +4460,7 @@
     },
     "/overTheBox/{serviceName}/log/url": {
       "post": {
+        "operationId": "createOverTheBoxLogUrl",
         "summary": "Generate a temporary log URL",
         "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
         "security": [
@@ -5111,6 +5151,7 @@
     },
     "/overTheBox/{serviceName}/statistics": {
       "get": {
+        "operationId": "getOverTheBoxStatistics",
         "summary": "Get the statistics of an OverTheBox device",
         "description": "Returns the load, free memory or traffic series of the device for an hourly, daily, weekly or monthly period, each series with its unit, tags and timestamped points.",
         "security": [
@@ -5322,6 +5363,7 @@
     },
     "/overTheBox/{serviceName}/wireguard": {
       "get": {
+        "operationId": "getOverTheBoxWireguard",
         "summary": "Get the WireGuard server of an OverTheBox service",
         "description": "Returns the WireGuard server configuration: its public key, private IPv4 block, connection endpoint (IPv4 and port), and the maximum number of peers configured and simultaneously active.",
         "security": [
@@ -5356,7 +5398,7 @@
           [
             "Web Cloud",
             "OverTheBox",
-            "Wireguard"
+            "WireGuard"
           ]
         ],
         "x-badges": [
@@ -5375,6 +5417,7 @@
     },
     "/overTheBox/{serviceName}/wireguard/peers": {
       "get": {
+        "operationId": "getAllOverTheBoxWireguardPeers",
         "summary": "List the WireGuard peers of an OverTheBox service",
         "description": "Returns the IDs of the WireGuard peers configured on the OverTheBox service.",
         "security": [
@@ -5412,7 +5455,7 @@
           [
             "Web Cloud",
             "OverTheBox",
-            "Wireguard",
+            "WireGuard",
             "Peers@@@10"
           ]
         ],
@@ -5431,6 +5474,7 @@
         "x-expanded-response": "OtbServiceWgPeer"
       },
       "post": {
+        "operationId": "createOverTheBoxWireguardPeer",
         "summary": "Create a WireGuard peer on an OverTheBox service",
         "description": "Adds a WireGuard peer to the service from its name, description, public key and private IPv4. Returns the created peer.",
         "security": [
@@ -5475,7 +5519,7 @@
           [
             "Web Cloud",
             "OverTheBox",
-            "Wireguard",
+            "WireGuard",
             "Peers@@@20"
           ]
         ],
@@ -5495,6 +5539,7 @@
     },
     "/overTheBox/{serviceName}/wireguard/peers/{peerId}": {
       "delete": {
+        "operationId": "deleteOverTheBoxWireguardPeer",
         "summary": "Delete a WireGuard peer of an OverTheBox service",
         "description": "Removes the WireGuard peer from the service. Returns the task that performs the removal.",
         "security": [
@@ -5538,7 +5583,7 @@
           [
             "Web Cloud",
             "OverTheBox",
-            "Wireguard",
+            "WireGuard",
             "Peers@@@50"
           ]
         ],
@@ -5556,6 +5601,7 @@
         ]
       },
       "get": {
+        "operationId": "getOverTheBoxWireguardPeer",
         "summary": "Get a WireGuard peer of an OverTheBox service",
         "description": "Returns a WireGuard peer with its name, description, public key, private IPv4 and whether it is active.",
         "security": [
@@ -5599,7 +5645,7 @@
           [
             "Web Cloud",
             "OverTheBox",
-            "Wireguard",
+            "WireGuard",
             "Peers@@@30"
           ]
         ],
@@ -5618,6 +5664,7 @@
         "x-response-identifier": "peerId"
       },
       "put": {
+        "operationId": "editOverTheBoxWireguardPeer",
         "summary": "Update a WireGuard peer of an OverTheBox service",
         "description": "Changes the name, description, public key, private IPv4 or active status of a WireGuard peer. Returns the task that applies the change.",
         "security": [
@@ -5671,7 +5718,7 @@
           [
             "Web Cloud",
             "OverTheBox",
-            "Wireguard",
+            "WireGuard",
             "Peers@@@40"
           ]
         ],
@@ -5689,8 +5736,137 @@
         ]
       }
     },
+    "/overTheBox/{serviceName}/wireguard/peers/{peerId}/qrcode": {
+      "get": {
+        "operationId": "getOverTheBoxWireguardPeerQrcode",
+        "summary": "Get the wireguard configuration of an OverTheBox WireGuard peer as a QRCode",
+        "description": "Returns the full wireguard configuration of the given peer, encoded as a base64 PNG QRCode. The configuration is importable as is in the official WireGuard applications.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "peerId",
+            "description": "Peer ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/otb.service.wg.peer.qrcode"
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "OverTheBox",
+            "WireGuard",
+            "Peers@@@60"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "overTheBox:apiovh:wireguard/peers/qrcode/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/overTheBox/{serviceName}/wireguard/peers/{peerId}/regenerate": {
+      "post": {
+        "operationId": "regenerateOverTheBoxWireguardPeerKeys",
+        "summary": "Regenerate the keys of an OverTheBox WireGuard peer",
+        "description": "Regenerates the wireguard private/public key pair of the given peer. The task is applied by the device.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "peerId",
+            "description": "Peer ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "description": "Service name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/otb.service.task"
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "OverTheBox",
+            "WireGuard",
+            "Peers@@@70"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "overTheBox:apiovh:wireguard/peers/regenerate",
+            "required": true
+          }
+        ]
+      }
+    },
     "/overTheBox/{serviceName}/wireguard/regenerate": {
       "post": {
+        "operationId": "regenerateOverTheBoxWireguardKey",
         "summary": "Regenerate the WireGuard server key of an OverTheBox service",
         "description": "Regenerates the key of the WireGuard server of the service, which changes the server public key the peers use. Returns the task that performs the change.",
         "security": [
@@ -5725,7 +5901,7 @@
           [
             "Web Cloud",
             "OverTheBox",
-            "Wireguard@@@20"
+            "WireGuard@@@20"
           ]
         ],
         "x-badges": [
@@ -5744,6 +5920,7 @@
     },
     "/overTheBox/{serviceName}/wireguard/reset": {
       "post": {
+        "operationId": "resetOverTheBoxWireguard",
         "summary": "Reset the WireGuard configuration of an OverTheBox service",
         "description": "Resets the WireGuard configuration of the service to its default. Returns the task that performs the reset.",
         "security": [
@@ -5778,7 +5955,7 @@
           [
             "Web Cloud",
             "OverTheBox",
-            "Wireguard@@@30"
+            "WireGuard@@@30"
           ]
         ],
         "x-badges": [

@@ -177,7 +177,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-kind"><code>kind</code></a>, <a href="#parameter-stream_id"><code>stream_id</code></a></td>
     <td></td>
-    <td>Create a log subscription. Sends the logs of a kind to a Logs Data Platform stream. Returns the operation ID.</td>
+    <td>Create a log subscription. Sends the logs of a kind to a Logs Data Platform stream. The log forwarder option must be enabled first. Returns the operation ID.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -292,7 +292,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a log subscription. Sends the logs of a kind to a Logs Data Platform stream. Returns the operation ID.
+Create a log subscription. Sends the logs of a kind to a Logs Data Platform stream. The log forwarder option must be enabled first. Returns the operation ID.
 
 ```sql
 INSERT INTO ovh.dedicated_cloud.log_subscriptions (

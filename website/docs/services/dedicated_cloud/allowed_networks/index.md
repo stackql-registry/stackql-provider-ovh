@@ -140,7 +140,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List allowed networks</td>
+    <td>List allowed networks. Returns the IDs of the networks allowed through the infrastructure firewall. They apply only when the service access policy is `filtered`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -229,7 +229,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List allowed networks
+List allowed networks. Returns the IDs of the networks allowed through the infrastructure firewall. They apply only when the service access policy is `filtered`.
 
 ```sql
 SELECT

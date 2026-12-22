@@ -8,7 +8,7 @@ info:
 paths:
   /allDom:
     get:
-      operationId: getAllDoms
+      operationId: getAllDomsV1
       summary: List available AllDom services
       security:
         - oAuth2AuthCode: []
@@ -35,9 +35,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetAllDomsResponse'
+                $ref: '#/components/schemas/GetAllDomsV1Response'
       x-developer-hub-navigation:
         - - Web Cloud
+          - Domains
+          - AllDom@@@50
+        - - DNS
           - Domains
           - AllDom@@@50
       x-badges:
@@ -49,13 +52,13 @@ paths:
       x-expanded-response: AllDomAllDomServiceWithIAM
       description: List available AllDom services
       x-stackql-bare-array-wrap:
-        wrapperKey: doms
-        wrapperName: GetAllDomsResponse
+        wrapperKey: doms_v1
+        wrapperName: GetAllDomsV1Response
         mediaType: application/json
         scalar: false
   /allDom/{serviceName}:
     get:
-      operationId: getAllDom
+      operationId: getAllDomV1
       summary: Get this AllDom properties
       security:
         - oAuth2AuthCode: []
@@ -75,6 +78,9 @@ paths:
                 $ref: '#/components/schemas/allDom.AllDomServiceWithIAM'
       x-developer-hub-navigation:
         - - Web Cloud
+          - Domains
+          - AllDom@@@60
+        - - DNS
           - Domains
           - AllDom@@@60
       x-badges:
@@ -120,6 +126,9 @@ paths:
         - - Web Cloud
           - Domains
           - AllDom@@@70
+        - - DNS
+          - Domains
+          - AllDom@@@70
       x-badges:
         - color: green
           label: Stable production version
@@ -163,6 +172,9 @@ paths:
         - - Web Cloud
           - Domains
           - AllDom@@@80
+        - - DNS
+          - Domains
+          - AllDom@@@80
       x-badges:
         - color: green
           label: Stable production version
@@ -173,6 +185,7 @@ paths:
       description: Get this AllDom domain properties
   /allDom/{serviceName}/serviceInfos:
     get:
+      operationId: getAllDomServiceInfos
       summary: Get service information
       security:
         - oAuth2AuthCode: []
@@ -194,15 +207,18 @@ paths:
         - - Web Cloud
           - Domains
           - AllDom@@@90
+        - - DNS
+          - Domains
+          - AllDom@@@90
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: alldom:apiovh:serviceInfos/get
           required: true
-      operationId: get_v1_all_dom_service_name_service_infos
       description: Get service information
     put:
+      operationId: editAllDomServiceInfos
       summary: Update service information
       security:
         - oAuth2AuthCode: []
@@ -226,13 +242,15 @@ paths:
         - - Web Cloud
           - Domains
           - AllDom@@@100
+        - - DNS
+          - Domains
+          - AllDom@@@100
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: alldom:apiovh:serviceInfos/edit
           required: true
-      operationId: put_v1_all_dom_service_name_service_infos
       description: Update service information
 components:
   schemas:
@@ -522,10 +540,10 @@ components:
         - IN_CREATION
         - OK
         - SUSPENDED
-    GetAllDomsResponse:
+    GetAllDomsV1Response:
       type: object
       properties:
-        doms:
+        doms_v1:
           type: array
           items:
             $ref: '#/components/schemas/allDom.AllDomServiceWithIAM'

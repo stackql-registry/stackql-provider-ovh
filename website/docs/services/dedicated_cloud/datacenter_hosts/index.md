@@ -334,7 +334,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-datacenterId"><code>datacenterId</code></a>, <a href="#parameter-hostId"><code>hostId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Remove a host</td>
+    <td>Remove a host. Removes the host from the datacenter. To replace a faulty host instead, request a spare with `addHostSpare`. Returns a task to track progress.</td>
 </tr>
 </tbody>
 </table>
@@ -506,7 +506,7 @@ EXEC ovh.dedicated_cloud.datacenter_hosts.add_host_spare
 </TabItem>
 <TabItem value="remove">
 
-Remove a host
+Remove a host. Removes the host from the datacenter. To replace a faulty host instead, request a spare with `addHostSpare`. Returns a task to track progress.
 
 ```sql
 EXEC ovh.dedicated_cloud.datacenter_hosts.remove 

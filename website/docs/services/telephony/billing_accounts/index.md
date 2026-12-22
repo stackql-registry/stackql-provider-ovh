@@ -213,56 +213,56 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Get a billing account</td>
+    <td>Get a billing account. Returns the billing account: description, status, credit threshold, security deposit and current out-of-plan amount.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List billing accounts</td>
+    <td>List billing accounts. Returns the billing accounts of the customer. A billing account groups telephony services billed together.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Update a billing account</td>
+    <td>Update a billing account. Updates the billing account settings: description, credit threshold, and the displayed or hidden external number.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-reason"><code>reason</code></a></td>
     <td><a href="#parameter-details"><code>details</code></a></td>
-    <td>Terminate a billing account</td>
+    <td>Terminate a billing account. Requests the termination of the billing account, with a reason and optional details. The termination can be cancelled until it is executed.</td>
 </tr>
 <tr>
     <td><a href="#reseller_panel_generate_password"><CopyableCode code="reseller_panel_generate_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>Generate a reseller panel password</td>
+    <td>Generate a reseller panel password. Generates a new password for the reseller panel. Follow the update with the reseller panel status.</td>
 </tr>
 <tr>
     <td><a href="#set_default_sip_domain"><CopyableCode code="set_default_sip_domain" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-country"><code>country</code></a>, <a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Set the default SIP domain</td>
+    <td>Set the default SIP domain. Sets the default SIP domain of the customer for a country and a product type. List the default SIP domains for the available domains.</td>
 </tr>
 <tr>
     <td><a href="#can_transfer_security_deposit"><CopyableCode code="can_transfer_security_deposit" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-billingAccountDestination"><code>billingAccountDestination</code></a></td>
     <td></td>
-    <td>Check a security deposit transfer</td>
+    <td>Check a security deposit transfer. Checks whether the security deposit can be transferred to another billing account, given by its name.</td>
 </tr>
 <tr>
     <td><a href="#cancel_termination"><CopyableCode code="cancel_termination" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a></td>
     <td></td>
-    <td>Cancel the billing account termination</td>
+    <td>Cancel the billing account termination. Cancels the termination requested on the billing account, before it is executed.</td>
 </tr>
 <tr>
     <td><a href="#change_contact"><CopyableCode code="change_contact" /></a></td>
@@ -276,7 +276,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-amount"><code>amount</code></a>, <a href="#parameter-billingAccountDestination"><code>billingAccountDestination</code></a></td>
     <td></td>
-    <td>Transfer the security deposit</td>
+    <td>Transfer the security deposit. Transfers an amount of the security deposit, in euros, to another billing account given by its name.</td>
 </tr>
 </tbody>
 </table>
@@ -343,7 +343,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a billing account
+Get a billing account. Returns the billing account: description, status, credit threshold, security deposit and current out-of-plan amount.
 
 ```sql
 SELECT
@@ -366,7 +366,7 @@ WHERE billing_account = '{{ billing_account }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List billing accounts
+List billing accounts. Returns the billing accounts of the customer. A billing account groups telephony services billed together.
 
 ```sql
 SELECT
@@ -401,7 +401,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a billing account
+Update a billing account. Updates the billing account settings: description, credit threshold, and the displayed or hidden external number.
 
 ```sql
 UPDATE ovh.telephony.billing_accounts
@@ -427,7 +427,7 @@ billing_account = '{{ billing_account }}' --required;
 >
 <TabItem value="delete">
 
-Terminate a billing account
+Terminate a billing account. Requests the termination of the billing account, with a reason and optional details. The termination can be cancelled until it is executed.
 
 ```sql
 DELETE FROM ovh.telephony.billing_accounts
@@ -457,7 +457,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="reseller_panel_generate_password">
 
-Generate a reseller panel password
+Generate a reseller panel password. Generates a new password for the reseller panel. Follow the update with the reseller panel status.
 
 ```sql
 EXEC ovh.telephony.billing_accounts.reseller_panel_generate_password 
@@ -466,7 +466,7 @@ EXEC ovh.telephony.billing_accounts.reseller_panel_generate_password
 </TabItem>
 <TabItem value="set_default_sip_domain">
 
-Set the default SIP domain
+Set the default SIP domain. Sets the default SIP domain of the customer for a country and a product type. List the default SIP domains for the available domains.
 
 ```sql
 EXEC ovh.telephony.billing_accounts.set_default_sip_domain 
@@ -481,7 +481,7 @@ EXEC ovh.telephony.billing_accounts.set_default_sip_domain
 </TabItem>
 <TabItem value="can_transfer_security_deposit">
 
-Check a security deposit transfer
+Check a security deposit transfer. Checks whether the security deposit can be transferred to another billing account, given by its name.
 
 ```sql
 EXEC ovh.telephony.billing_accounts.can_transfer_security_deposit 
@@ -495,7 +495,7 @@ EXEC ovh.telephony.billing_accounts.can_transfer_security_deposit
 </TabItem>
 <TabItem value="cancel_termination">
 
-Cancel the billing account termination
+Cancel the billing account termination. Cancels the termination requested on the billing account, before it is executed.
 
 ```sql
 EXEC ovh.telephony.billing_accounts.cancel_termination 
@@ -521,7 +521,7 @@ EXEC ovh.telephony.billing_accounts.change_contact
 </TabItem>
 <TabItem value="transfer_security_deposit">
 
-Transfer the security deposit
+Transfer the security deposit. Transfers an amount of the security deposit, in euros, to another billing account given by its name.
 
 ```sql
 EXEC ovh.telephony.billing_accounts.transfer_security_deposit 

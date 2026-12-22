@@ -123,28 +123,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-dedicated_cloud"><code>dedicated_cloud</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a service. Returns the attached Hosted Private Cloud service and its vRack.</td>
+    <td>Get an attached Managed VMware vSphere service</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List services. Returns the Hosted Private Cloud services attached to the vRack.</td>
+    <td>List attached Managed VMware vSphere services</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-dedicated_cloud"><code>dedicated_cloud</code></a></td>
     <td></td>
-    <td>Attach a service. Attaches a Hosted Private Cloud service to the vRack. Returns the task that performs it.</td>
+    <td>Attach a Managed VMware vSphere service. Attaches a Hosted Private Cloud service to the vRack. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-dedicated_cloud"><code>dedicated_cloud</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Detach a service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.</td>
+    <td>Detach a Managed VMware vSphere service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -196,7 +196,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a service. Returns the attached Hosted Private Cloud service and its vRack.
+Get an attached Managed VMware vSphere service
 
 ```sql
 SELECT
@@ -211,7 +211,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List services. Returns the Hosted Private Cloud services attached to the vRack.
+List attached Managed VMware vSphere services
 
 ```sql
 SELECT
@@ -238,7 +238,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Attach a service. Attaches a Hosted Private Cloud service to the vRack. Returns the task that performs it.
+Attach a Managed VMware vSphere service. Attaches a Hosted Private Cloud service to the vRack. Returns the task that performs it.
 
 ```sql
 INSERT INTO ovh.vrack.dedicated_clouds (
@@ -286,7 +286,7 @@ todo_date
 >
 <TabItem value="delete">
 
-Detach a service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.
+Detach a Managed VMware vSphere service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.
 
 ```sql
 DELETE FROM ovh.vrack.dedicated_clouds

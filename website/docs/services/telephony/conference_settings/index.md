@@ -97,6 +97,11 @@ successful operation
     <td>Whether conference is recorded (wire: recordStatus)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="report_ai_content" /></td>
+    <td><code>string</code></td>
+    <td>AI generated content (summary and/or transcript) appended to the conference report mail. Requires recordStatus and a reportStatus other than none; set it back to none before disabling them (none, summary, transcript, transcript+summary) (wire: reportAiContent)</td>
+</tr>
+<tr>
     <td><CopyableCode code="report_email" /></td>
     <td><code>string</code></td>
     <td>The email address to send conference report to (wire: reportEmail)</td>
@@ -141,14 +146,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the conference settings</td>
+    <td>Get the conference settings. Returns the conference settings: PIN, language, announcements and other options.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the conference settings</td>
+    <td>Update the conference settings. Updates the PIN, language, muted entry, recording, anonymous rejection, announcement and report settings of the conference.</td>
 </tr>
 </tbody>
 </table>
@@ -194,7 +199,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the conference settings
+Get the conference settings. Returns the conference settings: PIN, language, announcements and other options.
 
 ```sql
 SELECT
@@ -207,6 +212,7 @@ events_channel,
 language,
 pin,
 record_status,
+report_ai_content,
 report_email,
 report_status,
 room_number,
@@ -230,7 +236,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the conference settings
+Update the conference settings. Updates the PIN, language, muted entry, recording, anonymous rejection, announcement and report settings of the conference.
 
 ```sql
 UPDATE ovh.telephony.conference_settings
@@ -242,6 +248,7 @@ enter_muted = {{ enter_muted }},
 language = '{{ language }}',
 pin = '{{ pin }}',
 record_status = {{ record_status }},
+report_ai_content = '{{ report_ai_content }}',
 report_email = '{{ report_email }}',
 report_status = '{{ report_status }}',
 white_label_report = {{ white_label_report }}

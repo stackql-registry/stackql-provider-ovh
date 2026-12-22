@@ -23,8 +23,8 @@ The `ovh` provider maps the OVHcloud API (v1 and v2) to SQL: Public Cloud projec
 
 :::info[Provider Summary] 
 
-total services: __98__  
-total resources: __2470__  
+total services: __102__  
+total resources: __2592__  
 source project: __[stackql-provider-ovh](https://github.com/stackql-registry/stackql-provider-ovh)__  
 
 :::
@@ -253,6 +253,7 @@ FROM digitalocean.compute.droplets;
 <a href="/services/cloud_ai/">cloud_ai</a><br />
 <a href="/services/cloud_container_registry/">cloud_container_registry</a><br />
 <a href="/services/cloud_database/">cloud_database</a><br />
+<a href="/services/cloud_hsm/">cloud_hsm</a><br />
 <a href="/services/cloud_kube/">cloud_kube</a><br />
 <a href="/services/cloud_network/">cloud_network</a><br />
 <a href="/services/cloud_storage/">cloud_storage</a><br />
@@ -269,12 +270,14 @@ FROM digitalocean.compute.droplets;
 <a href="/services/dedicated_nasha/">dedicated_nasha</a><br />
 <a href="/services/dedicated_server/">dedicated_server</a><br />
 <a href="/services/dedicated_server_v2/">dedicated_server_v2</a><br />
+<a href="/services/dns/">dns</a><br />
 <a href="/services/domain/">domain</a><br />
 <a href="/services/domain_v2/">domain_v2</a><br />
 <a href="/services/email_domain/">email_domain</a><br />
 <a href="/services/email_exchange/">email_exchange</a><br />
 <a href="/services/email_mxplan/">email_mxplan</a><br />
 <a href="/services/email_pro/">email_pro</a><br />
+<a href="/services/financial_document/">financial_document</a><br />
 <a href="/services/finops/">finops</a><br />
 <a href="/services/freefax/">freefax</a><br />
 <a href="/services/horizon_view/">horizon_view</a><br />
@@ -292,9 +295,9 @@ FROM digitalocean.compute.droplets;
 <a href="/services/license_plesk/">license_plesk</a><br />
 <a href="/services/license_redhat/">license_redhat</a><br />
 <a href="/services/license_sqlserver/">license_sqlserver</a><br />
-<a href="/services/license_virtuozzo/">license_virtuozzo</a><br />
 </div>
 <div class="providerDocColumn">
+<a href="/services/license_virtuozzo/">license_virtuozzo</a><br />
 <a href="/services/license_windows/">license_windows</a><br />
 <a href="/services/license_worklight/">license_worklight</a><br />
 <a href="/services/location/">location</a><br />
@@ -314,6 +317,7 @@ FROM digitalocean.compute.droplets;
 <a href="/services/pack_xdsl/">pack_xdsl</a><br />
 <a href="/services/partner/">partner</a><br />
 <a href="/services/price/">price</a><br />
+<a href="/services/private_vcfaas/">private_vcfaas</a><br />
 <a href="/services/public_cloud/">public_cloud</a><br />
 <a href="/services/public_cloud_analytics/">public_cloud_analytics</a><br />
 <a href="/services/public_cloud_database/">public_cloud_database</a><br />

@@ -55,39 +55,44 @@ successful operation
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Wireguard peer name</td>
+    <td>WireGuard peer name</td>
 </tr>
 <tr>
     <td><CopyableCode code="peer_id" /></td>
     <td><code>string</code></td>
-    <td>Wireguard peer id (wire: peerId)</td>
+    <td>WireGuard peer id (wire: peerId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="active" /></td>
     <td><code>boolean</code></td>
-    <td>Wireguard peer status</td>
+    <td>WireGuard peer status</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Wireguard peer description</td>
+    <td>WireGuard peer description</td>
 </tr>
 <tr>
     <td><CopyableCode code="private_ipv_4" /></td>
     <td><code>string (ipv4-block)</code></td>
-    <td>Wireguard peer private IP (example: 192.0.2.0/24) (wire: privateIpv4)</td>
+    <td>WireGuard peer private IP (example: 192.0.2.0/24) (wire: privateIpv4)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="private_key" /></td>
+    <td><code>string</code></td>
+    <td>WireGuard peer private key (wire: privateKey)</td>
 </tr>
 <tr>
     <td><CopyableCode code="public_key" /></td>
     <td><code>string</code></td>
-    <td>Wireguard peer public key (wire: publicKey)</td>
+    <td>WireGuard peer public key (wire: publicKey)</td>
 </tr>
 </tbody>
 </table>
 </TabItem>
 <TabItem value="list">
 
-Service Wiregard peer details
+Service WireGuard peer details
 
 <table>
 <thead>
@@ -101,32 +106,37 @@ Service Wiregard peer details
 <tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Wireguard peer name</td>
+    <td>WireGuard peer name</td>
 </tr>
 <tr>
     <td><CopyableCode code="peer_id" /></td>
     <td><code>string</code></td>
-    <td>Wireguard peer id (wire: peerId)</td>
+    <td>WireGuard peer id (wire: peerId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="active" /></td>
     <td><code>boolean</code></td>
-    <td>Wireguard peer status</td>
+    <td>WireGuard peer status</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Wireguard peer description</td>
+    <td>WireGuard peer description</td>
 </tr>
 <tr>
     <td><CopyableCode code="private_ipv_4" /></td>
     <td><code>string (ipv4-block)</code></td>
-    <td>Wireguard peer private IP (example: 192.0.2.0/24) (wire: privateIpv4)</td>
+    <td>WireGuard peer private IP (example: 192.0.2.0/24) (wire: privateIpv4)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="private_key" /></td>
+    <td><code>string</code></td>
+    <td>WireGuard peer private key (wire: privateKey)</td>
 </tr>
 <tr>
     <td><CopyableCode code="public_key" /></td>
     <td><code>string</code></td>
-    <td>Wireguard peer public key (wire: publicKey)</td>
+    <td>WireGuard peer public key (wire: publicKey)</td>
 </tr>
 </tbody>
 </table>
@@ -165,7 +175,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-private_ipv_4"><code>private_ipv_4</code></a>, <a href="#parameter-public_key"><code>public_key</code></a></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-private_ipv_4"><code>private_ipv_4</code></a></td>
     <td></td>
     <td>Adds a WireGuard peer to the service from its name, description, public key and private IPv4. Returns the created peer. (Beta version)</td>
 </tr>
@@ -182,6 +192,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-peer_id"><code>peer_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Removes the WireGuard peer from the service. Returns the task that performs the removal. (Beta version)</td>
+</tr>
+<tr>
+    <td><a href="#regenerate"><CopyableCode code="regenerate" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-peerId"><code>peerId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
+    <td></td>
+    <td>Regenerates the wireguard private/public key pair of the given peer. The task is applied by the device. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -204,10 +221,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The OVHcloud API host. Selected by OVH_ENDPOINT (ovh-eu, ovh-ca or ovh-us; default ovh-eu). (default: api.eu.ovhcloud.com, x-stackQL-envVarSelector: &#123;"envVar":"OVH_ENDPOINT","default":"ovh-eu","values":&#123;"ovh-eu":"api.eu.ovhcloud.com","ovh-ca":"api.ca.ovhcloud.com","ovh-us":"api.us.ovhcloud.com"&#125;&#125;)</td>
 </tr>
+<tr id="parameter-peerId">
+    <td><CopyableCode code="peerId" /></td>
+    <td><code>string</code></td>
+    <td>Peer ID</td>
+</tr>
 <tr id="parameter-peer_id">
     <td><CopyableCode code="peer_id" /></td>
     <td><code>string</code></td>
     <td>Peer ID (wire: peerId)</td>
+</tr>
+<tr id="parameter-serviceName">
+    <td><CopyableCode code="serviceName" /></td>
+    <td><code>string</code></td>
+    <td>Service name</td>
 </tr>
 <tr id="parameter-service_name">
     <td><CopyableCode code="service_name" /></td>
@@ -242,6 +269,7 @@ peer_id,
 active,
 description,
 private_ipv_4,
+private_key,
 public_key
 FROM ovh.over_the_box.wireguard_peers
 WHERE peer_id = '{{ peer_id }}' -- required
@@ -260,6 +288,7 @@ peer_id,
 active,
 description,
 private_ipv_4,
+private_key,
 public_key
 FROM ovh.over_the_box.wireguard_peers
 WHERE service_name = '{{ service_name }}' -- required
@@ -288,6 +317,7 @@ INSERT INTO ovh.over_the_box.wireguard_peers (
 description,
 name,
 private_ipv_4,
+private_key,
 public_key,
 service_name
 )
@@ -295,7 +325,8 @@ SELECT
 '{{ description }}' /* required */,
 '{{ name }}' /* required */,
 '{{ private_ipv_4 }}' /* required */,
-'{{ public_key }}' /* required */,
+'{{ private_key }}',
+'{{ public_key }}',
 '{{ service_name }}'
 RETURNING
 name,
@@ -303,6 +334,7 @@ peer_id,
 active,
 description,
 private_ipv_4,
+private_key,
 public_key
 ;
 ```
@@ -318,19 +350,23 @@ public_key
     - name: description
       value: "{{ description }}"
       description: |
-        Wireguard peer description
+        WireGuard peer description
     - name: name
       value: "{{ name }}"
       description: |
-        Wireguard peer name
+        WireGuard peer name
     - name: private_ipv_4
       value: "{{ private_ipv_4 }}"
       description: |
-        Wireguard peer private IP
+        WireGuard peer private IP
+    - name: private_key
+      value: "{{ private_key }}"
+      description: |
+        Private key of the WireGuard peer. The public key is derived from it. When both keys are omitted, a key pair is generated.
     - name: public_key
       value: "{{ public_key }}"
       description: |
-        Wireguard peer public key
+        WireGuard peer public key
 `}</CodeBlock>
 
 </TabItem>
@@ -356,6 +392,7 @@ active = {{ active }},
 description = '{{ description }}',
 name = '{{ name }}',
 private_ipv_4 = '{{ private_ipv_4 }}',
+private_key = '{{ private_key }}',
 public_key = '{{ public_key }}'
 WHERE 
 peer_id = '{{ peer_id }}' --required
@@ -385,6 +422,30 @@ Removes the WireGuard peer from the service. Returns the task that performs the 
 DELETE FROM ovh.over_the_box.wireguard_peers
 WHERE peer_id = '{{ peer_id }}' --required
 AND service_name = '{{ service_name }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="regenerate"
+    values={[
+        { label: 'regenerate', value: 'regenerate' }
+    ]}
+>
+<TabItem value="regenerate">
+
+Regenerates the wireguard private/public key pair of the given peer. The task is applied by the device. (Beta version)
+
+```sql
+EXEC ovh.over_the_box.wireguard_peers.regenerate 
+@peerId='{{ peerId }}' --required, 
+@serviceName='{{ serviceName }}' --required
 ;
 ```
 </TabItem>

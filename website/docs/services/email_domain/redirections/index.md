@@ -123,35 +123,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Returns the ID, the source address (`from`) and the target address (`to`) of the redirection. (Alpha version)</td>
+    <td>Returns the ID, the source address (`from`) and the target address (`to`) of the redirection.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a></td>
     <td><a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the IDs of the redirections of the domain. Filter them by `from` or `to` address. (Alpha version)</td>
+    <td>Returns the IDs of the redirections of the domain. Filter them by `from` or `to` address.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-local_copy"><code>local_copy</code></a>, <a href="#parameter-to"><code>to</code></a></td>
     <td></td>
-    <td>Creates a redirection from the `from` address to the `to` address, and returns the task. Set `localCopy` to true to keep a local copy. (Alpha version)</td>
+    <td>Creates a redirection from the `from` address to the `to` address, and returns the task. Set `localCopy` to true to keep a local copy.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Deletes the redirection and returns the task. (Alpha version)</td>
+    <td>Deletes the redirection and returns the task.</td>
 </tr>
 <tr>
     <td><a href="#change_redirection"><CopyableCode code="change_redirection" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-to"><code>to</code></a></td>
     <td></td>
-    <td>Sets the new target address (`to`) of the redirection and returns the task. (Alpha version)</td>
+    <td>Sets the new target address (`to`) of the redirection and returns the task.</td>
 </tr>
 </tbody>
 </table>
@@ -213,7 +213,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the ID, the source address (`from`) and the target address (`to`) of the redirection. (Alpha version)
+Returns the ID, the source address (`from`) and the target address (`to`) of the redirection.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ AND id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the IDs of the redirections of the domain. Filter them by `from` or `to` address. (Alpha version)
+Returns the IDs of the redirections of the domain. Filter them by `from` or `to` address.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Creates a redirection from the `from` address to the `to` address, and returns the task. Set `localCopy` to true to keep a local copy. (Alpha version)
+Creates a redirection from the `from` address to the `to` address, and returns the task. Set `localCopy` to true to keep a local copy.
 
 ```sql
 INSERT INTO ovh.email_domain.redirections (
@@ -317,7 +317,7 @@ type
 >
 <TabItem value="delete">
 
-Deletes the redirection and returns the task. (Alpha version)
+Deletes the redirection and returns the task.
 
 ```sql
 DELETE FROM ovh.email_domain.redirections
@@ -341,7 +341,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_redirection">
 
-Sets the new target address (`to`) of the redirection and returns the task. (Alpha version)
+Sets the new target address (`to`) of the redirection and returns the task.
 
 ```sql
 EXEC ovh.email_domain.redirections.change_redirection 

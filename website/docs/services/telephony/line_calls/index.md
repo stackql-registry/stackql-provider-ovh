@@ -203,56 +203,56 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a live call (Deprecated, will be removed)</td>
+    <td>Get a live call. Returns the live call: caller number and name, destination number, agent, queue, state (waiting or answered), hold status and begin, answer and end dates. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List live calls (Deprecated, will be removed)</td>
+    <td>List live calls. Returns the identifiers of the live calls of the line, when it is a call center agent. Get a live call for its state, numbers and dates. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#eavesdrop"><CopyableCode code="eavesdrop" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-number"><code>number</code></a></td>
     <td></td>
-    <td>Eavesdrop on a call (Deprecated, will be removed)</td>
+    <td>Eavesdrop on a call. Listens to the live call without being heard. The given phone number is called and bridged in the communication. Returns the task that performs it. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#hangup"><CopyableCode code="hangup" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Hang up a call (Deprecated, will be removed)</td>
+    <td>Hang up a call. Ends the live call for all participants, the caller and the agent. Returns the task that performs the hang up. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#hold"><CopyableCode code="hold" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Toggle hold on a call (Deprecated, will be removed)</td>
+    <td>Toggle hold on a call. Puts the live call on hold, or resumes it if it is already on hold. Returns the task that performs it. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#intercept"><CopyableCode code="intercept" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-number"><code>number</code></a></td>
     <td></td>
-    <td>Intercept an unanswered call (Deprecated, will be removed)</td>
+    <td>Intercept an unanswered call. Answers a call that is ringing on another line. The given phone number is called and takes the communication. Returns the task that performs it. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#transfer"><CopyableCode code="transfer" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-number"><code>number</code></a></td>
     <td></td>
-    <td>Transfer an answered call (Deprecated, will be removed)</td>
+    <td>Transfer an answered call. Transfers the answered call to another phone number, given as a parameter. Returns the task that performs the transfer. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#whisper"><CopyableCode code="whisper" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-number"><code>number</code></a>, <a href="#parameter-whisperingMode"><code>whisperingMode</code></a></td>
     <td></td>
-    <td>Whisper on a call (Deprecated, will be removed)</td>
+    <td>Whisper on a call. Speaks during the live call from the given phone number, heard by the agent only or by all participants, depending on the whispering mode. (Deprecated, will be removed)</td>
 </tr>
 </tbody>
 </table>
@@ -319,7 +319,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a live call (Deprecated, will be removed)
+Get a live call. Returns the live call: caller number and name, destination number, agent, queue, state (waiting or answered), hold status and begin, answer and end dates. (Deprecated, will be removed)
 
 ```sql
 SELECT
@@ -343,7 +343,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List live calls (Deprecated, will be removed)
+List live calls. Returns the identifiers of the live calls of the line, when it is a call center agent. Get a live call for its state, numbers and dates. (Deprecated, will be removed)
 
 ```sql
 SELECT
@@ -385,7 +385,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="eavesdrop">
 
-Eavesdrop on a call (Deprecated, will be removed)
+Eavesdrop on a call. Listens to the live call without being heard. The given phone number is called and bridged in the communication. Returns the task that performs it. (Deprecated, will be removed)
 
 ```sql
 EXEC ovh.telephony.line_calls.eavesdrop 
@@ -401,7 +401,7 @@ EXEC ovh.telephony.line_calls.eavesdrop
 </TabItem>
 <TabItem value="hangup">
 
-Hang up a call (Deprecated, will be removed)
+Hang up a call. Ends the live call for all participants, the caller and the agent. Returns the task that performs the hang up. (Deprecated, will be removed)
 
 ```sql
 EXEC ovh.telephony.line_calls.hangup 
@@ -413,7 +413,7 @@ EXEC ovh.telephony.line_calls.hangup
 </TabItem>
 <TabItem value="hold">
 
-Toggle hold on a call (Deprecated, will be removed)
+Toggle hold on a call. Puts the live call on hold, or resumes it if it is already on hold. Returns the task that performs it. (Deprecated, will be removed)
 
 ```sql
 EXEC ovh.telephony.line_calls.hold 
@@ -425,7 +425,7 @@ EXEC ovh.telephony.line_calls.hold
 </TabItem>
 <TabItem value="intercept">
 
-Intercept an unanswered call (Deprecated, will be removed)
+Intercept an unanswered call. Answers a call that is ringing on another line. The given phone number is called and takes the communication. Returns the task that performs it. (Deprecated, will be removed)
 
 ```sql
 EXEC ovh.telephony.line_calls.intercept 
@@ -441,7 +441,7 @@ EXEC ovh.telephony.line_calls.intercept
 </TabItem>
 <TabItem value="transfer">
 
-Transfer an answered call (Deprecated, will be removed)
+Transfer an answered call. Transfers the answered call to another phone number, given as a parameter. Returns the task that performs the transfer. (Deprecated, will be removed)
 
 ```sql
 EXEC ovh.telephony.line_calls.transfer 
@@ -457,7 +457,7 @@ EXEC ovh.telephony.line_calls.transfer
 </TabItem>
 <TabItem value="whisper">
 
-Whisper on a call (Deprecated, will be removed)
+Whisper on a call. Speaks during the live call from the given phone number, heard by the agent only or by all participants, depending on the whispering mode. (Deprecated, will be removed)
 
 ```sql
 EXEC ovh.telephony.line_calls.whisper 

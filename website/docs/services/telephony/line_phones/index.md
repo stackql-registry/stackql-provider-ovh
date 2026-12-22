@@ -121,42 +121,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the phone</td>
+    <td>Get the phone. Returns the phone attached to the line: brand, MAC address, protocol, description, maximum lines and simultaneous calls, and configuration.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the phone</td>
+    <td>Update the phone. Updates the phone attached to the line: the IP address restriction of an MGCP phone.</td>
 </tr>
 <tr>
     <td><a href="#change_phone_configuration"><CopyableCode code="change_phone_configuration" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Change the phone configuration</td>
+    <td>Change the phone configuration. Changes the phone configuration remotely with name value pairs of provisioning options, and can reboot the phone to apply them.</td>
 </tr>
 <tr>
     <td><a href="#reboot"><CopyableCode code="reboot" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Reboot the phone</td>
+    <td>Reboot the phone. Reboots the phone attached to the line. Returns the task that tracks the reboot, to follow its status.</td>
 </tr>
 <tr>
     <td><a href="#refresh_screen"><CopyableCode code="refresh_screen" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Refresh the phone screen</td>
+    <td>Refresh the phone screen. Refreshes the screen of the MGCP phone. Returns the task that tracks the refresh.</td>
 </tr>
 <tr>
     <td><a href="#reset_config"><CopyableCode code="reset_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-ip"><code>ip</code></a></td>
     <td></td>
-    <td>Reset the phone configuration</td>
+    <td>Reset the phone configuration. Resets the phone configuration to its default values, for the given public IP address. Returns the reset code and the reset method.</td>
 </tr>
 </tbody>
 </table>
@@ -212,7 +212,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the phone
+Get the phone. Returns the phone attached to the line: brand, MAC address, protocol, description, maximum lines and simultaneous calls, and configuration.
 
 ```sql
 SELECT
@@ -244,7 +244,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the phone
+Update the phone. Updates the phone attached to the line: the IP address restriction of an MGCP phone.
 
 ```sql
 UPDATE ovh.telephony.line_phones
@@ -273,7 +273,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_phone_configuration">
 
-Change the phone configuration
+Change the phone configuration. Changes the phone configuration remotely with name value pairs of provisioning options, and can reboot the phone to apply them.
 
 ```sql
 EXEC ovh.telephony.line_phones.change_phone_configuration 
@@ -289,7 +289,7 @@ EXEC ovh.telephony.line_phones.change_phone_configuration
 </TabItem>
 <TabItem value="reboot">
 
-Reboot the phone
+Reboot the phone. Reboots the phone attached to the line. Returns the task that tracks the reboot, to follow its status.
 
 ```sql
 EXEC ovh.telephony.line_phones.reboot 
@@ -300,7 +300,7 @@ EXEC ovh.telephony.line_phones.reboot
 </TabItem>
 <TabItem value="refresh_screen">
 
-Refresh the phone screen
+Refresh the phone screen. Refreshes the screen of the MGCP phone. Returns the task that tracks the refresh.
 
 ```sql
 EXEC ovh.telephony.line_phones.refresh_screen 
@@ -311,7 +311,7 @@ EXEC ovh.telephony.line_phones.refresh_screen
 </TabItem>
 <TabItem value="reset_config">
 
-Reset the phone configuration
+Reset the phone configuration. Resets the phone configuration to its default values, for the given public IP address. Returns the reset code and the reset method.
 
 ```sql
 EXEC ovh.telephony.line_phones.reset_config 

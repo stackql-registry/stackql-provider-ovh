@@ -123,21 +123,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get call filtering settings</td>
+    <td>Get call filtering settings. Returns the call filtering settings of the service: incoming and outgoing filtering mode.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List call filtering services</td>
+    <td>List call filtering services. Returns the services of the billing account that support call filtering with allowed or blocked numbers.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update call filtering settings</td>
+    <td>Update call filtering settings. Updates the incoming and outgoing filtering mode of the service: whitelist, blacklist or disabled.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get call filtering settings
+Get call filtering settings. Returns the call filtering settings of the service: incoming and outgoing filtering mode.
 
 ```sql
 SELECT
@@ -204,7 +204,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List call filtering services
+List call filtering services. Returns the services of the billing account that support call filtering with allowed or blocked numbers.
 
 ```sql
 SELECT
@@ -230,7 +230,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update call filtering settings
+Update call filtering settings. Updates the incoming and outgoing filtering mode of the service: whitelist, blacklist or disabled.
 
 ```sql
 UPDATE ovh.telephony.screens

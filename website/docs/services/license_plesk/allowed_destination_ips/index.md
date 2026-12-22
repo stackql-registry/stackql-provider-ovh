@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns an array of ips where the license can be moved to</td>
+    <td>List the IPs a Plesk license can be moved to. Returns the IP blocks that can receive the license, so you can pick the destination of a move.</td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns an array of ips where the license can be moved to
+List the IPs a Plesk license can be moved to. Returns the IP blocks that can receive the license, so you can pick the destination of a move.
 
 ```sql
 SELECT

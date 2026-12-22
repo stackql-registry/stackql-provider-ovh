@@ -39,6 +39,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Veeam Enterprise Plus
       x-badges:
         - color: green
           label: Stable production version
@@ -75,6 +84,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Veeam Enterprise Plus
       x-badges:
         - color: green
@@ -129,6 +147,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Veeam Enterprise Plus
       x-badges:
         - color: green
           label: Stable production version
@@ -180,6 +207,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Veeam Enterprise Plus
       x-badges:
         - color: green
           label: Stable production version
@@ -217,6 +253,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Veeam Enterprise Plus
       x-badges:
         - color: green
           label: Stable production version
@@ -248,6 +293,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Veeam Enterprise Plus
       x-badges:
         - color: green
@@ -296,6 +350,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Veeam Enterprise Plus
       x-badges:
         - color: green
           label: Stable production version
@@ -339,6 +402,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Veeam Enterprise Plus
       x-badges:
         - color: green
           label: Stable production version
@@ -370,6 +442,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Veeam Enterprise Plus
       x-badges:
         - color: green
@@ -421,6 +502,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Veeam Enterprise Plus
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Veeam Enterprise Plus
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Veeam Enterprise Plus
       x-badges:
         - color: green

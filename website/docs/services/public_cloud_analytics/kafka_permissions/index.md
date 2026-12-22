@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the permission names available for topic ACLs and for Schema Registry ACLs. (Beta version)</td>
+    <td>Returns the permission names available for topic ACLs and for Schema Registry ACLs.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the permission names available for topic ACLs and for Schema Registry ACLs. (Beta version)
+Returns the permission names available for topic ACLs and for Schema Registry ACLs.
 
 ```sql
 SELECT

@@ -133,28 +133,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a block. Returns the Additional IPv4 block, its gateway, its region and its public routing type.</td>
+    <td>Get an attached Additional IPv4 block</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List blocks. Returns the Additional IPv4 blocks routed in the vRack.</td>
+    <td>List attached Additional IPv4 blocks</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-block"><code>block</code></a></td>
     <td></td>
-    <td>Attach a block. Routes an Additional IPv4 block in the vRack, in the given region. Returns the task that performs it.</td>
+    <td>Attach an Additional IPv4 block. Routes an Additional IPv4 block in the vRack, in the given region. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Detach a block. Removes the Additional IPv4 block from the vRack. Returns the task that performs it.</td>
+    <td>Detach an Additional IPv4 block</td>
 </tr>
 </tbody>
 </table>
@@ -206,7 +206,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a block. Returns the Additional IPv4 block, its gateway, its region and its public routing type.
+Get an attached Additional IPv4 block
 
 ```sql
 SELECT
@@ -222,7 +222,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List blocks. Returns the Additional IPv4 blocks routed in the vRack.
+List attached Additional IPv4 blocks
 
 ```sql
 SELECT
@@ -250,7 +250,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Attach a block. Routes an Additional IPv4 block in the vRack, in the given region. Returns the task that performs it.
+Attach an Additional IPv4 block. Routes an Additional IPv4 block in the vRack, in the given region. Returns the task that performs it.
 
 ```sql
 INSERT INTO ovh.vrack.ips (
@@ -306,7 +306,7 @@ todo_date
 >
 <TabItem value="delete">
 
-Detach a block. Removes the Additional IPv4 block from the vRack. Returns the task that performs it.
+Detach an Additional IPv4 block
 
 ```sql
 DELETE FROM ovh.vrack.ips
