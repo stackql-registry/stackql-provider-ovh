@@ -33207,7 +33207,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/clickhouses/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/clickhouses/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/clickhouses/methods/replace'
     clickhouse_certificates:
       id: ovh.public_cloud_analytics.clickhouse_certificates
       name: clickhouse_certificates
@@ -33843,7 +33844,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/grafanas/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/grafanas/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/grafanas/methods/replace'
     grafana_integrations:
       id: ovh.public_cloud_analytics.grafana_integrations
       name: grafana_integrations
@@ -34235,7 +34237,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafkas/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/kafkas/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafkas/methods/replace'
     kafka_acls:
       id: ovh.public_cloud_analytics.kafka_acls
       name: kafka_acls
@@ -34744,7 +34747,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_topics/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_topics/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_topics/methods/replace'
     kafka_users:
       id: ovh.public_cloud_analytics.kafka_users
       name: kafka_users
@@ -34936,7 +34940,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_connects/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_connects/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_connects/methods/replace'
     kafka_connect_connectors:
       id: ovh.public_cloud_analytics.kafka_connect_connectors
       name: kafka_connect_connectors
@@ -35018,7 +35023,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_connect_connectors/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_connect_connectors/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_connect_connectors/methods/replace'
     kafka_connect_connector_tasks:
       id: ovh.public_cloud_analytics.kafka_connect_connector_tasks
       name: kafka_connect_connector_tasks
@@ -35505,7 +35511,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_makers/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_makers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_mirror_makers/methods/replace'
     kafka_mirror_maker_integrations:
       id: ovh.public_cloud_analytics.kafka_mirror_maker_integrations
       name: kafka_mirror_maker_integrations
@@ -35856,7 +35863,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_maker_replications/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_maker_replications/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_mirror_maker_replications/methods/replace'
     lakehouses:
       id: ovh.public_cloud_analytics.lakehouses
       name: lakehouses
@@ -37441,7 +37449,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/opensearches/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/opensearches/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/opensearches/methods/replace'
     opensearch_indices:
       id: ovh.public_cloud_analytics.opensearch_indices
       name: opensearch_indices
@@ -37937,7 +37946,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/opensearch_users/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/opensearch_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/opensearch_users/methods/replace'
     services:
       id: ovh.public_cloud_analytics.services
       name: services

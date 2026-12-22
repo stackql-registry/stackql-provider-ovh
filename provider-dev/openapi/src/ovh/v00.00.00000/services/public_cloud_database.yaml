@@ -13580,7 +13580,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/mongodbs/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/mongodbs/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/mongodbs/methods/replace'
     mongodb_log_kinds:
       id: ovh.public_cloud_database.mongodb_log_kinds
       name: mongodb_log_kinds
@@ -13918,7 +13919,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/mongodb_users/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/mongodb_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/mongodb_users/methods/replace'
     mysqls:
       id: ovh.public_cloud_database.mysqls
       name: mysqls
@@ -14019,7 +14021,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/mysqls/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/mysqls/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/mysqls/methods/replace'
     mysql_certificates:
       id: ovh.public_cloud_database.mysql_certificates
       name: mysql_certificates
@@ -14633,7 +14636,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/postgresqls/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/postgresqls/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/postgresqls/methods/replace'
     postgresql_certificates:
       id: ovh.public_cloud_database.postgresql_certificates
       name: postgresql_certificates
@@ -14735,7 +14739,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/postgresql_connection_pools/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/postgresql_connection_pools/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/postgresql_connection_pools/methods/replace'
     postgresql_current_queries:
       id: ovh.public_cloud_database.postgresql_current_queries
       name: postgresql_current_queries
@@ -15277,7 +15282,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/postgresql_users/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/postgresql_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/postgresql_users/methods/replace'
     services:
       id: ovh.public_cloud_database.services
       name: services
@@ -15408,7 +15414,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/valkeys/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/valkeys/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/valkeys/methods/replace'
     valkey_integrations:
       id: ovh.public_cloud_database.valkey_integrations
       name: valkey_integrations
@@ -15767,7 +15774,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/valkey_users/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/valkey_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/valkey_users/methods/replace'
 servers:
   - url: https://{api_host}/v2/publicCloud/project/{project_id}
     variables:

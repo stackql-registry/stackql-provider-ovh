@@ -247,18 +247,18 @@ The following methods are available for this resource:
     <td>Partially updates the topic patterns, sync settings or state of the flow. The source and target integrations cannot be changed.</td>
 </tr>
 <tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-replication_id"><code>replication_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-emit_heartbeats"><code>emit_heartbeats</code></a>, <a href="#parameter-enabled"><code>enabled</code></a>, <a href="#parameter-replication_policy_class"><code>replication_policy_class</code></a>, <a href="#parameter-sync_group_offsets_enabled"><code>sync_group_offsets_enabled</code></a>, <a href="#parameter-sync_interval"><code>sync_interval</code></a>, <a href="#parameter-topic_exclude_list"><code>topic_exclude_list</code></a>, <a href="#parameter-topic_include_list"><code>topic_include_list</code></a></td>
+    <td></td>
+    <td>Updates the topic patterns, sync settings and state of the flow. Every field is required. The source and target integrations cannot be changed.</td>
+</tr>
+<tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-replication_id"><code>replication_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Deletes the replication flow and stops the replication.</td>
-</tr>
-<tr>
-    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-replicationId"><code>replicationId</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-emitHeartbeats"><code>emitHeartbeats</code></a>, <a href="#parameter-enabled"><code>enabled</code></a>, <a href="#parameter-replicationPolicyClass"><code>replicationPolicyClass</code></a>, <a href="#parameter-syncGroupOffsetsEnabled"><code>syncGroupOffsetsEnabled</code></a>, <a href="#parameter-syncInterval"><code>syncInterval</code></a>, <a href="#parameter-topicExcludeList"><code>topicExcludeList</code></a>, <a href="#parameter-topicIncludeList"><code>topicIncludeList</code></a></td>
-    <td></td>
-    <td>Updates the topic patterns, sync settings and state of the flow. Every field is required. The source and target integrations cannot be changed.</td>
 </tr>
 </tbody>
 </table>
@@ -286,20 +286,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
 </tr>
-<tr id="parameter-replicationId">
-    <td><CopyableCode code="replicationId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>Replication ID</td>
-</tr>
 <tr id="parameter-replication_id">
     <td><CopyableCode code="replication_id" /></td>
     <td><code>string (uuid)</code></td>
     <td>Replication ID (wire: replicationId)</td>
-</tr>
-<tr id="parameter-serviceId">
-    <td><CopyableCode code="serviceId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>Service ID</td>
 </tr>
 <tr id="parameter-service_id">
     <td><CopyableCode code="service_id" /></td>
@@ -541,6 +531,58 @@ updated_at;
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="replace"
+    values={[
+        { label: 'replace', value: 'replace' }
+    ]}
+>
+<TabItem value="replace">
+
+Updates the topic patterns, sync settings and state of the flow. Every field is required. The source and target integrations cannot be changed.
+
+```sql
+REPLACE ovh.public_cloud_analytics.kafka_mirror_maker_replications
+SET 
+emit_heartbeats = {{ emit_heartbeats }},
+enabled = {{ enabled }},
+replication_policy_class = '{{ replication_policy_class }}',
+sync_group_offsets_enabled = {{ sync_group_offsets_enabled }},
+sync_interval = {{ sync_interval }},
+topic_exclude_list = '{{ topic_exclude_list }}',
+topic_include_list = '{{ topic_include_list }}'
+WHERE 
+replication_id = '{{ replication_id }}' --required
+AND service_id = '{{ service_id }}' --required
+AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND emit_heartbeats = {{ emit_heartbeats }} --required
+AND enabled = {{ enabled }} --required
+AND replication_policy_class = '{{ replication_policy_class }}' --required
+AND sync_group_offsets_enabled = {{ sync_group_offsets_enabled }} --required
+AND sync_interval = '{{ sync_interval }}' --required
+AND topic_exclude_list = '{{ topic_exclude_list }}' --required
+AND topic_include_list = '{{ topic_include_list }}' --required
+RETURNING
+id,
+source_integration_id,
+target_integration_id,
+checksum,
+created_at,
+emit_heartbeats,
+enabled,
+replication_policy_class,
+sync_group_offsets_enabled,
+sync_interval,
+topic_exclude_list,
+topic_include_list,
+updated_at;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -558,41 +600,6 @@ DELETE FROM ovh.public_cloud_analytics.kafka_mirror_maker_replications
 WHERE replication_id = '{{ replication_id }}' --required
 AND service_id = '{{ service_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
-;
-```
-</TabItem>
-</Tabs>
-
-
-## Lifecycle Methods
-
-EXEC variables use wire (API) names.
-
-<Tabs
-    defaultValue="replace"
-    values={[
-        { label: 'replace', value: 'replace' }
-    ]}
->
-<TabItem value="replace">
-
-Updates the topic patterns, sync settings and state of the flow. Every field is required. The source and target integrations cannot be changed.
-
-```sql
-EXEC ovh.public_cloud_analytics.kafka_mirror_maker_replications.replace 
-@replicationId='{{ replicationId }}' --required, 
-@serviceId='{{ serviceId }}' --required, 
-@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
-@@json=
-'{
-"emitHeartbeats": {{ emitHeartbeats }}, 
-"enabled": {{ enabled }}, 
-"replicationPolicyClass": "{{ replicationPolicyClass }}", 
-"syncGroupOffsetsEnabled": {{ syncGroupOffsetsEnabled }}, 
-"syncInterval": {{ syncInterval }}, 
-"topicExcludeList": "{{ topicExcludeList }}", 
-"topicIncludeList": "{{ topicIncludeList }}"
-}'
 ;
 ```
 </TabItem>

@@ -207,18 +207,18 @@ The following methods are available for this resource:
     <td>Partially updates the ACL entries of the user. The ACL list replaces the current entries. Setting credentialsLastUpdatedAt resets the password and returns the new one.</td>
 </tr>
 <tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-acls"><code>acls</code></a></td>
+    <td></td>
+    <td>Updates the ACL entries of the user. The ACL list replaces the current entries. To reset the password, use the resetPassword route of the user or a partial update with credentialsLastUpdatedAt.</td>
+</tr>
+<tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Permanently deletes the user.</td>
-</tr>
-<tr>
-    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-userId"><code>userId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-acls"><code>acls</code></a></td>
-    <td></td>
-    <td>Updates the ACL entries of the user. The ACL list replaces the current entries. To reset the password, use the resetPassword route of the user or a partial update with credentialsLastUpdatedAt.</td>
 </tr>
 <tr>
     <td><a href="#reset_password"><CopyableCode code="reset_password" /></a></td>
@@ -444,6 +444,42 @@ username;
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="replace"
+    values={[
+        { label: 'replace', value: 'replace' }
+    ]}
+>
+<TabItem value="replace">
+
+Updates the ACL entries of the user. The ACL list replaces the current entries. To reset the password, use the resetPassword route of the user or a partial update with credentialsLastUpdatedAt.
+
+```sql
+REPLACE ovh.public_cloud_analytics.opensearch_users
+SET 
+acls = '{{ acls }}'
+WHERE 
+service_id = '{{ service_id }}' --required
+AND user_id = '{{ user_id }}' --required
+AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND acls = '{{ acls }}' --required
+RETURNING
+id,
+acls,
+admin,
+checksum,
+created_at,
+credentials_last_updated_at,
+password,
+status,
+username;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -472,28 +508,11 @@ AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE 
 EXEC variables use wire (API) names.
 
 <Tabs
-    defaultValue="replace"
+    defaultValue="reset_password"
     values={[
-        { label: 'replace', value: 'replace' },
         { label: 'reset_password', value: 'reset_password' }
     ]}
 >
-<TabItem value="replace">
-
-Updates the ACL entries of the user. The ACL list replaces the current entries. To reset the password, use the resetPassword route of the user or a partial update with credentialsLastUpdatedAt.
-
-```sql
-EXEC ovh.public_cloud_analytics.opensearch_users.replace 
-@serviceId='{{ serviceId }}' --required, 
-@userId='{{ userId }}' --required, 
-@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
-@@json=
-'{
-"acls": "{{ acls }}"
-}'
-;
-```
-</TabItem>
 <TabItem value="reset_password">
 
 Generates a new password for the user and returns it in the response. Reading the user never returns it. The previous password stops working once the new one is applied, and credentialsLastUpdatedAt becomes the date of this reset. This is the same reset as a partial update of the user that sets credentialsLastUpdatedAt.

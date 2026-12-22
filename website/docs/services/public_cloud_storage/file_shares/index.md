@@ -197,18 +197,18 @@ The following methods are available for this resource:
     <td>Changes only the fields `targetSpec` carries, as a JSON merge patch (RFC 7396). A field left out keeps its current value. A field sent as null is removed, when the field can be removed. Use `PUT` to replace the whole target specification.&lt;br /&gt;&lt;br /&gt;`name`, `description` and `size` can be sent alone or together. An empty `targetSpec` changes nothing. When omitted, `name`, `description` and `size` keep the live values of the file storage. A null `description` removes the description. A null or empty `name`, or a null `size`, is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`size` can only grow: send a larger value to extend the file storage. Shrinking a file storage is not supported, and a `size` of 0 is rejected with a 400.&lt;br /&gt;&lt;br /&gt;The create-only fields `protocol`, `shareType`, `shareNetwork`, `network`, `location`, `encryption` and `createFrom` cannot be changed once the file storage exists. Sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the file storage's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
 </tr>
 <tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-file_storage_id"><code>file_storage_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
+    <td></td>
+    <td>Replaces the file storage's target specification as a whole. The body carries the complete desired state of every field `publicCloud.storage.file.FileStorageUpdateTargetSpec` exposes (`description`, `name` and `size`), so read the file storage first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification. Leaving `description` out clears the description.&lt;br /&gt;&lt;br /&gt;The create-only fields `protocol`, `shareType`, `shareNetwork`, `network`, `location`, `encryption` and `createFrom` cannot be changed once the file storage exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` and `size` are both required. `size` can only grow: restate the current size to keep it, or send a larger value to extend the file storage, because shrinking one is not supported.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the file storage's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
+</tr>
+<tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-file_storage_id"><code>file_storage_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes the file storage. Its ACLs are always deleted with it. The instances that mount it lose their access and are kept. When it is the last file storage using a share network the API created from `network`, that share network is deleted too.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while the file storage has snapshots. The error lists these snapshots and nothing is deleted. With `force` set to true, these snapshots are deleted, then the file storage.</td>
-</tr>
-<tr>
-    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-fileStorageId"><code>fileStorageId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-targetSpec"><code>targetSpec</code></a></td>
-    <td></td>
-    <td>Replaces the file storage's target specification as a whole. The body carries the complete desired state of every field `publicCloud.storage.file.FileStorageUpdateTargetSpec` exposes (`description`, `name` and `size`), so read the file storage first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification. Leaving `description` out clears the description.&lt;br /&gt;&lt;br /&gt;The create-only fields `protocol`, `shareType`, `shareNetwork`, `network`, `location`, `encryption` and `createFrom` cannot be changed once the file storage exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` and `size` are both required. `size` can only grow: restate the current size to keep it, or send a larger value to extend the file storage, because shrinking one is not supported.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the file storage's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
 </tr>
 </tbody>
 </table>
@@ -230,11 +230,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="api_host" /></td>
     <td><code>string</code></td>
     <td>The OVHcloud API host. Selected by OVH_ENDPOINT (ovh-eu, ovh-ca or ovh-us; default ovh-eu). (default: api.eu.ovhcloud.com, x-stackQL-envVarSelector: &#123;"envVar":"OVH_ENDPOINT","default":"ovh-eu","values":&#123;"ovh-eu":"api.eu.ovhcloud.com","ovh-ca":"api.ca.ovhcloud.com","ovh-us":"api.us.ovhcloud.com"&#125;&#125;)</td>
-</tr>
-<tr id="parameter-fileStorageId">
-    <td><CopyableCode code="fileStorageId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>File storage ID</td>
 </tr>
 <tr id="parameter-file_storage_id">
     <td><CopyableCode code="file_storage_id" /></td>
@@ -426,6 +421,41 @@ updated_at;
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="replace"
+    values={[
+        { label: 'replace', value: 'replace' }
+    ]}
+>
+<TabItem value="replace">
+
+Replaces the file storage's target specification as a whole. The body carries the complete desired state of every field `publicCloud.storage.file.FileStorageUpdateTargetSpec` exposes (`description`, `name` and `size`), so read the file storage first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification. Leaving `description` out clears the description.&lt;br /&gt;&lt;br /&gt;The create-only fields `protocol`, `shareType`, `shareNetwork`, `network`, `location`, `encryption` and `createFrom` cannot be changed once the file storage exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` and `size` are both required. `size` can only grow: restate the current size to keep it, or send a larger value to extend the file storage, because shrinking one is not supported.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the file storage's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).
+
+```sql
+REPLACE ovh.public_cloud_storage.file_shares
+SET 
+checksum = '{{ checksum }}',
+target_spec = '{{ target_spec }}'
+WHERE 
+file_storage_id = '{{ file_storage_id }}' --required
+AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND target_spec = '{{ target_spec }}' --required
+RETURNING
+id,
+checksum,
+created_at,
+current_state,
+current_tasks,
+resource_status,
+target_spec,
+updated_at;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -443,35 +473,6 @@ DELETE FROM ovh.public_cloud_storage.file_shares
 WHERE file_storage_id = '{{ file_storage_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND force = '{{ force }}'
-;
-```
-</TabItem>
-</Tabs>
-
-
-## Lifecycle Methods
-
-EXEC variables use wire (API) names.
-
-<Tabs
-    defaultValue="replace"
-    values={[
-        { label: 'replace', value: 'replace' }
-    ]}
->
-<TabItem value="replace">
-
-Replaces the file storage's target specification as a whole. The body carries the complete desired state of every field `publicCloud.storage.file.FileStorageUpdateTargetSpec` exposes (`description`, `name` and `size`), so read the file storage first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification. Leaving `description` out clears the description.&lt;br /&gt;&lt;br /&gt;The create-only fields `protocol`, `shareType`, `shareNetwork`, `network`, `location`, `encryption` and `createFrom` cannot be changed once the file storage exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` and `size` are both required. `size` can only grow: restate the current size to keep it, or send a larger value to extend the file storage, because shrinking one is not supported.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the file storage's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).
-
-```sql
-EXEC ovh.public_cloud_storage.file_shares.replace 
-@fileStorageId='{{ fileStorageId }}' --required, 
-@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
-@@json=
-'{
-"checksum": "{{ checksum }}", 
-"targetSpec": "{{ targetSpec }}"
-}'
 ;
 ```
 </TabItem>

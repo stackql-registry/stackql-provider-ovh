@@ -217,18 +217,18 @@ The following methods are available for this resource:
     <td>Partially updates the partitions, replication, minimum in-sync replicas or retention of the topic. The number of partitions can only be increased.</td>
 </tr>
 <tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-topic_id"><code>topic_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-minimum_in_sync_replicas"><code>minimum_in_sync_replicas</code></a>, <a href="#parameter-partitions"><code>partitions</code></a>, <a href="#parameter-replication"><code>replication</code></a>, <a href="#parameter-retention_bytes"><code>retention_bytes</code></a>, <a href="#parameter-retention_hours"><code>retention_hours</code></a></td>
+    <td></td>
+    <td>Updates the partitions, replication, minimum in-sync replicas and retention of the topic. Every field is required. The number of partitions can only be increased.</td>
+</tr>
+<tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-topic_id"><code>topic_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Permanently deletes the topic and its messages.</td>
-</tr>
-<tr>
-    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-topicId"><code>topicId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-minimumInSyncReplicas"><code>minimumInSyncReplicas</code></a>, <a href="#parameter-partitions"><code>partitions</code></a>, <a href="#parameter-replication"><code>replication</code></a>, <a href="#parameter-retentionBytes"><code>retentionBytes</code></a>, <a href="#parameter-retentionHours"><code>retentionHours</code></a></td>
-    <td></td>
-    <td>Updates the partitions, replication, minimum in-sync replicas and retention of the topic. Every field is required. The number of partitions can only be increased.</td>
 </tr>
 </tbody>
 </table>
@@ -256,20 +256,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
 </tr>
-<tr id="parameter-serviceId">
-    <td><CopyableCode code="serviceId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>Service ID</td>
-</tr>
 <tr id="parameter-service_id">
     <td><CopyableCode code="service_id" /></td>
     <td><code>string (uuid)</code></td>
     <td>Service ID (wire: serviceId)</td>
-</tr>
-<tr id="parameter-topicId">
-    <td><CopyableCode code="topicId" /></td>
-    <td><code>string (uuid)</code></td>
-    <td>Topic ID</td>
 </tr>
 <tr id="parameter-topic_id">
     <td><CopyableCode code="topic_id" /></td>
@@ -476,6 +466,51 @@ updated_at;
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="replace"
+    values={[
+        { label: 'replace', value: 'replace' }
+    ]}
+>
+<TabItem value="replace">
+
+Updates the partitions, replication, minimum in-sync replicas and retention of the topic. Every field is required. The number of partitions can only be increased.
+
+```sql
+REPLACE ovh.public_cloud_analytics.kafka_topics
+SET 
+minimum_in_sync_replicas = {{ minimum_in_sync_replicas }},
+partitions = {{ partitions }},
+replication = {{ replication }},
+retention_bytes = {{ retention_bytes }},
+retention_hours = {{ retention_hours }}
+WHERE 
+service_id = '{{ service_id }}' --required
+AND topic_id = '{{ topic_id }}' --required
+AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND minimum_in_sync_replicas = '{{ minimum_in_sync_replicas }}' --required
+AND partitions = '{{ partitions }}' --required
+AND replication = '{{ replication }}' --required
+AND retention_bytes = '{{ retention_bytes }}' --required
+AND retention_hours = '{{ retention_hours }}' --required
+RETURNING
+id,
+name,
+checksum,
+created_at,
+minimum_in_sync_replicas,
+partitions,
+replication,
+retention_bytes,
+retention_hours,
+updated_at;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -493,39 +528,6 @@ DELETE FROM ovh.public_cloud_analytics.kafka_topics
 WHERE service_id = '{{ service_id }}' --required
 AND topic_id = '{{ topic_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
-;
-```
-</TabItem>
-</Tabs>
-
-
-## Lifecycle Methods
-
-EXEC variables use wire (API) names.
-
-<Tabs
-    defaultValue="replace"
-    values={[
-        { label: 'replace', value: 'replace' }
-    ]}
->
-<TabItem value="replace">
-
-Updates the partitions, replication, minimum in-sync replicas and retention of the topic. Every field is required. The number of partitions can only be increased.
-
-```sql
-EXEC ovh.public_cloud_analytics.kafka_topics.replace 
-@serviceId='{{ serviceId }}' --required, 
-@topicId='{{ topicId }}' --required, 
-@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
-@@json=
-'{
-"minimumInSyncReplicas": {{ minimumInSyncReplicas }}, 
-"partitions": {{ partitions }}, 
-"replication": {{ replication }}, 
-"retentionBytes": {{ retentionBytes }}, 
-"retentionHours": {{ retentionHours }}
-}'
 ;
 ```
 </TabItem>

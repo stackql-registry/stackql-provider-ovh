@@ -197,18 +197,18 @@ The following methods are available for this resource:
     <td>Partially updates the target specification of the service, for example its plan, flavor, version or number of nodes. Omitted fields keep their current value. A new target specification is accepted only in READY status.</td>
 </tr>
 <tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
+    <td></td>
+    <td>Updates the target specification of the service, for example its plan, flavor, version or number of nodes. Every field is required: the request describes the whole configuration. A new target specification is accepted only in READY status.</td>
+</tr>
+<tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Deletes the service. A service with deletion protection enabled cannot be deleted.</td>
-</tr>
-<tr>
-    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-targetSpec"><code>targetSpec</code></a></td>
-    <td></td>
-    <td>Updates the target specification of the service, for example its plan, flavor, version or number of nodes. Every field is required: the request describes the whole configuration. A new target specification is accepted only in READY status.</td>
 </tr>
 <tr>
     <td><a href="#log_url"><CopyableCode code="log_url" /></a></td>
@@ -441,6 +441,40 @@ updated_at;
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="replace"
+    values={[
+        { label: 'replace', value: 'replace' }
+    ]}
+>
+<TabItem value="replace">
+
+Updates the target specification of the service, for example its plan, flavor, version or number of nodes. Every field is required: the request describes the whole configuration. A new target specification is accepted only in READY status.
+
+```sql
+REPLACE ovh.public_cloud_analytics.opensearches
+SET 
+target_spec = '{{ target_spec }}'
+WHERE 
+service_id = '{{ service_id }}' --required
+AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND target_spec = '{{ target_spec }}' --required
+RETURNING
+id,
+checksum,
+created_at,
+current_state,
+current_tasks,
+resource_status,
+target_spec,
+updated_at;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -468,27 +502,11 @@ AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE 
 EXEC variables use wire (API) names.
 
 <Tabs
-    defaultValue="replace"
+    defaultValue="log_url"
     values={[
-        { label: 'replace', value: 'replace' },
         { label: 'log_url', value: 'log_url' }
     ]}
 >
-<TabItem value="replace">
-
-Updates the target specification of the service, for example its plan, flavor, version or number of nodes. Every field is required: the request describes the whole configuration. A new target specification is accepted only in READY status.
-
-```sql
-EXEC ovh.public_cloud_analytics.opensearches.replace 
-@serviceId='{{ serviceId }}' --required, 
-@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
-@@json=
-'{
-"targetSpec": "{{ targetSpec }}"
-}'
-;
-```
-</TabItem>
 <TabItem value="log_url">
 
 Generates a temporary URL to read the logs of one kind. The URL expires.

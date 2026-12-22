@@ -1635,7 +1635,8 @@ components:
         update:
           - $ref: '#/components/x-stackQL-resources/servers/methods/update'
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/servers/methods/replace'
     log_kinds:
       id: ovh.dedicated_server_v2.log_kinds
       name: log_kinds

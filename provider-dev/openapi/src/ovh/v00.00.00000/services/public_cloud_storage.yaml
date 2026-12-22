@@ -11916,7 +11916,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/block_volumes/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/block_volumes/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/block_volumes/methods/replace'
     file_networks:
       id: ovh.public_cloud_storage.file_networks
       name: file_networks
@@ -12057,7 +12058,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/file_shares/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/file_shares/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/file_shares/methods/replace'
     file_share_acls:
       id: ovh.public_cloud_storage.file_share_acls
       name: file_share_acls

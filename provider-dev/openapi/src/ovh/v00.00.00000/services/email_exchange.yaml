@@ -19747,7 +19747,8 @@ components:
           - $ref: '#/components/x-stackQL-resources/service_receive_connectors/methods/update'
         delete:
           - $ref: '#/components/x-stackQL-resources/service_receive_connectors/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_receive_connectors/methods/replace'
     service_remote_mailboxes:
       id: ovh.email_exchange.service_remote_mailboxes
       name: service_remote_mailboxes
