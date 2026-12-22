@@ -120,7 +120,7 @@ make mappings          # regenerate all_services.csv from scratch and apply the 
 | GET returning an array | `SELECT` | `<resource>.list` |
 | GET returning anything else | `SELECT` | `<resource>.get` |
 | POST on a readable path | `INSERT` | `<resource>.create` |
-| PUT / PATCH | `UPDATE` | `<resource>.update` (where a path has both, PATCH is the `UPDATE` and PUT is `REPLACE` `<resource>.replace`) |
+| PUT / PATCH | `UPDATE` | `<resource>.update` (where a path has both, PATCH is the `UPDATE` and PUT is `REPLACE` `<resource>.replace`; so is the PUT of `private_vcfaas.domain_network_acls`, which replaces the ACL as a whole) |
 | DELETE | `DELETE` | `<resource>.delete` |
 | any verb on a path with no read (an action segment) | `EXEC` | `<nearest readable ancestor>.<segments>` (`servers.reboot`, `storages.delete_cors`) |
 

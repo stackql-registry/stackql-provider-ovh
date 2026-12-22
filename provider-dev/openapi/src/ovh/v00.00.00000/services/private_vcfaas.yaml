@@ -4282,7 +4282,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4297,10 +4297,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/domain_network_acls/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/domain_network_acls/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/domain_network_acls/methods/replace'
     domain_service_users:
       id: ovh.private_vcfaas.domain_service_users
       name: domain_service_users

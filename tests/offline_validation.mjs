@@ -167,6 +167,9 @@ r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.public_cloud_database.mysqls`
 const my = methodsByName(r.rows);
 check('v2 project_id is required when the variable is unset', required(my.list).includes('project_id'), JSON.stringify(my));
 check('v2: PATCH is the UPDATE, PUT is the REPLACE (fleet rule)', my.update?.SQLVerb === 'UPDATE' && my.replace?.SQLVerb === 'REPLACE', JSON.stringify(my));
+r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.private_vcfaas.domain_network_acls`);
+const acl = methodsByName(r.rows);
+check('v2: a PUT that replaces resource properties with no PATCH beside it is REPLACE (domain_network_acls)', acl.get?.SQLVerb === 'SELECT' && acl.replace?.SQLVerb === 'REPLACE' && !acl.update, r.stderr || JSON.stringify(acl));
 
 // --- verbs and required params on a full-lifecycle resource with hoisted actions
 check('cloud.instances verbs', unset.list?.SQLVerb === 'SELECT' && unset.get?.SQLVerb === 'SELECT' && unset.create?.SQLVerb === 'INSERT' && unset.update?.SQLVerb === 'UPDATE' && unset.delete?.SQLVerb === 'DELETE', JSON.stringify(unset));

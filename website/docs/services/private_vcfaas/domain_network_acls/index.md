@@ -104,8 +104,8 @@ The following methods are available for this resource:
     <td>The network ACL lists the IPv4 networks allowed to reach the vCenter and the NSX of the workload domain through its gateways, over HTTPS only. Each rule targets the public gateway (`PUBLIC`) or the private gateways serving some clusters (`CLUSTERS`). A private gateway that no rule targets serves its whole vRack subnet. When the list is empty, no network is allowed on the public gateway. Returns the list as applied and as requested. (Beta version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_id"><code>domain_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the rules of the network ACL: each rule allows an IPv4 network to reach the vCenter and the NSX of the workload domain over HTTPS only. A rule targets the public gateway (`PUBLIC`) or the private gateways serving the clusters it lists (`CLUSTERS`). A rule left out of the list is removed: to add or remove one rule, read the list, change it and send it back entire. When the list is empty, no network is allowed on the public gateway. A private gateway that no rule targets serves its whole vRack subnet. A `PUBLIC` network lies outside 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, and they cover at most 2048 addresses in total. Accepted only when the network ACL is `READY`, then applied asynchronously by one task listed in `currentTasks`: `currentState` catches up with `targetSpec`. (Beta version)</td>
@@ -166,20 +166,20 @@ WHERE domain_id = '{{ domain_id }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the rules of the network ACL: each rule allows an IPv4 network to reach the vCenter and the NSX of the workload domain over HTTPS only. A rule targets the public gateway (`PUBLIC`) or the private gateways serving the clusters it lists (`CLUSTERS`). A rule left out of the list is removed: to add or remove one rule, read the list, change it and send it back entire. When the list is empty, no network is allowed on the public gateway. A private gateway that no rule targets serves its whole vRack subnet. A `PUBLIC` network lies outside 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, and they cover at most 2048 addresses in total. Accepted only when the network ACL is `READY`, then applied asynchronously by one task listed in `currentTasks`: `currentState` catches up with `targetSpec`. (Beta version)
 
 ```sql
-UPDATE ovh.private_vcfaas.domain_network_acls
+REPLACE ovh.private_vcfaas.domain_network_acls
 SET 
 target_spec = '{{ target_spec }}'
 WHERE 

@@ -72,7 +72,12 @@ const RESOURCE_RULES = [
 const METHOD_RULES = [
   // POST .../kube/{kubeId}/update forces a version update; hoisted onto
   // clusters it would take the name of the PUT that edits the cluster
-  { service: 'cloud_kube', verb: 'post', re: /^\/v1\/cloud\/project\/\{\}\/kube\/\{\}\/update$/, method: 'force_update' }
+  { service: 'cloud_kube', verb: 'post', re: /^\/v1\/cloud\/project\/\{\}\/kube\/\{\}\/update$/, method: 'force_update' },
+  // PUT .../domain/{domainId}/networkAcl replaces the ACL's targetSpec (read
+  // back by the GET on the same path) as a whole and has no PATCH beside it:
+  // a PUT that modifies a resource's properties is REPLACE (fleet rule,
+  // 2026-12-22). New in the 2026-12-22 refresh, so nothing breaks.
+  { service: 'private_vcfaas', verb: 'put', re: /^\/v2\/privateVCFaaS\/domain\/\{\}\/networkAcl$/, method: 'replace', sqlVerb: 'replace' }
 ];
 
 // ---------------------------------------------------------------------------
