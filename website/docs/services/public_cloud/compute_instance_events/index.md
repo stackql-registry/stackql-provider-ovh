@@ -101,7 +101,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>### List instance events&lt;br /&gt;&lt;br /&gt;Returns the instance's event history. An audit log of the operations performed on it (create, reboot, resize, ...), most recent first. Each event carries a `kind` (the operation), a `type` (its outcome, for example `TASK_SUCCESS`), a human-readable `message`, and a `createdAt` timestamp. This is a read-only, synchronous call.</td>
+    <td>### List instance events<br /><br />Returns the instance's event history. An audit log of the operations performed on it (create, reboot, resize, ...), most recent first. Each event carries a `kind` (the operation), a `type` (its outcome, for example `TASK_SUCCESS`), a human-readable `message`, and a `createdAt` timestamp. This is a read-only, synchronous call.</td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-### List instance events&lt;br /&gt;&lt;br /&gt;Returns the instance's event history. An audit log of the operations performed on it (create, reboot, resize, ...), most recent first. Each event carries a `kind` (the operation), a `type` (its outcome, for example `TASK_SUCCESS`), a human-readable `message`, and a `createdAt` timestamp. This is a read-only, synchronous call.
+### List instance events<br /><br />Returns the instance's event history. An audit log of the operations performed on it (create, reboot, resize, ...), most recent first. Each event carries a `kind` (the operation), a `type` (its outcome, for example `TASK_SUCCESS`), a human-readable `message`, and a `createdAt` timestamp. This is a read-only, synchronous call.
 
 ```sql
 SELECT

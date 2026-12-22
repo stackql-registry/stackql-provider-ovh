@@ -98,7 +98,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a></td>
     <td></td>
-    <td>Updates the service-level defaults applied to new secrets.&lt;br /&gt;Existing secrets keep the metadata they were created with.</td>
+    <td>Updates the service-level defaults applied to new secrets.<br />Existing secrets keep the metadata they were created with.</td>
 </tr>
 </tbody>
 </table>
@@ -164,7 +164,7 @@ WHERE okms_id = '{{ okms_id }}' -- required
 >
 <TabItem value="replace">
 
-Updates the service-level defaults applied to new secrets.&lt;br /&gt;Existing secrets keep the metadata they were created with.
+Updates the service-level defaults applied to new secrets.<br />Existing secrets keep the metadata they were created with.
 
 ```sql
 REPLACE ovh.okms.resource_secret_configs

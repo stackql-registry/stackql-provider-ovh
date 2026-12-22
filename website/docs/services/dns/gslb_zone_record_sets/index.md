@@ -294,7 +294,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-record_set_id"><code>record_set_id</code></a>, <a href="#parameter-zone_id"><code>zone_id</code></a></td>
     <td></td>
-    <td>Omitted fields keep their current value. A null value removes a field, except `ttl` and `values`, which cannot be null.&lt;br /&gt;&lt;br /&gt;Record sets with the same name and type share one TTL. Updating the TTL updates all of them.&lt;br /&gt;&lt;br /&gt;Linking a health check also requires the `gslbHealthCheck:apiovh:get` action on that health check. (Alpha version)</td>
+    <td>Omitted fields keep their current value. A null value removes a field, except `ttl` and `values`, which cannot be null.<br /><br />Record sets with the same name and type share one TTL. Updating the TTL updates all of them.<br /><br />Linking a health check also requires the `gslbHealthCheck:apiovh:get` action on that health check. (Alpha version)</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -584,7 +584,7 @@ weight
 >
 <TabItem value="update">
 
-Omitted fields keep their current value. A null value removes a field, except `ttl` and `values`, which cannot be null.&lt;br /&gt;&lt;br /&gt;Record sets with the same name and type share one TTL. Updating the TTL updates all of them.&lt;br /&gt;&lt;br /&gt;Linking a health check also requires the `gslbHealthCheck:apiovh:get` action on that health check. (Alpha version)
+Omitted fields keep their current value. A null value removes a field, except `ttl` and `values`, which cannot be null.<br /><br />Record sets with the same name and type share one TTL. Updating the TTL updates all of them.<br /><br />Linking a health check also requires the `gslbHealthCheck:apiovh:get` action on that health check. (Alpha version)
 
 ```sql
 UPDATE ovh.dns.gslb_zone_record_sets

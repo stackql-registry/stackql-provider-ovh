@@ -227,7 +227,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
-    <td>Provide additional details on a task to unblock its processing.&lt;br /&gt;&lt;br /&gt;## Acknowledge DNSSEC risk&lt;br /&gt;&lt;br /&gt;When an incoming transfer is blocked due to a DNSSEC risk, set `dnssecRiskAcknowledged` to `true` to accept the risk and proceed with the transfer. When omitted or set to `false`, no action is taken. (Beta version)</td>
+    <td>Provide additional details on a task to unblock its processing.<br /><br />## Acknowledge DNSSEC risk<br /><br />When an incoming transfer is blocked due to a DNSSEC risk, set `dnssecRiskAcknowledged` to `true` to accept the risk and proceed with the transfer. When omitted or set to `false`, no action is taken. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -356,7 +356,7 @@ AND type = '{{ type }}'
 >
 <TabItem value="replace">
 
-Provide additional details on a task to unblock its processing.&lt;br /&gt;&lt;br /&gt;## Acknowledge DNSSEC risk&lt;br /&gt;&lt;br /&gt;When an incoming transfer is blocked due to a DNSSEC risk, set `dnssecRiskAcknowledged` to `true` to accept the risk and proceed with the transfer. When omitted or set to `false`, no action is taken. (Beta version)
+Provide additional details on a task to unblock its processing.<br /><br />## Acknowledge DNSSEC risk<br /><br />When an incoming transfer is blocked due to a DNSSEC risk, set `dnssecRiskAcknowledged` to `true` to accept the risk and proceed with the transfer. When omitted or set to `false`, no action is taken. (Beta version)
 
 ```sql
 REPLACE ovh.domain_v2.name_tasks

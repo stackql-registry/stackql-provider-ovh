@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-gateway_id"><code>gateway_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.</td>
+    <td>Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.<br /><br />Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.</td>
 </tr>
 </tbody>
 </table>
@@ -417,7 +417,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.
+Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.<br /><br />Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.gateways

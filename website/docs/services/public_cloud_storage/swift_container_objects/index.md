@@ -187,7 +187,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-container_id"><code>container_id</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the object from the container.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, only the object is deleted. The segments of a large object are objects of their own and are kept. With `force` set to true, a static large object is deleted with the segments its manifest lists, in any container. A dynamic large object always keeps its segments, because its name prefix can match objects that are not its own.</td>
+    <td>Deletes the object from the container.<br /><br />When `force` is omitted or false, only the object is deleted. The segments of a large object are objects of their own and are kept. With `force` set to true, a static large object is deleted with the segments its manifest lists, in any container. A dynamic large object always keeps its segments, because its name prefix can match objects that are not its own.</td>
 </tr>
 </tbody>
 </table>
@@ -332,7 +332,7 @@ AND prefix = '{{ prefix }}'
 >
 <TabItem value="delete">
 
-Deletes the object from the container.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, only the object is deleted. The segments of a large object are objects of their own and are kept. With `force` set to true, a static large object is deleted with the segments its manifest lists, in any container. A dynamic large object always keeps its segments, because its name prefix can match objects that are not its own.
+Deletes the object from the container.<br /><br />When `force` is omitted or false, only the object is deleted. The segments of a large object are objects of their own and are kept. With `force` set to true, a static large object is deleted with the segments its manifest lists, in any container. A dynamic large object always keeps its segments, because its name prefix can match objects that are not its own.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.swift_container_objects

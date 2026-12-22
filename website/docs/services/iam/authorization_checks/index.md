@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-actions"><code>actions</code></a>, <a href="#parameter-resource_urns"><code>resource_urns</code></a></td>
     <td></td>
-    <td>Checks the listed actions against each `resourceURN`.&lt;br /&gt;Returns, per resource, which actions are authorized and which are not.</td>
+    <td>Checks the listed actions against each `resourceURN`.<br />Returns, per resource, which actions are authorized and which are not.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create">
 
-Checks the listed actions against each `resourceURN`.&lt;br /&gt;Returns, per resource, which actions are authorized and which are not.
+Checks the listed actions against each `resourceURN`.<br />Returns, per resource, which actions are authorized and which are not.
 
 ```sql
 INSERT INTO ovh.iam.authorization_checks (

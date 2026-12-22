@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-snapshot_id"><code>snapshot_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.&lt;br /&gt;&lt;br /&gt;The snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.</td>
+    <td>Deletes the snapshot.<br /><br />The deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.<br /><br />The snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.</td>
 </tr>
 </tbody>
 </table>
@@ -417,7 +417,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.&lt;br /&gt;&lt;br /&gt;The snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.
+Deletes the snapshot.<br /><br />The deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.<br /><br />The snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.file_snapshots

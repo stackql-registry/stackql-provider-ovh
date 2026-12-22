@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the volume snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409 while a volume created from this snapshot is still linked to it, with or without `force`.</td>
+    <td>Deletes the volume snapshot.<br /><br />The deletion is refused with a 409 while a volume created from this snapshot is still linked to it, with or without `force`.</td>
 </tr>
 </tbody>
 </table>
@@ -419,7 +419,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the volume snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409 while a volume created from this snapshot is still linked to it, with or without `force`.
+Deletes the volume snapshot.<br /><br />The deletion is refused with a 409 while a volume created from this snapshot is still linked to it, with or without `force`.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.block_snapshots

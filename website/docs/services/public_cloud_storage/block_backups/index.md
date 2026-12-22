@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the volume backup.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while incremental backups are made on top of it. The error lists these backups and nothing is deleted. With `force` set to true, these incremental backups are deleted, then the backup.&lt;br /&gt;&lt;br /&gt;The backup can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.</td>
+    <td>Deletes the volume backup.<br /><br />When `force` is omitted or false, the deletion is refused with a 409 while incremental backups are made on top of it. The error lists these backups and nothing is deleted. With `force` set to true, these incremental backups are deleted, then the backup.<br /><br />The backup can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.</td>
 </tr>
 </tbody>
 </table>
@@ -419,7 +419,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the volume backup.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while incremental backups are made on top of it. The error lists these backups and nothing is deleted. With `force` set to true, these incremental backups are deleted, then the backup.&lt;br /&gt;&lt;br /&gt;The backup can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.
+Deletes the volume backup.<br /><br />When `force` is omitted or false, the deletion is refused with a 409 while incremental backups are made on top of it. The error lists these backups and nothing is deleted. With `force` set to true, these incremental backups are deleted, then the backup.<br /><br />The backup can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.block_backups

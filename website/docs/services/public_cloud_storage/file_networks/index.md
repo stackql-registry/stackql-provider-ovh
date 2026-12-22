@@ -194,7 +194,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the share network.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409 while file storages use it, with or without `force`. The error lists these file storages and nothing is deleted. Delete them first, then retry.</td>
+    <td>Deletes the share network.<br /><br />The deletion is refused with a 409 while file storages use it, with or without `force`. The error lists these file storages and nothing is deleted. Delete them first, then retry.</td>
 </tr>
 </tbody>
 </table>
@@ -374,7 +374,7 @@ updated_at
 >
 <TabItem value="delete">
 
-Deletes the share network.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409 while file storages use it, with or without `force`. The error lists these file storages and nothing is deleted. Delete them first, then retry.
+Deletes the share network.<br /><br />The deletion is refused with a 409 while file storages use it, with or without `force`. The error lists these file storages and nothing is deleted. Delete them first, then retry.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.file_networks

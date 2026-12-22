@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-service_family"><code>service_family</code></a></td>
-    <td>Returns, by service family, the services that can be attached to the vRack. The eligibility check runs asynchronously: the route can be called several times until all the eligible services are returned.&lt;br /&gt;&lt;br /&gt;While the `status` is set to `pending` the results are partial.&lt;br /&gt;&lt;br /&gt;Once the `status` is set to `done`, all the eligible services have been found.&lt;br /&gt;&lt;br /&gt;In the eventuality of errors getting specific service types, the errors will be listed in the `errors` field.</td>
+    <td>Returns, by service family, the services that can be attached to the vRack. The eligibility check runs asynchronously: the route can be called several times until all the eligible services are returned.<br /><br />While the `status` is set to `pending` the results are partial.<br /><br />Once the `status` is set to `done`, all the eligible services have been found.<br /><br />In the eventuality of errors getting specific service types, the errors will be listed in the `errors` field.</td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +142,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns, by service family, the services that can be attached to the vRack. The eligibility check runs asynchronously: the route can be called several times until all the eligible services are returned.&lt;br /&gt;&lt;br /&gt;While the `status` is set to `pending` the results are partial.&lt;br /&gt;&lt;br /&gt;Once the `status` is set to `done`, all the eligible services have been found.&lt;br /&gt;&lt;br /&gt;In the eventuality of errors getting specific service types, the errors will be listed in the `errors` field.
+Returns, by service family, the services that can be attached to the vRack. The eligibility check runs asynchronously: the route can be called several times until all the eligible services are returned.<br /><br />While the `status` is set to `pending` the results are partial.<br /><br />Once the `status` is set to `done`, all the eligible services have been found.<br /><br />In the eventuality of errors getting specific service types, the errors will be listed in the `errors` field.
 
 ```sql
 SELECT

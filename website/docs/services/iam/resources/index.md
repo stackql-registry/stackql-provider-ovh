@@ -184,7 +184,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-resourceURN"><code>resourceURN</code></a>, <a href="#parameter-actions"><code>actions</code></a></td>
     <td></td>
-    <td>Checks the listed actions on this resource.&lt;br /&gt;Returns the actions that are authorized and those that are not.</td>
+    <td>Checks the listed actions on this resource.<br />Returns the actions that are authorized and those that are not.</td>
 </tr>
 <tr>
     <td><a href="#tag"><CopyableCode code="tag" /></a></td>
@@ -367,7 +367,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="authorization_check">
 
-Checks the listed actions on this resource.&lt;br /&gt;Returns the actions that are authorized and those that are not.
+Checks the listed actions on this resource.<br />Returns the actions that are authorized and those that are not.
 
 ```sql
 EXEC ovh.iam.resources.authorization_check 

@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a>, <a href="#parameter-path"><code>path</code></a></td>
     <td><a href="#parameter-include_data"><code>include_data</code></a>, <a href="#parameter-version"><code>version</code></a></td>
-    <td>Returns a secret's metadata. By default the latest version is selected. Pass `version` to target another one.&lt;br /&gt;&lt;br /&gt;Set `includeData=true` to also return that version's data (requires the matching IAM action).</td>
+    <td>Returns a secret's metadata. By default the latest version is selected. Pass `version` to target another one.<br /><br />Set `includeData=true` to also return that version's data (requires the matching IAM action).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -147,14 +147,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a>, <a href="#parameter-path"><code>path</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td></td>
-    <td>Creates a secret at the given path and stores the first version.&lt;br /&gt;Path and engine defaults (CAS, max versions) apply from the service secret config unless overridden in the body.</td>
+    <td>Creates a secret at the given path and stores the first version.<br />Path and engine defaults (CAS, max versions) apply from the service secret config unless overridden in the body.</td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a>, <a href="#parameter-path"><code>path</code></a></td>
     <td><a href="#parameter-cas"><code>cas</code></a></td>
-    <td>Updates the secret: include `version.data` to add a new version, and/or `metadata` to change this secret's engine settings.&lt;br /&gt;When `cas` is set, it must equal the current version for the write to succeed.</td>
+    <td>Updates the secret: include `version.data` to add a new version, and/or `metadata` to change this secret's engine settings.<br />When `cas` is set, it must equal the current version for the write to succeed.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -238,7 +238,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns a secret's metadata. By default the latest version is selected. Pass `version` to target another one.&lt;br /&gt;&lt;br /&gt;Set `includeData=true` to also return that version's data (requires the matching IAM action).
+Returns a secret's metadata. By default the latest version is selected. Pass `version` to target another one.<br /><br />Set `includeData=true` to also return that version's data (requires the matching IAM action).
 
 ```sql
 SELECT
@@ -286,7 +286,7 @@ AND iam_tags = '{{ iam_tags }}'
 >
 <TabItem value="create">
 
-Creates a secret at the given path and stores the first version.&lt;br /&gt;Path and engine defaults (CAS, max versions) apply from the service secret config unless overridden in the body.
+Creates a secret at the given path and stores the first version.<br />Path and engine defaults (CAS, max versions) apply from the service secret config unless overridden in the body.
 
 ```sql
 INSERT INTO ovh.okms.resource_secrets (
@@ -347,7 +347,7 @@ path
 >
 <TabItem value="replace">
 
-Updates the secret: include `version.data` to add a new version, and/or `metadata` to change this secret's engine settings.&lt;br /&gt;When `cas` is set, it must equal the current version for the write to succeed.
+Updates the secret: include `version.data` to add a new version, and/or `metadata` to change this secret's engine settings.<br />When `cas` is set, it must equal the current version for the write to succeed.
 
 ```sql
 REPLACE ovh.okms.resource_secrets

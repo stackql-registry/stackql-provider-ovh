@@ -163,21 +163,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-instance_group_id"><code>instance_group_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>### Get an instance group&lt;br /&gt;&lt;br /&gt;Returns a single instance group (placement group), including its scheduling `policy` and its members.&lt;br /&gt;&lt;br /&gt;### Immutable by design&lt;br /&gt;Instance groups are immutable after creation. There is deliberately no `PUT` / update route. Neither the placement `policy` nor the set of members can be changed once the group exists. Membership is fixed at *instance* creation time: an instance joins a group via its `targetSpec.group` field when it is created (see the instance `POST`), and cannot be added to or removed from a group afterward. To change grouping you delete and recreate the affected instances into a different group.</td>
+    <td>### Get an instance group<br /><br />Returns a single instance group (placement group), including its scheduling `policy` and its members.<br /><br />### Immutable by design<br />Instance groups are immutable after creation. There is deliberately no `PUT` / update route. Neither the placement `policy` nor the set of members can be changed once the group exists. Membership is fixed at *instance* creation time: an instance joins a group via its `targetSpec.group` field when it is created (see the instance `POST`), and cannot be added to or removed from a group afterward. To change grouping you delete and recreate the affected instances into a different group.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td>### List instance groups&lt;br /&gt;&lt;br /&gt;Lists all instance groups (placement groups) in the project, each with the same shape as the `GET` route (scheduling `policy` and members).&lt;br /&gt;&lt;br /&gt;### Immutable by design&lt;br /&gt;Instance groups cannot be modified after creation. There is deliberately no `PUT` / update route, and membership is fixed at *instance* creation time via the instance's `targetSpec.group` field. See the `GET` route for details.</td>
+    <td>### List instance groups<br /><br />Lists all instance groups (placement groups) in the project, each with the same shape as the `GET` route (scheduling `policy` and members).<br /><br />### Immutable by design<br />Instance groups cannot be modified after creation. There is deliberately no `PUT` / update route, and membership is fixed at *instance* creation time via the instance's `targetSpec.group` field. See the `GET` route for details.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>### Create an instance group&lt;br /&gt;&lt;br /&gt;Creates a new instance group (placement group). Creation is asynchronous: the group starts in `CREATING` and becomes `READY` once the backend has provisioned it.&lt;br /&gt;&lt;br /&gt;### Placement policy&lt;br /&gt;`targetSpec.policy` chooses how members are scheduled relative to each other:&lt;br /&gt;* `AFFINITY` — members are placed on the same hypervisor.&lt;br /&gt;* `ANTI_AFFINITY` — members are placed on different hypervisors (for high availability).&lt;br /&gt;&lt;br /&gt;### Immutable, membership set at instance creation&lt;br /&gt;The group is immutable once created. There is deliberately no `PUT` / update route, so the `policy` can never be changed. The group is created empty: instances are not added here. An instance joins the group only at its own creation time, via its `targetSpec.group` field (see the instance `POST`), and membership cannot change afterward (OpenStack/Nova server groups are immutable).</td>
+    <td>### Create an instance group<br /><br />Creates a new instance group (placement group). Creation is asynchronous: the group starts in `CREATING` and becomes `READY` once the backend has provisioned it.<br /><br />### Placement policy<br />`targetSpec.policy` chooses how members are scheduled relative to each other:<br />* `AFFINITY` — members are placed on the same hypervisor.<br />* `ANTI_AFFINITY` — members are placed on different hypervisors (for high availability).<br /><br />### Immutable, membership set at instance creation<br />The group is immutable once created. There is deliberately no `PUT` / update route, so the `policy` can never be changed. The group is created empty: instances are not added here. An instance joins the group only at its own creation time, via its `targetSpec.group` field (see the instance `POST`), and membership cannot change afterward (OpenStack/Nova server groups are immutable).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -251,7 +251,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-### Get an instance group&lt;br /&gt;&lt;br /&gt;Returns a single instance group (placement group), including its scheduling `policy` and its members.&lt;br /&gt;&lt;br /&gt;### Immutable by design&lt;br /&gt;Instance groups are immutable after creation. There is deliberately no `PUT` / update route. Neither the placement `policy` nor the set of members can be changed once the group exists. Membership is fixed at *instance* creation time: an instance joins a group via its `targetSpec.group` field when it is created (see the instance `POST`), and cannot be added to or removed from a group afterward. To change grouping you delete and recreate the affected instances into a different group.
+### Get an instance group<br /><br />Returns a single instance group (placement group), including its scheduling `policy` and its members.<br /><br />### Immutable by design<br />Instance groups are immutable after creation. There is deliberately no `PUT` / update route. Neither the placement `policy` nor the set of members can be changed once the group exists. Membership is fixed at *instance* creation time: an instance joins a group via its `targetSpec.group` field when it is created (see the instance `POST`), and cannot be added to or removed from a group afterward. To change grouping you delete and recreate the affected instances into a different group.
 
 ```sql
 SELECT
@@ -270,7 +270,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-### List instance groups&lt;br /&gt;&lt;br /&gt;Lists all instance groups (placement groups) in the project, each with the same shape as the `GET` route (scheduling `policy` and members).&lt;br /&gt;&lt;br /&gt;### Immutable by design&lt;br /&gt;Instance groups cannot be modified after creation. There is deliberately no `PUT` / update route, and membership is fixed at *instance* creation time via the instance's `targetSpec.group` field. See the `GET` route for details.
+### List instance groups<br /><br />Lists all instance groups (placement groups) in the project, each with the same shape as the `GET` route (scheduling `policy` and members).<br /><br />### Immutable by design<br />Instance groups cannot be modified after creation. There is deliberately no `PUT` / update route, and membership is fixed at *instance* creation time via the instance's `targetSpec.group` field. See the `GET` route for details.
 
 ```sql
 SELECT
@@ -303,7 +303,7 @@ AND region = '{{ region }}'
 >
 <TabItem value="create">
 
-### Create an instance group&lt;br /&gt;&lt;br /&gt;Creates a new instance group (placement group). Creation is asynchronous: the group starts in `CREATING` and becomes `READY` once the backend has provisioned it.&lt;br /&gt;&lt;br /&gt;### Placement policy&lt;br /&gt;`targetSpec.policy` chooses how members are scheduled relative to each other:&lt;br /&gt;* `AFFINITY` — members are placed on the same hypervisor.&lt;br /&gt;* `ANTI_AFFINITY` — members are placed on different hypervisors (for high availability).&lt;br /&gt;&lt;br /&gt;### Immutable, membership set at instance creation&lt;br /&gt;The group is immutable once created. There is deliberately no `PUT` / update route, so the `policy` can never be changed. The group is created empty: instances are not added here. An instance joins the group only at its own creation time, via its `targetSpec.group` field (see the instance `POST`), and membership cannot change afterward (OpenStack/Nova server groups are immutable).
+### Create an instance group<br /><br />Creates a new instance group (placement group). Creation is asynchronous: the group starts in `CREATING` and becomes `READY` once the backend has provisioned it.<br /><br />### Placement policy<br />`targetSpec.policy` chooses how members are scheduled relative to each other:<br />* `AFFINITY` — members are placed on the same hypervisor.<br />* `ANTI_AFFINITY` — members are placed on different hypervisors (for high availability).<br /><br />### Immutable, membership set at instance creation<br />The group is immutable once created. There is deliberately no `PUT` / update route, so the `policy` can never be changed. The group is created empty: instances are not added here. An instance joins the group only at its own creation time, via its `targetSpec.group` field (see the instance `POST`), and membership cannot change afterward (OpenStack/Nova server groups are immutable).
 
 ```sql
 INSERT INTO ovh.public_cloud.compute_instance_groups (

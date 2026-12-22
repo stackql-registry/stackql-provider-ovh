@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-container_id"><code>container_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the secret container. Its consumers are always deleted with it. The secrets it references are kept.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate. The error lists these listeners and nothing is deleted. With `force` set to true, these listeners are changed to stop using it and are kept.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the secret container is the last certificate of a listener. The error lists that listener. Change or delete the listener first.&lt;br /&gt;&lt;br /&gt;The deletion is asynchronous. The secret container stays listed with `resourceStatus` `DELETING` until it is gone.</td>
+    <td>Deletes the secret container. Its consumers are always deleted with it. The secrets it references are kept.<br /><br />When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate. The error lists these listeners and nothing is deleted. With `force` set to true, these listeners are changed to stop using it and are kept.<br /><br />The deletion is refused with a 409, with or without `force`, when the secret container is the last certificate of a listener. The error lists that listener. Change or delete the listener first.<br /><br />The deletion is asynchronous. The secret container stays listed with `resourceStatus` `DELETING` until it is gone.</td>
 </tr>
 </tbody>
 </table>
@@ -416,7 +416,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the secret container. Its consumers are always deleted with it. The secrets it references are kept.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate. The error lists these listeners and nothing is deleted. With `force` set to true, these listeners are changed to stop using it and are kept.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the secret container is the last certificate of a listener. The error lists that listener. Change or delete the listener first.&lt;br /&gt;&lt;br /&gt;The deletion is asynchronous. The secret container stays listed with `resourceStatus` `DELETING` until it is gone.
+Deletes the secret container. Its consumers are always deleted with it. The secrets it references are kept.<br /><br />When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate. The error lists these listeners and nothing is deleted. With `force` set to true, these listeners are changed to stop using it and are kept.<br /><br />The deletion is refused with a 409, with or without `force`, when the secret container is the last certificate of a listener. The error lists that listener. Change or delete the listener first.<br /><br />The deletion is asynchronous. The secret container stays listed with `resourceStatus` `DELETING` until it is gone.
 
 ```sql
 DELETE FROM ovh.public_cloud.key_manager_containers
