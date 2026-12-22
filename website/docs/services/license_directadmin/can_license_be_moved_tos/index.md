@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage ovh resources using SQL
+description: "Query, deploy and manage the can_license_be_moved_tos resource in the ovh license_directadmin service using SQL"
 custom_edit_url: null
 image: /img/stackql-ovh-provider-featured-image.png
 ---
