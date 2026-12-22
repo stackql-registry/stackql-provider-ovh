@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a secret in a region. A payload requires a payload content type, and it is never returned in responses. Relies on the OpenStack Barbican component.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-secret_id"><code>secret_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces all metadata of the secret. Only the metadata can be changed after creation. Relies on the OpenStack Barbican component.</td>
@@ -386,20 +386,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces all metadata of the secret. Only the metadata can be changed after creation. Relies on the OpenStack Barbican component.
 
 ```sql
-UPDATE ovh.public_cloud.key_manager_secrets
+REPLACE ovh.public_cloud.key_manager_secrets
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

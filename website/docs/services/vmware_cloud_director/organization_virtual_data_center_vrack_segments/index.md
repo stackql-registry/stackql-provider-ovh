@@ -163,8 +163,8 @@ The following methods are available for this resource:
     <td>Returns the vRack segments of the virtual datacenter. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-virtual_data_center_id"><code>virtual_data_center_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the VLAN ID, the gateway networks in CIDR notation and the connection mode of the segment. Accepted only when the segment is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`. (Alpha version)</td>
@@ -276,20 +276,20 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the VLAN ID, the gateway networks in CIDR notation and the connection mode of the segment. Accepted only when the segment is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`. (Alpha version)
 
 ```sql
-UPDATE ovh.vmware_cloud_director.organization_virtual_data_center_vrack_segments
+REPLACE ovh.vmware_cloud_director.organization_virtual_data_center_vrack_segments
 SET 
 target_spec = '{{ target_spec }}'
 WHERE 

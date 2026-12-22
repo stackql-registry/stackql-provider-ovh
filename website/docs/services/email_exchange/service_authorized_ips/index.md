@@ -230,8 +230,8 @@ The following methods are available for this resource:
     <td>Add an authorized IP. Allows an IP block to access the service over the selected protocols: HTTPS, IMAP, IMAPS, POP, POPS, SMTP and SMTPS. Returns the task.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a></td>
     <td></td>
     <td>Update an authorized IP. Updates the display name of the IP block and the accesses it is allowed: HTTPS, IMAP, IMAPS, POP, POPS, SMTP and SMTPS.</td>
@@ -450,20 +450,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an authorized IP. Updates the display name of the IP block and the accesses it is allowed: HTTPS, IMAP, IMAPS, POP, POPS, SMTP and SMTPS.
 
 ```sql
-UPDATE ovh.email_exchange.service_authorized_ips
+REPLACE ovh.email_exchange.service_authorized_ips
 SET 
 https = {{ https }},
 imap = {{ imap }},

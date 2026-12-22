@@ -89,8 +89,8 @@ The following methods are available for this resource:
     <td>Get this object properties</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td></td>
     <td></td>
     <td>Alter this object properties</td>
@@ -142,20 +142,20 @@ FROM ovh.me.access_restriction_ip_default_rules
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Alter this object properties
 
 ```sql
-UPDATE ovh.me.access_restriction_ip_default_rules
+REPLACE ovh.me.access_restriction_ip_default_rules
 SET 
 rule = '{{ rule }}',
 warning = {{ warning }};

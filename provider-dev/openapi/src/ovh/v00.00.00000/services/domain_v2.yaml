@@ -4945,7 +4945,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4961,10 +4961,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/names/methods/get'
           - $ref: '#/components/x-stackQL-resources/names/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/names/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/names/methods/replace'
     name_tasks:
       id: ovh.domain_v2.name_tasks
       name: name_tasks
@@ -4995,7 +4995,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5011,10 +5011,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/name_tasks/methods/get'
           - $ref: '#/components/x-stackQL-resources/name_tasks/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/name_tasks/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/name_tasks/methods/replace'
     name_task_foas:
       id: ovh.domain_v2.name_task_foas
       name: name_task_foas

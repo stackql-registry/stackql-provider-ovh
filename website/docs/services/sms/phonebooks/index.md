@@ -140,8 +140,8 @@ The following methods are available for this resource:
     <td>Create a phonebook. Creates a phonebook with a name. Returns its identifier (bookKey), used to add or import contacts.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a phonebook. Updates the name of the phonebook. The contacts are updated one by one with the phonebookContact route.</td>
@@ -293,20 +293,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a phonebook. Updates the name of the phonebook. The contacts are updated one by one with the phonebookContact route.
 
 ```sql
-UPDATE ovh.sms.phonebooks
+REPLACE ovh.sms.phonebooks
 SET 
 name = '{{ name }}'
 WHERE 

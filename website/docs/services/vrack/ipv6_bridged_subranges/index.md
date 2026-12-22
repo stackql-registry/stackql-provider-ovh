@@ -133,8 +133,8 @@ The following methods are available for this resource:
     <td>List bridged IPv6 subranges</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bridged_subrange"><code>bridged_subrange</code></a>, <a href="#parameter-ipv_6"><code>ipv_6</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the SLAAC status. Enables or disables SLAAC on the bridged subrange. Returns the task that performs it.</td>
@@ -227,20 +227,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the SLAAC status. Enables or disables SLAAC on the bridged subrange. Returns the task that performs it.
 
 ```sql
-UPDATE ovh.vrack.ipv6_bridged_subranges
+REPLACE ovh.vrack.ipv6_bridged_subranges
 SET 
 slaac = '{{ slaac }}'
 WHERE 

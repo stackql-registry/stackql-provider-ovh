@@ -220,8 +220,8 @@ The following methods are available for this resource:
     <td>Adds a rule that forwards an external port range to a port of an internal client, optionally restricted to one remote IP. Returns the created rule.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Changes the protocol, ports, internal client, allowed remote IP or description of a port mapping rule.</td>
@@ -433,20 +433,20 @@ protocol
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes the protocol, ports, internal client, allowed remote IP or description of a port mapping rule.
 
 ```sql
-UPDATE ovh.xdsl.modem_port_mappings
+REPLACE ovh.xdsl.modem_port_mappings
 SET 
 allowed_remote_ip = '{{ allowed_remote_ip }}',
 description = '{{ description }}',

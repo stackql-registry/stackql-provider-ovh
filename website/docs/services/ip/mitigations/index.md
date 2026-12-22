@@ -150,8 +150,8 @@ The following methods are available for this resource:
     <td>Create a mitigation entry. Creates a VAC DDoS mitigation entry for an IP address of the block. No longer needed: entries are created automatically during an attack.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-ip_on_mitigation"><code>ip_on_mitigation</code></a></td>
     <td></td>
     <td>Update a mitigation entry. Changes the permanent flag of the entry, kept only for backward compatibility: the change has no operational impact. (Deprecated, will be removed)</td>
@@ -305,20 +305,20 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a mitigation entry. Changes the permanent flag of the entry, kept only for backward compatibility: the change has no operational impact. (Deprecated, will be removed)
 
 ```sql
-UPDATE ovh.ip.mitigations
+REPLACE ovh.ip.mitigations
 SET 
 permanent = {{ permanent }}
 WHERE 

@@ -160,8 +160,8 @@ The following methods are available for this resource:
     <td>Creates a DynHost record with a subdomain, an IP and a TTL.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-zone_name"><code>zone_name</code></a></td>
     <td></td>
     <td>Updates the IP and TTL of a DynHost record.</td>
@@ -318,20 +318,20 @@ zone
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the IP and TTL of a DynHost record.
 
 ```sql
-UPDATE ovh.domain.zone_dyn_host_records
+REPLACE ovh.domain.zone_dyn_host_records
 SET 
 ip = '{{ ip }}',
 sub_domain = '{{ sub_domain }}'

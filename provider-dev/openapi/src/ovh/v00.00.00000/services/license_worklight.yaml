@@ -1052,7 +1052,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1098,10 +1098,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/licenses/methods/get'
           - $ref: '#/components/x-stackQL-resources/licenses/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/licenses/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/licenses/methods/replace'
     orderable_versions:
       id: ovh.license_worklight.orderable_versions
       name: orderable_versions
@@ -1195,7 +1195,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1210,10 +1210,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tasks:
       id: ovh.license_worklight.tasks
       name: tasks

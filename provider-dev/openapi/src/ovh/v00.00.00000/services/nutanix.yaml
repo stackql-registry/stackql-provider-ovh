@@ -2357,7 +2357,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2425,10 +2425,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/clusters/methods/get'
           - $ref: '#/components/x-stackQL-resources/clusters/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/clusters/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/clusters/methods/replace'
     availabilities:
       id: ovh.nutanix.availabilities
       name: availabilities
@@ -2568,7 +2568,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2603,10 +2603,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/nodes/methods/get'
           - $ref: '#/components/x-stackQL-resources/nodes/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/nodes/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/nodes/methods/replace'
     service_infos:
       id: ovh.nutanix.service_infos
       name: service_infos
@@ -2620,7 +2620,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2635,10 +2635,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tasks:
       id: ovh.nutanix.tasks
       name: tasks

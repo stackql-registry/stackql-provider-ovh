@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Creates a manual snapshot of the share. Creation is asynchronous: the snapshot is returned with status creating, follow its status until available. The share must be in status available.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-share_id"><code>share_id</code></a>, <a href="#parameter-snapshot_id"><code>snapshot_id</code></a></td>
     <td></td>
     <td>Updates the snapshot name and description. Only manual snapshots can be updated: hold an automatic snapshot first.</td>
@@ -372,20 +372,20 @@ type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the snapshot name and description. Only manual snapshots can be updated: hold an automatic snapshot first.
 
 ```sql
-UPDATE ovh.storage.netapp_share_snapshots
+REPLACE ovh.storage.netapp_share_snapshots
 SET 
 description = '{{ description }}',
 name = '{{ name }}'

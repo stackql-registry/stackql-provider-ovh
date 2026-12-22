@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Create a sound. Creates a sound from an uploaded file. Sets its filename and description, and returns the sound with the URL to upload the file.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
     <td>Update a sound. Updates the sound filename and description. The sound file itself is uploaded with the upload URL of the sound.</td>
@@ -326,20 +326,20 @@ size
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a sound. Updates the sound filename and description. The sound file itself is uploaded with the upload URL of the sound.
 
 ```sql
-UPDATE ovh.telephony.sounds
+REPLACE ovh.telephony.sounds
 SET 
 description = '{{ description }}',
 filename = '{{ filename }}'

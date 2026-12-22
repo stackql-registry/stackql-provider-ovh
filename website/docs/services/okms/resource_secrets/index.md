@@ -150,8 +150,8 @@ The following methods are available for this resource:
     <td>Creates a secret at the given path and stores the first version.&lt;br /&gt;Path and engine defaults (CAS, max versions) apply from the service secret config unless overridden in the body.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a>, <a href="#parameter-path"><code>path</code></a></td>
     <td><a href="#parameter-cas"><code>cas</code></a></td>
     <td>Updates the secret: include `version.data` to add a new version, and/or `metadata` to change this secret's engine settings.&lt;br /&gt;When `cas` is set, it must equal the current version for the write to succeed.</td>
@@ -337,20 +337,20 @@ path
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the secret: include `version.data` to add a new version, and/or `metadata` to change this secret's engine settings.&lt;br /&gt;When `cas` is set, it must equal the current version for the write to succeed.
 
 ```sql
-UPDATE ovh.okms.resource_secrets
+REPLACE ovh.okms.resource_secrets
 SET 
 metadata = '{{ metadata }}',
 version = '{{ version }}'

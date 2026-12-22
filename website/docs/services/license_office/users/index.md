@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Creates a user from a `login` on a `domain` of the tenant, with a license, optional first and last names and a usage location, and returns the task.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-activation_email"><code>activation_email</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Updates the first name, last name and activation email of the user, and `deleteAtExpiration`, which ends the user slot at the next renewal.</td>
@@ -427,20 +427,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the first name, last name and activation email of the user, and `deleteAtExpiration`, which ends the user slot at the next renewal.
 
 ```sql
-UPDATE ovh.license_office.users
+REPLACE ovh.license_office.users
 SET 
 activation_email = '{{ activation_email }}',
 delete_at_expiration = {{ delete_at_expiration }},

@@ -210,8 +210,8 @@ The following methods are available for this resource:
     <td>Create a new replication</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-replication_id"><code>replication_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-enabled"><code>enabled</code></a></td>
     <td></td>
     <td>Updates a replication</td>
@@ -434,20 +434,20 @@ topics
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates a replication
 
 ```sql
-UPDATE ovh.cloud_database.kafka_mirror_maker_replications
+REPLACE ovh.cloud_database.kafka_mirror_maker_replications
 SET 
 emit_heartbeats = {{ emit_heartbeats }},
 enabled = {{ enabled }},

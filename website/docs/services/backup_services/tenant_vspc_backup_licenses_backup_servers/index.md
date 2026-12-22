@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Registers an additional backup server under the Backup Licenses subscription</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-backup_licenses_id"><code>backup_licenses_id</code></a>, <a href="#parameter-backup_server_id"><code>backup_server_id</code></a>, <a href="#parameter-backup_services_id"><code>backup_services_id</code></a>, <a href="#parameter-vspc_tenant_id"><code>vspc_tenant_id</code></a>, <a href="#parameter-external_ips"><code>external_ips</code></a>, <a href="#parameter-license_type"><code>license_type</code></a></td>
     <td></td>
     <td>Updates a backup server; IP and display name changes apply immediately, a license type change is applied on the 1st of the next month</td>
@@ -383,20 +383,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates a backup server; IP and display name changes apply immediately, a license type change is applied on the 1st of the next month
 
 ```sql
-UPDATE ovh.backup_services.tenant_vspc_backup_licenses_backup_servers
+REPLACE ovh.backup_services.tenant_vspc_backup_licenses_backup_servers
 SET 
 display_name = '{{ display_name }}',
 external_ips = '{{ external_ips }}',

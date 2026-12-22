@@ -768,7 +768,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -808,10 +808,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/services/methods/get'
           - $ref: '#/components/x-stackQL-resources/services/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/services/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/services/methods/replace'
     renews:
       id: ovh.service.renews
       name: renews

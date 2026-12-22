@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates the custom tag asynchronously. The response is the tag in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the tag, or read the tag until its `resourceStatus` is READY or ERROR. Once READY, the tag can be applied from the data console to the kinds of object listed in `appliesTo`.&lt;br /&gt;&lt;br /&gt;The key is unique among the tags of the lakehouse: another tag with the same key is refused with a 409. The keys of the predefined tags are reserved: the creation is refused with a 409 that says so. With `allowedValues`, the tag can be applied only with one of them. With an empty list, with any value or with none. A lakehouse holds at most 50 custom tags.&lt;br /&gt;&lt;br /&gt;The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-tag_id"><code>tag_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the tag's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.TagUpdateTargetSpec` exposes — `description`, `allowedValues` and `appliesTo` — so read the tag first and restate every value you want to keep: a field left out of `targetSpec` is cleared, and `allowedValues` and `appliesTo` replace the whole lists, they are not merged with them.&lt;br /&gt;&lt;br /&gt;The create-only field `key` cannot be changed once the tag exists. It is deliberately absent from the update model, and sending it is rejected with a 400. On a predefined tag, the description and the values can be changed but `appliesTo` cannot: a different list is rejected with a 400.&lt;br /&gt;&lt;br /&gt;Removing a value, or a kind of object from `appliesTo`, does not change the objects that carry the tag: the data console shows it on them as an unmanaged tag.&lt;br /&gt;&lt;br /&gt;The change is applied asynchronously: the response is 202 with the tag UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the tag is CREATING, UPDATING or DELETING.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the tag's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
@@ -369,20 +369,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the tag's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.TagUpdateTargetSpec` exposes — `description`, `allowedValues` and `appliesTo` — so read the tag first and restate every value you want to keep: a field left out of `targetSpec` is cleared, and `allowedValues` and `appliesTo` replace the whole lists, they are not merged with them.&lt;br /&gt;&lt;br /&gt;The create-only field `key` cannot be changed once the tag exists. It is deliberately absent from the update model, and sending it is rejected with a 400. On a predefined tag, the description and the values can be changed but `appliesTo` cannot: a different list is rejected with a 400.&lt;br /&gt;&lt;br /&gt;Removing a value, or a kind of object from `appliesTo`, does not change the objects that carry the tag: the data console shows it on them as an unmanaged tag.&lt;br /&gt;&lt;br /&gt;The change is applied asynchronously: the response is 202 with the tag UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the tag is CREATING, UPDATING or DELETING.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the tag's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_analytics.lakehouse_tags
+REPLACE ovh.public_cloud_analytics.lakehouse_tags
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

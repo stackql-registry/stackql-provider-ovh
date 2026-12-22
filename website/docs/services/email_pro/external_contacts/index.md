@@ -210,8 +210,8 @@ The following methods are available for this resource:
     <td>Create an external contact. Creates a contact with an external email address in the service, and returns the task. Set `hiddenFromGAL` to true to hide it from the Global Address List.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-external_email_address"><code>external_email_address</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
     <td>Update an external contact. Updates the email address, names, initials and Global Address List visibility of the external contact.</td>
@@ -426,20 +426,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an external contact. Updates the email address, names, initials and Global Address List visibility of the external contact.
 
 ```sql
-UPDATE ovh.email_pro.external_contacts
+REPLACE ovh.email_pro.external_contacts
 SET 
 display_name = '{{ display_name }}',
 external_email_address = '{{ external_email_address }}',

@@ -4363,7 +4363,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4447,10 +4447,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/services/methods/get'
           - $ref: '#/components/x-stackQL-resources/services/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/services/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/services/methods/replace'
     available_plans:
       id: ovh.ovh_cloud_connect.available_plans
       name: available_plans
@@ -5217,7 +5217,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5232,10 +5232,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     service_keys:
       id: ovh.ovh_cloud_connect.service_keys
       name: service_keys

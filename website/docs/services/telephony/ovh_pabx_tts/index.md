@@ -140,8 +140,8 @@ The following methods are available for this resource:
     <td>Create a TTS prompt. Creates a text to speech prompt: a text read by a synthetic voice. The voice is Helene, Loic, Jenny or Bruce.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a TTS prompt. Updates the text to speech prompt: the text played and the voice that reads it (Helene, Loic, Jenny or Bruce).</td>
@@ -293,20 +293,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a TTS prompt. Updates the text to speech prompt: the text played and the voice that reads it (Helene, Loic, Jenny or Bruce).
 
 ```sql
-UPDATE ovh.telephony.ovh_pabx_tts
+REPLACE ovh.telephony.ovh_pabx_tts
 SET 
 text = '{{ text }}',
 voice = '{{ voice }}'

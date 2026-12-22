@@ -116,8 +116,8 @@ The following methods are available for this resource:
     <td>Queues the VPS 2020 for migration to VPS 2025 with the given target plan and returns the migration state.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Updates the target plan of the pending migration of the VPS 2020 to VPS 2025 and returns the migration state.</td>
@@ -235,20 +235,20 @@ target_plan
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the target plan of the pending migration of the VPS 2020 to VPS 2025 and returns the migration state.
 
 ```sql
-UPDATE ovh.vps.migration2020s
+REPLACE ovh.vps.migration2020s
 SET 
 date = '{{ date }}'
 WHERE 

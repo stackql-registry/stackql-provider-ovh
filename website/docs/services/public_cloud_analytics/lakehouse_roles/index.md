@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates the custom role asynchronously. The response is the role in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the role, or read the role until its `resourceStatus` is READY or ERROR. A role gives nothing until it is assigned: see the role assignment routes.&lt;br /&gt;&lt;br /&gt;Each permission gives privileges on one target: the whole lakehouse (every catalog, including catalogs created later), one catalog and everything in it, or one schema of a catalog. A role holds at most 50 permissions, and at most one per target. The privileges of a permission must form a combination the region can enforce: every privilege requires BROWSE. INSERT, UPDATE and DELETE come together and require SELECT and ALTER. ALTER requires SELECT. DROP requires INSERT, UPDATE and DELETE. Any other combination is refused with a 400 that lists the missing privileges.&lt;br /&gt;&lt;br /&gt;The name is unique among the roles of the lakehouse, and the names of the predefined roles are reserved. The creation is refused with a 409 while the lakehouse, or a catalog or schema a permission targets, is being deleted. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-role_id"><code>role_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the role's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.RoleUpdateTargetSpec` exposes — `description` and `permissions` — so read the role first and restate every value you want to keep: a field left out of `targetSpec` is cleared, and `permissions` replaces the whole list of permissions, it is not merged with it. The permissions follow the rules of the creation.&lt;br /&gt;&lt;br /&gt;The create-only field `name` cannot be changed once the role exists. It is deliberately absent from the update model, and sending it is rejected with a 400. A predefined role cannot be changed: the update is refused with a 409.&lt;br /&gt;&lt;br /&gt;A permission whose catalog or schema was deleted (`targetState` TARGET_DELETED) can be sent back unchanged, so a body built from a read always succeeds. A new permission on a deleted catalog or schema is refused with a 404.&lt;br /&gt;&lt;br /&gt;When only the description changes, or when the role has no role assignment, the change is applied at once: the response is 200 with the role READY. When the permissions of an assigned role change, or when the role is in ERROR, the change is applied asynchronously: the response is 202 with the role UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the role is CREATING, UPDATING or DELETING.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the role's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
@@ -371,20 +371,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the role's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.RoleUpdateTargetSpec` exposes — `description` and `permissions` — so read the role first and restate every value you want to keep: a field left out of `targetSpec` is cleared, and `permissions` replaces the whole list of permissions, it is not merged with it. The permissions follow the rules of the creation.&lt;br /&gt;&lt;br /&gt;The create-only field `name` cannot be changed once the role exists. It is deliberately absent from the update model, and sending it is rejected with a 400. A predefined role cannot be changed: the update is refused with a 409.&lt;br /&gt;&lt;br /&gt;A permission whose catalog or schema was deleted (`targetState` TARGET_DELETED) can be sent back unchanged, so a body built from a read always succeeds. A new permission on a deleted catalog or schema is refused with a 404.&lt;br /&gt;&lt;br /&gt;When only the description changes, or when the role has no role assignment, the change is applied at once: the response is 200 with the role READY. When the permissions of an assigned role change, or when the role is in ERROR, the change is applied asynchronously: the response is 202 with the role UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the role is CREATING, UPDATING or DELETING.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the role's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_analytics.lakehouse_roles
+REPLACE ovh.public_cloud_analytics.lakehouse_roles
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

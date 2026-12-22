@@ -10993,7 +10993,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11174,10 +11174,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/servers/methods/get'
           - $ref: '#/components/x-stackQL-resources/servers/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/servers/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/servers/methods/replace'
     datacenter_availabilities:
       id: ovh.dedicated_server.datacenter_availabilities
       name: datacenter_availabilities
@@ -11494,7 +11494,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11509,10 +11509,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/bursts/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/bursts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/bursts/methods/replace'
     features_backup_clouds:
       id: ovh.dedicated_server.features_backup_clouds
       name: features_backup_clouds
@@ -11657,7 +11657,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11674,11 +11674,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/features_backup_ftp_accesses/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/features_backup_ftp_accesses/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/features_backup_ftp_accesses/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/features_backup_ftp_accesses/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/features_backup_ftp_accesses/methods/replace'
     features_backup_ftp_authorizable_blocks:
       id: ovh.dedicated_server.features_backup_ftp_authorizable_blocks
       name: features_backup_ftp_authorizable_blocks
@@ -11723,7 +11723,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11738,10 +11738,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/features_firewalls/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/features_firewalls/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/features_firewalls/methods/replace'
     features_ipmis:
       id: ovh.dedicated_server.features_ipmis
       name: features_ipmis
@@ -12639,7 +12639,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12656,11 +12656,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/secondary_dns_domains/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/secondary_dns_domains/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/secondary_dns_domains/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/secondary_dns_domains/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/secondary_dns_domains/methods/replace'
     secondary_dns_domains_dns_servers:
       id: ovh.dedicated_server.secondary_dns_domains_dns_servers
       name: secondary_dns_domains_dns_servers
@@ -12734,7 +12734,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12749,10 +12749,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     specifications_hardware:
       id: ovh.dedicated_server.specifications_hardware
       name: specifications_hardware
@@ -12854,7 +12854,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12879,10 +12879,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/splas/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/splas/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/splas/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/splas/methods/replace'
     tasks:
       id: ovh.dedicated_server.tasks
       name: tasks

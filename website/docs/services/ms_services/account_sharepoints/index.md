@@ -134,8 +134,8 @@ The following methods are available for this resource:
     <td>Get the account SharePoint information (Deprecated, will be removed)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-user_principal_name"><code>user_principal_name</code></a></td>
     <td></td>
     <td>Alter this object properties (Deprecated, will be removed)</td>
@@ -232,20 +232,20 @@ AND user_principal_name = '{{ user_principal_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Alter this object properties (Deprecated, will be removed)
 
 ```sql
-UPDATE ovh.ms_services.account_sharepoints
+REPLACE ovh.ms_services.account_sharepoints
 SET 
 access_rights = '{{ access_rights }}',
 delete_at_expiration = {{ delete_at_expiration }},

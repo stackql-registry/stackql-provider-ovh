@@ -280,8 +280,8 @@ The following methods are available for this resource:
     <td>Create a shared account. Creates a shared account from its `sharedEmailAddress` and its `quota`, and returns the task.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a>, <a href="#parameter-shared_email_address"><code>shared_email_address</code></a></td>
     <td></td>
     <td>Update a shared account. Updates the email address, names, display name, quota, spam filter and Global Address List visibility of the shared account.</td>
@@ -511,20 +511,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a shared account. Updates the email address, names, display name, quota, spam filter and Global Address List visibility of the shared account.
 
 ```sql
-UPDATE ovh.email_exchange.service_shared_accounts
+REPLACE ovh.email_exchange.service_shared_accounts
 SET 
 display_name = '{{ display_name }}',
 first_name = '{{ first_name }}',

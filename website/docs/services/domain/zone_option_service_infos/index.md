@@ -144,8 +144,8 @@ The following methods are available for this resource:
     <td>Get this object properties (Beta version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-zone_name"><code>zone_name</code></a>, <a href="#parameter-renew"><code>renew</code></a></td>
     <td></td>
     <td>Alter this object properties (Beta version)</td>
@@ -220,20 +220,20 @@ AND zone_name = '{{ zone_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Alter this object properties (Beta version)
 
 ```sql
-UPDATE ovh.domain.zone_option_service_infos
+REPLACE ovh.domain.zone_option_service_infos
 SET 
 renew = '{{ renew }}'
 WHERE 

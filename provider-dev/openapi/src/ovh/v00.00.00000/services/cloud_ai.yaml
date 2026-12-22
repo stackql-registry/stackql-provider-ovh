@@ -10578,7 +10578,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -10655,11 +10655,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/apps/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/apps/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/apps/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/apps/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/apps/methods/replace'
     app_logs:
       id: ovh.cloud_ai.app_logs
       name: app_logs
@@ -11111,7 +11111,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11126,10 +11126,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/capabilities_region_notebook_workspacebackupretentionpolicies/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/capabilities_region_notebook_workspacebackupretentionpolicies/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/capabilities_region_notebook_workspacebackupretentionpolicies/methods/replace'
     capabilities_region_presets:
       id: ovh.cloud_ai.capabilities_region_presets
       name: capabilities_region_presets
@@ -11255,7 +11255,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11272,11 +11272,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/data_region_aliases/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/data_region_aliases/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/data_region_aliases/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/data_region_aliases/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/data_region_aliases/methods/replace'
     data_region_alias_auths:
       id: ovh.cloud_ai.data_region_alias_auths
       name: data_region_alias_auths
@@ -11760,7 +11760,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11823,11 +11823,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/notebooks/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/notebooks/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/notebooks/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/notebooks/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/notebooks/methods/replace'
     notebook_capabilities_editors:
       id: ovh.cloud_ai.notebook_capabilities_editors
       name: notebook_capabilities_editors
@@ -12076,7 +12076,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12091,10 +12091,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/notebook_workspacebackupretentionpolicies/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/notebook_workspacebackupretentionpolicies/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/notebook_workspacebackupretentionpolicies/methods/replace'
     partners_regions:
       id: ovh.cloud_ai.partners_regions
       name: partners_regions
@@ -12220,7 +12220,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12237,11 +12237,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/registries/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/registries/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/registries/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/registries/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/registries/methods/replace'
     tokens:
       id: ovh.cloud_ai.tokens
       name: tokens

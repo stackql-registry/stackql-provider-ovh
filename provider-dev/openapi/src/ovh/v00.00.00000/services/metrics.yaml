@@ -1261,7 +1261,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1351,10 +1351,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/services/methods/get'
           - $ref: '#/components/x-stackQL-resources/services/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/services/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/services/methods/replace'
     consumptions:
       id: ovh.metrics.consumptions
       name: consumptions
@@ -1388,7 +1388,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1403,10 +1403,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tokens:
       id: ovh.metrics.tokens
       name: tokens
@@ -1456,7 +1456,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1473,11 +1473,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/tokens/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/tokens/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/tokens/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/tokens/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/tokens/methods/replace'
 servers:
   - url: https://{api_host}/v1
     variables:

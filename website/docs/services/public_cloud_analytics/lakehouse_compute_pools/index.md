@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates the Compute Pool asynchronously. The response is the Compute Pool in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the Compute Pool, or read the Compute Pool until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;A SHARED pool runs your queries on the regional engine. A DEDICATED pool runs them on an engine reserved for the lakehouse, sized by `size`, `minWorkers` and `maxWorkers`. A lakehouse has at most one DEDICATED Compute Pool. The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-compute_pool_id"><code>compute_pool_id</code></a>, <a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the Compute Pool's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.ComputePoolUpdateTargetSpec` exposes — `description`, `idleSuspendMinutes`, `maxWorkers`, `minWorkers`, `size` and `tier` — so read the Compute Pool first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification. For a DEDICATED pool, a shape field left out is reset to its default: `size` XS, `minWorkers` 1, `maxWorkers` equal to `minWorkers`, `idleSuspendMinutes` 15.&lt;br /&gt;&lt;br /&gt;The create-only fields `name` and `faultTolerant` cannot be changed once the Compute Pool exists. They are absent from the update model, and sending either is rejected with a 400. An update keeps the `faultTolerant` set at creation. A pool that an update switches to `DEDICATED` runs without fault tolerance.&lt;br /&gt;&lt;br /&gt;When only `description` changes on a READY pool, the change is applied at once: the response is 200 with the pool READY. When `tier` or the resolved shape changes, or when the pool is in ERROR, the change is applied asynchronously: the response is 202 with the pool UPDATING and the new task in `currentTasks`. The update is refused with a 409 while a task of the pool is in progress or the pool is DELETING. A lakehouse has at most one DEDICATED Compute Pool.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the Compute Pool's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
@@ -395,20 +395,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the Compute Pool's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.ComputePoolUpdateTargetSpec` exposes — `description`, `idleSuspendMinutes`, `maxWorkers`, `minWorkers`, `size` and `tier` — so read the Compute Pool first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification. For a DEDICATED pool, a shape field left out is reset to its default: `size` XS, `minWorkers` 1, `maxWorkers` equal to `minWorkers`, `idleSuspendMinutes` 15.&lt;br /&gt;&lt;br /&gt;The create-only fields `name` and `faultTolerant` cannot be changed once the Compute Pool exists. They are absent from the update model, and sending either is rejected with a 400. An update keeps the `faultTolerant` set at creation. A pool that an update switches to `DEDICATED` runs without fault tolerance.&lt;br /&gt;&lt;br /&gt;When only `description` changes on a READY pool, the change is applied at once: the response is 200 with the pool READY. When `tier` or the resolved shape changes, or when the pool is in ERROR, the change is applied asynchronously: the response is 202 with the pool UPDATING and the new task in `currentTasks`. The update is refused with a 409 while a task of the pool is in progress or the pool is DELETING. A lakehouse has at most one DEDICATED Compute Pool.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the Compute Pool's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_analytics.lakehouse_compute_pools
+REPLACE ovh.public_cloud_analytics.lakehouse_compute_pools
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

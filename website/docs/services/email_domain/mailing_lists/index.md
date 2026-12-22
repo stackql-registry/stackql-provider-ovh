@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Create a mailing list. Creates a mailing list with a name, an owner email, a language and moderation options, and returns the task.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Update a mailing list. Updates the owner email, the reply-to address or the language of the mailing list.</td>
@@ -391,20 +391,20 @@ language
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a mailing list. Updates the owner email, the reply-to address or the language of the mailing list.
 
 ```sql
-UPDATE ovh.email_domain.mailing_lists
+REPLACE ovh.email_domain.mailing_lists
 SET 
 language = '{{ language }}',
 owner_email = '{{ owner_email }}',

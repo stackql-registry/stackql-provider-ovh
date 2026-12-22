@@ -116,8 +116,8 @@ The following methods are available for this resource:
     <td>Creates the free Let's Encrypt SSL certificate of the attached domain.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Updates the SSL certificate of the attached domain. Set regenerate to true to regenerate it.</td>
@@ -252,20 +252,20 @@ type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the SSL certificate of the attached domain. Set regenerate to true to regenerate it.
 
 ```sql
-UPDATE ovh.hosting_web.attached_domain_ssls
+REPLACE ovh.hosting_web.attached_domain_ssls
 SET 
 regenerate = {{ regenerate }}
 WHERE 

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a listener for a protocol and port, optionally forwarding to a default pool.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-listener_id"><code>listener_id</code></a>, <a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the listener's target specification as a whole. The body carries the complete desired state of every field `publicCloud.loadbalancer.ListenerPutTargetSpec` exposes, so read the listener first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;This matters most for the collection-valued and security-relevant fields. Leaving `allowedCidrs` out clears the allow list and reopens the listener to every source. Leaving `sniContainerRefs` out removes every SNI certificate, and leaving `defaultTlsContainerRef` out removes the default certificate. Leaving `insertHeaders` out stops every header from being inserted, and leaving `tlsVersions` out clears the TLS version restriction. Each of these is replaced as a whole. There is no per-element merge.&lt;br /&gt;&lt;br /&gt;The create-only fields `protocol` and `protocolPort` cannot be changed once the listener exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` is required.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the listener's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
@@ -405,20 +405,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the listener's target specification as a whole. The body carries the complete desired state of every field `publicCloud.loadbalancer.ListenerPutTargetSpec` exposes, so read the listener first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;This matters most for the collection-valued and security-relevant fields. Leaving `allowedCidrs` out clears the allow list and reopens the listener to every source. Leaving `sniContainerRefs` out removes every SNI certificate, and leaving `defaultTlsContainerRef` out removes the default certificate. Leaving `insertHeaders` out stops every header from being inserted, and leaving `tlsVersions` out clears the TLS version restriction. Each of these is replaced as a whole. There is no per-element merge.&lt;br /&gt;&lt;br /&gt;The create-only fields `protocol` and `protocolPort` cannot be changed once the listener exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` is required.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the listener's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).
 
 ```sql
-UPDATE ovh.public_cloud_network.loadbalancer_listeners
+REPLACE ovh.public_cloud_network.loadbalancer_listeners
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

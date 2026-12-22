@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Create a user. Creates an API user with a login and a password, to send SMS with its own callback URLs, quota and IP restrictions.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-login"><code>login</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a user. Updates the API user: password, callback URLs, quota, alert threshold and the IP addresses allowed to send SMS.</td>
@@ -330,20 +330,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a user. Updates the API user: password, callback URLs, quota, alert threshold and the IP addresses allowed to send SMS.
 
 ```sql
-UPDATE ovh.sms.users
+REPLACE ovh.sms.users
 SET 
 alert_threshold_informations = '{{ alert_threshold_informations }}',
 call_back = '{{ call_back }}',

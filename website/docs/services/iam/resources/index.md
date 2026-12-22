@@ -173,8 +173,8 @@ The following methods are available for this resource:
     <td>Returns the resources of the account. Filter by `resourceType`, `resourceName`, `resourceURN` pattern and tag filters.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resource_urn"><code>resource_urn</code></a></td>
     <td></td>
     <td>Updates the tags of the resource. Adding a tag requires the `$resourceType:apiovh:iam/resource/tag/add` action and removing one requires `$resourceType:apiovh:iam/resource/tag/remove`, with `$resourceType` the type of the resource.</td>
@@ -322,20 +322,20 @@ AND tags = '{{ tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the tags of the resource. Adding a tag requires the `$resourceType:apiovh:iam/resource/tag/add` action and removing one requires `$resourceType:apiovh:iam/resource/tag/remove`, with `$resourceType` the type of the resource.
 
 ```sql
-UPDATE ovh.iam.resources
+REPLACE ovh.iam.resources
 SET 
 tags = '{{ tags }}'
 WHERE 

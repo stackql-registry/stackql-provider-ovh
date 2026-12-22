@@ -260,8 +260,8 @@ The following methods are available for this resource:
     <td>Create a conference room. Creates a conference room with the given room number, or a random one if not specified. Returns the room.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-room_number"><code>room_number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a conference room. Updates the room settings: PIN, language, muted entry, recording, anonymous rejection, announcement, report and expiration date.</td>
@@ -470,20 +470,20 @@ white_label_report
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a conference room. Updates the room settings: PIN, language, muted entry, recording, anonymous rejection, announcement, report and expiration date.
 
 ```sql
-UPDATE ovh.telephony.conference_rooms
+REPLACE ovh.telephony.conference_rooms
 SET 
 announce_file = {{ announce_file }},
 announce_sound_id = {{ announce_sound_id }},

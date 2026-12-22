@@ -111,8 +111,8 @@ The following methods are available for this resource:
     <td>Create a disclaimer. Creates the disclaimer added at the bottom of the emails of the domain, and returns the task. Set `outsideOnly` to true to add it only to external emails. Insert Active Directory attributes in `content` as `%%AttributeName%%`.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
     <td>Update the disclaimer. Updates the `content` of the disclaimer of the domain, and `outsideOnly` to add it only to external emails. Insert Active Directory attributes in `content` as `%%AttributeName%%`.</td>
@@ -245,20 +245,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the disclaimer. Updates the `content` of the disclaimer of the domain, and `outsideOnly` to add it only to external emails. Insert Active Directory attributes in `content` as `%%AttributeName%%`.
 
 ```sql
-UPDATE ovh.email_pro.domain_disclaimers
+REPLACE ovh.email_pro.domain_disclaimers
 SET 
 content = '{{ content }}',
 outside_only = {{ outside_only }}

@@ -14855,7 +14855,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14956,10 +14956,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/projects/methods/get'
           - $ref: '#/components/x-stackQL-resources/projects/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/projects/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/projects/methods/replace'
     acls:
       id: ovh.cloud.acls
       name: acls
@@ -15068,7 +15068,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15085,11 +15085,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/alertings/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/alertings/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/alertings/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/alertings/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/alertings/methods/replace'
     alerting_alerts:
       id: ovh.cloud.alerting_alerts
       name: alerting_alerts
@@ -15372,7 +15372,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15508,11 +15508,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/instances/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/instances/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/instances/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/instances/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/instances/methods/replace'
     instance_groups:
       id: ovh.cloud.instance_groups
       name: instance_groups
@@ -16300,7 +16300,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -16315,11 +16315,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/region_quota_storages/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_quota_storages/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_quota_storages/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_quota_storages/methods/replace'
     region_workflow_backups:
       id: ovh.cloud.region_workflow_backups
       name: region_workflow_backups
@@ -16441,7 +16441,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -16456,10 +16456,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     snapshots:
       id: ovh.cloud.snapshots
       name: snapshots
@@ -16867,7 +16867,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -16900,11 +16900,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/user_roles/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/user_roles/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/user_roles/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/user_roles/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/user_roles/methods/replace'
     user_s3_credentials:
       id: ovh.cloud.user_s3_credentials
       name: user_s3_credentials

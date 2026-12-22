@@ -16228,7 +16228,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -16345,10 +16345,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/hostings/methods/get'
           - $ref: '#/components/x-stackQL-resources/hostings/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/hostings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/hostings/methods/replace'
     attached_domains:
       id: ovh.hosting_web.attached_domains
       name: attached_domains
@@ -16417,7 +16417,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -16451,11 +16451,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/attached_domains/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/attached_domains/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/attached_domains/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/attached_domains/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/attached_domains/methods/replace'
     available_offers:
       id: ovh.hosting_web.available_offers
       name: available_offers
@@ -16792,7 +16792,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -16816,11 +16816,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/attached_domain_ssls/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/attached_domain_ssls/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/attached_domain_ssls/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/attached_domain_ssls/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/attached_domain_ssls/methods/replace'
     attached_domain_ssl_reports:
       id: ovh.hosting_web.attached_domain_ssl_reports
       name: attached_domain_ssl_reports
@@ -17112,7 +17112,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -17129,11 +17129,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/cdn_domain_options/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/cdn_domain_options/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/cdn_domain_options/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/cdn_domain_options/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/cdn_domain_options/methods/replace'
     cdn_domain_statistics:
       id: ovh.hosting_web.cdn_domain_statistics
       name: cdn_domain_statistics
@@ -17293,7 +17293,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -17308,10 +17308,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/configurations/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/configurations/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/configurations/methods/replace'
     crons:
       id: ovh.hosting_web.crons
       name: crons
@@ -17361,7 +17361,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -17378,11 +17378,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/crons/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/crons/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/crons/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/crons/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/crons/methods/replace'
     cron_available_languages:
       id: ovh.hosting_web.cron_available_languages
       name: cron_available_languages
@@ -17860,7 +17860,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -17886,10 +17886,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/emails/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/emails/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/emails/methods/replace'
     email_bounces:
       id: ovh.hosting_web.email_bounces
       name: email_bounces
@@ -18063,7 +18063,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -18080,11 +18080,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/env_vars/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/env_vars/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/env_vars/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/env_vars/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/env_vars/methods/replace'
     extra_sql_persos:
       id: ovh.hosting_web.extra_sql_persos
       name: extra_sql_persos
@@ -18786,7 +18786,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -18814,11 +18814,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/own_logs_user_logs/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/own_logs_user_logs/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/own_logs_user_logs/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/own_logs_user_logs/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/own_logs_user_logs/methods/replace'
     private_database_creation_capabilities:
       id: ovh.hosting_web.private_database_creation_capabilities
       name: private_database_creation_capabilities
@@ -18928,7 +18928,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -18945,11 +18945,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/runtimes/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/runtimes/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/runtimes/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/runtimes/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/runtimes/methods/replace'
     runtime_attached_domains:
       id: ovh.hosting_web.runtime_attached_domains
       name: runtime_attached_domains
@@ -19025,7 +19025,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -19040,10 +19040,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     ssls:
       id: ovh.hosting_web.ssls
       name: ssls
@@ -19289,7 +19289,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -19306,11 +19306,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/users/methods/replace'
     user_logs_tokens:
       id: ovh.hosting_web.user_logs_tokens
       name: user_logs_tokens
@@ -19410,7 +19410,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -19438,11 +19438,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/websites/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/websites/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/websites/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/websites/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/websites/methods/replace'
     website_deployments:
       id: ovh.hosting_web.website_deployments
       name: website_deployments

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a group of resources that policies can target as a single entity.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-resources"><code>resources</code></a></td>
     <td></td>
     <td>Replaces the name and the list of resources of the group.</td>
@@ -359,20 +359,20 @@ urn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the name and the list of resources of the group.
 
 ```sql
-UPDATE ovh.iam.resource_groups
+REPLACE ovh.iam.resource_groups
 SET 
 name = '{{ name }}',
 resources = '{{ resources }}'

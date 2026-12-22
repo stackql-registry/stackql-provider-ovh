@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Create a time condition. Creates a time condition: a day (or holiday), start and end hours in hhmm format, and the routing policy to apply during that time slot.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a time condition. Updates the day, the start and end hours (hhmm), the status and the routing policy (slot1, slot2, slot3 or available) of the time condition.</td>
@@ -351,20 +351,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a time condition. Updates the day, the start and end hours (hhmm), the status and the routing policy (slot1, slot2, slot3 or available) of the time condition.
 
 ```sql
-UPDATE ovh.telephony.time_condition_conditions
+REPLACE ovh.telephony.time_condition_conditions
 SET 
 day = '{{ day }}',
 hour_begin = '{{ hour_begin }}',

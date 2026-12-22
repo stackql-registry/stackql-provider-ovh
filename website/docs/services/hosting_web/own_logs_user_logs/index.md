@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Create a log user. Creates a user allowed to access the logs interface. Without ownLogsId, the user accesses the logs of the main domain.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-login"><code>login</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a log user. Updates the description of the log user. The login and the own logs it can access cannot be changed.</td>
@@ -360,20 +360,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a log user. Updates the description of the log user. The login and the own logs it can access cannot be changed.
 
 ```sql
-UPDATE ovh.hosting_web.own_logs_user_logs
+REPLACE ovh.hosting_web.own_logs_user_logs
 SET 
 description = '{{ description }}'
 WHERE 

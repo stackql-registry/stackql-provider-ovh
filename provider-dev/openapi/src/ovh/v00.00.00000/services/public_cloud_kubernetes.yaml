@@ -9119,7 +9119,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9144,11 +9144,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/managed_kubernetes/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/managed_kubernetes/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/managed_kubernetes/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/managed_kubernetes/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/managed_kubernetes/methods/replace'
     managed_kubernetes_capabilities_versions:
       id: ovh.public_cloud_kubernetes.managed_kubernetes_capabilities_versions
       name: managed_kubernetes_capabilities_versions
@@ -9275,7 +9275,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9292,11 +9292,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/managed_kubernetes_nodepools/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/managed_kubernetes_nodepools/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/managed_kubernetes_nodepools/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/managed_kubernetes_nodepools/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/managed_kubernetes_nodepools/methods/replace'
     managed_kubernetes_nodepool_events:
       id: ovh.public_cloud_kubernetes.managed_kubernetes_nodepool_events
       name: managed_kubernetes_nodepool_events
@@ -9509,7 +9509,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9534,11 +9534,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ranchers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ranchers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ranchers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ranchers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ranchers/methods/replace'
     rancher_capabilities_plans:
       id: ovh.public_cloud_kubernetes.rancher_capabilities_plans
       name: rancher_capabilities_plans

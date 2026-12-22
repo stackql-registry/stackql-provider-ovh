@@ -149,8 +149,8 @@ The following methods are available for this resource:
     <td>Get the server. Returns the Exchange version, state, IP addresses, disk usage, DNS record checks and Outlook Web Access MFA status of the server.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a></td>
     <td></td>
     <td>Update the server. Updates the server settings: set `owaMfa` to enable or disable MFA on the Outlook Web Access interface.</td>
@@ -226,20 +226,20 @@ AND organization_name = '{{ organization_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the server. Updates the server settings: set `owaMfa` to enable or disable MFA on the Outlook Web Access interface.
 
 ```sql
-UPDATE ovh.email_exchange.service_servers
+REPLACE ovh.email_exchange.service_servers
 SET 
 owa_mfa = {{ owa_mfa }}
 WHERE 

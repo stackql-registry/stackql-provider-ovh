@@ -94,8 +94,8 @@ The following methods are available for this resource:
     <td>Returns the Logstash configuration of the Logs Data Platform service.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-input_id"><code>input_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-input_section"><code>input_section</code></a></td>
     <td></td>
     <td>Updates the Logstash configuration of the Logs Data Platform service.</td>
@@ -160,20 +160,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the Logstash configuration of the Logs Data Platform service.
 
 ```sql
-UPDATE ovh.dbaas_logs.input_configuration_logstashes
+REPLACE ovh.dbaas_logs.input_configuration_logstashes
 SET 
 filter_section = '{{ filter_section }}',
 input_section = '{{ input_section }}',

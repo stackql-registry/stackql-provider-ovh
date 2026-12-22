@@ -1850,7 +1850,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1867,11 +1867,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/bucket_exports/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/bucket_exports/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/bucket_exports/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/bucket_exports/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/bucket_exports/methods/replace'
     bucket_export_events:
       id: ovh.finops.bucket_export_events
       name: bucket_export_events

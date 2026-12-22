@@ -4511,7 +4511,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4557,10 +4557,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/services/methods/get'
           - $ref: '#/components/x-stackQL-resources/services/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/services/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/services/methods/replace'
     accounts:
       id: ovh.email_pro.accounts
       name: accounts
@@ -4599,7 +4599,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4634,11 +4634,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/accounts/methods/get'
           - $ref: '#/components/x-stackQL-resources/accounts/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/accounts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/accounts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/accounts/methods/replace'
     account_aliases:
       id: ovh.email_pro.account_aliases
       name: account_aliases
@@ -5052,7 +5052,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5069,11 +5069,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/domains/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/domains/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/domains/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/domains/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/domains/methods/replace'
     domain_disclaimers:
       id: ovh.email_pro.domain_disclaimers
       name: domain_disclaimers
@@ -5106,7 +5106,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5122,11 +5122,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/domain_disclaimers/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/domain_disclaimers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/domain_disclaimers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/domain_disclaimers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/domain_disclaimers/methods/replace'
     domain_disclaimer_attributes:
       id: ovh.email_pro.domain_disclaimer_attributes
       name: domain_disclaimer_attributes
@@ -5313,7 +5313,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5330,11 +5330,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/external_contacts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/external_contacts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/external_contacts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/external_contacts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/external_contacts/methods/replace'
     servers:
       id: ovh.email_pro.servers
       name: servers
@@ -5368,7 +5368,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5383,10 +5383,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tasks:
       id: ovh.email_pro.tasks
       name: tasks

@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Create a new connectionPool on the postgresql cluster</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-connection_pool_id"><code>connection_pool_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a connectionPool on the postgresql cluster</td>
@@ -395,20 +395,20 @@ uri
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a connectionPool on the postgresql cluster
 
 ```sql
-UPDATE ovh.cloud_database.postgresql_connection_pools
+REPLACE ovh.cloud_database.postgresql_connection_pools
 SET 
 database_id = '{{ database_id }}',
 mode = '{{ mode }}',

@@ -353,8 +353,8 @@ The following methods are available for this resource:
     <td>List servers. Returns the names of the dedicated servers the account can access. Each name is the serviceName used by the other calls on a server.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a server. Updates the writable properties of the server, such as its boot, rescue, monitoring and datacenter intervention settings. The other properties are read-only.</td>
@@ -586,20 +586,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a server. Updates the writable properties of the server, such as its boot, rescue, monitoring and datacenter intervention settings. The other properties are read-only.
 
 ```sql
-UPDATE ovh.dedicated_server.servers
+REPLACE ovh.dedicated_server.servers
 SET 
 boot_id = {{ boot_id }},
 boot_script = '{{ boot_script }}',

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates an OpenSearch Dashboards instance on the Logs Data Platform service.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-osd_id"><code>osd_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-description"><code>description</code></a></td>
     <td></td>
     <td>Updates the OpenSearch Dashboards instance.</td>
@@ -359,20 +359,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the OpenSearch Dashboards instance.
 
 ```sql
-UPDATE ovh.dbaas_logs.output_opensearch_osds
+REPLACE ovh.dbaas_logs.output_opensearch_osds
 SET 
 description = '{{ description }}'
 WHERE 

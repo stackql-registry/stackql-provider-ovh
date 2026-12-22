@@ -104,8 +104,8 @@ The following methods are available for this resource:
     <td>Retrieve user marketing consent details</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td></td>
     <td></td>
     <td>Update user marketing consent</td>
@@ -160,20 +160,20 @@ FROM ovh.me.marketings
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update user marketing consent
 
 ```sql
-UPDATE ovh.me.marketings
+REPLACE ovh.me.marketings
 SET 
 call = '{{ call }}',
 deny_all = {{ deny_all }},

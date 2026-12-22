@@ -2524,7 +2524,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2541,10 +2541,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/resource_websites/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/resource_websites/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/resource_websites/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/resource_websites/methods/replace'
     resource_website_domains:
       id: ovh.webhosting.resource_website_domains
       name: resource_website_domains

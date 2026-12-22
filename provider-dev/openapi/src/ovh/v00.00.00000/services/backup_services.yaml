@@ -5505,7 +5505,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5521,10 +5521,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/tenant_vaults/methods/get'
           - $ref: '#/components/x-stackQL-resources/tenant_vaults/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/tenant_vaults/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/tenant_vaults/methods/replace'
     tenant_vault_buckets:
       id: ovh.backup_services.tenant_vault_buckets
       name: tenant_vault_buckets
@@ -5613,7 +5613,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5629,10 +5629,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/tenant_vspcs/methods/get'
           - $ref: '#/components/x-stackQL-resources/tenant_vspcs/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/tenant_vspcs/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/tenant_vspcs/methods/replace'
     tenant_vspc_backup_agents:
       id: ovh.backup_services.tenant_vspc_backup_agents
       name: tenant_vspc_backup_agents
@@ -5682,7 +5682,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5699,11 +5699,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_agents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_agents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_agents/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_agents/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_agents/methods/replace'
     tenant_vspc_backup_licenses:
       id: ovh.backup_services.tenant_vspc_backup_licenses
       name: tenant_vspc_backup_licenses
@@ -5791,7 +5791,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5808,11 +5808,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_licenses_backup_servers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_licenses_backup_servers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_licenses_backup_servers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_licenses_backup_servers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/tenant_vspc_backup_licenses_backup_servers/methods/replace'
     tenant_vspc_backup_policies:
       id: ovh.backup_services.tenant_vspc_backup_policies
       name: tenant_vspc_backup_policies
@@ -5874,7 +5874,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5898,10 +5898,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/tenant_vspc_managed_backups/methods/get'
           - $ref: '#/components/x-stackQL-resources/tenant_vspc_managed_backups/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/tenant_vspc_managed_backups/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/tenant_vspc_managed_backups/methods/replace'
     tenant_vspc_managed_backup_consumptions:
       id: ovh.backup_services.tenant_vspc_managed_backup_consumptions
       name: tenant_vspc_managed_backup_consumptions

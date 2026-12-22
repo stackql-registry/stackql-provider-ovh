@@ -16,10 +16,12 @@
 //              The prefix itself is the rule's root resource (servers).
 //   GET        array response -> SELECT list; anything else -> SELECT get
 //   POST       on a node that can be read -> INSERT create
-//   PUT/PATCH  on a node that can be read -> UPDATE update (where a path has
-//              both, PATCH is UPDATE update and PUT is REPLACE replace: the
-//              fleet rule set by the user on 2026-12-22, PATCH maps to UPDATE
-//              and PUT to REPLACE)
+//   PUT        on a node that can be read -> REPLACE replace
+//   PATCH      on a node that can be read -> UPDATE update
+//              (fleet rule set by the user on 2026-12-22: a PUT or PATCH that
+//              modifies a resource's properties maps PUT to REPLACE and PATCH
+//              to UPDATE; lifecycle and action operations stay EXEC, see
+//              actions below)
 //   DELETE     on a node that can be read or created -> DELETE delete
 //   actions    a node with no read (POST .../reboot, PUT .../changeContact,
 //              DELETE .../cors) is not a resource: its operations are hoisted
@@ -138,7 +140,6 @@ export function mapService(doc, service, resolver, { resourceRules = [], methodR
   // ---- derive -----------------------------------------------------------------
   const derived = []; // { o, resource, method, sqlVerb }
   for (const [node, n] of nodes) {
-    const verbsAt = (pathKey) => new Set(n.ops.filter((x) => x.pathKey === pathKey).map((x) => x.verb));
     const ancestor = n.hasRead ? null : readableAncestor(node);
     if (!n.hasRead && ancestor) {
       // an action node: hoist onto the readable ancestor
@@ -163,8 +164,7 @@ export function mapService(doc, service, resolver, { resourceRules = [], methodR
       } else if (o.verb === 'post') {
         derived.push({ o, resource, method: 'create', sqlVerb: 'insert' });
       } else if (o.verb === 'put') {
-        if (verbsAt(o.pathKey).has('patch')) derived.push({ o, resource, method: 'replace', sqlVerb: 'replace' });
-        else derived.push({ o, resource, method: 'update', sqlVerb: 'update' });
+        derived.push({ o, resource, method: 'replace', sqlVerb: 'replace' });
       } else if (o.verb === 'patch') {
         derived.push({ o, resource, method: 'update', sqlVerb: 'update' });
       } else if (o.verb === 'delete') {

@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Create a new node on the mongodb cluster</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-node_id"><code>node_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Modify mongodb nodes</td>
@@ -383,20 +383,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Modify mongodb nodes
 
 ```sql
-UPDATE ovh.cloud_database.mongodb_nodes
+REPLACE ovh.cloud_database.mongodb_nodes
 SET 
 role = '{{ role }}'
 WHERE 

@@ -160,8 +160,8 @@ The following methods are available for this resource:
     <td>Create a routing</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-routing_id"><code>routing_id</code></a></td>
     <td></td>
     <td>Update a routing</td>
@@ -330,20 +330,20 @@ rules
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a routing
 
 ```sql
-UPDATE ovh.notification.routings
+REPLACE ovh.notification.routings
 SET 
 active = {{ active }},
 name = '{{ name }}',

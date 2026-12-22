@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Allows an IP or IP block to access the service port, the SFTP port, or both. Returns a task to follow the change.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Updates the name of the allowed IP and its access to the service port and the SFTP port.</td>
@@ -382,20 +382,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the name of the allowed IP and its access to the service port and the SFTP port.
 
 ```sql
-UPDATE ovh.hosting_private_database.whitelists
+REPLACE ovh.hosting_private_database.whitelists
 SET 
 name = '{{ name }}',
 service = {{ service }},

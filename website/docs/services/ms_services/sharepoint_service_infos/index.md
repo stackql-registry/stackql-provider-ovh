@@ -144,8 +144,8 @@ The following methods are available for this resource:
     <td>Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service. (Deprecated, will be removed)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a></td>
     <td></td>
     <td>Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration. (Deprecated, will be removed)</td>
@@ -214,20 +214,20 @@ WHERE domain = '{{ domain }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration. (Deprecated, will be removed)
 
 ```sql
-UPDATE ovh.ms_services.sharepoint_service_infos
+REPLACE ovh.ms_services.sharepoint_service_infos
 SET 
 renew = '{{ renew }}'
 WHERE 

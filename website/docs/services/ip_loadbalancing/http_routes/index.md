@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Create an HTTP route</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-route_id"><code>route_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update an HTTP route</td>
@@ -359,20 +359,20 @@ weight
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an HTTP route
 
 ```sql
-UPDATE ovh.ip_loadbalancing.http_routes
+REPLACE ovh.ip_loadbalancing.http_routes
 SET 
 action = '{{ action }}',
 display_name = '{{ display_name }}',

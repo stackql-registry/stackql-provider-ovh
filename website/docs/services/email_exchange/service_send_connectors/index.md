@@ -240,8 +240,8 @@ The following methods are available for this resource:
     <td>Create a send connector. Creates a send connector that relays emails through a `smartHost`, with an optional port, TLS and authentication, and returns the task.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a></td>
     <td></td>
     <td>Update a send connector. Updates the name, smart host, port, maximum send size, TLS requirement and DNS routing of the send connector.</td>
@@ -474,20 +474,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a send connector. Updates the name, smart host, port, maximum send size, TLS requirement and DNS routing of the send connector.
 
 ```sql
-UPDATE ovh.email_exchange.service_send_connectors
+REPLACE ovh.email_exchange.service_send_connectors
 SET 
 display_name = '{{ display_name }}',
 dns_routing = {{ dns_routing }},

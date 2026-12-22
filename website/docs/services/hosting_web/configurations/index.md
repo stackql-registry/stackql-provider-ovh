@@ -114,8 +114,8 @@ The following methods are available for this resource:
     <td>Get the configuration. Returns the language, version, environment, launch script and public directory of the application.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the configuration. Updates the language, version, environment, launch script or public directory of the application.</td>
@@ -178,20 +178,20 @@ WHERE service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the configuration. Updates the language, version, environment, launch script or public directory of the application.
 
 ```sql
-UPDATE ovh.hosting_web.configurations
+REPLACE ovh.hosting_web.configurations
 SET 
 app_env = '{{ app_env }}',
 entry_point = '{{ entry_point }}',

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a private network, optionally on a VLAN. VLAN segmentation is not supported on localzone regions.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the network's name. Description, location and VLAN ID are immutable after creation.</td>
@@ -368,20 +368,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the network's name. Description, location and VLAN ID are immutable after creation.
 
 ```sql
-UPDATE ovh.public_cloud_network.networks
+REPLACE ovh.public_cloud_network.networks
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

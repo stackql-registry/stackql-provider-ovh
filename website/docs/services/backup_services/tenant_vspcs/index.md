@@ -183,8 +183,8 @@ The following methods are available for this resource:
     <td>Retrieves list of VSPC tenants</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-backup_services_id"><code>backup_services_id</code></a>, <a href="#parameter-vspc_tenant_id"><code>vspc_tenant_id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Updates the display name of a VSPC tenant</td>
@@ -292,20 +292,20 @@ AND iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the display name of a VSPC tenant
 
 ```sql
-UPDATE ovh.backup_services.tenant_vspcs
+REPLACE ovh.backup_services.tenant_vspcs
 SET 
 name = '{{ name }}'
 WHERE 

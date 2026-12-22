@@ -259,8 +259,8 @@ The following methods are available for this resource:
     <td>Get the directory listing. Returns the directory listing of the service: name, address and display options.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the directory listing. Updates the directory listing of the service: name, company details, address, contact email and display options in the directories.</td>
@@ -375,20 +375,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the directory listing. Updates the directory listing of the service: name, company details, address, contact email and display options in the directories.
 
 ```sql
-UPDATE ovh.telephony.service_directories
+REPLACE ovh.telephony.service_directories
 SET 
 address = '{{ address }}',
 address_extra = '{{ address_extra }}',

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-l_7_policy_id"><code>l_7_policy_id</code></a>, <a href="#parameter-l_7_rule_id"><code>l_7_rule_id</code></a>, <a href="#parameter-region_name"><code>region_name</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-compare_type"><code>compare_type</code></a>, <a href="#parameter-rule_type"><code>rule_type</code></a>, <a href="#parameter-value"><code>value</code></a></td>
     <td></td>
     <td></td>
@@ -389,20 +389,20 @@ value
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 No description available.
 
 ```sql
-UPDATE ovh.cloud_network.region_loadbalancing_l7_policy_l7_rules
+REPLACE ovh.cloud_network.region_loadbalancing_l7_policy_l7_rules
 SET 
 compare_type = '{{ compare_type }}',
 invert = {{ invert }},

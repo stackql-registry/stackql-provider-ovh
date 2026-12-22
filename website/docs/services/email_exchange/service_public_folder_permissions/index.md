@@ -160,8 +160,8 @@ The following methods are available for this resource:
     <td>Add a public folder permission. Gives the account given by `allowedAccountId` the editor, reviewer or none access right on the public folder, and returns the task.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-allowed_account_id"><code>allowed_account_id</code></a>, <a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a>, <a href="#parameter-path"><code>path</code></a></td>
     <td></td>
     <td>Update a public folder permission. Sets the access right of the account on the public folder: editor, reviewer or none.</td>
@@ -337,20 +337,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a public folder permission. Sets the access right of the account on the public folder: editor, reviewer or none.
 
 ```sql
-UPDATE ovh.email_exchange.service_public_folder_permissions
+REPLACE ovh.email_exchange.service_public_folder_permissions
 SET 
 access_rights = '{{ access_rights }}'
 WHERE 

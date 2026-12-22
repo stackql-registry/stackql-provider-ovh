@@ -21364,7 +21364,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -21381,11 +21381,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/allowed_networks/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/allowed_networks/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/allowed_networks/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/allowed_networks/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/allowed_networks/methods/replace'
     allowed_network_tasks:
       id: ovh.dedicated_cloud.allowed_network_tasks
       name: allowed_network_tasks
@@ -21642,7 +21642,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -21773,11 +21773,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/datacenters/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/datacenters/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/datacenters/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/datacenters/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/datacenters/methods/replace'
     datacenter_backups:
       id: ovh.dedicated_cloud.datacenter_backups
       name: datacenter_backups
@@ -24152,7 +24152,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -24167,10 +24167,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     service_pack_statuses:
       id: ovh.dedicated_cloud.service_pack_statuses
       name: service_pack_statuses
@@ -24594,7 +24594,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -24610,10 +24610,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/user_rights/methods/get'
           - $ref: '#/components/x-stackQL-resources/user_rights/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/user_rights/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/user_rights/methods/replace'
     user_tasks:
       id: ovh.dedicated_cloud.user_tasks
       name: user_tasks

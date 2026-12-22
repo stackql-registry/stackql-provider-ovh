@@ -173,8 +173,8 @@ The following methods are available for this resource:
     <td>Returns the organizations, with their state and specification.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the full name and description of the organization. Accepted only when the organization is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.</td>
@@ -285,20 +285,20 @@ AND iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the full name and description of the organization. Accepted only when the organization is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.
 
 ```sql
-UPDATE ovh.vmware_cloud_director.organizations
+REPLACE ovh.vmware_cloud_director.organizations
 SET 
 target_spec = '{{ target_spec }}'
 WHERE 

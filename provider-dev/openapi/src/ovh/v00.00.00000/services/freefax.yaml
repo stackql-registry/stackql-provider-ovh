@@ -1407,7 +1407,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1431,10 +1431,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/freefaxes/methods/get'
           - $ref: '#/components/x-stackQL-resources/freefaxes/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/freefaxes/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/freefaxes/methods/replace'
     credits:
       id: ovh.freefax.credits
       name: credits
@@ -1468,7 +1468,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1494,10 +1494,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/directories/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/directories/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/directories/methods/replace'
     directory_get_directory_service_codes:
       id: ovh.freefax.directory_get_directory_service_codes
       name: directory_get_directory_service_codes
@@ -1598,7 +1598,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1613,10 +1613,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     voicemails:
       id: ovh.freefax.voicemails
       name: voicemails
@@ -1630,7 +1630,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1667,10 +1667,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/voicemails/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/voicemails/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/voicemails/methods/replace'
     voicemail_routings:
       id: ovh.freefax.voicemail_routings
       name: voicemail_routings

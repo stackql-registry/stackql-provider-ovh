@@ -259,8 +259,8 @@ The following methods are available for this resource:
     <td>Get the line options. Returns the line options: codecs, caller identification, forwarding, do not disturb and other call options.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the line options. Updates the line options: forwarding rules, do not disturb, caller identification, call waiting, codecs, IP restrictions and call restrictions.</td>
@@ -358,20 +358,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the line options. Updates the line options: forwarding rules, do not disturb, caller identification, call waiting, codecs, IP restrictions and call restrictions.
 
 ```sql
-UPDATE ovh.telephony.line_options
+REPLACE ovh.telephony.line_options
 SET 
 absent_subscriber = {{ absent_subscriber }},
 anonymous_call_rejection = {{ anonymous_call_rejection }},

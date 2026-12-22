@@ -430,8 +430,8 @@ The following methods are available for this resource:
     <td>Create a remote mailbox. Creates a regular, room or equipment remote mailbox from a `login`, a `domain`, a `password`, an `exchangeGuid` and the `remoteRoutingAddress` of the associated mailbox, and returns the task.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a>, <a href="#parameter-primary_email_address"><code>primary_email_address</code></a></td>
     <td></td>
     <td>Update a remote mailbox. Updates the names, display name, spam settings, Global Address List visibility and contact details of the remote mailbox.</td>
@@ -829,20 +829,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a remote mailbox. Updates the names, display name, spam settings, Global Address List visibility and contact details of the remote mailbox.
 
 ```sql
-UPDATE ovh.email_exchange.service_remote_mailboxes
+REPLACE ovh.email_exchange.service_remote_mailboxes
 SET 
 city = '{{ city }}',
 company = '{{ company }}',

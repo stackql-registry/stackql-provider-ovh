@@ -153,8 +153,8 @@ The following methods are available for this resource:
     <td>List offer tasks. Returns the identifiers of the scheduled offer operations of the service, such as an offer change or a termination.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
     <td>Update an offer task. Updates the scheduled offer operation. Only its planned execution date can be changed.</td>
@@ -269,20 +269,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an offer task. Updates the scheduled offer operation. Only its planned execution date can be changed.
 
 ```sql
-UPDATE ovh.telephony.service_offer_tasks
+REPLACE ovh.telephony.service_offer_tasks
 SET 
 execution_date = '{{ execution_date }}'
 WHERE 

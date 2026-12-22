@@ -114,8 +114,8 @@ The following methods are available for this resource:
     <td>Get the email state. Returns the state of the emails sent by the hosting scripts, with the volumes sent, the bounces and the daily limit.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the email settings. Updates the email address that receives the sending errors of the hosting scripts. The other fields are read-only.</td>
@@ -190,20 +190,20 @@ WHERE service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the email settings. Updates the email address that receives the sending errors of the hosting scripts. The other fields are read-only.
 
 ```sql
-UPDATE ovh.hosting_web.emails
+REPLACE ovh.hosting_web.emails
 SET 
 email = '{{ email }}'
 WHERE 

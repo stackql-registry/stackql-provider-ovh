@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a backup of a volume in the given region.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the backup name and description. Send the current checksum to prevent overwriting a concurrent change.</td>
@@ -374,20 +374,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the backup name and description. Send the current checksum to prevent overwriting a concurrent change.
 
 ```sql
-UPDATE ovh.public_cloud_storage.block_backups
+REPLACE ovh.public_cloud_storage.block_backups
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

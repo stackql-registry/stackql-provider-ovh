@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates an L7 policy that redirects or rejects traffic matching its rules. Position sets its evaluation order among the listener's policies.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-l_7_policy_id"><code>l_7_policy_id</code></a>, <a href="#parameter-listener_id"><code>listener_id</code></a>, <a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the L7 policy's target specification as a whole, including its action and evaluation position.</td>
@@ -407,20 +407,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the L7 policy's target specification as a whole, including its action and evaluation position.
 
 ```sql
-UPDATE ovh.public_cloud_network.loadbalancer_listener_l7policies
+REPLACE ovh.public_cloud_network.loadbalancer_listener_l7policies
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

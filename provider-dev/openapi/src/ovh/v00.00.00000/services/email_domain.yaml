@@ -6460,7 +6460,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6503,10 +6503,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/delegated_accounts/methods/get'
           - $ref: '#/components/x-stackQL-resources/delegated_accounts/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/delegated_accounts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/delegated_accounts/methods/replace'
     delegated_account_filters:
       id: ovh.email_domain.delegated_account_filters
       name: delegated_account_filters
@@ -6697,7 +6697,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6713,11 +6713,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/delegated_account_responders/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/delegated_account_responders/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/delegated_account_responders/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/delegated_account_responders/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/delegated_account_responders/methods/replace'
     mailing_list_limits:
       id: ovh.email_domain.mailing_list_limits
       name: mailing_list_limits
@@ -6787,7 +6787,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6823,11 +6823,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/accounts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/accounts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/accounts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/accounts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/accounts/methods/replace'
     account_delegations:
       id: ovh.email_domain.account_delegations
       name: account_delegations
@@ -7383,7 +7383,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7422,11 +7422,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/mailing_lists/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/mailing_lists/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/mailing_lists/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/mailing_lists/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/mailing_lists/methods/replace'
     mailing_list_moderators:
       id: ovh.email_domain.mailing_list_moderators
       name: mailing_list_moderators
@@ -7713,7 +7713,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7730,11 +7730,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/responders/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/responders/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/responders/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/responders/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/responders/methods/replace'
     service_infos:
       id: ovh.email_domain.service_infos
       name: service_infos
@@ -7748,7 +7748,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7763,10 +7763,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     summaries:
       id: ovh.email_domain.summaries
       name: summaries

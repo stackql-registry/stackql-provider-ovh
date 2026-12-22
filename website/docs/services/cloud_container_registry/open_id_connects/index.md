@@ -161,8 +161,8 @@ The following methods are available for this resource:
     <td>Add or replace the registry's OIDC configuration</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-registry_id"><code>registry_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Edit the registry's OIDC configuration</td>
@@ -314,20 +314,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Edit the registry's OIDC configuration
 
 ```sql
-UPDATE ovh.cloud_container_registry.open_id_connects
+REPLACE ovh.cloud_container_registry.open_id_connects
 SET 
 admin_group = '{{ admin_group }}',
 auto_onboard = {{ auto_onboard }},

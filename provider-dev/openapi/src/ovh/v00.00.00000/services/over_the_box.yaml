@@ -4166,7 +4166,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4289,11 +4289,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/services/methods/get'
           - $ref: '#/components/x-stackQL-resources/services/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/services/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/services/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/services/methods/replace'
     available_offers:
       id: ovh.over_the_box.available_offers
       name: available_offers
@@ -4911,7 +4911,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4926,10 +4926,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     statistics:
       id: ovh.over_the_box.statistics
       name: statistics
@@ -5082,7 +5082,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5107,11 +5107,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/wireguard_peers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/wireguard_peers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/wireguard_peers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/wireguard_peers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/wireguard_peers/methods/replace'
     wireguard_peers_qrcodes:
       id: ovh.over_the_box.wireguard_peers_qrcodes
       name: wireguard_peers_qrcodes

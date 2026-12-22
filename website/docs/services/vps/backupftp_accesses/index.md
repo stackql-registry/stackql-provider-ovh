@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Adds an IP block to the Backup FTP ACL of the VPS and returns the task that performs it.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip_block"><code>ip_block</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Updates the FTP, CIFS and NFS access settings of an IP block in the Backup FTP ACL of the VPS.</td>
@@ -343,20 +343,20 @@ ticket_reference
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the FTP, CIFS and NFS access settings of an IP block in the Backup FTP ACL of the VPS.
 
 ```sql
-UPDATE ovh.vps.backupftp_accesses
+REPLACE ovh.vps.backupftp_accesses
 SET 
 cifs = {{ cifs }},
 ftp = {{ ftp }},

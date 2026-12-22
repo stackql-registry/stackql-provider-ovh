@@ -261,7 +261,7 @@ class Smoke:
         rows, err = self.q(f"SELECT project_name, description FROM {PROVIDER}.cloud.projects WHERE service_name = {sql_str(self.project)}")
         if not err and rows and str(rows[0].get("description", "")).startswith(SMOKE_PREFIX):
             print("  restoring the project description left by an interrupted run")
-            self.q(f"UPDATE {PROVIDER}.cloud.projects SET description = {sql_str(rows[0].get('project_name') or '')} WHERE service_name = {sql_str(self.project)}")
+            self.q(f"REPLACE {PROVIDER}.cloud.projects SET description = {sql_str(rows[0].get('project_name') or '')} WHERE service_name = {sql_str(self.project)}")
             swept += 1
         print(f"  swept {swept} breadcrumb(s)")
 
@@ -354,24 +354,24 @@ class Smoke:
                 listed, err = self.q(f"SELECT id, name FROM {P}.cloud.sshkeys")
                 self.record("ssh key is gone after DELETE", not err and all(r.get("name") != name for r in listed), err or "still listed")
 
-        # 2. Project description: toggle and restore (UPDATE on the root path)
+        # 2. Project description: toggle and restore (REPLACE on the root path)
         rows, err = self.q(f"SELECT description FROM {P}.cloud.projects WHERE service_name = {sql_str(self.project)}")
         if err or not rows:
             self.record("project description read", False, err or "no row")
         else:
             original = rows[0].get("description") or ""
             try:
-                self.step("project description UPDATE",
-                          f"UPDATE {P}.cloud.projects SET description = {sql_str(name)} WHERE service_name = {sql_str(self.project)}")
+                self.step("project description REPLACE",
+                          f"REPLACE {P}.cloud.projects SET description = {sql_str(name)} WHERE service_name = {sql_str(self.project)}")
                 self.step("project description reads back", f"SELECT description FROM {P}.cloud.projects WHERE service_name = {sql_str(self.project)}",
                           expect_rows=True, contains=name)
             finally:
                 self.step("project description restored",
-                          f"UPDATE {P}.cloud.projects SET description = {sql_str(original)} WHERE service_name = {sql_str(self.project)}")
+                          f"REPLACE {P}.cloud.projects SET description = {sql_str(original)} WHERE service_name = {sql_str(self.project)}")
                 back, err = self.q(f"SELECT description FROM {P}.cloud.projects WHERE service_name = {sql_str(self.project)}")
                 self.record("project description is the original again", not err and bool(back) and (back[0].get("description") or "") == original, err or str(back))
 
-        # 3. IAM resource group through API v2: INSERT / SELECT / UPDATE / DELETE (free)
+        # 3. IAM resource group through API v2: INSERT / SELECT / REPLACE / DELETE (free)
         group_id = None
         try:
             rows = self.step("v2 IAM resource group INSERT ... RETURNING (typed JSON: empty array)",
@@ -385,8 +385,8 @@ class Smoke:
             if group_id:
                 self.step("v2 IAM resource group get", f"SELECT id, name, read_only FROM {P}.iam.resource_groups WHERE group_id = {sql_str(group_id)}",
                           expect_rows=True, contains=name)
-                self.step("v2 IAM resource group UPDATE (PUT)",
-                          f"UPDATE {P}.iam.resource_groups SET name = {sql_str(name + '-b')}, resources = '[]' WHERE group_id = {sql_str(group_id)}")
+                self.step("v2 IAM resource group REPLACE (PUT)",
+                          f"REPLACE {P}.iam.resource_groups SET name = {sql_str(name + '-b')}, resources = '[]' WHERE group_id = {sql_str(group_id)}")
                 self.step("v2 IAM resource group reads back renamed",
                           f"SELECT id, name FROM {P}.iam.resource_groups WHERE group_id = {sql_str(group_id)}", expect_rows=True, contains=name + "-b")
         finally:
@@ -428,8 +428,8 @@ class Smoke:
                 return
             get_sql = f"SELECT id, name, status FROM {P}.cloud.instances WHERE instance_id = {sql_str(instance_id)}"
             if self.wait_for("instance reaches ACTIVE", get_sql, lambda r: bool(r) and r[0].get("status") == "ACTIVE", timeout=900, interval=15):
-                self.step("instance UPDATE (rename)",
-                          f"UPDATE {P}.cloud.instances SET instance_name = {sql_str(name + '-b')} WHERE instance_id = {sql_str(instance_id)}")
+                self.step("instance REPLACE (rename)",
+                          f"REPLACE {P}.cloud.instances SET instance_name = {sql_str(name + '-b')} WHERE instance_id = {sql_str(instance_id)}")
                 self.wait_for("instance reads back renamed", get_sql, lambda r: bool(r) and r[0].get("name") == name + "-b", timeout=120, interval=10)
                 self.step("instance EXEC reboot (soft)", f"EXEC {P}.cloud.instances.reboot @instance_id = {sql_str(instance_id)}, @type = 'soft'")
                 self.wait_for("instance is ACTIVE again after the reboot", get_sql, lambda r: bool(r) and r[0].get("status") == "ACTIVE", timeout=600, interval=15)

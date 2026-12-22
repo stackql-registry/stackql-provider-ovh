@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Create a contact mean</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-contact_mean_id"><code>contact_mean_id</code></a></td>
     <td></td>
     <td>Update a contact mean</td>
@@ -384,20 +384,20 @@ type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a contact mean
 
 ```sql
-UPDATE ovh.notification.contact_means
+REPLACE ovh.notification.contact_means
 SET 
 description = '{{ description }}',
 status = '{{ status }}'

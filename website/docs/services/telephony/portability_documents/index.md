@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Create a porting document. Creates a document for the number porting. Returns the URL to upload the file.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-document_id"><code>document_id</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
     <td>Update a porting document. Updates the name and the description of the porting document. The file itself is uploaded with the upload URL of the document.</td>
@@ -337,20 +337,20 @@ size
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a porting document. Updates the name and the description of the porting document. The file itself is uploaded with the upload URL of the document.
 
 ```sql
-UPDATE ovh.telephony.portability_documents
+REPLACE ovh.telephony.portability_documents
 SET 
 description = '{{ description }}',
 name = '{{ name }}'

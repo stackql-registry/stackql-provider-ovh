@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a bucket in a region. Versioning, encryption, object lock and tags can be set at creation.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the bucket configuration. Send the current checksum to prevent overwriting a concurrent change. Without it, the last write wins.</td>
@@ -395,20 +395,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the bucket configuration. Send the current checksum to prevent overwriting a concurrent change. Without it, the last write wins.
 
 ```sql
-UPDATE ovh.public_cloud_storage.object_buckets
+REPLACE ovh.public_cloud_storage.object_buckets
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

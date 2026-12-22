@@ -300,8 +300,8 @@ The following methods are available for this resource:
     <td>To create a new service key, omit the key material from the request. The KMS generates it from the type, size, curve and operations you specify.&lt;br /&gt;&lt;br /&gt;To import an existing service key, supply its key material in the request. The key is stored in the KMS with the attributes you provide.&lt;br /&gt;&lt;br /&gt;For a secure BYOK import, send the key material encrypted in `wrappedKeys` (RSA wrap) instead of in cleartext. The KMS unwraps it with the referenced transport key and stores the resulting service key.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-key_id"><code>key_id</code></a>, <a href="#parameter-okms_id"><code>okms_id</code></a></td>
     <td></td>
     <td>Updates the key's name or extractability.&lt;br /&gt;&lt;br /&gt;You can also change the key state to activate, deactivate, or mark it as compromised. Deactivation requires `deactivationReason`.&lt;br /&gt;&lt;br /&gt;A deactivated key keeps its material in the KMS and can be reactivated later.</td>
@@ -580,20 +580,20 @@ type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the key's name or extractability.&lt;br /&gt;&lt;br /&gt;You can also change the key state to activate, deactivate, or mark it as compromised. Deactivation requires `deactivationReason`.&lt;br /&gt;&lt;br /&gt;A deactivated key keeps its material in the KMS and can be reactivated later.
 
 ```sql
-UPDATE ovh.okms.resource_service_keys
+REPLACE ovh.okms.resource_service_keys
 SET 
 deactivation_reason = '{{ deactivation_reason }}',
 extractable = {{ extractable }},

@@ -183,8 +183,8 @@ The following methods are available for this resource:
     <td>Workload domains are the dedicated VMware Cloud Foundation environments of the account, one per vCenter. (Beta version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_id"><code>domain_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the target specification of the workload domain: the name you give it. Accepted only when the workload domain is `READY`, then applied asynchronously by one task listed in `currentTasks`: `currentState` catches up with `targetSpec`. (Beta version)</td>
@@ -297,20 +297,20 @@ AND iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the target specification of the workload domain: the name you give it. Accepted only when the workload domain is `READY`, then applied asynchronously by one task listed in `currentTasks`: `currentState` catches up with `targetSpec`. (Beta version)
 
 ```sql
-UPDATE ovh.private_vcfaas.domains
+REPLACE ovh.private_vcfaas.domains
 SET 
 target_spec = '{{ target_spec }}'
 WHERE 

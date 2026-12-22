@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Create a nodepool in a managed Kubernetes cluster</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Update a nodepool of a managed Kubernetes cluster</td>
@@ -394,20 +394,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a nodepool of a managed Kubernetes cluster
 
 ```sql
-UPDATE ovh.public_cloud_kubernetes.managed_kubernetes_nodepools
+REPLACE ovh.public_cloud_kubernetes.managed_kubernetes_nodepools
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

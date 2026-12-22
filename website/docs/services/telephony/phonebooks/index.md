@@ -130,8 +130,8 @@ The following methods are available for this resource:
     <td>Create a phonebook. Creates a phonebook shared by the billing account. Returns its identifier (bookKey).</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a></td>
     <td></td>
     <td>Update a phonebook. Updates the name of the phonebook shared by the billing account. Contacts are updated one by one.</td>
@@ -281,20 +281,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a phonebook. Updates the name of the phonebook shared by the billing account. Contacts are updated one by one.
 
 ```sql
-UPDATE ovh.telephony.phonebooks
+REPLACE ovh.telephony.phonebooks
 SET 
 name = '{{ name }}'
 WHERE 

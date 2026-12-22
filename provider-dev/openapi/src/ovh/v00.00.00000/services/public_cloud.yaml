@@ -31788,7 +31788,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31805,11 +31805,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ai_routers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ai_routers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ai_routers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ai_routers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ai_routers/methods/replace'
     ai_routers_builtin_routers:
       id: ovh.public_cloud.ai_routers_builtin_routers
       name: ai_routers_builtin_routers
@@ -31897,7 +31897,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31914,11 +31914,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ai_routers_classifiers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ai_routers_classifiers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ai_routers_classifiers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ai_routers_classifiers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ai_routers_classifiers/methods/replace'
     ai_routers_keys:
       id: ovh.public_cloud.ai_routers_keys
       name: ai_routers_keys
@@ -31968,7 +31968,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31985,11 +31985,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ai_routers_keys/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ai_routers_keys/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ai_routers_keys/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ai_routers_keys/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ai_routers_keys/methods/replace'
     ai_routers_preset_classifiers:
       id: ovh.public_cloud.ai_routers_preset_classifiers
       name: ai_routers_preset_classifiers
@@ -32248,7 +32248,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -32276,11 +32276,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ai_routers_routers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ai_routers_routers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ai_routers_routers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ai_routers_routers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ai_routers_routers/methods/replace'
     ai_routers_usages:
       id: ovh.public_cloud.ai_routers_usages
       name: ai_routers_usages
@@ -32350,7 +32350,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -32389,11 +32389,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/compute_instances/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/compute_instances/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/compute_instances/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/compute_instances/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/compute_instances/methods/replace'
     compute_instance_compatible_flavors:
       id: ovh.public_cloud.compute_instance_compatible_flavors
       name: compute_instance_compatible_flavors
@@ -32698,7 +32698,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -32715,11 +32715,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/key_manager_containers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/key_manager_containers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/key_manager_containers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/key_manager_containers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/key_manager_containers/methods/replace'
     key_manager_container_consumers:
       id: ovh.public_cloud.key_manager_container_consumers
       name: key_manager_container_consumers
@@ -32828,7 +32828,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -32853,11 +32853,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/key_manager_secrets/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/key_manager_secrets/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/key_manager_secrets/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/key_manager_secrets/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/key_manager_secrets/methods/replace'
     key_manager_secret_consumers:
       id: ovh.public_cloud.key_manager_secret_consumers
       name: key_manager_secret_consumers
@@ -32966,7 +32966,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -32991,11 +32991,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/managed_registries/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/managed_registries/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/managed_registries/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/managed_registries/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/managed_registries/methods/replace'
     managed_registry_capabilities_plans:
       id: ovh.public_cloud.managed_registry_capabilities_plans
       name: managed_registry_capabilities_plans
@@ -33134,7 +33134,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33149,10 +33149,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/quotas/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/quotas/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/quotas/methods/replace'
     reference_gateway_models:
       id: ovh.public_cloud.reference_gateway_models
       name: reference_gateway_models
@@ -33859,7 +33859,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33876,11 +33876,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/vpn_endpoint_groups/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/vpn_endpoint_groups/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/vpn_endpoint_groups/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/vpn_endpoint_groups/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vpn_endpoint_groups/methods/replace'
     vpn_gateways:
       id: ovh.public_cloud.vpn_gateways
       name: vpn_gateways
@@ -33930,7 +33930,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33947,11 +33947,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/vpn_gateways/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/vpn_gateways/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/vpn_gateways/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/vpn_gateways/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vpn_gateways/methods/replace'
     vpn_gateway_connections:
       id: ovh.public_cloud.vpn_gateway_connections
       name: vpn_gateway_connections
@@ -34001,7 +34001,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -34018,11 +34018,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/vpn_gateway_connections/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/vpn_gateway_connections/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/vpn_gateway_connections/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/vpn_gateway_connections/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vpn_gateway_connections/methods/replace'
     vpn_gateway_connection_tunnels:
       id: ovh.public_cloud.vpn_gateway_connection_tunnels
       name: vpn_gateway_connection_tunnels
@@ -34072,7 +34072,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -34100,11 +34100,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/vpn_gateway_connection_tunnels/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/vpn_gateway_connection_tunnels/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/vpn_gateway_connection_tunnels/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/vpn_gateway_connection_tunnels/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vpn_gateway_connection_tunnels/methods/replace'
     vpn_ike_policies:
       id: ovh.public_cloud.vpn_ike_policies
       name: vpn_ike_policies
@@ -34154,7 +34154,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -34171,11 +34171,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/vpn_ike_policies/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/vpn_ike_policies/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/vpn_ike_policies/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/vpn_ike_policies/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vpn_ike_policies/methods/replace'
     vpn_ipsec_policies:
       id: ovh.public_cloud.vpn_ipsec_policies
       name: vpn_ipsec_policies
@@ -34225,7 +34225,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -34242,11 +34242,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/vpn_ipsec_policies/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/vpn_ipsec_policies/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/vpn_ipsec_policies/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/vpn_ipsec_policies/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vpn_ipsec_policies/methods/replace'
 servers:
   - url: https://{api_host}/v2/publicCloud/project/{project_id}
     variables:

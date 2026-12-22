@@ -223,8 +223,8 @@ The following methods are available for this resource:
     <td>List tasks related to a managed domain name resource (Beta version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
     <td>Provide additional details on a task to unblock its processing.&lt;br /&gt;&lt;br /&gt;## Acknowledge DNSSEC risk&lt;br /&gt;&lt;br /&gt;When an incoming transfer is blocked due to a DNSSEC risk, set `dnssecRiskAcknowledged` to `true` to accept the risk and proceed with the transfer. When omitted or set to `false`, no action is taken. (Beta version)</td>
@@ -346,20 +346,20 @@ AND type = '{{ type }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Provide additional details on a task to unblock its processing.&lt;br /&gt;&lt;br /&gt;## Acknowledge DNSSEC risk&lt;br /&gt;&lt;br /&gt;When an incoming transfer is blocked due to a DNSSEC risk, set `dnssecRiskAcknowledged` to `true` to accept the risk and proceed with the transfer. When omitted or set to `false`, no action is taken. (Beta version)
 
 ```sql
-UPDATE ovh.domain_v2.name_tasks
+REPLACE ovh.domain_v2.name_tasks
 SET 
 dnssec_risk_acknowledged = {{ dnssec_risk_acknowledged }}
 WHERE 

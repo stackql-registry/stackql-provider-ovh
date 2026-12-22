@@ -99,8 +99,8 @@ The following methods are available for this resource:
     <td>Get the queue system settings. Returns the queue system settings of the service: offer name, CRM URL template opened by the agent banner, G729 codec and status change IVR.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the queue system settings. Updates the queue system settings: the CRM URL template opened by the agent banner, the G729 codec and the status change IVR.</td>
@@ -166,20 +166,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the queue system settings. Updates the queue system settings: the CRM URL template opened by the agent banner, the G729 codec and the status change IVR.
 
 ```sql
-UPDATE ovh.telephony.easy_hunting_huntings
+REPLACE ovh.telephony.easy_hunting_huntings
 SET 
 crm_url_template = '{{ crm_url_template }}',
 g_729 = {{ g_729 }},

@@ -154,8 +154,8 @@ The following methods are available for this resource:
     <td>Get the voicemail settings. Returns the voicemail settings: greeting, email notification, audio format and other options.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the voicemail settings. Updates the voicemail settings: greetings, sender of the notification emails, notified addresses, audio format, and message recording and storage.</td>
@@ -256,20 +256,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the voicemail settings. Updates the voicemail settings: greetings, sender of the notification emails, notified addresses, audio format, and message recording and storage.
 
 ```sql
-UPDATE ovh.telephony.voicemail_settings
+REPLACE ovh.telephony.voicemail_settings
 SET 
 audio_format = '{{ audio_format }}',
 do_not_record = {{ do_not_record }},

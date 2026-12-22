@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates the group asynchronously. The response is the group in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group, or read the group until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the group's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.GroupUpdateTargetSpec` exposes — `description` — so read the group first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only field `name` cannot be changed once the group exists. It is deliberately absent from the update model, and sending it is rejected with a 400.&lt;br /&gt;&lt;br /&gt;On a READY group the change is applied at once: the response is 200 with the group READY. On a group in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the group out of ERROR: the response is 202 with the group UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the group is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the group's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
@@ -365,20 +365,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the group's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.GroupUpdateTargetSpec` exposes — `description` — so read the group first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only field `name` cannot be changed once the group exists. It is deliberately absent from the update model, and sending it is rejected with a 400.&lt;br /&gt;&lt;br /&gt;On a READY group the change is applied at once: the response is 200 with the group READY. On a group in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the group out of ERROR: the response is 202 with the group UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the group is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the group's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_analytics.lakehouse_groups
+REPLACE ovh.public_cloud_analytics.lakehouse_groups
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

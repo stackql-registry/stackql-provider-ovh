@@ -104,8 +104,8 @@ The following methods are available for this resource:
     <td>Get decision value for a consent campaign</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-campaign_name"><code>campaign_name</code></a></td>
     <td></td>
     <td>Update decision of a consent campaign</td>
@@ -166,20 +166,20 @@ WHERE campaign_name = '{{ campaign_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update decision of a consent campaign
 
 ```sql
-UPDATE ovh.me.consent_decisions
+REPLACE ovh.me.consent_decisions
 SET 
 pixel = '{{ pixel }}',
 value = {{ value }}

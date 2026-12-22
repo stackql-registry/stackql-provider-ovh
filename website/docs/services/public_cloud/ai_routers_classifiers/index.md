@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Creates a classifier. Its identifier is its name. To copy a ready-made classifier, send the `classifier` of a preset from `preset/classifier` as the target specification. A name that another classifier of the AI router project holds is refused with a conflict. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-classifier_id"><code>classifier_id</code></a>, <a href="#parameter-router_project_id"><code>router_project_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the whole target specification of the classifier. A field the body leaves out is cleared, not kept. The name is the identifier, so the body repeats it. A missing or different name is refused with a bad request on `targetSpec.name`. Send back the `checksum` from the latest read. The update is then refused with a conflict if the classifier changed since. When `checksum` is omitted, the last write wins. The routers that copied the classifier keep their copies. (Alpha version)</td>
@@ -372,20 +372,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the whole target specification of the classifier. A field the body leaves out is cleared, not kept. The name is the identifier, so the body repeats it. A missing or different name is refused with a bad request on `targetSpec.name`. Send back the `checksum` from the latest read. The update is then refused with a conflict if the classifier changed since. When `checksum` is omitted, the last write wins. The routers that copied the classifier keep their copies. (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud.ai_routers_classifiers
+REPLACE ovh.public_cloud.ai_routers_classifiers
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Create a private network (Beta version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vrack_network_id"><code>vrack_network_id</code></a></td>
     <td></td>
     <td>Update a private network (Beta version)</td>
@@ -373,20 +373,20 @@ vlan
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a private network (Beta version)
 
 ```sql
-UPDATE ovh.ip_loadbalancing.vrack_networks
+REPLACE ovh.ip_loadbalancing.vrack_networks
 SET 
 display_name = '{{ display_name }}',
 nat_ip = '{{ nat_ip }}',

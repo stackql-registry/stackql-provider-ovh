@@ -104,8 +104,8 @@ The following methods are available for this resource:
     <td>Get the firewall. Returns the firewall attached to the server: its management IP, model, mode and whether it is enabled. In transparent mode the firewall is invisible on the network; in routed mode it is a router hop.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the firewall. Updates the firewall attached to the server. Only the enabled field can be changed; the other fields are read-only.</td>
@@ -166,20 +166,20 @@ WHERE service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the firewall. Updates the firewall attached to the server. Only the enabled field can be changed; the other fields are read-only.
 
 ```sql
-UPDATE ovh.dedicated_server.features_firewalls
+REPLACE ovh.dedicated_server.features_firewalls
 SET 
 enabled = {{ enabled }}
 WHERE 

@@ -12,7 +12,8 @@
 //   GET  array response        -> SELECT <resource>.list
 //   GET  anything else         -> SELECT <resource>.get
 //   POST on a readable node    -> INSERT <resource>.create
-//   PUT / PATCH                -> UPDATE <resource>.update
+//   PUT                        -> REPLACE <resource>.replace
+//   PATCH                      -> UPDATE <resource>.update
 //   DELETE                     -> DELETE <resource>.delete
 //   any verb on a node with no read (an action segment)
 //                              -> EXEC   <nearest readable ancestor>.<segments>
@@ -72,12 +73,7 @@ const RESOURCE_RULES = [
 const METHOD_RULES = [
   // POST .../kube/{kubeId}/update forces a version update; hoisted onto
   // clusters it would take the name of the PUT that edits the cluster
-  { service: 'cloud_kube', verb: 'post', re: /^\/v1\/cloud\/project\/\{\}\/kube\/\{\}\/update$/, method: 'force_update' },
-  // PUT .../domain/{domainId}/networkAcl replaces the ACL's targetSpec (read
-  // back by the GET on the same path) as a whole and has no PATCH beside it:
-  // a PUT that modifies a resource's properties is REPLACE (fleet rule,
-  // 2026-12-22). New in the 2026-12-22 refresh, so nothing breaks.
-  { service: 'private_vcfaas', verb: 'put', re: /^\/v2\/privateVCFaaS\/domain\/\{\}\/networkAcl$/, method: 'replace', sqlVerb: 'replace' }
+  { service: 'cloud_kube', verb: 'post', re: /^\/v1\/cloud\/project\/\{\}\/kube\/\{\}\/update$/, method: 'force_update' }
 ];
 
 // ---------------------------------------------------------------------------
@@ -140,7 +136,7 @@ for (const required of ['filename', 'path', 'verb', 'operationId', 'stackql_reso
 }
 
 const seenKeys = new Set();
-const stats = { select: 0, insert: 0, update: 0, delete: 0, exec: 0, skipped: 0 };
+const stats = { select: 0, insert: 0, replace: 0, update: 0, delete: 0, exec: 0, skipped: 0 };
 const skipsByReason = {};
 for (const row of rows.slice(1)) {
   const key = `${row[col.filename]}::${row[col.path]}::${row[col.verb]}`;
@@ -236,7 +232,7 @@ for (const row of rows.slice(1)) {
 }
 let resourceCount = 0;
 for (const set of resourcesByService.values()) resourceCount += set.size;
-console.log(`Mapped ${rows.length - 1} operations: select ${stats.select}, insert ${stats.insert}, update ${stats.update}, delete ${stats.delete}, exec ${stats.exec}; skipped ${stats.skipped}${stats.skipped ? ` (${Object.entries(skipsByReason).sort().map(([k, v]) => `${k}: ${v}`).join(', ')})` : ''}`);
+console.log(`Mapped ${rows.length - 1} operations: select ${stats.select}, insert ${stats.insert}, replace ${stats.replace}, update ${stats.update}, delete ${stats.delete}, exec ${stats.exec}; skipped ${stats.skipped}${stats.skipped ? ` (${Object.entries(skipsByReason).sort().map(([k, v]) => `${k}: ${v}`).join(', ')})` : ''}`);
 console.log(`${resourcesByService.size} services, ${resourceCount} resources (${selectable.size} selectable, ${resourceCount - selectable.size} not selectable); ${allNotes.length} overload / signature note(s) resolved by rule (--notes lists them)`);
 console.log('Resources per service:');
 for (const [service, resources] of [...resourcesByService.entries()].sort()) {

@@ -140,8 +140,8 @@ The following methods are available for this resource:
     <td>Assign an agent to a queue. Adds an agent to a queue, with a position. The position sets the order in which agents receive calls, depending on the queue strategy.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update an agent position in a queue. Updates the position of the agent in the queue. The position sets the order in which agents receive calls, depending on the queue strategy.</td>
@@ -305,20 +305,20 @@ position
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an agent position in a queue. Updates the position of the agent in the queue. The position sets the order in which agents receive calls, depending on the queue strategy.
 
 ```sql
-UPDATE ovh.telephony.ovh_pabx_hunting_queue_agents
+REPLACE ovh.telephony.ovh_pabx_hunting_queue_agents
 SET 
 position = {{ position }}
 WHERE 

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet (`targetSpec.network` with `subnetId`). With `interfaceId`, an existing interface becomes the VIP port: `subnetId` must be the subnet of that interface, and `ip` is not allowed.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.&lt;br /&gt;&lt;br /&gt;When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.&lt;br /&gt;&lt;br /&gt;An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.&lt;br /&gt;&lt;br /&gt;When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.</td>
@@ -386,20 +386,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.&lt;br /&gt;&lt;br /&gt;When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.&lt;br /&gt;&lt;br /&gt;An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.&lt;br /&gt;&lt;br /&gt;When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.
 
 ```sql
-UPDATE ovh.public_cloud_network.loadbalancers
+REPLACE ovh.public_cloud_network.loadbalancers
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

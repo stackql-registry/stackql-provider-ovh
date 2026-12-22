@@ -203,8 +203,8 @@ The following methods are available for this resource:
     <td>List all the items of a cart</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cart_id"><code>cart_id</code></a>, <a href="#parameter-item_id"><code>item_id</code></a></td>
     <td></td>
     <td>Update some values on a cart item</td>
@@ -311,20 +311,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update some values on a cart item
 
 ```sql
-UPDATE ovh.order.cart_items
+REPLACE ovh.order.cart_items
 SET 
 duration = '{{ duration }}',
 quantity = {{ quantity }}

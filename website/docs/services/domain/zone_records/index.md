@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Creates a record in the zone. The change applies after the zone is refreshed.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-zone_name"><code>zone_name</code></a></td>
     <td></td>
     <td>Updates the subdomain, target and TTL of a record. The change applies after the zone is refreshed.</td>
@@ -350,20 +350,20 @@ zone
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the subdomain, target and TTL of a record. The change applies after the zone is refreshed.
 
 ```sql
-UPDATE ovh.domain.zone_records
+REPLACE ovh.domain.zone_records
 SET 
 sub_domain = '{{ sub_domain }}',
 target = '{{ target }}',

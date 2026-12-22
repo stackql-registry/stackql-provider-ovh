@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Create a cache rule</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cache_rule_id"><code>cache_rule_id</code></a>, <a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a cache rule</td>
@@ -387,20 +387,20 @@ ttl
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a cache rule
 
 ```sql
-UPDATE ovh.cdn_dedicated.domains_cache_rules
+REPLACE ovh.cdn_dedicated.domains_cache_rules
 SET 
 status = '{{ status }}',
 ttl = {{ ttl }}

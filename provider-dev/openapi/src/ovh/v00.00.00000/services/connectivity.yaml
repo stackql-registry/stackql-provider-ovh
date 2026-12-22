@@ -3462,7 +3462,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3479,11 +3479,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/eligibility_recalls/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/eligibility_recalls/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/eligibility_recalls/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/eligibility_recalls/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/eligibility_recalls/methods/replace'
     eligibility_search_addresses:
       id: ovh.connectivity.eligibility_search_addresses
       name: eligibility_search_addresses

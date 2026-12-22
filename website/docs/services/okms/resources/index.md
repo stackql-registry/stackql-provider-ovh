@@ -263,8 +263,8 @@ The following methods are available for this resource:
     <td>Returns the OKMS services of the account, with their region, KMIP and REST endpoints, and counts of keys, secrets and KMIP objects.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a></td>
     <td></td>
     <td>Enables or disables PCI-DSS enforcement on the service.</td>
@@ -399,20 +399,20 @@ AND iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Enables or disables PCI-DSS enforcement on the service.
 
 ```sql
-UPDATE ovh.okms.resources
+REPLACE ovh.okms.resources
 SET 
 pci_dss_enabled = {{ pci_dss_enabled }}
 WHERE 

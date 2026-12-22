@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Creates an organization from its `name`, its `label` and an optional `description`. The label is a short name that must be unique on the platform. Creation is asynchronous: follow `resourceStatus` and `currentTasks`.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-platform_id"><code>platform_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the name, label or description of the organization. When set, `checksum` must match the current checksum of the organization, otherwise the update is rejected.</td>
@@ -334,20 +334,20 @@ target_spec
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the name, label or description of the organization. When set, `checksum` must match the current checksum of the organization, otherwise the update is rejected.
 
 ```sql
-UPDATE ovh.zimbra.platform_organizations
+REPLACE ovh.zimbra.platform_organizations
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

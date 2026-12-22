@@ -150,8 +150,8 @@ The following methods are available for this resource:
     <td>Create a speed dial number. Creates a speed dial number shared by all the lines of the billing account. The short code starts with 7 and has 3 or 4 digits.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
     <td>Update a speed dial number. Updates the speed dial number of the billing account: destination number, name and surname. The short code starts with 7 and has 3 or 4 digits.</td>
@@ -307,20 +307,20 @@ surname
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a speed dial number. Updates the speed dial number of the billing account: destination number, name and surname. The short code starts with 7 and has 3 or 4 digits.
 
 ```sql
-UPDATE ovh.telephony.abbreviated_numbers
+REPLACE ovh.telephony.abbreviated_numbers
 SET 
 destination_number = '{{ destination_number }}',
 name = '{{ name }}',

@@ -35914,7 +35914,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -35931,11 +35931,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/lakehouses/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/lakehouses/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/lakehouses/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/lakehouses/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lakehouses/methods/replace'
     lakehouse_catalogs:
       id: ovh.public_cloud_analytics.lakehouse_catalogs
       name: lakehouse_catalogs
@@ -35985,7 +35985,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36002,11 +36002,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/lakehouse_catalogs/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/lakehouse_catalogs/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/lakehouse_catalogs/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/lakehouse_catalogs/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lakehouse_catalogs/methods/replace'
     lakehouse_catalog_events:
       id: ovh.public_cloud_analytics.lakehouse_catalog_events
       name: lakehouse_catalog_events
@@ -36249,7 +36249,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36282,11 +36282,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/lakehouse_compute_pools/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/lakehouse_compute_pools/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/lakehouse_compute_pools/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/lakehouse_compute_pools/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lakehouse_compute_pools/methods/replace'
     lakehouse_compute_pool_events:
       id: ovh.public_cloud_analytics.lakehouse_compute_pool_events
       name: lakehouse_compute_pool_events
@@ -36452,7 +36452,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36469,11 +36469,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/lakehouse_groups/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/lakehouse_groups/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/lakehouse_groups/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/lakehouse_groups/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lakehouse_groups/methods/replace'
     lakehouse_group_events:
       id: ovh.public_cloud_analytics.lakehouse_group_events
       name: lakehouse_group_events
@@ -36716,7 +36716,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36733,11 +36733,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/lakehouse_roles/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/lakehouse_roles/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/lakehouse_roles/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/lakehouse_roles/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lakehouse_roles/methods/replace'
     lakehouse_role_events:
       id: ovh.public_cloud_analytics.lakehouse_role_events
       name: lakehouse_role_events
@@ -36980,7 +36980,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36997,11 +36997,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/lakehouse_tags/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/lakehouse_tags/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/lakehouse_tags/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/lakehouse_tags/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lakehouse_tags/methods/replace'
     lakehouse_tag_events:
       id: ovh.public_cloud_analytics.lakehouse_tag_events
       name: lakehouse_tag_events
@@ -37176,7 +37176,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -37218,11 +37218,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/lakehouse_users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/lakehouse_users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/lakehouse_users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/lakehouse_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lakehouse_users/methods/replace'
     lakehouse_user_credentials:
       id: ovh.public_cloud_analytics.lakehouse_user_credentials
       name: lakehouse_user_credentials

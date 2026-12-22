@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Create a sender. Creates a sender (alphanumeric or phone number). The sender is moderated before it can be used.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-sender"><code>sender</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a sender. Updates the sender description and its status, to enable or disable a validated sender.</td>
@@ -348,20 +348,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a sender. Updates the sender description and its status, to enable or disable a validated sender.
 
 ```sql
-UPDATE ovh.sms.senders
+REPLACE ovh.sms.senders
 SET 
 description = '{{ description }}',
 status = '{{ status }}'

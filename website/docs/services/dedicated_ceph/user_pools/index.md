@@ -116,8 +116,8 @@ The following methods are available for this resource:
     <td>Replaces all pool permissions of the user with the given list. Pools left out of the list lose their permissions.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-user_name"><code>user_name</code></a>, <a href="#parameter-class_read"><code>class_read</code></a>, <a href="#parameter-class_write"><code>class_write</code></a>, <a href="#parameter-execute"><code>execute</code></a>, <a href="#parameter-pool_name"><code>pool_name</code></a>, <a href="#parameter-read"><code>read</code></a>, <a href="#parameter-write"><code>write</code></a></td>
     <td></td>
     <td>Updates the permissions of the user on one pool.</td>
@@ -250,20 +250,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the permissions of the user on one pool.
 
 ```sql
-UPDATE ovh.dedicated_ceph.user_pools
+REPLACE ovh.dedicated_ceph.user_pools
 SET 
 class_read = {{ class_read }},
 class_write = {{ class_write }},

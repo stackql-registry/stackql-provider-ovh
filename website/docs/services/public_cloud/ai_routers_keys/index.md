@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Returns a bearer token that clients present to the AI router project. The token is returned once, here, and is never readable afterward. `targetSpec.allowedRouters` names the routers the key may call. `&#91;"*"&#93;`, standing alone, grants every router of the AI router project, including the ones added later. When `targetSpec.allowedRouters` is omitted or empty, the key calls no router until some are added. When `targetSpec.expiresAt` is omitted, the key does not expire. A name that another key of the AI router project already holds is refused with a conflict. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-key_id"><code>key_id</code></a>, <a href="#parameter-router_project_id"><code>router_project_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the whole target specification of the key. A field the body leaves out is cleared, not kept. An omitted `targetSpec.expiresAt` removes the expiration date. The list in `targetSpec.allowedRouters` replaces the one currently set. `&#91;"*"&#93;` grants every router, and an empty list grants none. Send back the `checksum` from the latest read. The update is then refused with a conflict if the key changed since. When `checksum` is omitted, the last write wins. The token does not change. (Alpha version)</td>
@@ -342,20 +342,20 @@ token
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the whole target specification of the key. A field the body leaves out is cleared, not kept. An omitted `targetSpec.expiresAt` removes the expiration date. The list in `targetSpec.allowedRouters` replaces the one currently set. `["*"]` grants every router, and an empty list grants none. Send back the `checksum` from the latest read. The update is then refused with a conflict if the key changed since. When `checksum` is omitted, the last write wins. The token does not change. (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud.ai_routers_keys
+REPLACE ovh.public_cloud.ai_routers_keys
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

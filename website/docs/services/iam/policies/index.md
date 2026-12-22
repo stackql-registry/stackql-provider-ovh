@@ -240,8 +240,8 @@ The following methods are available for this resource:
     <td>Creates a policy that grants one or more identities access to a set of resources.&lt;br /&gt;&lt;br /&gt;`identities` are URNs: `account` (NIC), `user` (`account-id/username`) or `group` (`account-id/group-name`).&lt;br /&gt;`resources` are `resource` or `resourceGroup` URNs.&lt;br /&gt;Both actions and resource URNs may end with `*` to match several items at once.&lt;br /&gt;&lt;br /&gt;`permissions.allow` is the set of granted actions: everything else is denied by default.&lt;br /&gt;`permissions.except` subtracts actions from that allow set (useful with wildcards).&lt;br /&gt;`permissions.deny` forbids actions outright and always wins, including over allows from other policies.&lt;br /&gt;&lt;br /&gt;Optional `permissionsGroups` attach reusable allow/deny sets defined separately.&lt;br /&gt;Optional `conditions` (AND / OR / NOT / MATCH over resource type, tags, name, request IP, date/time) must evaluate true for the policy to apply.&lt;br /&gt;Optional `expiredAt` disables the policy after that date.&lt;br /&gt;&lt;br /&gt;A policy can target another OVHcloud account: the recipient can re-delegate only within the rights received, never beyond them.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a>, <a href="#parameter-identities"><code>identities</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-permissions"><code>permissions</code></a>, <a href="#parameter-resources"><code>resources</code></a></td>
     <td></td>
     <td>Updates the policy definition: identities, resources, permissions, conditions and expiry. Omitted optional fields keep their current value.</td>
@@ -512,20 +512,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the policy definition: identities, resources, permissions, conditions and expiry. Omitted optional fields keep their current value.
 
 ```sql
-UPDATE ovh.iam.policies
+REPLACE ovh.iam.policies
 SET 
 conditions = '{{ conditions }}',
 description = '{{ description }}',

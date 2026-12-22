@@ -124,8 +124,8 @@ The following methods are available for this resource:
     <td>Get the phone. Returns the phone attached to the line: brand, MAC address, protocol, description, maximum lines and simultaneous calls, and configuration.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the phone. Updates the phone attached to the line: the IP address restriction of an MGCP phone.</td>
@@ -234,20 +234,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the phone. Updates the phone attached to the line: the IP address restriction of an MGCP phone.
 
 ```sql
-UPDATE ovh.telephony.line_phones
+REPLACE ovh.telephony.line_phones
 SET 
 mgcp_ip_restriction = '{{ mgcp_ip_restriction }}'
 WHERE 

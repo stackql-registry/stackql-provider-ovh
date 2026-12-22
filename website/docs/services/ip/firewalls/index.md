@@ -140,8 +140,8 @@ The following methods are available for this resource:
     <td>Create a firewalled IP. Adds one address of the block to the firewall. Turn it on with Update a firewalled IP.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-ip_on_firewall"><code>ip_on_firewall</code></a></td>
     <td></td>
     <td>Update a firewalled IP. Turns the firewall on or off for this address. Its state is enableFirewallPending or disableFirewallPending until the change is applied.</td>
@@ -292,20 +292,20 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a firewalled IP. Turns the firewall on or off for this address. Its state is enableFirewallPending or disableFirewallPending until the change is applied.
 
 ```sql
-UPDATE ovh.ip.firewalls
+REPLACE ovh.ip.firewalls
 SET 
 enabled = {{ enabled }}
 WHERE 

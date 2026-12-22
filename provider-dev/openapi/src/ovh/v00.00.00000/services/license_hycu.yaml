@@ -765,7 +765,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -822,10 +822,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/licenses/methods/get'
           - $ref: '#/components/x-stackQL-resources/licenses/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/licenses/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/licenses/methods/replace'
     license_files:
       id: ovh.license_hycu.license_files
       name: license_files
@@ -859,7 +859,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -874,10 +874,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
 servers:
   - url: https://{api_host}/v1
     variables:

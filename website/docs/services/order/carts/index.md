@@ -135,8 +135,8 @@ The following methods are available for this resource:
     <td>Create a new OVH order cart</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cart_id"><code>cart_id</code></a></td>
     <td></td>
     <td>Modify information about a specific cart</td>
@@ -290,20 +290,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Modify information about a specific cart
 
 ```sql
-UPDATE ovh.order.carts
+REPLACE ovh.order.carts
 SET 
 description = '{{ description }}',
 expire = '{{ expire }}'

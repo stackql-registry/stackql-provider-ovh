@@ -63356,7 +63356,7 @@ components:
             objectKey: $
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -63382,11 +63382,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/carts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/carts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/carts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/carts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/carts/methods/replace'
     cart_advisory_services_hosting_webs:
       id: ovh.order.cart_advisory_services_hosting_webs
       name: cart_advisory_services_hosting_webs
@@ -66267,7 +66267,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -66283,11 +66283,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/cart_items/methods/get'
           - $ref: '#/components/x-stackQL-resources/cart_items/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/cart_items/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/cart_items/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/cart_items/methods/replace'
     cart_item_configurations:
       id: ovh.order.cart_item_configurations
       name: cart_item_configurations

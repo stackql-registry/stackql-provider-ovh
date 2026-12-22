@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Create a new billing group (Beta version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a></td>
     <td></td>
     <td>Edit billing group (Beta version)</td>
@@ -331,20 +331,20 @@ last_update
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Edit billing group (Beta version)
 
 ```sql
-UPDATE ovh.me.billing_groups
+REPLACE ovh.me.billing_groups
 SET 
 contact_id = {{ contact_id }},
 name = '{{ name }}',

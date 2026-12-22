@@ -172,14 +172,14 @@ const acl = methodsByName(r.rows);
 check('v2: a PUT that replaces resource properties with no PATCH beside it is REPLACE (domain_network_acls)', acl.get?.SQLVerb === 'SELECT' && acl.replace?.SQLVerb === 'REPLACE' && !acl.update, r.stderr || JSON.stringify(acl));
 
 // --- verbs and required params on a full-lifecycle resource with hoisted actions
-check('cloud.instances verbs', unset.list?.SQLVerb === 'SELECT' && unset.get?.SQLVerb === 'SELECT' && unset.create?.SQLVerb === 'INSERT' && unset.update?.SQLVerb === 'UPDATE' && unset.delete?.SQLVerb === 'DELETE', JSON.stringify(unset));
+check('cloud.instances verbs (the PUT is REPLACE)', unset.list?.SQLVerb === 'SELECT' && unset.get?.SQLVerb === 'SELECT' && unset.create?.SQLVerb === 'INSERT' && unset.replace?.SQLVerb === 'REPLACE' && !unset.update && unset.delete?.SQLVerb === 'DELETE', JSON.stringify(unset));
 check('cloud.instances actions are EXEC on the resource they act on', ['reboot', 'start', 'stop', 'resize', 'snapshot', 'rescue_mode'].every((m) => unset[m]?.SQLVerb === 'EXEC'), JSON.stringify(Object.keys(unset)));
 check('cloud.instances.get requires instance_id', required(unset.get).includes('instance_id') && !required(unset.list).includes('instance_id'), JSON.stringify(unset));
 
 // --- the flagship: projects (root paths of the scoped service, expanded list)
 r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.cloud.projects`);
 const pm = methodsByName(r.rows);
-check('cloud.projects.list needs no parameter; get and update need service_name', pm.list?.SQLVerb === 'SELECT' && required(pm.list).length === 0 && required(pm.get).includes('service_name') && pm.update?.SQLVerb === 'UPDATE', JSON.stringify(pm));
+check('cloud.projects.list needs no parameter; get and replace need service_name', pm.list?.SQLVerb === 'SELECT' && required(pm.list).length === 0 && required(pm.get).includes('service_name') && pm.replace?.SQLVerb === 'REPLACE' && required(pm.replace).includes('service_name'), JSON.stringify(pm));
 check('cloud.projects lifecycle actions are EXEC', ['terminate', 'confirm_termination', 'change_contact', 'unleash'].every((m) => pm[m]?.SQLVerb === 'EXEC'), JSON.stringify(Object.keys(pm)));
 r = await runSql(`DESCRIBE EXTENDED ${PROVIDER_NAME}.cloud.projects`);
 let cols = names(r.rows);
@@ -191,7 +191,7 @@ cols = names(r.rows);
 check('dedicated_server.servers: expanded list columns', ['name', 'datacenter', 'state', 'os', 'server_id', 'power_state'].every((c) => cols.includes(c)) && !cols.includes('serverId'), JSON.stringify(cols));
 r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.dedicated_server.servers`);
 const sm = methodsByName(r.rows);
-check('dedicated_server.servers: reboot and terminate hoisted as EXEC', sm.reboot?.SQLVerb === 'EXEC' && sm.terminate?.SQLVerb === 'EXEC' && sm.list?.SQLVerb === 'SELECT' && sm.update?.SQLVerb === 'UPDATE', JSON.stringify(Object.keys(sm)));
+check('dedicated_server.servers: reboot and terminate hoisted as EXEC', sm.reboot?.SQLVerb === 'EXEC' && sm.terminate?.SQLVerb === 'EXEC' && sm.list?.SQLVerb === 'SELECT' && sm.replace?.SQLVerb === 'REPLACE', JSON.stringify(Object.keys(sm)));
 r = await runSql(`DESCRIBE EXTENDED ${PROVIDER_NAME}.vrack.vracks`);
 cols = names(r.rows);
 check('vrack.vracks: expanded list columns', ['name', 'description'].every((c) => cols.includes(c)), JSON.stringify(cols));
@@ -208,13 +208,13 @@ cols = names(r.rows);
 check('iam.policies columns (v2, snake_case)', ['id', 'name', 'identities', 'resources', 'permissions', 'read_only', 'created_at'].every((c) => cols.includes(c)) && !cols.includes('readOnly'), JSON.stringify(cols));
 r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.iam.policies`);
 const im = methodsByName(r.rows);
-check('iam.policies full lifecycle', im.list?.SQLVerb === 'SELECT' && im.get?.SQLVerb === 'SELECT' && im.create?.SQLVerb === 'INSERT' && im.update?.SQLVerb === 'UPDATE' && im.delete?.SQLVerb === 'DELETE', JSON.stringify(im));
+check('iam.policies full lifecycle (the PUT is REPLACE)', im.list?.SQLVerb === 'SELECT' && im.get?.SQLVerb === 'SELECT' && im.create?.SQLVerb === 'INSERT' && im.replace?.SQLVerb === 'REPLACE' && im.delete?.SQLVerb === 'DELETE', JSON.stringify(im));
 r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.cloud_kube.clusters`);
 const km = methodsByName(r.rows);
-check('cloud_kube.clusters: update is the PUT, force_update the hoisted POST', km.update?.SQLVerb === 'UPDATE' && km.force_update?.SQLVerb === 'EXEC' && km.restart?.SQLVerb === 'EXEC', JSON.stringify(Object.keys(km)));
+check('cloud_kube.clusters: replace is the PUT, force_update the hoisted POST', km.replace?.SQLVerb === 'REPLACE' && km.force_update?.SQLVerb === 'EXEC' && km.restart?.SQLVerb === 'EXEC', JSON.stringify(Object.keys(km)));
 r = await runSql(`SHOW METHODS IN ${PROVIDER_NAME}.me.accounts`);
 const am = methodsByName(r.rows);
-check('me.accounts: singleton get and update with no required parameter', am.get?.SQLVerb === 'SELECT' && required(am.get).length === 0 && am.update?.SQLVerb === 'UPDATE', JSON.stringify(am));
+check('me.accounts: singleton get and replace with no required parameter', am.get?.SQLVerb === 'SELECT' && required(am.get).length === 0 && am.replace?.SQLVerb === 'REPLACE' && required(am.replace).length === 0, JSON.stringify(am));
 r = await runSql(`DESCRIBE EXTENDED ${PROVIDER_NAME}.me.accounts`);
 cols = names(r.rows);
 check('me.accounts columns', ['nichandle', 'email', 'ovh_subsidiary', 'country'].every((c) => cols.includes(c)), JSON.stringify(cols));

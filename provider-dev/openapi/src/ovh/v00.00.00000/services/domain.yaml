@@ -14575,7 +14575,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14635,10 +14635,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/domains/methods/get'
           - $ref: '#/components/x-stackQL-resources/domains/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/domains/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/domains/methods/replace'
     configuration_rules:
       id: ovh.domain.configuration_rules
       name: configuration_rules
@@ -14711,7 +14711,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14728,10 +14728,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/contacts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/contacts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/contacts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/contacts/methods/replace'
     data_claim_notices:
       id: ovh.domain.data_claim_notices
       name: data_claim_notices
@@ -14801,7 +14801,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14818,11 +14818,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/data_smds/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/data_smds/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/data_smds/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/data_smds/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/data_smds/methods/replace'
     extensions:
       id: ovh.domain.extensions
       name: extensions
@@ -15177,7 +15177,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15205,11 +15205,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/zone_dyn_host_logins/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/zone_dyn_host_logins/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/zone_dyn_host_logins/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/zone_dyn_host_logins/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/zone_dyn_host_logins/methods/replace'
     zone_dyn_host_records:
       id: ovh.domain.zone_dyn_host_records
       name: zone_dyn_host_records
@@ -15259,7 +15259,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15276,11 +15276,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/zone_dyn_host_records/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/zone_dyn_host_records/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/zone_dyn_host_records/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/zone_dyn_host_records/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/zone_dyn_host_records/methods/replace'
     zone_exports:
       id: ovh.domain.zone_exports
       name: zone_exports
@@ -15407,7 +15407,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15422,10 +15422,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/zone_option_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/zone_option_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/zone_option_service_infos/methods/replace'
     zone_records:
       id: ovh.domain.zone_records
       name: zone_records
@@ -15475,7 +15475,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15492,11 +15492,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/zone_records/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/zone_records/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/zone_records/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/zone_records/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/zone_records/methods/replace'
     zone_redirections:
       id: ovh.domain.zone_redirections
       name: zone_redirections
@@ -15546,7 +15546,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15563,11 +15563,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/zone_redirections/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/zone_redirections/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/zone_redirections/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/zone_redirections/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/zone_redirections/methods/replace'
     zone_service_infos:
       id: ovh.domain.zone_service_infos
       name: zone_service_infos
@@ -15581,7 +15581,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15596,10 +15596,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/zone_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/zone_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/zone_service_infos/methods/replace'
     zone_soas:
       id: ovh.domain.zone_soas
       name: zone_soas
@@ -15613,7 +15613,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15628,10 +15628,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/zone_soas/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/zone_soas/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/zone_soas/methods/replace'
     zone_statuses:
       id: ovh.domain.zone_statuses
       name: zone_statuses
@@ -15766,7 +15766,7 @@ components:
               type: golang_template_text_v0.3.0
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15801,10 +15801,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/configurations_obfuscated_emails/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/configurations_obfuscated_emails/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/configurations_obfuscated_emails/methods/replace'
     configurations_optins:
       id: ovh.domain.configurations_optins
       name: configurations_optins
@@ -15827,7 +15827,7 @@ components:
               type: golang_template_text_v0.3.0
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15851,10 +15851,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/configurations_optins/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/configurations_optins/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/configurations_optins/methods/replace'
     ds_records:
       id: ovh.domain.ds_records
       name: ds_records
@@ -16194,7 +16194,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -16209,10 +16209,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tasks:
       id: ovh.domain.tasks
       name: tasks

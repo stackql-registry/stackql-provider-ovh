@@ -89,8 +89,8 @@ The following methods are available for this resource:
     <td>Returns the percentage of the share size reserved for snapshots and the status of its last update.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-share_id"><code>share_id</code></a>, <a href="#parameter-percent"><code>percent</code></a></td>
     <td></td>
     <td>Changes the percentage of the share size reserved for snapshots without changing the share size, so a higher reserve leaves less space for data. The share must be available. The update is asynchronous: follow the snapshot reserve status until it returns to active.</td>
@@ -154,20 +154,20 @@ AND share_id = '{{ share_id }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes the percentage of the share size reserved for snapshots without changing the share size, so a higher reserve leaves less space for data. The share must be available. The update is asynchronous: follow the snapshot reserve status until it returns to active.
 
 ```sql
-UPDATE ovh.storage.netapp_share_snapshot_reserves
+REPLACE ovh.storage.netapp_share_snapshot_reserves
 SET 
 percent = {{ percent }}
 WHERE 

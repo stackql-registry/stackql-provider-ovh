@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates the user asynchronously. The response is the user in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the user, or read the user until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;The creation is refused with a 409 while the lakehouse is being deleted. Once the user is READY, create a credential to get its client secret, and an S3™* access key when you set `s3Access`.&lt;br /&gt;&lt;br /&gt;&lt;sup&gt;*&lt;/sup&gt; S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the user's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.UserUpdateTargetSpec` exposes — `description` — so read the user first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only fields `name` and `type` cannot be changed once the user exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;On a READY user the change is applied at once: the response is 200 with the user READY. On a user in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the user out of ERROR: the response is 202 with the user UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the user is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the user's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
@@ -390,20 +390,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the user's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.UserUpdateTargetSpec` exposes — `description` — so read the user first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only fields `name` and `type` cannot be changed once the user exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;On a READY user the change is applied at once: the response is 200 with the user READY. On a user in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the user out of ERROR: the response is 202 with the user UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the user is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the user's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_analytics.lakehouse_users
+REPLACE ovh.public_cloud_analytics.lakehouse_users
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

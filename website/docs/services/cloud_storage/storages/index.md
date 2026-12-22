@@ -195,8 +195,8 @@ The following methods are available for this resource:
     <td>Create SWIFT container</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-container_id"><code>container_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update SWIFT storage container</td>
@@ -431,20 +431,20 @@ stored_objects
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update SWIFT storage container
 
 ```sql
-UPDATE ovh.cloud_storage.storages
+REPLACE ovh.cloud_storage.storages
 SET 
 container_type = '{{ container_type }}'
 WHERE 

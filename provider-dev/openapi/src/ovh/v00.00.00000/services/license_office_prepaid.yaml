@@ -2572,7 +2572,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2626,10 +2626,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/licenses/methods/get'
           - $ref: '#/components/x-stackQL-resources/licenses/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/licenses/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/licenses/methods/replace'
     parent_tenants:
       id: ovh.license_office_prepaid.parent_tenants
       name: parent_tenants
@@ -2643,7 +2643,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2677,10 +2677,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/parent_tenants/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/parent_tenants/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/parent_tenants/methods/replace'
     service_infos:
       id: ovh.license_office_prepaid.service_infos
       name: service_infos
@@ -2694,7 +2694,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2709,10 +2709,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tenant_pending_tasks:
       id: ovh.license_office_prepaid.tenant_pending_tasks
       name: tenant_pending_tasks

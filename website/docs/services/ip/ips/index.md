@@ -243,8 +243,8 @@ The following methods are available for this resource:
     <td>List IPs. Returns your IP blocks, filterable by routed service, type, version, campus, Additional IP or IAM tags.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a></td>
     <td></td>
     <td>Update the IP description. Changes the block's free-text description, its only editable field. List IPs can filter on this description.</td>
@@ -407,20 +407,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the IP description. Changes the block's free-text description, its only editable field. List IPs can filter on this description.
 
 ```sql
-UPDATE ovh.ip.ips
+REPLACE ovh.ip.ips
 SET 
 description = '{{ description }}'
 WHERE 

@@ -94,8 +94,8 @@ The following methods are available for this resource:
     <td>Get cluster customization</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-kube_id"><code>kube_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update cluster customization</td>
@@ -160,20 +160,20 @@ AND service_name = '{{ service_name }}' -- required unless OVH_CLOUD_PROJECT_SER
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update cluster customization
 
 ```sql
-UPDATE ovh.cloud_kube.customizations
+REPLACE ovh.cloud_kube.customizations
 SET 
 api_server = '{{ api_server }}',
 cilium = '{{ cilium }}',

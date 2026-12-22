@@ -4827,7 +4827,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4843,10 +4843,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/backups/methods/get'
           - $ref: '#/components/x-stackQL-resources/backups/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/backups/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/backups/methods/replace'
     backup_tasks:
       id: ovh.vmware_cloud_director.backup_tasks
       name: backup_tasks
@@ -4915,7 +4915,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4931,10 +4931,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/migrations/methods/get'
           - $ref: '#/components/x-stackQL-resources/migrations/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/migrations/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/migrations/methods/replace'
     organizations:
       id: ovh.vmware_cloud_director.organizations
       name: organizations
@@ -4965,7 +4965,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4989,10 +4989,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/organizations/methods/get'
           - $ref: '#/components/x-stackQL-resources/organizations/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/organizations/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/organizations/methods/replace'
     organization_ip_spaces:
       id: ovh.vmware_cloud_director.organization_ip_spaces
       name: organization_ip_spaces
@@ -5023,7 +5023,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5039,10 +5039,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/organization_ip_spaces/methods/get'
           - $ref: '#/components/x-stackQL-resources/organization_ip_spaces/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/organization_ip_spaces/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/organization_ip_spaces/methods/replace'
     organization_ip_space_tasks:
       id: ovh.vmware_cloud_director.organization_ip_space_tasks
       name: organization_ip_space_tasks
@@ -5111,7 +5111,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5127,10 +5127,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/organization_network_acls/methods/get'
           - $ref: '#/components/x-stackQL-resources/organization_network_acls/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/organization_network_acls/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/organization_network_acls/methods/replace'
     organization_tasks:
       id: ovh.vmware_cloud_director.organization_tasks
       name: organization_tasks
@@ -5199,7 +5199,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5215,10 +5215,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/organization_virtual_data_centers/methods/get'
           - $ref: '#/components/x-stackQL-resources/organization_virtual_data_centers/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/organization_virtual_data_centers/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/organization_virtual_data_centers/methods/replace'
     organization_virtual_data_center_computes:
       id: ovh.vmware_cloud_director.organization_virtual_data_center_computes
       name: organization_virtual_data_center_computes
@@ -5315,7 +5315,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5332,11 +5332,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_edge_gateways/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_edge_gateways/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_edge_gateways/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_edge_gateways/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_edge_gateways/methods/replace'
     organization_virtual_data_center_edge_gateway_tasks:
       id: ovh.vmware_cloud_director.organization_virtual_data_center_edge_gateway_tasks
       name: organization_virtual_data_center_edge_gateway_tasks
@@ -5518,7 +5518,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5534,11 +5534,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_vrack_segments/methods/get'
           - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_vrack_segments/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_vrack_segments/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_vrack_segments/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/organization_virtual_data_center_vrack_segments/methods/replace'
     organization_virtual_data_center_vrack_segment_tasks:
       id: ovh.vmware_cloud_director.organization_virtual_data_center_vrack_segment_tasks
       name: organization_virtual_data_center_vrack_segment_tasks

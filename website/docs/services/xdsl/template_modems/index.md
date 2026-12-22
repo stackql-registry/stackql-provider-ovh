@@ -210,8 +210,8 @@ The following methods are available for this resource:
     <td>Creates a template from the modem configuration of an access. Returns the created template.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Changes the parameters to ignore when the template is applied to a modem.</td>
@@ -365,20 +365,20 @@ wlan
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes the parameters to ignore when the template is applied to a modem.
 
 ```sql
-UPDATE ovh.xdsl.template_modems
+REPLACE ovh.xdsl.template_modems
 SET 
 parameters_to_ignore = '{{ parameters_to_ignore }}'
 WHERE 

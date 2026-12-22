@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a redirection of type `visible` (HTTP 302), `visiblePermanent` (HTTP 301) or `invisible` (HTML frame). The change applies after the zone is refreshed.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-zone_name"><code>zone_name</code></a></td>
     <td></td>
     <td>Updates the target, type, title, description and keywords of a redirection.</td>
@@ -385,20 +385,20 @@ zone
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the target, type, title, description and keywords of a redirection.
 
 ```sql
-UPDATE ovh.domain.zone_redirections
+REPLACE ovh.domain.zone_redirections
 SET 
 description = '{{ description }}',
 keywords = '{{ keywords }}',

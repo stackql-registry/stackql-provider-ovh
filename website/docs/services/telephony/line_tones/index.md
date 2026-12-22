@@ -99,8 +99,8 @@ The following methods are available for this resource:
     <td>Get the tones. Returns the tones of the line: ringback, on hold, call waiting and end of call. Each tone is a default sound, none or a custom sound.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the tones. Updates the tones of the line: ringback, on hold, call waiting and end of call. Custom sounds are uploaded with the tone upload call.</td>
@@ -183,20 +183,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the tones. Updates the tones of the line: ringback, on hold, call waiting and end of call. Custom sounds are uploaded with the tone upload call.
 
 ```sql
-UPDATE ovh.telephony.line_tones
+REPLACE ovh.telephony.line_tones
 SET 
 call_waiting = '{{ call_waiting }}',
 end_call = '{{ end_call }}',

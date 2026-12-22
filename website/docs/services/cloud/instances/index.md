@@ -290,8 +290,8 @@ The following methods are available for this resource:
     <td>Create a new instance</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-instance_name"><code>instance_name</code></a></td>
     <td></td>
     <td>Alter an instance</td>
@@ -648,20 +648,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Alter an instance
 
 ```sql
-UPDATE ovh.cloud.instances
+REPLACE ovh.cloud.instances
 SET 
 instance_name = '{{ instance_name }}'
 WHERE 
