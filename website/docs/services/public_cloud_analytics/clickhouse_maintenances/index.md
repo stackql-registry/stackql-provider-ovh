@@ -153,21 +153,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-maintenance_id"><code>maintenance_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the operations planned by a maintenance, its schedule and its status. (Beta version)</td>
+    <td>Returns the operations planned by a maintenance, its schedule and its status.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the maintenances of the service, with their schedule and status. (Beta version)</td>
+    <td>Returns the maintenances of the service, with their schedule and status.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. (Beta version)</td>
+    <td>Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.</td>
 </tr>
 </tbody>
 </table>
@@ -229,7 +229,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the operations planned by a maintenance, its schedule and its status. (Beta version)
+Returns the operations planned by a maintenance, its schedule and its status.
 
 ```sql
 SELECT
@@ -248,7 +248,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the maintenances of the service, with their schedule and status. (Beta version)
+Returns the maintenances of the service, with their schedule and status.
 
 ```sql
 SELECT
@@ -280,7 +280,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. (Beta version)
+Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.clickhouse_maintenances (

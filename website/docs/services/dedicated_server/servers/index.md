@@ -406,14 +406,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-virtualNetworkInterfaces"><code>virtualNetworkInterfaces</code></a></td>
     <td></td>
-    <td>Aggregate network interfaces. Groups virtual network interfaces into one link aggregation, under the given name. Returns a task. (Beta version)</td>
+    <td>Aggregate network interfaces. Groups virtual network interfaces into one link aggregation, under the given name. Returns a task.</td>
 </tr>
 <tr>
     <td><a href="#ola_reset"><CopyableCode code="ola_reset" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-virtualNetworkInterface"><code>virtualNetworkInterface</code></a></td>
     <td></td>
-    <td>Reset a network interface. Resets a virtual network interface to its default configuration. Returns a task. (Beta version)</td>
+    <td>Reset a network interface. Resets a virtual network interface to its default configuration. Returns a task.</td>
 </tr>
 <tr>
     <td><a href="#reboot"><CopyableCode code="reboot" /></a></td>
@@ -728,7 +728,7 @@ EXEC ovh.dedicated_server.servers.license_windows
 </TabItem>
 <TabItem value="ola_aggregation">
 
-Aggregate network interfaces. Groups virtual network interfaces into one link aggregation, under the given name. Returns a task. (Beta version)
+Aggregate network interfaces. Groups virtual network interfaces into one link aggregation, under the given name. Returns a task.
 
 ```sql
 EXEC ovh.dedicated_server.servers.ola_aggregation 
@@ -743,7 +743,7 @@ EXEC ovh.dedicated_server.servers.ola_aggregation
 </TabItem>
 <TabItem value="ola_reset">
 
-Reset a network interface. Resets a virtual network interface to its default configuration. Returns a task. (Beta version)
+Reset a network interface. Resets a virtual network interface to its default configuration. Returns a task.
 
 ```sql
 EXEC ovh.dedicated_server.servers.ola_reset 

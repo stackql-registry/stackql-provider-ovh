@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Check if the porting date can change</td>
+    <td>Check if the porting date can change. Returns whether the date of the number porting can be changed. Request a new date with the change date call.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Check if the porting date can change
+Check if the porting date can change. Returns whether the date of the number porting can be changed. Request a new date with the change date call.
 
 ```sql
 SELECT

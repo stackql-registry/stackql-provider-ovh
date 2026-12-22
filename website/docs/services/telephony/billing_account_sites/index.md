@@ -79,14 +79,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Get the billing account site</td>
+    <td>Get the billing account site. Returns the site attached to the billing account. The site settings override the billing account settings.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-billing_account_site"><code>billing_account_site</code></a></td>
     <td></td>
-    <td>Set the billing account site</td>
+    <td>Set the billing account site. Attaches a site to the billing account. The site settings override the billing account settings.</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the billing account site
+Get the billing account site. Returns the site attached to the billing account. The site settings override the billing account settings.
 
 ```sql
 SELECT
@@ -151,7 +151,7 @@ WHERE billing_account = '{{ billing_account }}' -- required
 >
 <TabItem value="create">
 
-Set the billing account site
+Set the billing account site. Attaches a site to the billing account. The site settings override the billing account settings.
 
 ```sql
 INSERT INTO ovh.telephony.billing_account_sites (

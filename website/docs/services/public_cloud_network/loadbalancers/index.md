@@ -173,7 +173,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the load balancer, including its VIP network and operating status.</td>
+    <td>Returns the load balancer, including its VIP network, the interface of its VIP port and its operating status.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -187,21 +187,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet.</td>
+    <td>Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet (`targetSpec.network` with `subnetId`). With `interfaceId`, an existing interface becomes the VIP port: `subnetId` must be the subnet of that interface, and `ip` is not allowed.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Updates the load balancer's name, description or flavor. A flavor other than the current one resizes the load balancer in place: it is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic. The VIP network is immutable after creation.</td>
+    <td>Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.&lt;br /&gt;&lt;br /&gt;When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.&lt;br /&gt;&lt;br /&gt;An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.&lt;br /&gt;&lt;br /&gt;When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the load balancer.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the load balancer. Its listeners, pools, members, L7 policies, L7 rules and health monitors are always deleted with it. A floating IP on its virtual IP is detached and kept.</td>
 </tr>
 </tbody>
 </table>
@@ -239,6 +239,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>array</code></td>
     <td>Filter by load balancer flavor name. Repeatable.</td>
 </tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.</td>
+</tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
     <td><code>array</code></td>
@@ -247,7 +252,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
     <td><code>array</code></td>
-    <td>Filter by load balancer region. An unavailable region is rejected. Repeatable.</td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -273,7 +278,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the load balancer, including its VIP network and operating status.
+Returns the load balancer, including its VIP network, the interface of its VIP port and its operating status.
 
 ```sql
 SELECT
@@ -329,7 +334,7 @@ AND region = '{{ region }}'
 >
 <TabItem value="create">
 
-Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet.
+Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet (`targetSpec.network` with `subnetId`). With `interfaceId`, an existing interface becomes the VIP port: `subnetId` must be the subnet of that interface, and `ip` is not allowed.
 
 ```sql
 INSERT INTO ovh.public_cloud_network.loadbalancers (
@@ -372,6 +377,7 @@ updated_at
         name: "{{ name }}"
         network:
           id: "{{ id }}"
+          interfaceId: "{{ interfaceId }}"
           ip: "{{ ip }}"
           subnetId: "{{ subnetId }}"
 `}</CodeBlock>
@@ -390,7 +396,7 @@ updated_at
 >
 <TabItem value="update">
 
-Updates the load balancer's name, description or flavor. A flavor other than the current one resizes the load balancer in place: it is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic. The VIP network is immutable after creation.
+Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.&lt;br /&gt;&lt;br /&gt;When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.&lt;br /&gt;&lt;br /&gt;An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.&lt;br /&gt;&lt;br /&gt;When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.
 
 ```sql
 UPDATE ovh.public_cloud_network.loadbalancers
@@ -425,12 +431,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the load balancer.
+Deletes the load balancer. Its listeners, pools, members, L7 policies, L7 rules and health monitors are always deleted with it. A floating IP on its virtual IP is detached and kept.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.loadbalancers
 WHERE loadbalancer_id = '{{ loadbalancer_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

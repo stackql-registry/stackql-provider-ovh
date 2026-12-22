@@ -133,28 +133,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-spare"><code>spare</code></a></td>
     <td></td>
-    <td>Get a spare phone</td>
+    <td>Get a spare phone. Returns the spare phone: MAC address, brand and model, and its telephony protocol.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List spare phones</td>
+    <td>List spare phones. Returns the spare phones of the customer. A spare phone can replace a phone of a line, with the same protocol.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-spare"><code>spare</code></a></td>
     <td></td>
-    <td>Delete a spare phone</td>
+    <td>Delete a spare phone. Removes the spare phone from the customer account, as if it no longer belonged to OVHcloud.</td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-spare"><code>spare</code></a>, <a href="#parameter-domain"><code>domain</code></a>, <a href="#parameter-ip"><code>ip</code></a></td>
     <td></td>
-    <td>Replace a phone with the spare</td>
+    <td>Replace a phone with the spare. Replaces the phone of a line, given by its domain and public IP address, with the spare. The replaced phone becomes a spare if it was bought.</td>
 </tr>
 </tbody>
 </table>
@@ -206,7 +206,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a spare phone
+Get a spare phone. Returns the spare phone: MAC address, brand and model, and its telephony protocol.
 
 ```sql
 SELECT
@@ -221,7 +221,7 @@ WHERE spare = '{{ spare }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List spare phones
+List spare phones. Returns the spare phones of the customer. A spare phone can replace a phone of a line, with the same protocol.
 
 ```sql
 SELECT
@@ -248,7 +248,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="delete">
 
-Delete a spare phone
+Delete a spare phone. Removes the spare phone from the customer account, as if it no longer belonged to OVHcloud.
 
 ```sql
 DELETE FROM ovh.telephony.spares
@@ -271,7 +271,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="replace">
 
-Replace a phone with the spare
+Replace a phone with the spare. Replaces the phone of a line, given by its domain and public IP address, with the spare. The replaced phone becomes a spare if it was bought.
 
 ```sql
 EXEC ovh.telephony.spares.replace 

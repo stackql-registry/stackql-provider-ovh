@@ -203,21 +203,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
-    <td>Returns the details and status of the task. (Alpha version)</td>
+    <td>Returns the details and status of the task.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the current and recent tasks of the service. (Alpha version)</td>
+    <td>Returns the current and recent tasks of the service.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-task_id"><code>task_id</code></a>, <a href="#parameter-inputs"><code>inputs</code></a></td>
     <td></td>
-    <td>Sends the input a task waits for. For a WordPress import, sends the elements to import: content, users, plugins, themes or the whole database. At least one active theme must be selected. (Alpha version)</td>
+    <td>Sends the input a task waits for. For a WordPress import, sends the elements to import: content, users, plugins, themes or the whole database. At least one active theme must be selected.</td>
 </tr>
 </tbody>
 </table>
@@ -274,7 +274,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the details and status of the task. (Alpha version)
+Returns the details and status of the task.
 
 ```sql
 SELECT
@@ -297,7 +297,7 @@ AND task_id = '{{ task_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the current and recent tasks of the service. (Alpha version)
+Returns the current and recent tasks of the service.
 
 ```sql
 SELECT
@@ -332,7 +332,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="update">
 
-Sends the input a task waits for. For a WordPress import, sends the elements to import: content, users, plugins, themes or the whole database. At least one active theme must be selected. (Alpha version)
+Sends the input a task waits for. For a WordPress import, sends the elements to import: content, users, plugins, themes or the whole database. At least one active theme must be selected.
 
 ```sql
 UPDATE ovh.managed_cms.resource_tasks

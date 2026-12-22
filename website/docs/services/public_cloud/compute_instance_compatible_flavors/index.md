@@ -92,6 +92,11 @@ Instance flavor (catalog entry). A single compute flavor as advertised by the ba
     <td>Public availability. Whether the flavor is publicly available to the project. Private flavors are only visible to the projects they have been explicitly shared with. (wire: isPublic)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="is_reservable" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether capacity can be reserved for the flavor with a capacity reservation (wire: isReservable)</td>
+</tr>
+<tr>
     <td><CopyableCode code="location" /></td>
     <td><code>object</code></td>
     <td>Location. Region where this flavor is offered. The flavor catalog is per-region: a flavor returned for one region is not guaranteed to exist, or to carry the same characteristics, in another. regionActivated tells whether the region is already activated on the project. When false, the region must be activated on the project before use. availabilityZones lists the availability zones of the region, empty for a single-AZ region.</td>
@@ -204,6 +209,7 @@ disk,
 ephemeral,
 gpus,
 is_public,
+is_reservable,
 location,
 ram,
 swap,

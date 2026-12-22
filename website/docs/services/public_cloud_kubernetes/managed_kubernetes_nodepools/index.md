@@ -173,35 +173,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Get a nodepool of a managed Kubernetes cluster (Beta version)</td>
+    <td>Get a nodepool of a managed Kubernetes cluster</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>List nodepools of a managed Kubernetes cluster (Beta version)</td>
+    <td>List nodepools of a managed Kubernetes cluster</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Create a nodepool in a managed Kubernetes cluster (Beta version)</td>
+    <td>Create a nodepool in a managed Kubernetes cluster</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Update a nodepool of a managed Kubernetes cluster (Beta version)</td>
+    <td>Update a nodepool of a managed Kubernetes cluster</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-managed_kubernetes_id"><code>managed_kubernetes_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Delete a nodepool of a managed Kubernetes cluster (Beta version)</td>
+    <td>Delete a nodepool of a managed Kubernetes cluster</td>
 </tr>
 </tbody>
 </table>
@@ -263,7 +263,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a nodepool of a managed Kubernetes cluster (Beta version)
+Get a nodepool of a managed Kubernetes cluster
 
 ```sql
 SELECT
@@ -284,7 +284,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-List nodepools of a managed Kubernetes cluster (Beta version)
+List nodepools of a managed Kubernetes cluster
 
 ```sql
 SELECT
@@ -318,7 +318,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Create a nodepool in a managed Kubernetes cluster (Beta version)
+Create a nodepool in a managed Kubernetes cluster
 
 ```sql
 INSERT INTO ovh.public_cloud_kubernetes.managed_kubernetes_nodepools (
@@ -404,7 +404,7 @@ updated_at
 >
 <TabItem value="update">
 
-Update a nodepool of a managed Kubernetes cluster (Beta version)
+Update a nodepool of a managed Kubernetes cluster
 
 ```sql
 UPDATE ovh.public_cloud_kubernetes.managed_kubernetes_nodepools
@@ -440,7 +440,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Delete a nodepool of a managed Kubernetes cluster (Beta version)
+Delete a nodepool of a managed Kubernetes cluster
 
 ```sql
 DELETE FROM ovh.public_cloud_kubernetes.managed_kubernetes_nodepools

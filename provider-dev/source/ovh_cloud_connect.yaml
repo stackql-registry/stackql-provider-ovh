@@ -8,6 +8,7 @@ info:
 paths:
   /ovhCloudConnect:
     get:
+      operationId: getAllOvhCloudConnects
       summary: List services
       description: Returns the UUIDs of your OVHcloud Connect services, filterable by IAM tags.
       security:
@@ -35,7 +36,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connectResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -47,14 +48,14 @@ paths:
         - name: ovhCloudConnect:apiovh:get
           required: true
       x-expanded-response: OvhcloudconnectServiceWithIAM
-      operationId: get_v1_ovh_cloud_connect
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect
-        wrapperName: Get_v1_ovh_cloud_connectResponse
+        wrapperKey: ovh_cloud_connects
+        wrapperName: GetAllOvhCloudConnectsResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}:
     get:
+      operationId: getOvhCloudConnect
       summary: Get service
       description: Returns the service's provider, PoP, bandwidth, port count, vRack and status.
       security:
@@ -84,8 +85,8 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:get
           required: true
-      operationId: get_v1_ovh_cloud_connect_service_name
     put:
+      operationId: editOvhCloudConnect
       summary: Update service description
       description: Changes the service's free-text description, its only editable field.
       security:
@@ -117,9 +118,47 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:edit
           required: true
-      operationId: put_v1_ovh_cloud_connect_service_name
+  /ovhCloudConnect/{serviceName}/availablePlans:
+    get:
+      operationId: getOvhCloudConnectAvailablePlans
+      summary: List available plans
+      description: Returns the current plan of the service and the plans it can move to. Each plan gives its bandwidth, its change against the current plan and whether it can be ordered now. When it cannot, it gives the reason. Only Megaport services and OVHcloud Connect Direct services at 1 Gbps or 10 Gbps can change plan. Any other service, or a service that is not active, gets an HTTP 400 error.
+      security:
+        - oAuth2AuthCode: []
+      parameters:
+        - in: path
+          name: serviceName
+          description: Service name
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetOvhCloudConnectAvailablePlansResponse'
+      x-developer-hub-navigation:
+        - - Network
+          - OVHcloud Connect
+          - Services@@@60
+      x-badges:
+        - color: green
+          label: Stable production version
+      x-iam-actions:
+        - name: ovhCloudConnect:apiovh:availablePlans/get
+          required: true
+      x-response-identifier: planCode
+      x-stackql-bare-array-wrap:
+        wrapperKey: ovh_cloud_connect_available_plans
+        wrapperName: GetOvhCloudConnectAvailablePlansResponse
+        mediaType: application/json
+        scalar: false
   /ovhCloudConnect/{serviceName}/changeContact:
     post:
+      operationId: changeOvhCloudConnectContact
       summary: Change contacts
       description: Starts the change of the admin, tech or billing contact and returns the request IDs.
       security:
@@ -144,7 +183,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Post_v1_ovh_cloud_connect_service_name_change_contactResponse'
+                $ref: '#/components/schemas/ChangeOvhCloudConnectContactResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -155,15 +194,15 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:changeContact
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_change_contact
       x-stackql-bare-array-wrap:
-        wrapperKey: post_v1_ovh_cloud_connect_service_name_change_contact
-        wrapperName: Post_v1_ovh_cloud_connect_service_name_change_contactResponse
+        wrapperKey: change_ovh_cloud_connect_contact
+        wrapperName: ChangeOvhCloudConnectContactResponse
         mediaType: application/json
         scalar: true
-        columnName: post_v1_ovh_cloud_connect_service_name_change_contact
+        columnName: change_ovh_cloud_connect_contact
   /ovhCloudConnect/{serviceName}/circuit:
     get:
+      operationId: getAllOvhCloudConnectCircuits
       summary: List circuits
       description: Returns the IDs of the circuits created from Google pairing keys.
       security:
@@ -189,7 +228,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_circuitResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectCircuitsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -201,14 +240,14 @@ paths:
         - name: ovhCloudConnect:apiovh:circuit/get
           required: true
       x-expanded-response: OvhcloudconnectCircuit
-      operationId: get_v1_ovh_cloud_connect_service_name_circuit
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_circuit
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_circuitResponse
+        wrapperKey: ovh_cloud_connect_circuits
+        wrapperName: GetAllOvhCloudConnectCircuitsResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/circuit/{id}:
     delete:
+      operationId: deleteOvhCloudConnectCircuit
       summary: Delete circuit
       description: Dissociates the pairing key and removes the circuit (async task).
       security:
@@ -244,8 +283,8 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:circuit/delete
           required: true
-      operationId: delete_v1_ovh_cloud_connect_service_name_circuit_id
     get:
+      operationId: getOvhCloudConnectCircuit
       summary: Get circuit
       description: Returns the circuit's pairing key, status and operational status.
       security:
@@ -282,9 +321,9 @@ paths:
         - name: ovhCloudConnect:apiovh:circuit/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_circuit_id
   /ovhCloudConnect/{serviceName}/config/pop:
     get:
+      operationId: getAllOvhCloudConnectPops
       summary: List PoP configurations
       description: Returns the IDs of the PoP configurations.
       security:
@@ -310,7 +349,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_config_popResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectPopsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -322,13 +361,13 @@ paths:
         - name: ovhCloudConnect:apiovh:config/pop/get
           required: true
       x-expanded-response: OvhcloudconnectPopConfig
-      operationId: get_v1_ovh_cloud_connect_service_name_config_pop
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_config_pop
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_config_popResponse
+        wrapperKey: ovh_cloud_connect_pops
+        wrapperName: GetAllOvhCloudConnectPopsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createOvhCloudConnectPop
       summary: Create PoP configuration
       description: Sets configuration for an interface from `interfaceList`; Provided settings depends on type L2 or L3 (async task).
       security:
@@ -364,9 +403,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:config/pop/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_config_pop
   /ovhCloudConnect/{serviceName}/config/pop/{popId}:
     delete:
+      operationId: deleteOvhCloudConnectPop
       summary: Delete PoP configuration
       description: Removes the PoP configuration from its interface (async task).
       security:
@@ -402,8 +441,8 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:config/pop/delete
           required: true
-      operationId: delete_v1_ovh_cloud_connect_service_name_config_pop_pop_id
     get:
+      operationId: getOvhCloudConnectPop
       summary: Get PoP configuration
       description: Returns the configuration's type, interface, subnet, AS numbers and status.
       security:
@@ -440,9 +479,9 @@ paths:
         - name: ovhCloudConnect:apiovh:config/pop/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_config_pop_pop_id
   /ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter:
     get:
+      operationId: getAllOvhCloudConnectPopDatacenters
       summary: List availability zone configurations
       description: Returns the IDs of the availability zones connected through this PoP configuration.
       security:
@@ -474,7 +513,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenterResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectPopDatacentersResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -486,13 +525,13 @@ paths:
         - name: ovhCloudConnect:apiovh:config/pop/datacenter/get
           required: true
       x-expanded-response: OvhcloudconnectDatacenterConfig
-      operationId: get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenterResponse
+        wrapperKey: ovh_cloud_connect_pop_datacenters
+        wrapperName: GetAllOvhCloudConnectPopDatacentersResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createOvhCloudConnectPopDatacenter
       summary: Create availability zone configuration
       description: Connects an availability zone to this PoP configuration; L3 also needs a /28 subnet and the OVHcloud AS (async task).
       security:
@@ -534,9 +573,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:config/pop/datacenter/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter
   /ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}:
     delete:
+      operationId: deleteOvhCloudConnectPopDatacenter
       summary: Delete availability zone configuration
       description: Disconnects the availability zone from this PoP configuration (async task).
       security:
@@ -578,8 +617,8 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:config/pop/datacenter/delete
           required: true
-      operationId: delete_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id
     get:
+      operationId: getOvhCloudConnectPopDatacenter
       summary: Get availability zone configuration
       description: Returns the linked availability zone, subnet, OVHcloud AS and status.
       security:
@@ -622,9 +661,9 @@ paths:
         - name: ovhCloudConnect:apiovh:config/pop/datacenter/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id
   /ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}/extra:
     get:
+      operationId: getAllOvhCloudConnectPopDatacenterExtras
       summary: List routing configurations
       description: Returns the IDs of the BGP peers and static routes of this availability zone configuration.
       security:
@@ -662,7 +701,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extraResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectPopDatacenterExtrasResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -674,13 +713,13 @@ paths:
         - name: ovhCloudConnect:apiovh:config/pop/datacenter/extra/get
           required: true
       x-expanded-response: OvhcloudconnectDatacenterExtraConfig
-      operationId: get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extra
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extra
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extraResponse
+        wrapperKey: ovh_cloud_connect_pop_datacenter_extras
+        wrapperName: GetAllOvhCloudConnectPopDatacenterExtrasResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createOvhCloudConnectPopDatacenterExtra
       summary: Create routing configuration
       description: Adds a BGP peer (`bgp`) or a static route (`network`) to this availability zone configuration (async task).
       security:
@@ -728,9 +767,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:config/pop/datacenter/extra/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extra
   /ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}/extra/{extraId}:
     delete:
+      operationId: deleteOvhCloudConnectPopDatacenterExtra
       summary: Delete routing configuration
       description: Removes the BGP peer or static route (async task).
       security:
@@ -778,8 +817,8 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:config/pop/datacenter/extra/delete
           required: true
-      operationId: delete_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extra_extra_id
     get:
+      operationId: getOvhCloudConnectPopDatacenterExtra
       summary: Get routing configuration
       description: Returns the route type, its BGP peer or static subnet and next hop, and its status.
       security:
@@ -828,9 +867,9 @@ paths:
         - name: ovhCloudConnect:apiovh:config/pop/datacenter/extra/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extra_extra_id
   /ovhCloudConnect/{serviceName}/config/pop/{popId}/statistics:
     get:
+      operationId: getOvhCloudConnectPopStatistics
       summary: Get BGP prefix statistics
       description: Returns accepted BGP prefixes and the prefix limit over time for this PoP configuration. (Beta version)
       security:
@@ -867,7 +906,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_statisticsResponse'
+                $ref: '#/components/schemas/GetOvhCloudConnectPopStatisticsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -878,14 +917,14 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:config/pop/statistics/get
           required: true
-      operationId: get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_statistics
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_config_pop_pop_id_statistics
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_statisticsResponse
+        wrapperKey: ovh_cloud_connect_pop_statistics
+        wrapperName: GetOvhCloudConnectPopStatisticsResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/config/pop/{popId}/status:
     get:
+      operationId: getOvhCloudConnectPopStatus
       summary: Get BGP session status
       description: Returns whether the L3 BGP session is up or down, with its flap count and last changes. (Beta version)
       security:
@@ -921,9 +960,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:config/status/get
           required: true
-      operationId: get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_status
   /ovhCloudConnect/{serviceName}/confirmTermination:
     post:
+      operationId: confirmOvhCloudConnectTermination
       summary: Confirm termination
       description: Confirms the termination with the emailed token and records your reason.
       security:
@@ -959,9 +998,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:confirmTermination
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_confirm_termination
   /ovhCloudConnect/{serviceName}/datacenter:
     get:
+      operationId: getAllOvhCloudConnectDatacenters
       summary: List availability zones
       description: Returns the IDs of the availability zones this service can connect to.
       security:
@@ -987,7 +1026,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_datacenterResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectDatacentersResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -999,14 +1038,14 @@ paths:
         - name: ovhCloudConnect:apiovh:datacenter/get
           required: true
       x-expanded-response: OvhcloudconnectDatacenter
-      operationId: get_v1_ovh_cloud_connect_service_name_datacenter
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_datacenter
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_datacenterResponse
+        wrapperKey: ovh_cloud_connect_datacenters
+        wrapperName: GetAllOvhCloudConnectDatacentersResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/datacenter/{id}:
     get:
+      operationId: getOvhCloudConnectDatacenter
       summary: Get availability zone
       description: Returns the availability zone's name, region, 1-AZ or 3-AZ type, and whether it accepts a new configuration.
       security:
@@ -1043,9 +1082,9 @@ paths:
         - name: ovhCloudConnect:apiovh:datacenter/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_datacenter_id
   /ovhCloudConnect/{serviceName}/diagnostic:
     get:
+      operationId: getAllOvhCloudConnectDiagnostics
       summary: List diagnostics
       description: Returns the IDs of the diagnostics run on the service.
       security:
@@ -1071,7 +1110,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_diagnosticResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectDiagnosticsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -1083,13 +1122,13 @@ paths:
         - name: ovhCloudConnect:apiovh:diagnostic/get
           required: true
       x-expanded-response: OvhcloudconnectDiagnostic
-      operationId: get_v1_ovh_cloud_connect_service_name_diagnostic
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_diagnostic
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_diagnosticResponse
+        wrapperKey: ovh_cloud_connect_diagnostics
+        wrapperName: GetAllOvhCloudConnectDiagnosticsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: runOvhCloudConnectDiagnostic
       summary: Run diagnostic
       description: Checks BGP peering, routes or MAC addresses on a configuration; runs per 24 h are capped.
       security:
@@ -1125,9 +1164,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:diagnostic/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_diagnostic
   /ovhCloudConnect/{serviceName}/diagnostic/{id}:
     get:
+      operationId: getOvhCloudConnectDiagnostic
       summary: Get diagnostic
       description: Returns the diagnostic status and the equipment output (BGP state, routes or MACs).
       security:
@@ -1164,9 +1203,131 @@ paths:
         - name: ovhCloudConnect:apiovh:diagnostic/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_diagnostic_id
+  /ovhCloudConnect/{serviceName}/edge:
+    get:
+      operationId: getAllOvhCloudConnectEdges
+      summary: List Edges
+      description: Returns the IDs of the OCC Edge accesses linked to the service.
+      security:
+        - oAuth2AuthCode: []
+      parameters:
+        - in: path
+          name: serviceName
+          description: Service name
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: header
+          name: X-Pagination-Mode
+          description: Sent as CachedObjectList-Pages by default so the list returns the full objects rather than their identifiers.
+          required: false
+          schema:
+            type: string
+            default: CachedObjectList-Pages
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAllOvhCloudConnectEdgesResponse'
+      x-developer-hub-navigation:
+        - - Network
+          - OVHcloud Connect
+          - 'Family : Edge@@@10'
+      x-badges:
+        - color: green
+          label: Stable production version
+      x-iam-actions:
+        - name: ovhCloudConnect:apiovh:edge/get
+          required: true
+      x-expanded-response: OvhcloudconnectEdge
+      x-stackql-bare-array-wrap:
+        wrapperKey: ovh_cloud_connect_edges
+        wrapperName: GetAllOvhCloudConnectEdgesResponse
+        mediaType: application/json
+        scalar: false
+  /ovhCloudConnect/{serviceName}/edge/{id}:
+    get:
+      operationId: getOvhCloudConnectEdge
+      summary: Get Edge
+      description: Returns the Edge's operator, access name and address, and uCPE.
+      security:
+        - oAuth2AuthCode: []
+      parameters:
+        - in: path
+          name: id
+          description: Id
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: serviceName
+          description: Service name
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ovhcloudconnect.Edge'
+      x-developer-hub-navigation:
+        - - Network
+          - OVHcloud Connect
+          - 'Family : Edge@@@20'
+      x-badges:
+        - color: green
+          label: Stable production version
+      x-iam-actions:
+        - name: ovhCloudConnect:apiovh:edge/get
+          required: true
+      x-response-identifier: id
+  /ovhCloudConnect/{serviceName}/edge/{id}/resetEdgeConfig:
+    post:
+      operationId: resetOvhCloudConnectEdgeConfig
+      summary: Reset Edge configuration
+      description: Resets the configuration of the Edge's uCPE (async task).
+      security:
+        - oAuth2AuthCode: []
+      parameters:
+        - in: path
+          name: id
+          description: Id
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: serviceName
+          description: Service name
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ovhcloudconnect.Task'
+      x-developer-hub-navigation:
+        - - Network
+          - OVHcloud Connect
+          - 'Family : Edge@@@30'
+      x-badges:
+        - color: green
+          label: Stable production version
+      x-iam-actions:
+        - name: ovhCloudConnect:apiovh:edge/ucpe/resetEdgeConfig
+          required: true
   /ovhCloudConnect/{serviceName}/incident:
     get:
+      operationId: getAllOvhCloudConnectIncidents
       summary: List incidents
       description: Returns the IDs of the incidents and planned maintenances affecting the service.
       security:
@@ -1192,7 +1353,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_incidentResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectIncidentsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -1204,14 +1365,14 @@ paths:
         - name: ovhCloudConnect:apiovh:incident/get
           required: true
       x-expanded-response: OvhcloudconnectIncident
-      operationId: get_v1_ovh_cloud_connect_service_name_incident
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_incident
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_incidentResponse
+        wrapperKey: ovh_cloud_connect_incidents
+        wrapperName: GetAllOvhCloudConnectIncidentsResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/incident/{id}:
     get:
+      operationId: getOvhCloudConnectIncident
       summary: Get incident
       description: Returns whether it is an incident or a maintenance, with its start and end dates.
       security:
@@ -1248,9 +1409,9 @@ paths:
         - name: ovhCloudConnect:apiovh:incident/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_incident_id
   /ovhCloudConnect/{serviceName}/interface:
     get:
+      operationId: getAllOvhCloudConnectInterfaces
       summary: List interfaces
       description: Returns the IDs of the service's physical ports.
       security:
@@ -1276,7 +1437,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_interfaceResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectInterfacesResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -1288,14 +1449,14 @@ paths:
         - name: ovhCloudConnect:apiovh:interface/get
           required: true
       x-expanded-response: OvhcloudconnectInterface
-      operationId: get_v1_ovh_cloud_connect_service_name_interface
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_interface
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_interfaceResponse
+        wrapperKey: ovh_cloud_connect_interfaces
+        wrapperName: GetAllOvhCloudConnectInterfacesResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/interface/{id}:
     get:
+      operationId: getOvhCloudConnectInterface
       summary: Get interface
       description: Returns the port's location, patch panel, status, connector type and optical light levels.
       security:
@@ -1332,9 +1493,9 @@ paths:
         - name: ovhCloudConnect:apiovh:interface/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_interface_id
   /ovhCloudConnect/{serviceName}/interface/{id}/lock:
     post:
+      operationId: lockOvhCloudConnectInterface
       summary: Lock interface
       description: Blocks all traffic on the port until it is unlocked (async task).
       security:
@@ -1370,9 +1531,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:interface/lock
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_interface_id_lock
   /ovhCloudConnect/{serviceName}/interface/{id}/statistics:
     get:
+      operationId: getOvhCloudConnectInterfaceStatistics
       summary: Get interface statistics
       description: Returns a time series of traffic, errors or optical levels for the chosen period.
       security:
@@ -1409,7 +1570,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_interface_id_statisticsResponse'
+                $ref: '#/components/schemas/GetOvhCloudConnectInterfaceStatisticsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -1420,14 +1581,14 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:interface/statistics/get
           required: true
-      operationId: get_v1_ovh_cloud_connect_service_name_interface_id_statistics
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_interface_id_statistics
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_interface_id_statisticsResponse
+        wrapperKey: ovh_cloud_connect_interface_statistics
+        wrapperName: GetOvhCloudConnectInterfaceStatisticsResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/interface/{id}/status:
     get:
+      operationId: getOvhCloudConnectInterfaceStatus
       summary: Get interface status
       description: Returns whether the port is up or down, with its last up, down and change times. (Beta version)
       security:
@@ -1463,9 +1624,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:interface/status/get
           required: true
-      operationId: get_v1_ovh_cloud_connect_service_name_interface_id_status
   /ovhCloudConnect/{serviceName}/interface/{id}/unlock:
     post:
+      operationId: unlockOvhCloudConnectInterface
       summary: Unlock interface
       description: Restores traffic on a locked port (async task).
       security:
@@ -1501,9 +1662,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:interface/unlock
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_interface_id_unlock
   /ovhCloudConnect/{serviceName}/loa:
     post:
+      operationId: generateOvhCloudConnectLoa
       summary: Generate LOA
       description: Generates the Letter of Authorization the PoP operator needs to set up your cross-connect.
       security:
@@ -1533,9 +1694,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:loa/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_loa
   /ovhCloudConnect/{serviceName}/log/kind:
     get:
+      operationId: getAllOvhCloudConnectLogKinds
       summary: List log kinds
       description: Returns the names of the log kinds OVHcloud Connect emits, which can be forwarded to a stream.
       security:
@@ -1561,7 +1722,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_log_kindResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectLogKindsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -1573,14 +1734,14 @@ paths:
         - name: ovhCloudConnect:apiovh:log/kind/get
           required: true
       x-expanded-response: DbaasLogsLogKind
-      operationId: get_v1_ovh_cloud_connect_service_name_log_kind
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_log_kind
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_log_kindResponse
+        wrapperKey: ovh_cloud_connect_log_kinds
+        wrapperName: GetAllOvhCloudConnectLogKindsResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/log/kind/{name}:
     get:
+      operationId: getOvhCloudConnectLogKind
       summary: Get a log kind
       description: Returns a log kind and the additional fields its logs carry.
       security:
@@ -1617,9 +1778,9 @@ paths:
         - name: ovhCloudConnect:apiovh:log/kind/get
           required: true
       x-response-identifier: name
-      operationId: get_v1_ovh_cloud_connect_service_name_log_kind_name
   /ovhCloudConnect/{serviceName}/log/subscription:
     get:
+      operationId: getAllOvhCloudConnectLogSubscriptions
       summary: List log subscriptions
       description: Returns the identifiers of the OVHcloud Connect log subscriptions. Set `kind` to restrict the list to one log kind.
       security:
@@ -1650,7 +1811,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_log_subscriptionResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectLogSubscriptionsResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -1662,13 +1823,13 @@ paths:
         - name: ovhCloudConnect:apiovh:log/subscription/get
           required: true
       x-expanded-response: DbaasLogsLogSubscription
-      operationId: get_v1_ovh_cloud_connect_service_name_log_subscription
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_log_subscription
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_log_subscriptionResponse
+        wrapperKey: ovh_cloud_connect_log_subscriptions
+        wrapperName: GetAllOvhCloudConnectLogSubscriptionsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createOvhCloudConnectLogSubscription
       summary: Create a log subscription
       description: Forwards OVHcloud Connect logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.
       security:
@@ -1707,9 +1868,9 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/forwardTo
           description: Required on the targeted LDP service
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_log_subscription
   /ovhCloudConnect/{serviceName}/log/subscription/{subscriptionId}:
     delete:
+      operationId: deleteOvhCloudConnectLogSubscription
       summary: Delete a log subscription
       description: Deletes the subscription and stops forwarding OVHcloud Connect logs to the stream.
       security:
@@ -1746,8 +1907,8 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:log/subscription/delete
           required: true
-      operationId: delete_v1_ovh_cloud_connect_service_name_log_subscription_subscription_id
     get:
+      operationId: getOvhCloudConnectLogSubscription
       summary: Get a log subscription
       description: Returns the log kind and the destination stream of a subscription.
       security:
@@ -1785,9 +1946,9 @@ paths:
         - name: ovhCloudConnect:apiovh:log/subscription/get
           required: true
       x-response-identifier: subscriptionId
-      operationId: get_v1_ovh_cloud_connect_service_name_log_subscription_subscription_id
   /ovhCloudConnect/{serviceName}/log/url:
     post:
+      operationId: createOvhCloudConnectLogUrl
       summary: Generate a temporary log URL
       description: Generates a temporary URL to read the logs of one kind. The URL expires.
       security:
@@ -1823,9 +1984,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:log/url/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_log_url
   /ovhCloudConnect/{serviceName}/migration:
     get:
+      operationId: getOvhCloudConnectMigration
       summary: Get migration
       description: Returns the migration type (repricing or total), product, status and dates.
       security:
@@ -1856,8 +2017,8 @@ paths:
         - name: ovhCloudConnect:apiovh:migration/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_migration
     post:
+      operationId: startOvhCloudConnectMigration
       summary: Start migration
       description: Starts the migration of the service to its new offer.
       security:
@@ -1879,9 +2040,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:migration/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_migration
   /ovhCloudConnect/{serviceName}/monitoring:
     delete:
+      operationId: deleteOvhCloudConnectMonitoring
       summary: Disable all notifications
       description: Turns off every alert of the service.
       security:
@@ -1907,8 +2068,8 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:monitoring/delete
           required: true
-      operationId: delete_v1_ovh_cloud_connect_service_name_monitoring
     get:
+      operationId: getOvhCloudConnectMonitoring
       summary: List notifications
       description: Returns each alert type available on the service and whether it is active.
       security:
@@ -1927,7 +2088,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_monitoringResponse'
+                $ref: '#/components/schemas/GetOvhCloudConnectMonitoringResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -1939,13 +2100,13 @@ paths:
         - name: ovhCloudConnect:apiovh:monitoring/get
           required: true
       x-response-identifier: type
-      operationId: get_v1_ovh_cloud_connect_service_name_monitoring
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_monitoring
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_monitoringResponse
+        wrapperKey: ovh_cloud_connect_monitoring
+        wrapperName: GetOvhCloudConnectMonitoringResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: setOvhCloudConnectMonitoring
       summary: Set notifications
       description: Activates exactly the alert types listed; any type left out is turned off.
       security:
@@ -1977,9 +2138,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:monitoring/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_monitoring
   /ovhCloudConnect/{serviceName}/pairingKey:
     post:
+      operationId: associateOvhCloudConnectPairingKey
       summary: Associate pairing key
       description: Consumes a Google Cloud Partner Interconnect pairing key to create a circuit; the service needs a vRack (async task).
       security:
@@ -2015,9 +2176,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:pairingKey/create
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_pairing_key
   /ovhCloudConnect/{serviceName}/serviceInfos:
     get:
+      operationId: getOvhCloudConnectServiceInfos
       summary: Get subscription
       description: Returns contacts, creation and expiration dates, and renewal settings.
       security:
@@ -2047,8 +2208,8 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:serviceInfos/get
           required: true
-      operationId: get_v1_ovh_cloud_connect_service_name_service_infos
     put:
+      operationId: editOvhCloudConnectServiceInfos
       summary: Update renewal settings
       description: Changes how the service renews; `renew` is the only editable field.
       security:
@@ -2080,9 +2241,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:serviceInfos/edit
           required: true
-      operationId: put_v1_ovh_cloud_connect_service_name_service_infos
   /ovhCloudConnect/{serviceName}/serviceKey:
     get:
+      operationId: getAllOvhCloudConnectServiceKeys
       summary: List service keys
       description: Returns the IDs of all service keys generated for the provider, current and past.
       security:
@@ -2108,7 +2269,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_service_keyResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectServiceKeysResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -2120,14 +2281,14 @@ paths:
         - name: ovhCloudConnect:apiovh:serviceKey/get
           required: true
       x-expanded-response: OvhcloudconnectKey
-      operationId: get_v1_ovh_cloud_connect_service_name_service_key
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_service_key
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_service_keyResponse
+        wrapperKey: ovh_cloud_connect_service_keys
+        wrapperName: GetAllOvhCloudConnectServiceKeysResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}:
     get:
+      operationId: getOvhCloudConnectServiceKey
       summary: Get service key
       description: Returns the key value, its provider and its status.
       security:
@@ -2164,9 +2325,9 @@ paths:
         - name: ovhCloudConnect:apiovh:serviceKey/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_service_key_service_key_id
   /ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}/regenerate:
     post:
+      operationId: regenerateOvhCloudConnectServiceKey
       summary: Regenerate service key
       description: Generates a new key that the provider uses to set up the connection; previous service key is no longer active.
       security:
@@ -2202,9 +2363,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:serviceKey/regenerate
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_service_key_service_key_id_regenerate
   /ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}/send:
     post:
+      operationId: sendOvhCloudConnectServiceKey
       summary: Send service key
       description: Emails the key value to the given address.
       security:
@@ -2246,9 +2407,9 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:serviceKey/send
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_service_key_service_key_id_send
   /ovhCloudConnect/{serviceName}/task:
     get:
+      operationId: getAllOvhCloudConnectTasks
       summary: List tasks
       description: Returns the IDs of the service's asynchronous operations.
       security:
@@ -2274,7 +2435,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_ovh_cloud_connect_service_name_taskResponse'
+                $ref: '#/components/schemas/GetAllOvhCloudConnectTasksResponse'
       x-developer-hub-navigation:
         - - Network
           - OVHcloud Connect
@@ -2286,14 +2447,14 @@ paths:
         - name: ovhCloudConnect:apiovh:task/get
           required: true
       x-expanded-response: OvhcloudconnectTask
-      operationId: get_v1_ovh_cloud_connect_service_name_task
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_ovh_cloud_connect_service_name_task
-        wrapperName: Get_v1_ovh_cloud_connect_service_name_taskResponse
+        wrapperKey: ovh_cloud_connect_tasks
+        wrapperName: GetAllOvhCloudConnectTasksResponse
         mediaType: application/json
         scalar: false
   /ovhCloudConnect/{serviceName}/task/{id}:
     get:
+      operationId: getOvhCloudConnectTask
       summary: Get task
       description: Returns the task function, status and the ID of the resource it created.
       security:
@@ -2330,9 +2491,9 @@ paths:
         - name: ovhCloudConnect:apiovh:task/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_ovh_cloud_connect_service_name_task_id
   /ovhCloudConnect/{serviceName}/terminate:
     post:
+      operationId: terminateOvhCloudConnect
       summary: Request termination
       description: Emails a termination token to the admin contact, to use with *Confirm termination*.
       security:
@@ -2362,7 +2523,6 @@ paths:
       x-iam-actions:
         - name: ovhCloudConnect:apiovh:terminate
           required: true
-      operationId: post_v1_ovh_cloud_connect_service_name_terminate
 components:
   schemas:
     iam.resource.TagFilter:
@@ -2519,6 +2679,54 @@ components:
           type: string
           description: New description for your service
           nullable: true
+    ovhCloudConnect.AvailablePlan:
+      type: object
+      description: OVHcloud Connect plan, compared with the current plan of the service
+      properties:
+        available:
+          type: boolean
+          description: Whether the plan can be ordered now
+          readOnly: true
+        bandwidth:
+          type: string
+          description: Bandwidth of the plan, as in the plan code (for example `500m` or `10g`)
+          readOnly: true
+        capacity:
+          type: integer
+          description: Bandwidth of the plan in Mbps
+          readOnly: true
+        change:
+          description: 'Position of the plan against the current plan. `current`: the plan in use. `downgrade`: a lower bandwidth. `upgrade`: a higher bandwidth.'
+          readOnly: true
+          type: string
+          enum:
+            - current
+            - downgrade
+            - upgrade
+        planCode:
+          type: string
+          description: Plan code to order
+          readOnly: true
+        productName:
+          type: string
+          description: Name of the OVHcloud Connect product delivered with the plan
+          readOnly: true
+        reason:
+          type: string
+          description: Human-readable reason why the plan is not available. The wording may change. Null when the plan is available.
+          nullable: true
+          readOnly: true
+        reasonCode:
+          description: 'Code of the reason why the plan is not available. `bandwidthChangeDelay`: the last bandwidth change is less than 12 hours old. `commitment`: the service is under commitment and cannot lower its bandwidth before the end of the commitment. `nniCapacity`: the provider interconnection does not have enough free capacity for the increase. `sameBandwidth`: the plan has the current bandwidth. `vxcRateLimit`: the rate limit of the customer Megaport VXC is above the bandwidth of the plan. Lower it first. Null when the plan is available.'
+          nullable: true
+          readOnly: true
+          type: string
+          enum:
+            - bandwidthChangeDelay
+            - commitment
+            - nniCapacity
+            - sameBandwidth
+            - vxcRateLimit
     services.changeContact:
       type: object
       description: Service change contact payload
@@ -3043,6 +3251,34 @@ components:
             - error
             - pause
             - todo
+    ovhcloudconnect.Edge:
+      type: object
+      description: OVHcloud Connect Edge
+      properties:
+        accessAddress:
+          type: string
+          description: Address of the access name associated to the OCC Edge
+          readOnly: true
+        accessName:
+          type: string
+          description: Access name associated to the OCC Edge
+          readOnly: true
+        id:
+          type: integer
+          description: OCC Edge id
+          readOnly: true
+        operator:
+          description: Operator associated to the OCC Edge
+          readOnly: true
+          type: string
+          enum:
+            - bouygues
+            - covage
+        ucpe:
+          type: string
+          description: uCPE associated to the OCC Edge
+          nullable: true
+          readOnly: true
     ovhcloudconnect.Incident:
       type: object
       description: OVHcloud Connect Incident
@@ -3637,6 +3873,22 @@ components:
       enum:
         - active
         - closed
+    ovhCloudConnect.availablePlan.ChangeEnum:
+      type: string
+      description: Change of an available plan against the current plan
+      enum:
+        - current
+        - downgrade
+        - upgrade
+    ovhCloudConnect.availablePlan.ReasonCodeEnum:
+      type: string
+      description: Code of the reason why a plan is not available
+      enum:
+        - bandwidthChangeDelay
+        - commitment
+        - nniCapacity
+        - sameBandwidth
+        - vxcRateLimit
     ovhcloudconnect.task.FunctionEnum:
       type: string
       description: Enum values for Task function
@@ -3895,6 +4147,12 @@ components:
           nullable: true
           format: date-time
           readOnly: true
+    ovhcloudconnect.edge.OperatorEnum:
+      type: string
+      description: Possible operators for an Edge
+      enum:
+        - bouygues
+        - covage
     ovhcloudconnect.incident.TypeEnum:
       type: string
       description: Enum values for incident type status
@@ -4034,125 +4292,139 @@ components:
       description: IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)
       format: ip-block
       example: 192.0.2.0/24
-    Get_v1_ovh_cloud_connectResponse:
+    GetAllOvhCloudConnectsResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect:
+        ovh_cloud_connects:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.ServiceWithIAM'
-    Post_v1_ovh_cloud_connect_service_name_change_contactResponse:
+    GetOvhCloudConnectAvailablePlansResponse:
       type: object
       properties:
-        post_v1_ovh_cloud_connect_service_name_change_contact:
+        ovh_cloud_connect_available_plans:
+          type: array
+          items:
+            $ref: '#/components/schemas/ovhCloudConnect.AvailablePlan'
+    ChangeOvhCloudConnectContactResponse:
+      type: object
+      properties:
+        change_ovh_cloud_connect_contact:
           type: array
           items:
             type: object
             properties:
-              post_v1_ovh_cloud_connect_service_name_change_contact:
+              change_ovh_cloud_connect_contact:
                 type: integer
-    Get_v1_ovh_cloud_connect_service_name_circuitResponse:
+    GetAllOvhCloudConnectCircuitsResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_circuit:
+        ovh_cloud_connect_circuits:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Circuit'
-    Get_v1_ovh_cloud_connect_service_name_config_popResponse:
+    GetAllOvhCloudConnectPopsResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_config_pop:
+        ovh_cloud_connect_pops:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.PopConfig'
-    Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenterResponse:
+    GetAllOvhCloudConnectPopDatacentersResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter:
+        ovh_cloud_connect_pop_datacenters:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.DatacenterConfig'
-    Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extraResponse:
+    GetAllOvhCloudConnectPopDatacenterExtrasResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_config_pop_pop_id_datacenter_datacenter_id_extra:
+        ovh_cloud_connect_pop_datacenter_extras:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.DatacenterExtraConfig'
-    Get_v1_ovh_cloud_connect_service_name_config_pop_pop_id_statisticsResponse:
+    GetOvhCloudConnectPopStatisticsResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_config_pop_pop_id_statistics:
+        ovh_cloud_connect_pop_statistics:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Metrics'
-    Get_v1_ovh_cloud_connect_service_name_datacenterResponse:
+    GetAllOvhCloudConnectDatacentersResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_datacenter:
+        ovh_cloud_connect_datacenters:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Datacenter'
-    Get_v1_ovh_cloud_connect_service_name_diagnosticResponse:
+    GetAllOvhCloudConnectDiagnosticsResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_diagnostic:
+        ovh_cloud_connect_diagnostics:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Diagnostic'
-    Get_v1_ovh_cloud_connect_service_name_incidentResponse:
+    GetAllOvhCloudConnectEdgesResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_incident:
+        ovh_cloud_connect_edges:
+          type: array
+          items:
+            $ref: '#/components/schemas/ovhcloudconnect.Edge'
+    GetAllOvhCloudConnectIncidentsResponse:
+      type: object
+      properties:
+        ovh_cloud_connect_incidents:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Incident'
-    Get_v1_ovh_cloud_connect_service_name_interfaceResponse:
+    GetAllOvhCloudConnectInterfacesResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_interface:
+        ovh_cloud_connect_interfaces:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Interface'
-    Get_v1_ovh_cloud_connect_service_name_interface_id_statisticsResponse:
+    GetOvhCloudConnectInterfaceStatisticsResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_interface_id_statistics:
+        ovh_cloud_connect_interface_statistics:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Metrics'
-    Get_v1_ovh_cloud_connect_service_name_log_kindResponse:
+    GetAllOvhCloudConnectLogKindsResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_log_kind:
+        ovh_cloud_connect_log_kinds:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogKind'
-    Get_v1_ovh_cloud_connect_service_name_log_subscriptionResponse:
+    GetAllOvhCloudConnectLogSubscriptionsResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_log_subscription:
+        ovh_cloud_connect_log_subscriptions:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogSubscription'
-    Get_v1_ovh_cloud_connect_service_name_monitoringResponse:
+    GetOvhCloudConnectMonitoringResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_monitoring:
+        ovh_cloud_connect_monitoring:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Monitoring'
-    Get_v1_ovh_cloud_connect_service_name_service_keyResponse:
+    GetAllOvhCloudConnectServiceKeysResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_service_key:
+        ovh_cloud_connect_service_keys:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Key'
-    Get_v1_ovh_cloud_connect_service_name_taskResponse:
+    GetAllOvhCloudConnectTasksResponse:
       type: object
       properties:
-        v1_ovh_cloud_connect_service_name_task:
+        ovh_cloud_connect_tasks:
           type: array
           items:
             $ref: '#/components/schemas/ovhcloudconnect.Task'

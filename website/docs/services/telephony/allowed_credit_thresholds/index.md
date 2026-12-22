@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>List allowed credit thresholds</td>
+    <td>List allowed credit thresholds. Returns the credit thresholds allowed for the billing account. Use one of them to update the billing account.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List allowed credit thresholds
+List allowed credit thresholds. Returns the credit thresholds allowed for the billing account. Use one of them to update the billing account.
 
 ```sql
 SELECT

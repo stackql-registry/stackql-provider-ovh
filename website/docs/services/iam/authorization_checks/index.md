@@ -54,7 +54,7 @@ The following methods are available for this resource:
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-actions"><code>actions</code></a>, <a href="#parameter-resource_urns"><code>resource_urns</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
+    <td></td>
     <td>Checks the listed actions against each `resourceURN`.&lt;br /&gt;Returns, per resource, which actions are authorized and which are not.</td>
 </tr>
 </tbody>
@@ -78,16 +78,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The OVHcloud API host. Selected by OVH_ENDPOINT (ovh-eu, ovh-ca or ovh-us; default ovh-eu). (default: api.eu.ovhcloud.com, x-stackQL-envVarSelector: &#123;"envVar":"OVH_ENDPOINT","default":"ovh-eu","values":&#123;"ovh-eu":"api.eu.ovhcloud.com","ovh-ca":"api.ca.ovhcloud.com","ovh-us":"api.us.ovhcloud.com"&#125;&#125;)</td>
 </tr>
-<tr id="parameter-x_pagination_cursor">
-    <td><CopyableCode code="x_pagination_cursor" /></td>
-    <td><code>string</code></td>
-    <td>Pagination cursor (wire: X-Pagination-Cursor)</td>
-</tr>
-<tr id="parameter-x_pagination_size">
-    <td><CopyableCode code="x_pagination_size" /></td>
-    <td><code>integer</code></td>
-    <td>Pagination size (wire: X-Pagination-Size)</td>
-</tr>
 </tbody>
 </table>
 
@@ -107,15 +97,11 @@ Checks the listed actions against each `resourceURN`.&lt;br /&gt;Returns, per re
 ```sql
 INSERT INTO ovh.iam.authorization_checks (
 actions,
-resource_urns,
-x_pagination_cursor,
-x_pagination_size
+resource_urns
 )
 SELECT 
 '{{ actions }}' /* required */,
-'{{ resource_urns }}' /* required */,
-'{{ x_pagination_cursor }}',
-'{{ x_pagination_size }}'
+'{{ resource_urns }}' /* required */
 RETURNING
 authorized_actions,
 resource_urn,
@@ -138,14 +124,6 @@ unauthorized_actions
         - "{{ resource_urns }}"
       description: |
         Resources on which accesses should be checked
-    - name: x_pagination_cursor
-      value: "{{ x_pagination_cursor }}"
-      description: Pagination cursor
-      description: Pagination cursor
-    - name: x_pagination_size
-      value: {{ x_pagination_size }}
-      description: Pagination size
-      description: Pagination size
 `}</CodeBlock>
 
 </TabItem>

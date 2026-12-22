@@ -143,35 +143,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-entry_id"><code>entry_id</code></a>, <a href="#parameter-menu_id"><code>menu_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a menu entry</td>
+    <td>Get a menu entry. Returns the menu entry: position, key (DTMF) pressed by the caller, action triggered and its additional parameter.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-menu_id"><code>menu_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List menu entries</td>
+    <td>List menu entries. Returns the identifiers of the entries of the voice menu. An entry maps a key to an action.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-menu_id"><code>menu_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-dtmf"><code>dtmf</code></a>, <a href="#parameter-position"><code>position</code></a></td>
     <td></td>
-    <td>Create a menu entry</td>
+    <td>Create a menu entry. Creates an entry: the key pressed by the caller and the action to run, such as bridge, playback, sub menu or call center, with its parameter.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-entry_id"><code>entry_id</code></a>, <a href="#parameter-menu_id"><code>menu_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a menu entry</td>
+    <td>Update a menu entry. Updates the menu entry: position, key (DTMF), action such as bridge, playback, sub menu or call center, and its parameter.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-entry_id"><code>entry_id</code></a>, <a href="#parameter-menu_id"><code>menu_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a menu entry</td>
+    <td>Delete a menu entry. Deletes the menu entry. The key it used no longer triggers an action in the voice menu.</td>
 </tr>
 </tbody>
 </table>
@@ -233,7 +233,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a menu entry
+Get a menu entry. Returns the menu entry: position, key (DTMF) pressed by the caller, action triggered and its additional parameter.
 
 ```sql
 SELECT
@@ -252,7 +252,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List menu entries
+List menu entries. Returns the identifiers of the entries of the voice menu. An entry maps a key to an action.
 
 ```sql
 SELECT
@@ -283,7 +283,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a menu entry
+Create a menu entry. Creates an entry: the key pressed by the caller and the action to run, such as bridge, playback, sub menu or call center, with its parameter.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_menu_entries (
@@ -359,7 +359,7 @@ position
 >
 <TabItem value="update">
 
-Update a menu entry
+Update a menu entry. Updates the menu entry: position, key (DTMF), action such as bridge, playback, sub menu or call center, and its parameter.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_menu_entries
@@ -387,7 +387,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a menu entry
+Delete a menu entry. Deletes the menu entry. The key it used no longer triggers an action in the voice menu.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_menu_entries

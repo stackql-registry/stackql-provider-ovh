@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the voicemail status</td>
+    <td>Get the voicemail status. Returns whether calls are routed to the voicemail or to the fax. Available only on a line with fax capabilities.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the voicemail status
+Get the voicemail status. Returns whether calls are routed to the voicemail or to the fax. Available only on a line with fax capabilities.
 
 ```sql
 SELECT

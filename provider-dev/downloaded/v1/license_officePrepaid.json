@@ -1997,6 +1997,7 @@
   "paths": {
     "/license/officePrepaid": {
       "get": {
+        "operationId": "getAllLicenseOfficePrepaids",
         "summary": "List prepaid users",
         "description": "Returns the service names of the prepaid users.",
         "security": [
@@ -2045,8 +2046,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2060,6 +2061,7 @@
     },
     "/license/officePrepaid/{serviceName}": {
       "get": {
+        "operationId": "getLicenseOfficePrepaid",
         "summary": "Get a prepaid user",
         "description": "Returns the names, activation email, licenses and state of the prepaid user, and the service names of the user and of its tenant. `isVirtual` tells whether it is a user slot or a real user.",
         "security": [
@@ -2100,8 +2102,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2112,6 +2114,7 @@
         ]
       },
       "put": {
+        "operationId": "editLicenseOfficePrepaid",
         "summary": "Update a prepaid user",
         "description": "Updates the first name, last name and activation email of the prepaid user.",
         "security": [
@@ -2155,8 +2158,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2169,6 +2172,7 @@
     },
     "/license/officePrepaid/{serviceName}/changePassword": {
       "post": {
+        "operationId": "changeLicenseOfficePrepaidPassword",
         "summary": "Change a prepaid user password",
         "description": "Changes the password of the prepaid user and returns the task. Leave `password` empty to receive a generated password by email. Set `shouldSendMail` to send the new password to `notifyEmail`, the admin contact email by default.",
         "security": [
@@ -2219,8 +2223,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2304,8 +2308,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2318,6 +2322,7 @@
     },
     "/license/officePrepaid/{serviceName}/parentTenant": {
       "get": {
+        "operationId": "getLicenseOfficePrepaidParentTenant",
         "summary": "Get the parent tenant",
         "description": "Returns the tenant of the prepaid user: display name, contact details, service type, status, and whether the Microsoft Customer Agreement (MCA) is accepted.",
         "security": [
@@ -2358,8 +2363,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2370,6 +2375,7 @@
         ]
       },
       "put": {
+        "operationId": "editLicenseOfficePrepaidParentTenant",
         "summary": "Update the parent tenant",
         "description": "Updates the display name of the tenant of the prepaid user.",
         "security": [
@@ -2413,8 +2419,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2427,6 +2433,7 @@
     },
     "/license/officePrepaid/{serviceName}/parentTenant/acceptAgreement": {
       "post": {
+        "operationId": "acceptLicenseOfficePrepaidParentTenantAgreement",
         "summary": "Accept the Microsoft Customer Agreement",
         "description": "Accepts the Microsoft Customer Agreement (MCA) for the parent tenant.",
         "security": [
@@ -2460,8 +2467,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2474,6 +2481,7 @@
     },
     "/license/officePrepaid/{serviceName}/parentTenant/createAttestation": {
       "post": {
+        "operationId": "createLicenseOfficePrepaidParentTenantAttestation",
         "summary": "Create an MCA attestation",
         "description": "Creates a Microsoft Customer Agreement attestation for the parent tenant from the signatory company, names, email address, phone number, country and language. Returns the attestation ID and a link to the attestation that can be embedded in an iframe.",
         "security": [
@@ -2524,8 +2532,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2578,8 +2586,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2633,8 +2641,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2647,6 +2655,7 @@
     },
     "/license/officePrepaid/{serviceName}/tenantPendingTask": {
       "get": {
+        "operationId": "getAllLicenseOfficePrepaidTenantPendingTasks",
         "summary": "List parent tenant tasks",
         "description": "Returns the IDs of the pending tasks of the parent tenant.",
         "security": [
@@ -2690,8 +2699,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2705,6 +2714,7 @@
     },
     "/license/officePrepaid/{serviceName}/tenantPendingTask/{id}": {
       "get": {
+        "operationId": "getLicenseOfficePrepaidTenantPendingTask",
         "summary": "Get a parent tenant task",
         "description": "Returns the function, status, creation date and completion date of the task.",
         "security": [
@@ -2754,8 +2764,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2769,6 +2779,7 @@
     },
     "/license/officePrepaid/{serviceName}/tenantUsageStatistics": {
       "get": {
+        "operationId": "getLicenseOfficePrepaidTenantUsageStatistics",
         "summary": "Get parent tenant usage statistics",
         "description": "Returns, for each day between `from` and `to`, the peak and end-of-day counts of activated licenses of the parent tenant, by license type.",
         "security": [
@@ -2830,8 +2841,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2884,8 +2895,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -2898,6 +2909,7 @@
     },
     "/license/officePrepaid/{serviceName}/unconfigure": {
       "post": {
+        "operationId": "unconfigureLicenseOfficePrepaid",
         "summary": "Unconfigure a prepaid user",
         "description": "Removes the configuration of the prepaid user and turns it back into an unassigned license slot, and returns the task. The prepaid license is kept.",
         "security": [

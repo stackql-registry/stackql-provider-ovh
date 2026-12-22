@@ -143,35 +143,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get an extension rule</td>
+    <td>Get an extension rule. Returns the rule: action (such as playback, bridge, voicemail or TTS), parameter, position and whether it runs when the conditions are false.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List extension rules</td>
+    <td>List extension rules. Returns the identifiers of the rules of the extension. A rule is an action, such as play a sound or forward the call.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-negative_action"><code>negative_action</code></a>, <a href="#parameter-position"><code>position</code></a></td>
     <td></td>
-    <td>Create an extension rule</td>
+    <td>Create an extension rule. Creates a rule in the extension: an action such as playback, bridge, IVR, voicemail or TTS, its parameter and its position.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update an extension rule</td>
+    <td>Update an extension rule. Updates the action of the rule, its parameter, its position in the extension and whether it runs when the conditions are false.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete an extension rule</td>
+    <td>Delete an extension rule. Deletes the rule from the extension of the dialplan. Its action no longer runs when the extension is executed.</td>
 </tr>
 </tbody>
 </table>
@@ -238,7 +238,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an extension rule
+Get an extension rule. Returns the rule: action (such as playback, bridge, voicemail or TTS), parameter, position and whether it runs when the conditions are false.
 
 ```sql
 SELECT
@@ -258,7 +258,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List extension rules
+List extension rules. Returns the identifiers of the rules of the extension. A rule is an action, such as play a sound or forward the call.
 
 ```sql
 SELECT
@@ -290,7 +290,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create an extension rule
+Create an extension rule. Creates a rule in the extension: an action such as playback, bridge, IVR, voicemail or TTS, its parameter and its position.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_dialplan_extension_rules (
@@ -371,7 +371,7 @@ position
 >
 <TabItem value="update">
 
-Update an extension rule
+Update an extension rule. Updates the action of the rule, its parameter, its position in the extension and whether it runs when the conditions are false.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_dialplan_extension_rules
@@ -401,7 +401,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete an extension rule
+Delete an extension rule. Deletes the rule from the extension of the dialplan. Its action no longer runs when the extension is executed.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_dialplan_extension_rules

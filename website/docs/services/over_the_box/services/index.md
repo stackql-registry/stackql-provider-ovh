@@ -110,7 +110,7 @@ successful operation
 <tr>
     <td><CopyableCode code="operation_mode" /></td>
     <td><code>string</code></td>
-    <td>Service operation mode options (overthebox, overthebox-legacy, wireguard) (wire: operationMode)</td>
+    <td>Service operation mode options (overthebox, overthebox-legacy, upath, wireguard) (wire: operationMode)</td>
 </tr>
 <tr>
     <td><CopyableCode code="release_channel" /></td>
@@ -206,7 +206,7 @@ Service details
 <tr>
     <td><CopyableCode code="operation_mode" /></td>
     <td><code>string</code></td>
-    <td>Service operation mode options (overthebox, overthebox-legacy, wireguard) (wire: operationMode)</td>
+    <td>Service operation mode options (overthebox, overthebox-legacy, upath, wireguard) (wire: operationMode)</td>
 </tr>
 <tr>
     <td><CopyableCode code="release_channel" /></td>
@@ -309,7 +309,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-enabled"><code>enabled</code></a></td>
     <td></td>
-    <td>Update the IPv6 status of an OverTheBox service. Enables or disables IPv6 on the service and returns the task that performs the change. (Beta version)</td>
+    <td>Update the IPv6 status of an OverTheBox service. Enables or disables IPv6 on the service and returns the task that performs the change.</td>
 </tr>
 <tr>
     <td><a href="#link_device"><CopyableCode code="link_device" /></a></td>
@@ -573,7 +573,7 @@ EXEC ovh.over_the_box.services.change_contact
 </TabItem>
 <TabItem value="update_ipv6">
 
-Update the IPv6 status of an OverTheBox service. Enables or disables IPv6 on the service and returns the task that performs the change. (Beta version)
+Update the IPv6 status of an OverTheBox service. Enables or disables IPv6 on the service and returns the task that performs the change.
 
 ```sql
 EXEC ovh.over_the_box.services.update_ipv6 

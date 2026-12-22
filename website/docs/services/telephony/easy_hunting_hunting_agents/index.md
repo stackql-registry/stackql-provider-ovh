@@ -183,35 +183,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get an agent</td>
+    <td>Get an agent. Returns the agent: number, description, status, break status, type (internal or external), ring timeout, wrap-up time and simultaneous calls.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List agents</td>
+    <td>List agents. Returns the identifiers of the agents. An agent is a phone number that answers the calls of one or several queues.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-number"><code>number</code></a>, <a href="#parameter-simultaneous_lines"><code>simultaneous_lines</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-timeout"><code>timeout</code></a>, <a href="#parameter-wrap_up_time"><code>wrap_up_time</code></a></td>
     <td></td>
-    <td>Create an agent</td>
+    <td>Create an agent. Creates an agent: a number that answers calls from the queues. Sets its status, ring timeout, wrap-up time and maximum simultaneous calls.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update an agent</td>
+    <td>Update an agent. Updates the agent: number, description, status (available, logged out or on break), break status, ring timeout, wrap-up time and simultaneous calls.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete an agent</td>
+    <td>Delete an agent. Deletes the agent. It is removed from all its queues and no longer receives calls from the queue system.</td>
 </tr>
 </tbody>
 </table>
@@ -268,7 +268,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an agent
+Get an agent. Returns the agent: number, description, status, break status, type (internal or external), ring timeout, wrap-up time and simultaneous calls.
 
 ```sql
 SELECT
@@ -290,7 +290,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List agents
+List agents. Returns the identifiers of the agents. An agent is a phone number that answers the calls of one or several queues.
 
 ```sql
 SELECT
@@ -324,7 +324,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create an agent
+Create an agent. Creates an agent: a number that answers calls from the queues. Sets its status, ring timeout, wrap-up time and maximum simultaneous calls.
 
 ```sql
 INSERT INTO ovh.telephony.easy_hunting_hunting_agents (
@@ -411,7 +411,7 @@ wrap_up_time
 >
 <TabItem value="update">
 
-Update an agent
+Update an agent. Updates the agent: number, description, status (available, logged out or on break), break status, ring timeout, wrap-up time and simultaneous calls.
 
 ```sql
 UPDATE ovh.telephony.easy_hunting_hunting_agents
@@ -442,7 +442,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete an agent
+Delete an agent. Deletes the agent. It is removed from all its queues and no longer receives calls from the queue system.
 
 ```sql
 DELETE FROM ovh.telephony.easy_hunting_hunting_agents

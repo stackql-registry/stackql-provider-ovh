@@ -103,21 +103,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a link. Returns the name of the Dedicated Connect link.</td>
+    <td>Get a Dedicated Connect link</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List links. Returns the names of the Dedicated Connect links attached to the vRack.</td>
+    <td>List attached Dedicated Connect links</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a link. Updates the name of the Dedicated Connect link.</td>
+    <td>Update a Dedicated Connect link</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +169,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a link. Returns the name of the Dedicated Connect link.
+Get a Dedicated Connect link
 
 ```sql
 SELECT
@@ -182,7 +182,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List links. Returns the names of the Dedicated Connect links attached to the vRack.
+List attached Dedicated Connect links
 
 ```sql
 SELECT
@@ -206,7 +206,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a link. Updates the name of the Dedicated Connect link.
+Update a Dedicated Connect link
 
 ```sql
 UPDATE ovh.vrack.dedicated_connects

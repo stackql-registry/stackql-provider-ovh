@@ -243,49 +243,49 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get an SSL Gateway (Beta version)</td>
+    <td>Get an SSL Gateway</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List SSL Gateways (Beta version)</td>
+    <td>List SSL Gateways</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update an SSL Gateway (Beta version)</td>
+    <td>Update an SSL Gateway</td>
 </tr>
 <tr>
     <td><a href="#change_contact"><CopyableCode code="change_contact" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service. (Beta version)</td>
+    <td>Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-token"><code>token</code></a></td>
     <td></td>
-    <td>Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given. (Beta version)</td>
+    <td>Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.</td>
 </tr>
 <tr>
     <td><a href="#renew_certificate"><CopyableCode code="renew_certificate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Renew certificates (Beta version)</td>
+    <td>Renew certificates</td>
 </tr>
 <tr>
     <td><a href="#terminate"><CopyableCode code="terminate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call. (Beta version)</td>
+    <td>Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.</td>
 </tr>
 </tbody>
 </table>
@@ -342,7 +342,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an SSL Gateway (Beta version)
+Get an SSL Gateway
 
 ```sql
 SELECT
@@ -368,7 +368,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List SSL Gateways (Beta version)
+List SSL Gateways
 
 ```sql
 SELECT
@@ -406,7 +406,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update an SSL Gateway (Beta version)
+Update an SSL Gateway
 
 ```sql
 UPDATE ovh.ssl_gateway.gateways
@@ -440,7 +440,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_contact">
 
-Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service. (Beta version)
+Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.
 
 ```sql
 EXEC ovh.ssl_gateway.gateways.change_contact 
@@ -456,7 +456,7 @@ EXEC ovh.ssl_gateway.gateways.change_contact
 </TabItem>
 <TabItem value="confirm_termination">
 
-Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given. (Beta version)
+Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.
 
 ```sql
 EXEC ovh.ssl_gateway.gateways.confirm_termination 
@@ -473,7 +473,7 @@ EXEC ovh.ssl_gateway.gateways.confirm_termination
 </TabItem>
 <TabItem value="renew_certificate">
 
-Renew certificates (Beta version)
+Renew certificates
 
 ```sql
 EXEC ovh.ssl_gateway.gateways.renew_certificate 
@@ -487,7 +487,7 @@ EXEC ovh.ssl_gateway.gateways.renew_certificate
 </TabItem>
 <TabItem value="terminate">
 
-Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call. (Beta version)
+Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.
 
 ```sql
 EXEC ovh.ssl_gateway.gateways.terminate 

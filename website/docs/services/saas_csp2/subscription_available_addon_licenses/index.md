@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns the IDs of the licenses that can be ordered as an add-on for the subscription. (Alpha version)</td>
+    <td>Returns the IDs of the licenses that can be ordered as an add-on for the subscription.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns the IDs of the licenses that can be ordered as an add-on for the subscription. (Alpha version)
+Returns the IDs of the licenses that can be ordered as an add-on for the subscription.
 
 ```sql
 SELECT

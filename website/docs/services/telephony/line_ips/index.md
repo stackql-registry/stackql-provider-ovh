@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List last registered IPs</td>
+    <td>List last registered IPs. Returns the last IP addresses the line registered from, with the date of each registration.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List last registered IPs
+List last registered IPs. Returns the last IP addresses the line registered from, with the date of each registration.
 
 ```sql
 SELECT

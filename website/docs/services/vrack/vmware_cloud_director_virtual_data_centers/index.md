@@ -113,28 +113,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vmware_cloud_director_virtual_data_center"><code>vmware_cloud_director_virtual_data_center</code></a></td>
     <td></td>
-    <td>Get a datacenter. Returns the attached Public VCF virtual datacenter and its vRack.</td>
+    <td>Get an attached Public VCF virtual datacenter</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List datacenters. Returns the Public VCF as-a-Service virtual datacenters attached to the vRack.</td>
+    <td>List attached Public VCF virtual datacenters</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vmware_cloud_director_virtual_data_center"><code>vmware_cloud_director_virtual_data_center</code></a></td>
     <td></td>
-    <td>Attach a datacenter. Attaches a Public VCF as-a-Service virtual datacenter to the vRack. Returns the task that performs it.</td>
+    <td>Attach a Public VCF virtual datacenter. Attaches a Public VCF as-a-Service virtual datacenter to the vRack. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vmware_cloud_director_virtual_data_center"><code>vmware_cloud_director_virtual_data_center</code></a></td>
     <td></td>
-    <td>Detach a datacenter. Detaches the Public VCF virtual datacenter from the vRack. Returns the task that performs it.</td>
+    <td>Detach a Public VCF virtual datacenter. Detaches the Public VCF virtual datacenter from the vRack. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -186,7 +186,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a datacenter. Returns the attached Public VCF virtual datacenter and its vRack.
+Get an attached Public VCF virtual datacenter
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND vmware_cloud_director_virtual_data_center = '{{ vmware_cloud_director_virtua
 </TabItem>
 <TabItem value="list">
 
-List datacenters. Returns the Public VCF as-a-Service virtual datacenters attached to the vRack.
+List attached Public VCF virtual datacenters
 
 ```sql
 SELECT
@@ -226,7 +226,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Attach a datacenter. Attaches a Public VCF as-a-Service virtual datacenter to the vRack. Returns the task that performs it.
+Attach a Public VCF virtual datacenter. Attaches a Public VCF as-a-Service virtual datacenter to the vRack. Returns the task that performs it.
 
 ```sql
 INSERT INTO ovh.vrack.vmware_cloud_director_virtual_data_centers (
@@ -276,7 +276,7 @@ todo_date
 >
 <TabItem value="delete">
 
-Detach a datacenter. Detaches the Public VCF virtual datacenter from the vRack. Returns the task that performs it.
+Detach a Public VCF virtual datacenter. Detaches the Public VCF virtual datacenter from the vRack. Returns the task that performs it.
 
 ```sql
 DELETE FROM ovh.vrack.vmware_cloud_director_virtual_data_centers

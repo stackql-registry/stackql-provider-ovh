@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List line offers for conversion</td>
+    <td>List line offers for conversion. Returns the line offers and contracts available to convert the number to a line.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-List line offers for conversion
+List line offers for conversion. Returns the line offers and contracts available to convert the number to a line.
 
 ```sql
 SELECT

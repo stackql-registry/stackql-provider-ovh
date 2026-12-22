@@ -8,6 +8,7 @@ info:
 paths:
   /dbaas/logs:
     get:
+      operationId: getAllLdpServices
       summary: List Logs Data Platform services
       description: Returns the Logs Data Platform services of the account.
       security:
@@ -35,7 +36,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logsResponse'
+                $ref: '#/components/schemas/GetAllLdpServicesResponse'
       x-developer-hub-navigation:
         - - Manage & Operate
           - Logs Data Platform
@@ -47,14 +48,14 @@ paths:
         - name: ldp:apiovh:get
           required: true
       x-expanded-response: DbaasLogsServiceWithIAM
-      operationId: get_v1_dbaas_logs
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs
-        wrapperName: Get_v1_dbaas_logsResponse
+        wrapperKey: ldp_services
+        wrapperName: GetAllLdpServicesResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}:
     get:
+      operationId: getLdpService
       summary: Get a Logs Data Platform service
       description: Returns the Logs Data Platform service.
       security:
@@ -102,8 +103,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:get
           required: true
-      operationId: get_v1_dbaas_logs_service_name
     put:
+      operationId: editLdpService
       summary: Update a Logs Data Platform service
       description: Updates the Logs Data Platform service.
       security:
@@ -207,9 +208,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name
   /dbaas/logs/{serviceName}/changeContact:
     post:
+      operationId: changeLdpContact
       summary: Change the service contact
       description: Starts a procedure to change the admin, tech, or billing contact of the service.
       security:
@@ -233,7 +234,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Post_v1_dbaas_logs_service_name_change_contactResponse'
+                $ref: '#/components/schemas/ChangeLdpContactResponse'
       x-developer-hub-navigation:
         - - Manage & Operate
           - Logs Data Platform
@@ -244,15 +245,15 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:changeContact
           required: true
-      operationId: post_v1_dbaas_logs_service_name_change_contact
       x-stackql-bare-array-wrap:
-        wrapperKey: post_v1_dbaas_logs_service_name_change_contact
-        wrapperName: Post_v1_dbaas_logs_service_name_change_contactResponse
+        wrapperKey: change_ldp_contact
+        wrapperName: ChangeLdpContactResponse
         mediaType: application/json
         scalar: true
-        columnName: post_v1_dbaas_logs_service_name_change_contact
+        columnName: change_ldp_contact
   /dbaas/logs/{serviceName}/cluster:
     get:
+      operationId: getAllLdpClusters
       summary: List clusters
       description: Returns the clusters of the Logs Data Platform service.
       security:
@@ -282,7 +283,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_clusterResponse'
+                $ref: '#/components/schemas/GetAllLdpClustersResponse'
         '404':
           description: Error 404 response
           content:
@@ -313,14 +314,14 @@ paths:
         - name: ldp:apiovh:cluster/get
           required: true
       x-expanded-response: DbaasLogsCluster
-      operationId: get_v1_dbaas_logs_service_name_cluster
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_cluster
-        wrapperName: Get_v1_dbaas_logs_service_name_clusterResponse
+        wrapperKey: ldp_clusters
+        wrapperName: GetAllLdpClustersResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/cluster/{clusterId}:
     get:
+      operationId: getLdpCluster
       summary: Get a cluster
       description: Returns the cluster.
       security:
@@ -380,8 +381,8 @@ paths:
         - name: ldp:apiovh:cluster/get
           required: true
       x-response-identifier: clusterId
-      operationId: get_v1_dbaas_logs_service_name_cluster_cluster_id
     put:
+      operationId: editLdpCluster
       summary: Update a cluster
       description: Updates the cluster.
       security:
@@ -469,9 +470,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:cluster/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_cluster_cluster_id
   /dbaas/logs/{serviceName}/cluster/{clusterId}/retention:
     get:
+      operationId: getAllLdpClusterRetentions
       summary: List cluster retentions
       description: Returns the cluster retentions of the Logs Data Platform service.
       security:
@@ -503,7 +504,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_cluster_cluster_id_retentionResponse'
+                $ref: '#/components/schemas/GetAllLdpClusterRetentionsResponse'
         '403':
           description: Error 403 response
           content:
@@ -557,14 +558,14 @@ paths:
         - name: ldp:apiovh:cluster/retention/get
           required: true
       x-expanded-response: DbaasLogsClusterRetention
-      operationId: get_v1_dbaas_logs_service_name_cluster_cluster_id_retention
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_cluster_cluster_id_retention
-        wrapperName: Get_v1_dbaas_logs_service_name_cluster_cluster_id_retentionResponse
+        wrapperKey: ldp_cluster_retentions
+        wrapperName: GetAllLdpClusterRetentionsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/cluster/{clusterId}/retention/{retentionId}:
     get:
+      operationId: getLdpClusterRetention
       summary: Get a cluster retention
       description: Returns the cluster retention.
       security:
@@ -654,9 +655,9 @@ paths:
         - name: ldp:apiovh:cluster/retention/get
           required: true
       x-response-identifier: retentionId
-      operationId: get_v1_dbaas_logs_service_name_cluster_cluster_id_retention_retention_id
   /dbaas/logs/{serviceName}/encryptionKey:
     get:
+      operationId: getAllLdpEncryptionKeys
       summary: List encryption keys
       description: Returns the encryption keys of the Logs Data Platform service.
       security:
@@ -686,7 +687,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_encryption_keyResponse'
+                $ref: '#/components/schemas/GetAllLdpEncryptionKeysResponse'
         '404':
           description: Error 404 response
           content:
@@ -717,13 +718,13 @@ paths:
         - name: ldp:apiovh:encryptionKey/get
           required: true
       x-expanded-response: DbaasLogsEncryptionKey
-      operationId: get_v1_dbaas_logs_service_name_encryption_key
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_encryption_key
-        wrapperName: Get_v1_dbaas_logs_service_name_encryption_keyResponse
+        wrapperKey: ldp_encryption_keys
+        wrapperName: GetAllLdpEncryptionKeysResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpEncryptionKey
       summary: Create an encryption key
       description: Creates an encryption key on the Logs Data Platform service.
       security:
@@ -823,9 +824,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:encryptionKey/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_encryption_key
   /dbaas/logs/{serviceName}/encryptionKey/{encryptionKeyId}:
     delete:
+      operationId: deleteLdpEncryptionKey
       summary: Delete an encryption key
       description: Deletes the encryption key.
       security:
@@ -903,8 +904,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:encryptionKey/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_encryption_key_encryption_key_id
     get:
+      operationId: getLdpEncryptionKey
       summary: Get an encryption key
       description: Returns the encryption key.
       security:
@@ -983,9 +984,9 @@ paths:
         - name: ldp:apiovh:encryptionKey/get
           required: true
       x-response-identifier: encryptionKeyId
-      operationId: get_v1_dbaas_logs_service_name_encryption_key_encryption_key_id
   /dbaas/logs/{serviceName}/input:
     get:
+      operationId: getAllLdpInputs
       summary: List data-gathering tools
       description: Returns the data-gathering tools of the Logs Data Platform service.
       security:
@@ -1015,7 +1016,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_inputResponse'
+                $ref: '#/components/schemas/GetAllLdpInputsResponse'
         '404':
           description: Error 404 response
           content:
@@ -1046,13 +1047,13 @@ paths:
         - name: ldp:apiovh:input/get
           required: true
       x-expanded-response: DbaasLogsInput
-      operationId: get_v1_dbaas_logs_service_name_input
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_input
-        wrapperName: Get_v1_dbaas_logs_service_name_inputResponse
+        wrapperKey: ldp_inputs
+        wrapperName: GetAllLdpInputsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpInput
       summary: Create a data-gathering tool
       description: Creates a data-gathering tool on the Logs Data Platform service.
       security:
@@ -1168,9 +1169,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_input
   /dbaas/logs/{serviceName}/input/engine:
     get:
+      operationId: getAllLdpEngines
       summary: List data-gathering engines
       description: Returns the data-gathering engines of the Logs Data Platform service.
       security:
@@ -1195,7 +1196,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_input_engineResponse'
+                $ref: '#/components/schemas/GetAllLdpEnginesResponse'
       x-developer-hub-navigation:
         - - Manage & Operate
           - Logs Data Platform
@@ -1207,14 +1208,14 @@ paths:
         - name: ldp:apiovh:input/engine/get
           required: true
       x-expanded-response: DbaasLogsEngine
-      operationId: get_v1_dbaas_logs_service_name_input_engine
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_input_engine
-        wrapperName: Get_v1_dbaas_logs_service_name_input_engineResponse
+        wrapperKey: ldp_engines
+        wrapperName: GetAllLdpEnginesResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/input/engine/{engineId}:
     get:
+      operationId: getLdpEngine
       summary: Get a data-gathering engine
       description: Returns the data-gathering engine.
       security:
@@ -1270,9 +1271,9 @@ paths:
         - name: ldp:apiovh:input/engine/get
           required: true
       x-response-identifier: engineId
-      operationId: get_v1_dbaas_logs_service_name_input_engine_engine_id
   /dbaas/logs/{serviceName}/input/engine/{engineId}/helper:
     get:
+      operationId: getAllLdpEngineHelpers
       summary: List engine helpers
       description: Returns the engine helpers of the Logs Data Platform service.
       security:
@@ -1304,7 +1305,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_input_engine_engine_id_helperResponse'
+                $ref: '#/components/schemas/GetAllLdpEngineHelpersResponse'
       x-developer-hub-navigation:
         - - Manage & Operate
           - Logs Data Platform
@@ -1316,14 +1317,14 @@ paths:
         - name: ldp:apiovh:input/engine/helper/get
           required: true
       x-expanded-response: DbaasLogsHelper
-      operationId: get_v1_dbaas_logs_service_name_input_engine_engine_id_helper
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_input_engine_engine_id_helper
-        wrapperName: Get_v1_dbaas_logs_service_name_input_engine_engine_id_helperResponse
+        wrapperKey: ldp_engine_helpers
+        wrapperName: GetAllLdpEngineHelpersResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/input/engine/{engineId}/helper/{helperId}:
     get:
+      operationId: getLdpEngineHelper
       summary: Get an engine helper
       description: Returns the engine helper.
       security:
@@ -1386,9 +1387,9 @@ paths:
         - name: ldp:apiovh:input/engine/helper/get
           required: true
       x-response-identifier: helperId
-      operationId: get_v1_dbaas_logs_service_name_input_engine_engine_id_helper_helper_id
   /dbaas/logs/{serviceName}/input/{inputId}:
     delete:
+      operationId: deleteLdpInput
       summary: Delete a data-gathering tool
       description: Deletes the data-gathering tool.
       security:
@@ -1478,8 +1479,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_input_input_id
     get:
+      operationId: getLdpInput
       summary: Get a data-gathering tool
       description: Returns the data-gathering tool.
       security:
@@ -1539,8 +1540,8 @@ paths:
         - name: ldp:apiovh:input/get
           required: true
       x-response-identifier: inputId
-      operationId: get_v1_dbaas_logs_service_name_input_input_id
     put:
+      operationId: editLdpInput
       summary: Update a data-gathering tool
       description: Updates the data-gathering tool.
       security:
@@ -1659,9 +1660,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_input_input_id
   /dbaas/logs/{serviceName}/input/{inputId}/action:
     get:
+      operationId: getLdpInputActions
       summary: List actions for a data-gathering tool
       description: Returns the actions available on the data-gathering tool.
       security:
@@ -1686,7 +1687,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_input_input_id_actionResponse'
+                $ref: '#/components/schemas/GetLdpInputActionsResponse'
         '404':
           description: Error 404 response
           content:
@@ -1720,14 +1721,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/action/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_input_input_id_action
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_input_input_id_action
-        wrapperName: Get_v1_dbaas_logs_service_name_input_input_id_actionResponse
+        wrapperKey: ldp_input_actions
+        wrapperName: GetLdpInputActionsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/input/{inputId}/configtest:
     post:
+      operationId: testLdpInputConfiguration
       summary: Validate a data-gathering tool configuration
       description: Checks the data-gathering tool configuration and returns a test result.
       security:
@@ -1813,9 +1814,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/configtest/validate
           required: true
-      operationId: post_v1_dbaas_logs_service_name_input_input_id_configtest
   /dbaas/logs/{serviceName}/input/{inputId}/configtest/result:
     get:
+      operationId: getLdpInputConfigurationTestResult
       summary: Get a configuration test result
       description: Returns the result of a data-gathering tool configuration test.
       security:
@@ -1874,9 +1875,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/configtest/result/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_input_input_id_configtest_result
   /dbaas/logs/{serviceName}/input/{inputId}/configuration/flowgger:
     get:
+      operationId: getLdpInputFlowggerConfiguration
       summary: Get the Flowgger configuration
       description: Returns the Flowgger configuration of the Logs Data Platform service.
       security:
@@ -1939,8 +1940,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/configuration/flowgger/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_input_input_id_configuration_flowgger
     put:
+      operationId: editLdpInputFlowggerConfiguration
       summary: Update the Flowgger configuration
       description: Updates the Flowgger configuration of the Logs Data Platform service.
       security:
@@ -2032,9 +2033,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/configuration/flowgger/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_input_input_id_configuration_flowgger
   /dbaas/logs/{serviceName}/input/{inputId}/configuration/logstash:
     get:
+      operationId: getLdpInputLogstashConfiguration
       summary: Get the Logstash configuration
       description: Returns the Logstash configuration of the Logs Data Platform service.
       security:
@@ -2097,8 +2098,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/configuration/logstash/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_input_input_id_configuration_logstash
     put:
+      operationId: editLdpInputLogstashConfiguration
       summary: Update the Logstash configuration
       description: Updates the Logstash configuration of the Logs Data Platform service.
       security:
@@ -2194,9 +2195,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/configuration/logstash/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_input_input_id_configuration_logstash
   /dbaas/logs/{serviceName}/input/{inputId}/end:
     post:
+      operationId: endLdpInput
       summary: End a data-gathering tool
       description: Stops the data-gathering tool.
       security:
@@ -2286,9 +2287,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/end
           required: true
-      operationId: post_v1_dbaas_logs_service_name_input_input_id_end
   /dbaas/logs/{serviceName}/input/{inputId}/logs/url:
     post:
+      operationId: createLdpInputLogsUrl
       summary: Create a temporary URL for data-gathering tool logs
       description: Creates a temporary URL to read the logs of a data-gathering tool. The URL expires.
       security:
@@ -2370,9 +2371,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/logs/url/generate
           required: true
-      operationId: post_v1_dbaas_logs_service_name_input_input_id_logs_url
   /dbaas/logs/{serviceName}/input/{inputId}/restart:
     post:
+      operationId: restartLdpInput
       summary: Restart a data-gathering tool
       description: Restarts the data-gathering tool.
       security:
@@ -2462,9 +2463,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/restart
           required: true
-      operationId: post_v1_dbaas_logs_service_name_input_input_id_restart
   /dbaas/logs/{serviceName}/input/{inputId}/start:
     post:
+      operationId: startLdpInput
       summary: Start a data-gathering tool
       description: Starts the data-gathering tool.
       security:
@@ -2554,9 +2555,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/start
           required: true
-      operationId: post_v1_dbaas_logs_service_name_input_input_id_start
   /dbaas/logs/{serviceName}/input/{inputId}/url:
     get:
+      operationId: getLdpInputUrls
       summary: List data-gathering tool URLs
       description: Returns the data-gathering tool URLs of the Logs Data Platform service.
       security:
@@ -2581,7 +2582,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_input_input_id_urlResponse'
+                $ref: '#/components/schemas/GetLdpInputUrlsResponse'
         '404':
           description: Error 404 response
           content:
@@ -2615,14 +2616,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:input/url/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_input_input_id_url
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_input_input_id_url
-        wrapperName: Get_v1_dbaas_logs_service_name_input_input_id_urlResponse
+        wrapperKey: ldp_input_urls
+        wrapperName: GetLdpInputUrlsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/metrics:
     get:
+      operationId: getLdpMetrics
       summary: Get service metrics credentials
       description: Returns the credentials used to read the service metrics.
       security:
@@ -2670,9 +2671,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:metrics/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_metrics
   /dbaas/logs/{serviceName}/operation:
     get:
+      operationId: getAllLdpOperations
       summary: List operations
       description: Returns the operations of the Logs Data Platform service.
       security:
@@ -2697,7 +2698,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_operationResponse'
+                $ref: '#/components/schemas/GetAllLdpOperationsResponse'
         '404':
           description: Error 404 response
           content:
@@ -2728,14 +2729,14 @@ paths:
         - name: ldp:apiovh:operation/get
           required: true
       x-expanded-response: DbaasLogsOperation
-      operationId: get_v1_dbaas_logs_service_name_operation
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_operation
-        wrapperName: Get_v1_dbaas_logs_service_name_operationResponse
+        wrapperKey: ldp_operations
+        wrapperName: GetAllLdpOperationsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/operation/{operationId}:
     get:
+      operationId: getLdpOperation
       summary: Get an operation
       description: Returns the operation.
       security:
@@ -2795,9 +2796,9 @@ paths:
         - name: ldp:apiovh:operation/get
           required: true
       x-response-identifier: operationId
-      operationId: get_v1_dbaas_logs_service_name_operation_operation_id
   /dbaas/logs/{serviceName}/output/graylog/dashboard:
     get:
+      operationId: getAllLdpGraylogDashboards
       summary: List dashboards
       description: Returns the dashboards of the Logs Data Platform service.
       security:
@@ -2831,7 +2832,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_dashboardResponse'
+                $ref: '#/components/schemas/GetAllLdpGraylogDashboardsResponse'
         '404':
           description: Error 404 response
           content:
@@ -2862,13 +2863,13 @@ paths:
         - name: ldp:apiovh:output/graylog/dashboard/get
           required: true
       x-expanded-response: DbaasLogsDashboardWithIAM
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_dashboard
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_graylog_dashboard
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_dashboardResponse
+        wrapperKey: ldp_graylog_dashboards
+        wrapperName: GetAllLdpGraylogDashboardsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpGraylogDashboard
       summary: Create a dashboard
       description: Creates a dashboard on the Logs Data Platform service.
       security:
@@ -2945,9 +2946,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/dashboard/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_graylog_dashboard
   /dbaas/logs/{serviceName}/output/graylog/dashboard/{dashboardId}:
     delete:
+      operationId: deleteLdpGraylogDashboard
       summary: Delete a dashboard
       description: Deletes the dashboard.
       security:
@@ -3029,8 +3030,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/dashboard/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id
     get:
+      operationId: getLdpGraylogDashboard
       summary: Get a dashboard
       description: Returns the dashboard.
       security:
@@ -3089,8 +3090,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/dashboard/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id
     put:
+      operationId: editLdpGraylogDashboard
       summary: Update a dashboard
       description: Updates the dashboard.
       security:
@@ -3182,9 +3183,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/dashboard/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id
   /dbaas/logs/{serviceName}/output/graylog/dashboard/{dashboardId}/duplicate:
     post:
+      operationId: duplicateLdpGraylogDashboard
       summary: Duplicate a dashboard
       description: Creates a copy of the dashboard.
       security:
@@ -3303,9 +3304,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/dashboard/duplicate
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id_duplicate
   /dbaas/logs/{serviceName}/output/graylog/dashboard/{dashboardId}/url:
     get:
+      operationId: getLdpGraylogDashboardUrls
       summary: List dashboard URLs
       description: Returns the dashboard URLs of the Logs Data Platform service.
       security:
@@ -3330,7 +3331,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id_urlResponse'
+                $ref: '#/components/schemas/GetLdpGraylogDashboardUrlsResponse'
         '404':
           description: Error 404 response
           content:
@@ -3364,14 +3365,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/dashboard/url/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id_url
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id_url
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id_urlResponse
+        wrapperKey: ldp_graylog_dashboard_urls
+        wrapperName: GetLdpGraylogDashboardUrlsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/output/graylog/stream:
     get:
+      operationId: getAllLdpGraylogStreams
       summary: List data streams
       description: Returns the data streams of the Logs Data Platform service.
       security:
@@ -3405,7 +3406,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_streamResponse'
+                $ref: '#/components/schemas/GetAllLdpGraylogStreamsResponse'
         '404':
           description: Error 404 response
           content:
@@ -3436,13 +3437,13 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/get
           required: true
       x-expanded-response: DbaasLogsStreamWithIAM
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_graylog_stream
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_streamResponse
+        wrapperKey: ldp_graylog_streams
+        wrapperName: GetAllLdpGraylogStreamsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpGraylogStream
       summary: Create a data stream
       description: Creates a data stream on the Logs Data Platform service.
       security:
@@ -3601,9 +3602,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_graylog_stream
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}:
     delete:
+      operationId: deleteLdpGraylogStream
       summary: Delete a data stream
       description: Deletes the data stream.
       security:
@@ -3693,8 +3694,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_graylog_stream_stream_id
     get:
+      operationId: getLdpGraylogStream
       summary: Get a data stream
       description: Returns the data stream.
       security:
@@ -3753,8 +3754,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id
     put:
+      operationId: editLdpGraylogStream
       summary: Update a data stream
       description: Updates the data stream.
       security:
@@ -3881,9 +3882,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_output_graylog_stream_stream_id
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/alert:
     get:
+      operationId: getAllLdpGraylogStreamAlerts
       summary: List stream alerts
       description: Returns the stream alerts of the Logs Data Platform service.
       security:
@@ -3915,7 +3916,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alertResponse'
+                $ref: '#/components/schemas/GetAllLdpGraylogStreamAlertsResponse'
         '404':
           description: Error 404 response
           content:
@@ -3951,13 +3952,13 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/alert/get
           required: true
       x-expanded-response: DbaasLogsStreamAlertCondition
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alert
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alert
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alertResponse
+        wrapperKey: ldp_graylog_stream_alerts
+        wrapperName: GetAllLdpGraylogStreamAlertsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpGraylogStreamAlert
       summary: Create a stream alert
       description: Creates a stream alert on the Logs Data Platform service.
       security:
@@ -4069,9 +4070,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/alert/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alert
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/alert/{alertId}:
     delete:
+      operationId: deleteLdpGraylogStreamAlert
       summary: Delete a stream alert
       description: Deletes the stream alert.
       security:
@@ -4165,8 +4166,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/alert/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alert_alert_id
     get:
+      operationId: getLdpGraylogStreamAlert
       summary: Get a stream alert
       description: Returns the stream alert.
       security:
@@ -4238,8 +4239,8 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/alert/get
           required: true
       x-response-identifier: alertId
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alert_alert_id
     put:
+      operationId: editLdpGraylogStreamAlert
       summary: Update a stream alert
       description: Updates the stream alert.
       security:
@@ -4358,9 +4359,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/alert/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alert_alert_id
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/archive:
     get:
+      operationId: getAllLdpGraylogStreamArchives
       summary: List archives
       description: Returns the archives of the Logs Data Platform service.
       security:
@@ -4392,7 +4393,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archiveResponse'
+                $ref: '#/components/schemas/GetAllLdpGraylogStreamArchivesResponse'
         '404':
           description: Error 404 response
           content:
@@ -4428,14 +4429,14 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/archive/get
           required: true
       x-expanded-response: DbaasLogsArchive
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archiveResponse
+        wrapperKey: ldp_graylog_stream_archives
+        wrapperName: GetAllLdpGraylogStreamArchivesResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/archive/{archiveId}:
     get:
+      operationId: getLdpGraylogStreamArchive
       summary: Get an archive
       description: Returns the archive.
       security:
@@ -4507,9 +4508,9 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/archive/get
           required: true
       x-response-identifier: archiveId
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive_archive_id
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/archive/{archiveId}/encryptionKey:
     get:
+      operationId: getLdpGraylogStreamArchiveEncryptionKeys
       summary: List encryption keys for an archive
       description: Returns the encryption keys that can decrypt the archive.
       security:
@@ -4541,7 +4542,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive_archive_id_encryption_keyResponse'
+                $ref: '#/components/schemas/GetLdpGraylogStreamArchiveEncryptionKeysResponse'
         '404':
           description: Error 404 response
           content:
@@ -4580,15 +4581,15 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/archive/encryptionKey/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive_archive_id_encryption_key
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive_archive_id_encryption_keyResponse
+        wrapperName: GetLdpGraylogStreamArchiveEncryptionKeysResponse
         mediaType: application/json
         scalar: true
         columnName: value
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/archive/{archiveId}/url:
     post:
+      operationId: createLdpGraylogStreamArchiveUrl
       summary: Create a temporary URL for an archive
       description: Creates a temporary URL to download the archive. The URL expires.
       security:
@@ -4663,9 +4664,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/archive/url/generate
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive_archive_id_url
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/rule:
     get:
+      operationId: getAllLdpGraylogStreamRules
       summary: List stream rules
       description: Returns the stream rules of the Logs Data Platform service.
       security:
@@ -4697,7 +4698,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_ruleResponse'
+                $ref: '#/components/schemas/GetAllLdpGraylogStreamRulesResponse'
         '404':
           description: Error 404 response
           content:
@@ -4733,13 +4734,13 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/rule/get
           required: true
       x-expanded-response: DbaasLogsStreamRule
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_rule
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_graylog_stream_stream_id_rule
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_ruleResponse
+        wrapperKey: ldp_graylog_stream_rules
+        wrapperName: GetAllLdpGraylogStreamRulesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpGraylogStreamRule
       summary: Create a stream rule
       description: Creates a stream rule on the Logs Data Platform service.
       security:
@@ -4851,9 +4852,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/rule/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_rule
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/rule/{ruleId}:
     delete:
+      operationId: deleteLdpGraylogStreamRule
       summary: Delete a stream rule
       description: Deletes the stream rule.
       security:
@@ -4947,8 +4948,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/rule/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_rule_rule_id
     get:
+      operationId: getLdpGraylogStreamRule
       summary: Get a stream rule
       description: Returns the stream rule.
       security:
@@ -5020,9 +5021,9 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/rule/get
           required: true
       x-response-identifier: ruleId
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_rule_rule_id
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/subscription:
     get:
+      operationId: getAllLdpGraylogStreamSubscriptions
       summary: List stream subscriptions
       description: Returns the stream subscriptions of the Logs Data Platform service.
       security:
@@ -5064,7 +5065,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_subscriptionResponse'
+                $ref: '#/components/schemas/GetAllLdpGraylogStreamSubscriptionsResponse'
         '404':
           description: Error 404 response
           content:
@@ -5100,14 +5101,14 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/subscription/get
           required: true
       x-expanded-response: DbaasLogsLogSubscription
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_subscription
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_graylog_stream_stream_id_subscription
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_subscriptionResponse
+        wrapperKey: ldp_graylog_stream_subscriptions
+        wrapperName: GetAllLdpGraylogStreamSubscriptionsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/subscription/{subscriptionId}:
     delete:
+      operationId: deleteLdpGraylogStreamSubscription
       summary: Delete a stream subscription
       description: Deletes the stream subscription.
       security:
@@ -5178,8 +5179,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/subscription/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_subscription_subscription_id
     get:
+      operationId: getLdpGraylogStreamSubscription
       summary: Get a stream subscription
       description: Returns the stream subscription.
       security:
@@ -5251,9 +5252,9 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/subscription/get
           required: true
       x-response-identifier: subscriptionId
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_subscription_subscription_id
   /dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/url:
     get:
+      operationId: getLdpGraylogStreamUrls
       summary: List data stream URLs
       description: Returns the data stream URLs of the Logs Data Platform service.
       security:
@@ -5278,7 +5279,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_urlResponse'
+                $ref: '#/components/schemas/GetLdpGraylogStreamUrlsResponse'
         '404':
           description: Error 404 response
           content:
@@ -5312,14 +5313,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/graylog/stream/url/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_url
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_graylog_stream_stream_id_url
-        wrapperName: Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_urlResponse
+        wrapperKey: ldp_graylog_stream_urls
+        wrapperName: GetLdpGraylogStreamUrlsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/output/opensearch/alias:
     get:
+      operationId: getAllLdpOpensearchAliases
       summary: List aliases
       description: Returns the aliases of the Logs Data Platform service.
       security:
@@ -5353,7 +5354,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_opensearch_aliasResponse'
+                $ref: '#/components/schemas/GetAllLdpOpensearchAliasesResponse'
         '404':
           description: Error 404 response
           content:
@@ -5385,13 +5386,13 @@ paths:
         - name: ldp:apiovh:output/opensearch/alias/get
           required: true
       x-expanded-response: DbaasLogsAliasWithIAM
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_alias
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_opensearch_alias
-        wrapperName: Get_v1_dbaas_logs_service_name_output_opensearch_aliasResponse
+        wrapperKey: ldp_opensearch_aliases
+        wrapperName: GetAllLdpOpensearchAliasesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpOpensearchAlias
       summary: Create an alias
       description: Creates an alias on the Logs Data Platform service.
       security:
@@ -5492,9 +5493,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_opensearch_alias
   /dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}:
     delete:
+      operationId: deleteLdpOpensearchAlias
       summary: Delete an alias
       description: Deletes the alias.
       security:
@@ -5573,8 +5574,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id
     get:
+      operationId: getLdpOpensearchAlias
       summary: Get an alias
       description: Returns the alias.
       security:
@@ -5634,8 +5635,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id
     put:
+      operationId: editLdpOpensearchAlias
       summary: Update an alias
       description: Updates the alias.
       security:
@@ -5724,9 +5725,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id
   /dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/index:
     get:
+      operationId: getLdpOpensearchAliasIndexes
       summary: List indexes on an alias
       description: Returns the indexes attached to the alias.
       security:
@@ -5751,7 +5752,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_indexResponse'
+                $ref: '#/components/schemas/GetLdpOpensearchAliasIndexesResponse'
         '404':
           description: Error 404 response
           content:
@@ -5790,14 +5791,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/index/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_index
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_indexResponse
+        wrapperName: GetLdpOpensearchAliasIndexesResponse
         mediaType: application/json
         scalar: true
         columnName: value
     post:
+      operationId: attachLdpOpensearchAliasIndex
       summary: Attach an index to an alias
       description: Attaches an index to the alias.
       security:
@@ -5917,9 +5918,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/index/attach
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_index
   /dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/index/{indexId}:
     delete:
+      operationId: deleteLdpOpensearchAliasIndex
       summary: Detach an index from an alias
       description: Detaches an index from the alias.
       security:
@@ -6013,9 +6014,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/index/detach
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_index_index_id
   /dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/stream:
     get:
+      operationId: getLdpOpensearchAliasStreams
       summary: List data streams on an alias
       description: Returns the data streams attached to the alias.
       security:
@@ -6040,7 +6041,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_streamResponse'
+                $ref: '#/components/schemas/GetLdpOpensearchAliasStreamsResponse'
         '404':
           description: Error 404 response
           content:
@@ -6075,14 +6076,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/stream/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_stream
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_streamResponse
+        wrapperName: GetLdpOpensearchAliasStreamsResponse
         mediaType: application/json
         scalar: true
         columnName: value
     post:
+      operationId: attachLdpOpensearchAliasStream
       summary: Attach a data stream to an alias
       description: Attaches a data stream to the alias.
       security:
@@ -6179,9 +6180,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/stream/attach
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_stream
   /dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/stream/{streamId}:
     delete:
+      operationId: deleteLdpOpensearchAliasStream
       summary: Detach a data stream from an alias
       description: Detaches a data stream from the alias.
       security:
@@ -6275,9 +6276,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/stream/detach
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_stream_stream_id
   /dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/url:
     get:
+      operationId: getLdpOpensearchAliasUrls
       summary: List alias URLs
       description: Returns the alias URLs of the Logs Data Platform service.
       security:
@@ -6302,7 +6303,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_urlResponse'
+                $ref: '#/components/schemas/GetLdpOpensearchAliasUrlsResponse'
         '404':
           description: Error 404 response
           content:
@@ -6337,14 +6338,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/alias/url/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_url
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_url
-        wrapperName: Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_urlResponse
+        wrapperKey: ldp_opensearch_alias_urls
+        wrapperName: GetLdpOpensearchAliasUrlsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/output/opensearch/index:
     get:
+      operationId: getAllLdpOpensearchIndexes
       summary: List indexes
       description: Returns the indexes of the Logs Data Platform service.
       security:
@@ -6378,7 +6379,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_opensearch_indexResponse'
+                $ref: '#/components/schemas/GetAllLdpOpensearchIndexesResponse'
         '404':
           description: Error 404 response
           content:
@@ -6410,13 +6411,13 @@ paths:
         - name: ldp:apiovh:output/opensearch/index/get
           required: true
       x-expanded-response: DbaasLogsIndexWithIAM
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_index
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_opensearch_index
-        wrapperName: Get_v1_dbaas_logs_service_name_output_opensearch_indexResponse
+        wrapperKey: ldp_opensearch_indexes
+        wrapperName: GetAllLdpOpensearchIndexesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpOpensearchIndex
       summary: Create an index
       description: Creates an index on the Logs Data Platform service.
       security:
@@ -6513,9 +6514,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/index/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_opensearch_index
   /dbaas/logs/{serviceName}/output/opensearch/index/{indexId}:
     delete:
+      operationId: deleteLdpOpensearchIndex
       summary: Delete an index
       description: Deletes the index.
       security:
@@ -6598,8 +6599,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/index/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_opensearch_index_index_id
     get:
+      operationId: getLdpOpensearchIndex
       summary: Get an index
       description: Returns the index.
       security:
@@ -6659,8 +6660,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/index/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_index_index_id
     put:
+      operationId: editLdpOpensearchIndex
       summary: Update an index
       description: Updates the index.
       security:
@@ -6749,9 +6750,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/index/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_output_opensearch_index_index_id
   /dbaas/logs/{serviceName}/output/opensearch/index/{indexId}/url:
     get:
+      operationId: getLdpOpensearchIndexUrls
       summary: List index URLs
       description: Returns the index URLs of the Logs Data Platform service.
       security:
@@ -6776,7 +6777,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_opensearch_index_index_id_urlResponse'
+                $ref: '#/components/schemas/GetLdpOpensearchIndexUrlsResponse'
         '404':
           description: Error 404 response
           content:
@@ -6811,14 +6812,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/index/url/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_index_index_id_url
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_opensearch_index_index_id_url
-        wrapperName: Get_v1_dbaas_logs_service_name_output_opensearch_index_index_id_urlResponse
+        wrapperKey: ldp_opensearch_index_urls
+        wrapperName: GetLdpOpensearchIndexUrlsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/output/opensearch/osd:
     get:
+      operationId: getAllLdpOpensearchOsds
       summary: List OpenSearch Dashboards
       description: Returns the OpenSearch Dashboards of the Logs Data Platform service.
       security:
@@ -6852,7 +6853,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_opensearch_osdResponse'
+                $ref: '#/components/schemas/GetAllLdpOpensearchOsdsResponse'
         '404':
           description: Error 404 response
           content:
@@ -6884,13 +6885,13 @@ paths:
         - name: ldp:apiovh:output/opensearch/osd/get
           required: true
       x-expanded-response: DbaasLogsOsdWithIAM
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_osd
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_opensearch_osd
-        wrapperName: Get_v1_dbaas_logs_service_name_output_opensearch_osdResponse
+        wrapperKey: ldp_opensearch_osds
+        wrapperName: GetAllLdpOpensearchOsdsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpOpensearchOsd
       summary: Create an OpenSearch Dashboards instance
       description: Creates an OpenSearch Dashboards instance on the Logs Data Platform service.
       security:
@@ -6968,9 +6969,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/osd/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_output_opensearch_osd
   /dbaas/logs/{serviceName}/output/opensearch/osd/{osdId}:
     delete:
+      operationId: deleteLdpOpensearchOsd
       summary: Delete an OpenSearch Dashboards instance
       description: Deletes the OpenSearch Dashboards instance.
       security:
@@ -7049,8 +7050,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/osd/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_output_opensearch_osd_osd_id
     get:
+      operationId: getLdpOpensearchOsd
       summary: Get an OpenSearch Dashboards instance
       description: Returns the OpenSearch Dashboards instance.
       security:
@@ -7106,8 +7107,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/osd/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_osd_osd_id
     put:
+      operationId: editLdpOpensearchOsd
       summary: Update an OpenSearch Dashboards instance
       description: Updates the OpenSearch Dashboards instance.
       security:
@@ -7192,9 +7193,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/osd/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_output_opensearch_osd_osd_id
   /dbaas/logs/{serviceName}/output/opensearch/osd/{osdId}/url:
     get:
+      operationId: getLdpOpensearchOsdUrls
       summary: List OpenSearch Dashboards URLs
       description: Returns the OpenSearch Dashboards URLs of the Logs Data Platform service.
       security:
@@ -7219,7 +7220,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_output_opensearch_osd_osd_id_urlResponse'
+                $ref: '#/components/schemas/GetLdpOpensearchOsdUrlsResponse'
         '404':
           description: Error 404 response
           content:
@@ -7250,14 +7251,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:output/opensearch/osd/url/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_output_opensearch_osd_osd_id_url
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_output_opensearch_osd_osd_id_url
-        wrapperName: Get_v1_dbaas_logs_service_name_output_opensearch_osd_osd_id_urlResponse
+        wrapperKey: ldp_opensearch_osd_urls
+        wrapperName: GetLdpOpensearchOsdUrlsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/role:
     get:
+      operationId: getAllLdpRoles
       summary: List roles
       description: Returns the roles of the Logs Data Platform service. (Deprecated, will be removed)
       deprecated: true
@@ -7290,7 +7291,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_roleResponse'
+                $ref: '#/components/schemas/GetAllLdpRolesResponse'
         '403':
           description: Error 403 response
           content:
@@ -7340,13 +7341,13 @@ paths:
         - name: ldp:apiovh:role/get
           required: true
       x-expanded-response: DbaasLogsRole
-      operationId: get_v1_dbaas_logs_service_name_role
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_role
-        wrapperName: Get_v1_dbaas_logs_service_name_roleResponse
+        wrapperKey: ldp_roles
+        wrapperName: GetAllLdpRolesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpRole
       summary: Create a role
       description: Creates a role on the Logs Data Platform service. (Deprecated, will be removed)
       deprecated: true
@@ -7449,9 +7450,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_role
   /dbaas/logs/{serviceName}/role/{roleId}:
     delete:
+      operationId: deleteLdpRole
       summary: Delete a role
       description: Deletes the role. (Deprecated, will be removed)
       deprecated: true
@@ -7540,8 +7541,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_role_role_id
     get:
+      operationId: getLdpRole
       summary: Get a role
       description: Returns the role. (Deprecated, will be removed)
       deprecated: true
@@ -7623,8 +7624,8 @@ paths:
         - name: ldp:apiovh:role/get
           required: true
       x-response-identifier: roleId
-      operationId: get_v1_dbaas_logs_service_name_role_role_id
     put:
+      operationId: editLdpRole
       summary: Update a role
       description: Updates the role. (Deprecated, will be removed)
       deprecated: true
@@ -7719,9 +7720,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_role_role_id
   /dbaas/logs/{serviceName}/role/{roleId}/member:
     get:
+      operationId: getAllLdpRoleMembers
       summary: List role members
       description: Returns the role members of the Logs Data Platform service. (Deprecated, will be removed)
       deprecated: true
@@ -7756,7 +7757,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_role_role_id_memberResponse'
+                $ref: '#/components/schemas/GetAllLdpRoleMembersResponse'
         '403':
           description: Error 403 response
           content:
@@ -7810,13 +7811,13 @@ paths:
         - name: ldp:apiovh:role/member/get
           required: true
       x-expanded-response: DbaasLogsMember
-      operationId: get_v1_dbaas_logs_service_name_role_role_id_member
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_role_role_id_member
-        wrapperName: Get_v1_dbaas_logs_service_name_role_role_id_memberResponse
+        wrapperKey: ldp_role_members
+        wrapperName: GetAllLdpRoleMembersResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpRoleMember
       summary: Add a role member
       description: Adds a member to the role. (Deprecated, will be removed)
       deprecated: true
@@ -7919,9 +7920,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/member/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_role_role_id_member
   /dbaas/logs/{serviceName}/role/{roleId}/member/{username}:
     delete:
+      operationId: deleteLdpRoleMember
       summary: Remove a role member
       description: Removes a member from the role. (Deprecated, will be removed)
       deprecated: true
@@ -8024,8 +8025,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/member/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_role_role_id_member_username
     get:
+      operationId: getLdpRoleMember
       summary: Get a role member
       description: Returns the role member. (Deprecated, will be removed)
       deprecated: true
@@ -8117,8 +8118,8 @@ paths:
         - name: ldp:apiovh:role/member/get
           required: true
       x-response-identifier: username
-      operationId: get_v1_dbaas_logs_service_name_role_role_id_member_username
     put:
+      operationId: editLdpRoleMember
       summary: Update a role member
       description: Updates a member of the role. (Deprecated, will be removed)
       deprecated: true
@@ -8227,9 +8228,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/member/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_role_role_id_member_username
   /dbaas/logs/{serviceName}/role/{roleId}/permission:
     get:
+      operationId: getAllLdpRolePermissions
       summary: List role permissions
       description: Returns the role permissions of the Logs Data Platform service. (Deprecated, will be removed)
       deprecated: true
@@ -8264,7 +8265,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_role_role_id_permissionResponse'
+                $ref: '#/components/schemas/GetAllLdpRolePermissionsResponse'
         '404':
           description: Error 404 response
           content:
@@ -8299,14 +8300,14 @@ paths:
         - name: ldp:apiovh:role/permission/get
           required: true
       x-expanded-response: DbaasLogsPermission
-      operationId: get_v1_dbaas_logs_service_name_role_role_id_permission
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_role_role_id_permission
-        wrapperName: Get_v1_dbaas_logs_service_name_role_role_id_permissionResponse
+        wrapperKey: ldp_role_permissions
+        wrapperName: GetAllLdpRolePermissionsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/role/{roleId}/permission/alias:
     post:
+      operationId: createLdpRoleAliasPermission
       summary: Add an alias permission to a role
       description: Grants the role permission on an alias. (Deprecated, will be removed)
       deprecated: true
@@ -8428,9 +8429,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/permission/alias/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_role_role_id_permission_alias
   /dbaas/logs/{serviceName}/role/{roleId}/permission/dashboard:
     post:
+      operationId: createLdpRoleDashboardPermission
       summary: Add a dashboard permission to a role
       description: Grants the role permission on a dashboard. (Deprecated, will be removed)
       deprecated: true
@@ -8552,9 +8553,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/permission/dashboard/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_role_role_id_permission_dashboard
   /dbaas/logs/{serviceName}/role/{roleId}/permission/index:
     post:
+      operationId: createLdpRoleIndexPermission
       summary: Add an index permission to a role
       description: Grants the role permission on an index. (Deprecated, will be removed)
       deprecated: true
@@ -8676,9 +8677,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/permission/index/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_role_role_id_permission_index
   /dbaas/logs/{serviceName}/role/{roleId}/permission/osd:
     post:
+      operationId: createLdpRoleOsdPermission
       summary: Add an OpenSearch Dashboards permission to a role
       description: Grants the role permission on an OpenSearch Dashboards instance. (Deprecated, will be removed)
       deprecated: true
@@ -8796,9 +8797,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/permission/osd/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_role_role_id_permission_osd
   /dbaas/logs/{serviceName}/role/{roleId}/permission/stream:
     post:
+      operationId: createLdpRoleStreamPermission
       summary: Add a data stream permission to a role
       description: Grants the role permission on a data stream. (Deprecated, will be removed)
       deprecated: true
@@ -8920,9 +8921,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/permission/stream/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_role_role_id_permission_stream
   /dbaas/logs/{serviceName}/role/{roleId}/permission/{permissionId}:
     delete:
+      operationId: deleteLdpRolePermission
       summary: Delete a role permission
       description: Deletes the role permission. (Deprecated, will be removed)
       deprecated: true
@@ -9018,8 +9019,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:role/permission/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_role_role_id_permission_permission_id
     get:
+      operationId: getLdpRolePermission
       summary: Get a role permission
       description: Returns the role permission. (Deprecated, will be removed)
       deprecated: true
@@ -9093,9 +9094,9 @@ paths:
         - name: ldp:apiovh:role/permission/get
           required: true
       x-response-identifier: permissionId
-      operationId: get_v1_dbaas_logs_service_name_role_role_id_permission_permission_id
   /dbaas/logs/{serviceName}/serviceInfos:
     get:
+      operationId: getLdpServiceInfos
       summary: Get service information
       description: Returns the billing and contact information of the service.
       security:
@@ -9124,8 +9125,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:serviceInfos/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_service_infos
     put:
+      operationId: editLdpServiceInfos
       summary: Update service information
       description: Updates the renewal settings of the service.
       security:
@@ -9156,9 +9157,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:serviceInfos/edit
           required: true
-      operationId: put_v1_dbaas_logs_service_name_service_infos
   /dbaas/logs/{serviceName}/token:
     get:
+      operationId: getAllLdpTokens
       summary: List tokens
       description: Returns the tokens of the Logs Data Platform service. (Deprecated, will be removed)
       deprecated: true
@@ -9191,7 +9192,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_tokenResponse'
+                $ref: '#/components/schemas/GetAllLdpTokensResponse'
         '403':
           description: Error 403 response
           content:
@@ -9241,13 +9242,13 @@ paths:
         - name: ldp:apiovh:token/get
           required: true
       x-expanded-response: DbaasLogsToken
-      operationId: get_v1_dbaas_logs_service_name_token
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_token
-        wrapperName: Get_v1_dbaas_logs_service_name_tokenResponse
+        wrapperKey: ldp_tokens
+        wrapperName: GetAllLdpTokensResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLdpToken
       summary: Create a token
       description: Creates a token on the Logs Data Platform service. (Deprecated, will be removed)
       deprecated: true
@@ -9358,9 +9359,9 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:token/create
           required: true
-      operationId: post_v1_dbaas_logs_service_name_token
   /dbaas/logs/{serviceName}/token/{tokenId}:
     delete:
+      operationId: deleteLdpToken
       summary: Delete a token
       description: Deletes the token. (Deprecated, will be removed)
       deprecated: true
@@ -9453,8 +9454,8 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:token/delete
           required: true
-      operationId: delete_v1_dbaas_logs_service_name_token_token_id
     get:
+      operationId: getLdpToken
       summary: Get a token
       description: Returns the token. (Deprecated, will be removed)
       deprecated: true
@@ -9536,9 +9537,9 @@ paths:
         - name: ldp:apiovh:token/get
           required: true
       x-response-identifier: tokenId
-      operationId: get_v1_dbaas_logs_service_name_token_token_id
   /dbaas/logs/{serviceName}/url:
     get:
+      operationId: getLdpServiceUrls
       summary: List service URLs
       description: Returns the URLs exposed by the service.
       security:
@@ -9556,7 +9557,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dbaas_logs_service_name_urlResponse'
+                $ref: '#/components/schemas/GetLdpServiceUrlsResponse'
         '404':
           description: Error 404 response
           content:
@@ -9586,14 +9587,14 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:url/get
           required: true
-      operationId: get_v1_dbaas_logs_service_name_url
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dbaas_logs_service_name_url
-        wrapperName: Get_v1_dbaas_logs_service_name_urlResponse
+        wrapperKey: ldp_service_urls
+        wrapperName: GetLdpServiceUrlsResponse
         mediaType: application/json
         scalar: false
   /dbaas/logs/{serviceName}/user/changePassword:
     post:
+      operationId: changeLdpUserPassword
       summary: Change the service password
       description: Changes the password used to sign in to the service. (Deprecated, will be removed)
       deprecated: true
@@ -9673,7 +9674,6 @@ paths:
       x-iam-actions:
         - name: ldp:apiovh:user/changePassword
           required: true
-      operationId: post_v1_dbaas_logs_service_name_user_change_password
 components:
   schemas:
     iam.resource.TagFilter:
@@ -12397,7 +12397,7 @@ components:
         - LOGSTASH_FILTER
         - LOGSTASH_INPUT
         - LOGSTASH_PATTERN
-    Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive_archive_id_encryption_keyResponse:
+    GetLdpGraylogStreamArchiveEncryptionKeysResponse:
       type: object
       properties:
         items:
@@ -12407,7 +12407,7 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_indexResponse:
+    GetLdpOpensearchAliasIndexesResponse:
       type: object
       properties:
         items:
@@ -12417,7 +12417,7 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_streamResponse:
+    GetLdpOpensearchAliasStreamsResponse:
       type: object
       properties:
         items:
@@ -12427,216 +12427,216 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_dbaas_logsResponse:
+    GetAllLdpServicesResponse:
       type: object
       properties:
-        v1_dbaas_logs:
+        ldp_services:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.ServiceWithIAM'
-    Post_v1_dbaas_logs_service_name_change_contactResponse:
+    ChangeLdpContactResponse:
       type: object
       properties:
-        post_v1_dbaas_logs_service_name_change_contact:
+        change_ldp_contact:
           type: array
           items:
             type: object
             properties:
-              post_v1_dbaas_logs_service_name_change_contact:
+              change_ldp_contact:
                 type: integer
-    Get_v1_dbaas_logs_service_name_clusterResponse:
+    GetAllLdpClustersResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_cluster:
+        ldp_clusters:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Cluster'
-    Get_v1_dbaas_logs_service_name_cluster_cluster_id_retentionResponse:
+    GetAllLdpClusterRetentionsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_cluster_cluster_id_retention:
+        ldp_cluster_retentions:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.ClusterRetention'
-    Get_v1_dbaas_logs_service_name_encryption_keyResponse:
+    GetAllLdpEncryptionKeysResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_encryption_key:
+        ldp_encryption_keys:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.EncryptionKey'
-    Get_v1_dbaas_logs_service_name_inputResponse:
+    GetAllLdpInputsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_input:
+        ldp_inputs:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Input'
-    Get_v1_dbaas_logs_service_name_input_engineResponse:
+    GetAllLdpEnginesResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_input_engine:
+        ldp_engines:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Engine'
-    Get_v1_dbaas_logs_service_name_input_engine_engine_id_helperResponse:
+    GetAllLdpEngineHelpersResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_input_engine_engine_id_helper:
+        ldp_engine_helpers:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Helper'
-    Get_v1_dbaas_logs_service_name_input_input_id_actionResponse:
+    GetLdpInputActionsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_input_input_id_action:
+        ldp_input_actions:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.InputAction'
-    Get_v1_dbaas_logs_service_name_input_input_id_urlResponse:
+    GetLdpInputUrlsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_input_input_id_url:
+        ldp_input_urls:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Url'
-    Get_v1_dbaas_logs_service_name_operationResponse:
+    GetAllLdpOperationsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_operation:
+        ldp_operations:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Operation'
-    Get_v1_dbaas_logs_service_name_output_graylog_dashboardResponse:
+    GetAllLdpGraylogDashboardsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_graylog_dashboard:
+        ldp_graylog_dashboards:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.DashboardWithIAM'
-    Get_v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id_urlResponse:
+    GetLdpGraylogDashboardUrlsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_graylog_dashboard_dashboard_id_url:
+        ldp_graylog_dashboard_urls:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Url'
-    Get_v1_dbaas_logs_service_name_output_graylog_streamResponse:
+    GetAllLdpGraylogStreamsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_graylog_stream:
+        ldp_graylog_streams:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.StreamWithIAM'
-    Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alertResponse:
+    GetAllLdpGraylogStreamAlertsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_graylog_stream_stream_id_alert:
+        ldp_graylog_stream_alerts:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.StreamAlertCondition'
-    Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archiveResponse:
+    GetAllLdpGraylogStreamArchivesResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_graylog_stream_stream_id_archive:
+        ldp_graylog_stream_archives:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Archive'
-    Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_ruleResponse:
+    GetAllLdpGraylogStreamRulesResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_graylog_stream_stream_id_rule:
+        ldp_graylog_stream_rules:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.StreamRule'
-    Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_subscriptionResponse:
+    GetAllLdpGraylogStreamSubscriptionsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_graylog_stream_stream_id_subscription:
+        ldp_graylog_stream_subscriptions:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogSubscription'
-    Get_v1_dbaas_logs_service_name_output_graylog_stream_stream_id_urlResponse:
+    GetLdpGraylogStreamUrlsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_graylog_stream_stream_id_url:
+        ldp_graylog_stream_urls:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Url'
-    Get_v1_dbaas_logs_service_name_output_opensearch_aliasResponse:
+    GetAllLdpOpensearchAliasesResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_opensearch_alias:
+        ldp_opensearch_aliases:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.AliasWithIAM'
-    Get_v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_urlResponse:
+    GetLdpOpensearchAliasUrlsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_opensearch_alias_alias_id_url:
+        ldp_opensearch_alias_urls:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Url'
-    Get_v1_dbaas_logs_service_name_output_opensearch_indexResponse:
+    GetAllLdpOpensearchIndexesResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_opensearch_index:
+        ldp_opensearch_indexes:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.IndexWithIAM'
-    Get_v1_dbaas_logs_service_name_output_opensearch_index_index_id_urlResponse:
+    GetLdpOpensearchIndexUrlsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_opensearch_index_index_id_url:
+        ldp_opensearch_index_urls:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Url'
-    Get_v1_dbaas_logs_service_name_output_opensearch_osdResponse:
+    GetAllLdpOpensearchOsdsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_opensearch_osd:
+        ldp_opensearch_osds:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.OsdWithIAM'
-    Get_v1_dbaas_logs_service_name_output_opensearch_osd_osd_id_urlResponse:
+    GetLdpOpensearchOsdUrlsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_output_opensearch_osd_osd_id_url:
+        ldp_opensearch_osd_urls:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Url'
-    Get_v1_dbaas_logs_service_name_roleResponse:
+    GetAllLdpRolesResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_role:
+        ldp_roles:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Role'
-    Get_v1_dbaas_logs_service_name_role_role_id_memberResponse:
+    GetAllLdpRoleMembersResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_role_role_id_member:
+        ldp_role_members:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Member'
-    Get_v1_dbaas_logs_service_name_role_role_id_permissionResponse:
+    GetAllLdpRolePermissionsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_role_role_id_permission:
+        ldp_role_permissions:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Permission'
-    Get_v1_dbaas_logs_service_name_tokenResponse:
+    GetAllLdpTokensResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_token:
+        ldp_tokens:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Token'
-    Get_v1_dbaas_logs_service_name_urlResponse:
+    GetLdpServiceUrlsResponse:
       type: object
       properties:
-        v1_dbaas_logs_service_name_url:
+        ldp_service_urls:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.Url'

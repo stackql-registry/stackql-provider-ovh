@@ -8,8 +8,9 @@ info:
 paths:
   /license/office:
     get:
+      operationId: getAllLicenseOffices
       summary: List tenants
-      description: Returns the service names of the tenants. (Alpha version)
+      description: Returns the service names of the tenants.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -35,29 +36,29 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_license_officeResponse'
+                $ref: '#/components/schemas/GetAllLicenseOfficesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
           - Microsoft 365
           - General Information@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: licenseOffice:apiovh:get
           required: true
       x-expanded-response: LicenseOfficeOfficeTenantNativeWithIAM
-      operationId: get_v1_license_office
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_license_office
-        wrapperName: Get_v1_license_officeResponse
+        wrapperKey: license_offices
+        wrapperName: GetAllLicenseOfficesResponse
         mediaType: application/json
         scalar: false
   /license/office/{serviceName}:
     get:
+      operationId: getLicenseOffice
       summary: Get a tenant
-      description: Returns the display name, contact details, service type, status and creation date of the tenant, and whether the Microsoft Customer Agreement (MCA) is accepted. (Alpha version)
+      description: Returns the display name, contact details, service type, status and creation date of the tenant, and whether the Microsoft Customer Agreement (MCA) is accepted.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -80,15 +81,15 @@ paths:
           - Microsoft 365
           - General Information@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: licenseOffice:apiovh:get
           required: true
-      operationId: get_v1_license_office_service_name
     put:
+      operationId: editLicenseOffice
       summary: Update a tenant
-      description: 'Updates the display name and the contact details of the tenant: first name, last name, address, zip code, city and phone number. (Alpha version)'
+      description: 'Updates the display name and the contact details of the tenant: first name, last name, address, zip code, city and phone number.'
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -113,16 +114,16 @@ paths:
           - Microsoft 365
           - General Information@@@30
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: licenseOffice:apiovh:edit
           required: true
-      operationId: put_v1_license_office_service_name
   /license/office/{serviceName}/domain:
     get:
+      operationId: getAllLicenseOfficeDomains
       summary: List domains
-      description: Returns the names of the domains of the tenant. (Alpha version)
+      description: Returns the names of the domains of the tenant.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -145,29 +146,29 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_license_office_service_name_domainResponse'
+                $ref: '#/components/schemas/GetAllLicenseOfficeDomainsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
           - Microsoft 365
           - Domains@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: licenseOffice:apiovh:domain/get
           required: true
       x-expanded-response: LicenseOfficeDomainNative
-      operationId: get_v1_license_office_service_name_domain
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_license_office_service_name_domain
-        wrapperName: Get_v1_license_office_service_name_domainResponse
+        wrapperKey: license_office_domains
+        wrapperName: GetAllLicenseOfficeDomainsResponse
         mediaType: application/json
         scalar: false
   /license/office/{serviceName}/domain/{domainName}:
     get:
+      operationId: getLicenseOfficeDomain
       summary: Get a domain
-      description: Returns the status of the domain, `ok` or `unverified`, and the TXT record required to validate it. (Alpha version)
+      description: Returns the status of the domain, `ok` or `unverified`, and the TXT record required to validate it.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -196,17 +197,17 @@ paths:
           - Microsoft 365
           - Domains@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: licenseOffice:apiovh:domain/get
           required: true
       x-response-identifier: domainName
-      operationId: get_v1_license_office_service_name_domain_domain_name
   /license/office/{serviceName}/pendingTask:
     get:
+      operationId: getAllLicenseOfficePendingTasks
       summary: List tenant tasks
-      description: Returns the IDs of the pending tasks of the tenant. (Alpha version)
+      description: Returns the IDs of the pending tasks of the tenant.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -229,29 +230,29 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_license_office_service_name_pending_taskResponse'
+                $ref: '#/components/schemas/GetAllLicenseOfficePendingTasksResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
           - Microsoft 365
           - Tasks@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: licenseOffice:apiovh:pendingTask/get
           required: true
       x-expanded-response: LicenseOfficeOfficeTaskNative
-      operationId: get_v1_license_office_service_name_pending_task
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_license_office_service_name_pending_task
-        wrapperName: Get_v1_license_office_service_name_pending_taskResponse
+        wrapperKey: license_office_pending_tasks
+        wrapperName: GetAllLicenseOfficePendingTasksResponse
         mediaType: application/json
         scalar: false
   /license/office/{serviceName}/pendingTask/{id}:
     get:
+      operationId: getLicenseOfficePendingTask
       summary: Get a tenant task
-      description: Returns the function, status, creation date and completion date of the task. (Alpha version)
+      description: Returns the function, status, creation date and completion date of the task.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -280,13 +281,12 @@ paths:
           - Microsoft 365
           - Tasks@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: licenseOffice:apiovh:pendingTask/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_license_office_service_name_pending_task_id
   /license/office/{serviceName}/serviceInfos:
     get:
       summary: Get service information
@@ -354,8 +354,9 @@ paths:
       operationId: put_v1_license_office_service_name_service_infos
   /license/office/{serviceName}/usageStatistics:
     get:
+      operationId: getLicenseOfficeUsageStatistics
       summary: Get tenant usage statistics
-      description: Returns, for each day between `from` and `to`, the peak and end-of-day counts of activated licenses of the tenant, by license type. (Alpha version)
+      description: Returns, for each day between `from` and `to`, the peak and end-of-day counts of activated licenses of the tenant, by license type.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -383,26 +384,26 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_license_office_service_name_usage_statisticsResponse'
+                $ref: '#/components/schemas/GetLicenseOfficeUsageStatisticsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
           - Microsoft 365
           - Usage@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: licenseOffice:apiovh:usageStatistics/get
           required: true
-      operationId: get_v1_license_office_service_name_usage_statistics
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_license_office_service_name_usage_statistics
-        wrapperName: Get_v1_license_office_service_name_usage_statisticsResponse
+        wrapperKey: license_office_usage_statistics
+        wrapperName: GetLicenseOfficeUsageStatisticsResponse
         mediaType: application/json
         scalar: false
   /license/office/{serviceName}/user:
     get:
+      operationId: getAllLicenseOfficeUsers
       summary: List users
       description: Returns the activation emails of the users of the tenant. Filter them by `activationEmail`, `firstName`, `lastName` or `licences`.
       security:
@@ -445,7 +446,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_license_office_service_name_userResponse'
+                $ref: '#/components/schemas/GetAllLicenseOfficeUsersResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -458,13 +459,13 @@ paths:
         - name: licenseOffice:apiovh:user/get
           required: true
       x-expanded-response: LicenseOfficeOfficeUserNative
-      operationId: get_v1_license_office_service_name_user
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_license_office_service_name_user
-        wrapperName: Get_v1_license_office_service_name_userResponse
+        wrapperKey: license_office_users
+        wrapperName: GetAllLicenseOfficeUsersResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createLicenseOfficeUser
       summary: Create a user
       description: Creates a user from a `login` on a `domain` of the tenant, with a license, optional first and last names and a usage location, and returns the task.
       security:
@@ -500,9 +501,9 @@ paths:
       x-iam-actions:
         - name: licenseOffice:apiovh:user/create
           required: true
-      operationId: post_v1_license_office_service_name_user
   /license/office/{serviceName}/user/{activationEmail}:
     delete:
+      operationId: deleteLicenseOfficeUser
       summary: Delete a user
       description: Deletes the user and returns the task.
       security:
@@ -538,8 +539,8 @@ paths:
       x-iam-actions:
         - name: licenseOffice:apiovh:user/delete
           required: true
-      operationId: delete_v1_license_office_service_name_user_activation_email
     get:
+      operationId: getLicenseOfficeUser
       summary: Get a user
       description: Returns the names, activation email, licenses and state of the user. `isVirtual` tells whether it is a user slot or a real user.
       security:
@@ -576,8 +577,8 @@ paths:
         - name: licenseOffice:apiovh:user/get
           required: true
       x-response-identifier: activationEmail
-      operationId: get_v1_license_office_service_name_user_activation_email
     put:
+      operationId: editLicenseOfficeUser
       summary: Update a user
       description: Updates the first name, last name and activation email of the user, and `deleteAtExpiration`, which ends the user slot at the next renewal.
       security:
@@ -615,9 +616,9 @@ paths:
       x-iam-actions:
         - name: licenseOffice:apiovh:user/edit
           required: true
-      operationId: put_v1_license_office_service_name_user_activation_email
   /license/office/{serviceName}/user/{activationEmail}/changePassword:
     post:
+      operationId: changeLicenseOfficeUserPassword
       summary: Change a user password
       description: Changes the password of the user and returns the task. Leave `password` empty to receive a generated password by email. Set `shouldSendMail` to send the new password to `notifyEmail`, the admin contact email by default.
       security:
@@ -659,7 +660,6 @@ paths:
       x-iam-actions:
         - name: licenseOffice:apiovh:user/changePassword
           required: true
-      operationId: post_v1_license_office_service_name_user_activation_email_change_password
 components:
   schemas:
     iam.resource.TagFilter:
@@ -2582,38 +2582,38 @@ components:
         - IN_CREATION
         - OK
         - SUSPENDED
-    Get_v1_license_officeResponse:
+    GetAllLicenseOfficesResponse:
       type: object
       properties:
-        v1_license_office:
+        license_offices:
           type: array
           items:
             $ref: '#/components/schemas/license.office.OfficeTenantNativeWithIAM'
-    Get_v1_license_office_service_name_domainResponse:
+    GetAllLicenseOfficeDomainsResponse:
       type: object
       properties:
-        v1_license_office_service_name_domain:
+        license_office_domains:
           type: array
           items:
             $ref: '#/components/schemas/license.office.DomainNative'
-    Get_v1_license_office_service_name_pending_taskResponse:
+    GetAllLicenseOfficePendingTasksResponse:
       type: object
       properties:
-        v1_license_office_service_name_pending_task:
+        license_office_pending_tasks:
           type: array
           items:
             $ref: '#/components/schemas/license.office.OfficeTaskNative'
-    Get_v1_license_office_service_name_usage_statisticsResponse:
+    GetLicenseOfficeUsageStatisticsResponse:
       type: object
       properties:
-        v1_license_office_service_name_usage_statistics:
+        license_office_usage_statistics:
           type: array
           items:
             $ref: '#/components/schemas/license.office.OfficeCurrentStatisticsNative'
-    Get_v1_license_office_service_name_userResponse:
+    GetAllLicenseOfficeUsersResponse:
       type: object
       properties:
-        v1_license_office_service_name_user:
+        license_office_users:
           type: array
           items:
             $ref: '#/components/schemas/license.office.OfficeUserNative'

@@ -133,35 +133,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a server (Beta version)</td>
+    <td>Get a server</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List servers (Beta version)</td>
+    <td>List servers</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-address"><code>address</code></a>, <a href="#parameter-port"><code>port</code></a></td>
     <td></td>
-    <td>Add a server (Beta version)</td>
+    <td>Add a server</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a server (Beta version)</td>
+    <td>Update a server</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Remove a server (Beta version)</td>
+    <td>Remove a server</td>
 </tr>
 </tbody>
 </table>
@@ -213,7 +213,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a server (Beta version)
+Get a server
 
 ```sql
 SELECT
@@ -229,7 +229,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List servers (Beta version)
+List servers
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Add a server (Beta version)
+Add a server
 
 ```sql
 INSERT INTO ovh.ssl_gateway.servers (
@@ -309,7 +309,7 @@ state
 >
 <TabItem value="update">
 
-Update a server (Beta version)
+Update a server
 
 ```sql
 UPDATE ovh.ssl_gateway.servers
@@ -334,7 +334,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Remove a server (Beta version)
+Remove a server
 
 ```sql
 DELETE FROM ovh.ssl_gateway.servers

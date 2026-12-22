@@ -143,28 +143,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a filtering rule</td>
+    <td>Get a filtering rule. Returns the call filtering rule: number, nature, list type (incoming or outgoing, whitelist or blacklist) and status.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List filtering rules</td>
+    <td>List filtering rules. Returns the identifiers of the call filtering rules of the service. Each rule allows or blocks a number.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-nature"><code>nature</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Create a filtering rule</td>
+    <td>Create a filtering rule. Creates a call filtering rule that allows or blocks a number or a nature of numbers (special, international, voicemail, services or fax), for incoming or outgoing calls.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a filtering rule</td>
+    <td>Delete a filtering rule. Deletes the call filtering rule. The number or nature of numbers it covered is no longer allowed or blocked by it.</td>
 </tr>
 </tbody>
 </table>
@@ -221,7 +221,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a filtering rule
+Get a filtering rule. Returns the call filtering rule: number, nature, list type (incoming or outgoing, whitelist or blacklist) and status.
 
 ```sql
 SELECT
@@ -239,7 +239,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List filtering rules
+List filtering rules. Returns the identifiers of the call filtering rules of the service. Each rule allows or blocks a number.
 
 ```sql
 SELECT
@@ -269,7 +269,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a filtering rule
+Create a filtering rule. Creates a call filtering rule that allows or blocks a number or a nature of numbers (special, international, voicemail, services or fax), for incoming or outgoing calls.
 
 ```sql
 INSERT INTO ovh.telephony.screen_screen_lists (
@@ -329,7 +329,7 @@ SELECT
 >
 <TabItem value="delete">
 
-Delete a filtering rule
+Delete a filtering rule. Deletes the call filtering rule. The number or nature of numbers it covered is no longer allowed or blocked by it.
 
 ```sql
 DELETE FROM ovh.telephony.screen_screen_lists

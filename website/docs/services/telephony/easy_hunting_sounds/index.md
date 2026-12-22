@@ -113,21 +113,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-sound_id"><code>sound_id</code></a></td>
     <td></td>
-    <td>Get a sound</td>
+    <td>Get a sound. Returns the sound of the service: its identifier and filename. Sounds are played by queues and voice menus.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List sounds</td>
+    <td>List sounds. Returns the identifiers of the sound files of the service. Add a sound with the soundUpload call, from /me/document or a URL.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-sound_id"><code>sound_id</code></a></td>
     <td></td>
-    <td>Delete a sound</td>
+    <td>Delete a sound. Deletes the sound of the service, identified by its ID. Queues and voice menus can no longer play it.</td>
 </tr>
 </tbody>
 </table>
@@ -184,7 +184,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a sound
+Get a sound. Returns the sound of the service: its identifier and filename. Sounds are played by queues and voice menus.
 
 ```sql
 SELECT
@@ -199,7 +199,7 @@ AND sound_id = '{{ sound_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List sounds
+List sounds. Returns the identifiers of the sound files of the service. Add a sound with the soundUpload call, from /me/document or a URL.
 
 ```sql
 SELECT
@@ -225,7 +225,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="delete">
 
-Delete a sound
+Delete a sound. Deletes the sound of the service, identified by its ID. Queues and voice menus can no longer play it.
 
 ```sql
 DELETE FROM ovh.telephony.easy_hunting_sounds

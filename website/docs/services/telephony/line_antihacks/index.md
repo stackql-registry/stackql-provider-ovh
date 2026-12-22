@@ -79,14 +79,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List numbers blocked by antihack</td>
+    <td>List numbers blocked by antihack. Returns the numbers and short codes blocked by the automatic antihack protection of the line.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-action"><code>action</code></a></td>
     <td></td>
-    <td>Clean antihack restrictions</td>
+    <td>Clean antihack restrictions. Authorizes or blocks one number, or all the numbers, restricted by the antihack protection of the line.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List numbers blocked by antihack
+List numbers blocked by antihack. Returns the numbers and short codes blocked by the automatic antihack protection of the line.
 
 ```sql
 SELECT
@@ -157,7 +157,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="create">
 
-Clean antihack restrictions
+Clean antihack restrictions. Authorizes or blocks one number, or all the numbers, restricted by the antihack protection of the line.
 
 ```sql
 INSERT INTO ovh.telephony.line_antihacks (

@@ -113,14 +113,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-legacy_vrack"><code>legacy_vrack</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a legacy vRack (deprecated). Returns the bridged legacy vRack. (Deprecated, will be removed)</td>
+    <td>Get an attached legacy vRack (deprecated) (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List legacy vRacks (deprecated). Returns the legacy vRacks (vrackXXXX) bridged in the vRack. (Deprecated, will be removed)</td>
+    <td>List attached legacy vRacks (deprecated) (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -186,7 +186,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a legacy vRack (deprecated). Returns the bridged legacy vRack. (Deprecated, will be removed)
+Get an attached legacy vRack (deprecated) (Deprecated, will be removed)
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List legacy vRacks (deprecated). Returns the legacy vRacks (vrackXXXX) bridged in the vRack. (Deprecated, will be removed)
+List attached legacy vRacks (deprecated) (Deprecated, will be removed)
 
 ```sql
 SELECT

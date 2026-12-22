@@ -153,35 +153,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-document_id"><code>document_id</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get a porting document</td>
+    <td>Get a porting document. Returns the porting document: name, description, size, and the URLs to download and upload the file.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List porting documents</td>
+    <td>List porting documents. Returns the identifiers of the documents attached to the number porting. Get a porting document for its name, size and download URL.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Create a porting document</td>
+    <td>Create a porting document. Creates a document for the number porting. Returns the URL to upload the file.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-document_id"><code>document_id</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Update a porting document</td>
+    <td>Update a porting document. Updates the name and the description of the porting document. The file itself is uploaded with the upload URL of the document.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-document_id"><code>document_id</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete a porting document</td>
+    <td>Delete a porting document. Deletes the porting document and its file. It is no longer attached to the number porting.</td>
 </tr>
 </tbody>
 </table>
@@ -238,7 +238,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a porting document
+Get a porting document. Returns the porting document: name, description, size, and the URLs to download and upload the file.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List porting documents
+List porting documents. Returns the identifiers of the documents attached to the number porting. Get a porting document for its name, size and download URL.
 
 ```sql
 SELECT
@@ -288,7 +288,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a porting document
+Create a porting document. Creates a document for the number porting. Returns the URL to upload the file.
 
 ```sql
 INSERT INTO ovh.telephony.portability_documents (
@@ -347,7 +347,7 @@ size
 >
 <TabItem value="update">
 
-Update a porting document
+Update a porting document. Updates the name and the description of the porting document. The file itself is uploaded with the upload URL of the document.
 
 ```sql
 UPDATE ovh.telephony.portability_documents
@@ -373,7 +373,7 @@ AND id = '{{ id }}' --required;
 >
 <TabItem value="delete">
 
-Delete a porting document
+Delete a porting document. Deletes the porting document and its file. It is no longer attached to the number porting.
 
 ```sql
 DELETE FROM ovh.telephony.portability_documents

@@ -123,14 +123,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-allowed_account_id"><code>allowed_account_id</code></a>, <a href="#parameter-email"><code>email</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns the ID of the account allowed to send emails as the email account, and the creation date of the permission. (Alpha version)</td>
+    <td>Returns the ID of the account allowed to send emails as the email account, and the creation date of the permission.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-email"><code>email</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the IDs of the accounts allowed to send emails as the email account. (Alpha version)</td>
+    <td>Returns the IDs of the accounts allowed to send emails as the email account.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -201,7 +201,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the ID of the account allowed to send emails as the email account, and the creation date of the permission. (Alpha version)
+Returns the ID of the account allowed to send emails as the email account, and the creation date of the permission.
 
 ```sql
 SELECT
@@ -217,7 +217,7 @@ AND service = '{{ service }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the IDs of the accounts allowed to send emails as the email account. (Alpha version)
+Returns the IDs of the accounts allowed to send emails as the email account.
 
 ```sql
 SELECT

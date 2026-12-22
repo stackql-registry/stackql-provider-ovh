@@ -233,42 +233,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get an RMA</td>
+    <td>Get an RMA. Returns the RMA: type, process, status and steps, creation, reception and termination dates, equipment reference and shipping contact.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List RMAs</td>
+    <td>List RMAs. Returns the identifiers of the RMAs of the phone. An RMA is a request to return or exchange a phone.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Create an RMA</td>
+    <td>Create an RMA. Creates an RMA to return the phone and keep the service, or to exchange it for another phone. Returns the RMA identifier.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update an RMA</td>
+    <td>Update an RMA. Updates the shipping contact used for an exchange and the process determined for the returned phone.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Cancel an RMA</td>
+    <td>Cancel an RMA. Cancels the RMA of the phone. Only an RMA marked as cancellable, as returned when getting the RMA, can be cancelled.</td>
 </tr>
 <tr>
     <td><a href="#change_type"><CopyableCode code="change_type" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Change the RMA type</td>
+    <td>Change the RMA type. Changes the type of the RMA to a termination (resiliate) or a phone restitution (toSip).</td>
 </tr>
 </tbody>
 </table>
@@ -335,7 +335,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an RMA
+Get an RMA. Returns the RMA: type, process, status and steps, creation, reception and termination dates, equipment reference and shipping contact.
 
 ```sql
 SELECT
@@ -362,7 +362,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List RMAs
+List RMAs. Returns the identifiers of the RMAs of the phone. An RMA is a request to return or exchange a phone.
 
 ```sql
 SELECT
@@ -401,7 +401,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create an RMA
+Create an RMA. Creates an RMA to return the phone and keep the service, or to exchange it for another phone. Returns the RMA identifier.
 
 ```sql
 INSERT INTO ovh.telephony.line_phone_rmas (
@@ -468,7 +468,7 @@ id
 >
 <TabItem value="update">
 
-Update an RMA
+Update an RMA. Updates the shipping contact used for an exchange and the process determined for the returned phone.
 
 ```sql
 UPDATE ovh.telephony.line_phone_rmas
@@ -494,7 +494,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Cancel an RMA
+Cancel an RMA. Cancels the RMA of the phone. Only an RMA marked as cancellable, as returned when getting the RMA, can be cancelled.
 
 ```sql
 DELETE FROM ovh.telephony.line_phone_rmas
@@ -519,7 +519,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_type">
 
-Change the RMA type
+Change the RMA type. Changes the type of the RMA to a termination (resiliate) or a phone restitution (toSip).
 
 ```sql
 EXEC ovh.telephony.line_phone_rmas.change_type 

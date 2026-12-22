@@ -283,14 +283,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns the state, offer, hostname and web interface URL of the service, its message size limits, its password and lockout policy, and its spam and virus configuration. (Alpha version)</td>
+    <td>Returns the state, offer, hostname and web interface URL of the service, its message size limits, its password and lockout policy, and its spam and virus configuration.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the names of the Email Pro services of the account. Filter them by IAM tags with `iamTags`. (Alpha version)</td>
+    <td>Returns the names of the Email Pro services of the account. Filter them by IAM tags with `iamTags`.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -363,7 +363,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the state, offer, hostname and web interface URL of the service, its message size limits, its password and lockout policy, and its spam and virus configuration. (Alpha version)
+Returns the state, offer, hostname and web interface URL of the service, its message size limits, its password and lockout policy, and its spam and virus configuration.
 
 ```sql
 SELECT
@@ -393,7 +393,7 @@ WHERE service = '{{ service }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the names of the Email Pro services of the account. Filter them by IAM tags with `iamTags`. (Alpha version)
+Returns the names of the Email Pro services of the account. Filter them by IAM tags with `iamTags`.
 
 ```sql
 SELECT

@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-vrack_services_id"><code>vrack_services_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns, by availability zone, the dedicated server interfaces that can be added to the vRack Services, with the server each one belongs to.</td>
+    <td>Returns, by availability zone, the dedicated server interfaces that can be added to the vRack Services, with the server each one belongs to. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns, by availability zone, the dedicated server interfaces that can be added to the vRack Services, with the server each one belongs to.
+Returns, by availability zone, the dedicated server interfaces that can be added to the vRack Services, with the server each one belongs to. (Beta version)
 
 ```sql
 SELECT

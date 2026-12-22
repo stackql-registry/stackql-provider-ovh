@@ -8,6 +8,7 @@ info:
 paths:
   /dedicated/ceph:
     get:
+      operationId: getAllDedicatedCephs
       summary: List clusters
       description: Returns the service names of the clusters, which are also their Ceph fsid.
       security:
@@ -35,7 +36,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dedicated_cephResponse'
+                $ref: '#/components/schemas/GetAllDedicatedCephsResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -48,14 +49,14 @@ paths:
         - name: dedicatedCeph:apiovh:get
           required: true
       x-expanded-response: DedicatedCephClusterGetResponseWithIAM
-      operationId: get_v1_dedicated_ceph
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dedicated_ceph
-        wrapperName: Get_v1_dedicated_cephResponse
+        wrapperKey: dedicated_cephs
+        wrapperName: GetAllDedicatedCephsResponse
         mediaType: application/json
         scalar: false
   /dedicated/ceph/{serviceName}:
     get:
+      operationId: getDedicatedCeph
       summary: Get a cluster
       description: Returns the configuration and the current state of the cluster. The status is INSTALLED once all requested tasks are done.
       security:
@@ -85,8 +86,8 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:get
           required: true
-      operationId: get_v1_dedicated_ceph_service_name
     put:
+      operationId: editDedicatedCeph
       summary: Update a cluster
       description: Updates the label and the CRUSH tunables of the cluster.
       security:
@@ -122,9 +123,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:put
           required: true
-      operationId: put_v1_dedicated_ceph_service_name
   /dedicated/ceph/{serviceName}/acl:
     get:
+      operationId: getAllDedicatedCephAcls
       summary: List IP ACLs
       description: Returns the IP ACLs of the cluster. Only the networks listed in an ACL can connect to the cluster.
       security:
@@ -142,7 +143,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dedicated_ceph_service_name_aclResponse'
+                $ref: '#/components/schemas/GetAllDedicatedCephAclsResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -156,13 +157,13 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: DedicatedCephAclGetResponse
-      operationId: get_v1_dedicated_ceph_service_name_acl
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dedicated_ceph_service_name_acl
-        wrapperName: Get_v1_dedicated_ceph_service_name_aclResponse
+        wrapperKey: dedicated_ceph_acls
+        wrapperName: GetAllDedicatedCephAclsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createDedicatedCephAcls
       summary: Create IP ACLs
       description: Creates one IP ACL for each network in aclList, to allow it to connect to the cluster. The ACLs also apply to CephFS.
       security:
@@ -198,9 +199,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:acl/create
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_acl
   /dedicated/ceph/{serviceName}/acl/{aclId}:
     delete:
+      operationId: deleteDedicatedCephAcl
       summary: Delete an IP ACL
       description: Deletes the IP ACL. Clients in its network can no longer connect to the cluster.
       security:
@@ -236,8 +237,8 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:acl/delete
           required: true
-      operationId: delete_v1_dedicated_ceph_service_name_acl_acl_id
     get:
+      operationId: getDedicatedCephAcl
       summary: Get an IP ACL
       description: Returns an IP ACL, which allows one network to connect to the cluster.
       security:
@@ -274,9 +275,9 @@ paths:
         - name: dedicatedCeph:apiovh:acl/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_dedicated_ceph_service_name_acl_acl_id
   /dedicated/ceph/{serviceName}/cephfs:
     get:
+      operationId: getAllDedicatedCephCephfs
       summary: List CephFS filesystems
       description: Returns the CephFS filesystems of the cluster. The list is empty until a filesystem is enabled.
       security:
@@ -294,7 +295,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dedicated_ceph_service_name_cephfsResponse'
+                $ref: '#/components/schemas/GetAllDedicatedCephCephfsResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -308,14 +309,14 @@ paths:
           required: true
       x-response-identifier: fsName
       x-expanded-response: DedicatedCephCephfsGetResponse
-      operationId: get_v1_dedicated_ceph_service_name_cephfs
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dedicated_ceph_service_name_cephfs
-        wrapperName: Get_v1_dedicated_ceph_service_name_cephfsResponse
+        wrapperKey: dedicated_ceph_cephfs
+        wrapperName: GetAllDedicatedCephCephfsResponse
         mediaType: application/json
         scalar: false
   /dedicated/ceph/{serviceName}/cephfs/{fsName}:
     delete:
+      operationId: deleteDedicatedCephCephfs
       summary: Delete a CephFS filesystem
       description: Permanently deletes the filesystem and all its data. Only a disabled filesystem can be deleted.
       security:
@@ -351,8 +352,8 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:cephfs/delete
           required: true
-      operationId: delete_v1_dedicated_ceph_service_name_cephfs_fs_name
     get:
+      operationId: getDedicatedCephCephfs
       summary: Get a CephFS filesystem
       description: Returns a CephFS filesystem of the cluster.
       security:
@@ -389,9 +390,9 @@ paths:
         - name: dedicatedCeph:apiovh:cephfs/get
           required: true
       x-response-identifier: fsName
-      operationId: get_v1_dedicated_ceph_service_name_cephfs_fs_name
   /dedicated/ceph/{serviceName}/cephfs/{fsName}/disable:
     post:
+      operationId: disableDedicatedCephCephfs
       summary: Disable a CephFS filesystem
       description: Blocks access to the filesystem and keeps its data. The filesystem can be enabled again later.
       security:
@@ -427,9 +428,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:cephfs/disable
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_cephfs_fs_name_disable
   /dedicated/ceph/{serviceName}/cephfs/{fsName}/enable:
     post:
+      operationId: enableDedicatedCephCephfs
       summary: Enable a CephFS filesystem
       description: Enables the filesystem, which becomes available within a few minutes. Only one filesystem can be enabled, and it must be named fs-default.
       security:
@@ -465,9 +466,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:cephfs/enable
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_cephfs_fs_name_enable
   /dedicated/ceph/{serviceName}/changeContact:
     post:
+      operationId: changeDedicatedCephContact
       summary: Change contacts
       description: Starts the change of the admin, tech or billing contact and returns the request IDs.
       security:
@@ -491,7 +492,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Post_v1_dedicated_ceph_service_name_change_contactResponse'
+                $ref: '#/components/schemas/ChangeDedicatedCephContactResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -503,15 +504,15 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:changeContact
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_change_contact
       x-stackql-bare-array-wrap:
-        wrapperKey: post_v1_dedicated_ceph_service_name_change_contact
-        wrapperName: Post_v1_dedicated_ceph_service_name_change_contactResponse
+        wrapperKey: change_dedicated_ceph_contact
+        wrapperName: ChangeDedicatedCephContactResponse
         mediaType: application/json
         scalar: true
-        columnName: post_v1_dedicated_ceph_service_name_change_contact
+        columnName: change_dedicated_ceph_contact
   /dedicated/ceph/{serviceName}/confirmTermination:
     post:
+      operationId: confirmDedicatedCephTermination
       summary: Confirm termination
       description: Confirms the termination with the token sent by email. The reason and comments are optional.
       security:
@@ -547,9 +548,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:confirmTermination
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_confirm_termination
   /dedicated/ceph/{serviceName}/health:
     get:
+      operationId: getDedicatedCephHealth
       summary: Get the cluster health
       description: Returns whether the cluster is working normally and how full it is.
       security:
@@ -579,9 +580,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:health/get
           required: true
-      operationId: get_v1_dedicated_ceph_service_name_health
   /dedicated/ceph/{serviceName}/osd/blocklist:
     get:
+      operationId: getDedicatedCephOsdBlocklist
       summary: List blocklist entries
       description: Returns the client sessions currently blocklisted by the OSDs. (Beta version)
       security:
@@ -611,9 +612,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:osd/blocklist
           required: true
-      operationId: get_v1_dedicated_ceph_service_name_osd_blocklist
   /dedicated/ceph/{serviceName}/osd/blocklist/{address}:
     delete:
+      operationId: deleteDedicatedCephOsdBlocklistEntry
       summary: Delete a blocklist entry
       description: 'Removes the client session from the OSD blocklist. This may corrupt data: read the Ceph documentation before calling. (Beta version)'
       security:
@@ -645,9 +646,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:osd/blocklist/delete
           required: true
-      operationId: delete_v1_dedicated_ceph_service_name_osd_blocklist_address
   /dedicated/ceph/{serviceName}/pool:
     get:
+      operationId: getAllDedicatedCephPools
       summary: List pools
       description: Returns the pools of the cluster.
       security:
@@ -665,7 +666,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dedicated_ceph_service_name_poolResponse'
+                $ref: '#/components/schemas/GetAllDedicatedCephPoolsResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -679,13 +680,13 @@ paths:
           required: true
       x-response-identifier: name
       x-expanded-response: DedicatedCephPoolGetResponse
-      operationId: get_v1_dedicated_ceph_service_name_pool
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dedicated_ceph_service_name_pool
-        wrapperName: Get_v1_dedicated_ceph_service_name_poolResponse
+        wrapperKey: dedicated_ceph_pools
+        wrapperName: GetAllDedicatedCephPoolsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createDedicatedCephPool
       summary: Create a pool
       description: Creates a pool whose data is replicated three times. The name must contain at least three characters.
       security:
@@ -721,9 +722,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:pool/create
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_pool
   /dedicated/ceph/{serviceName}/pool/{poolName}:
     delete:
+      operationId: deleteDedicatedCephPool
       summary: Delete a pool
       description: Deletes the pool from the cluster.
       security:
@@ -759,8 +760,8 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:pool/delete
           required: true
-      operationId: delete_v1_dedicated_ceph_service_name_pool_pool_name
     get:
+      operationId: getDedicatedCephPool
       summary: Get a pool
       description: Returns a pool of the cluster.
       security:
@@ -797,9 +798,9 @@ paths:
         - name: dedicatedCeph:apiovh:pool/get
           required: true
       x-response-identifier: name
-      operationId: get_v1_dedicated_ceph_service_name_pool_pool_name
   /dedicated/ceph/{serviceName}/pool/{poolName}/allowDeletion:
     put:
+      operationId: editDedicatedCephPoolAllowDeletion
       summary: Allow pool deletion
       description: 'Opens a 5-minute window for deleting the pool. This window is not enforced yet: a pool can currently be deleted at any time.'
       security:
@@ -835,9 +836,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:pool/allowDeletion
           required: true
-      operationId: put_v1_dedicated_ceph_service_name_pool_pool_name_allow_deletion
   /dedicated/ceph/{serviceName}/serviceInfos:
     get:
+      operationId: getDedicatedCephServiceInfos
       summary: Get subscription
       description: Returns contacts, creation and expiration dates, and renewal settings.
       security:
@@ -867,8 +868,8 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:serviceInfos/get
           required: true
-      operationId: get_v1_dedicated_ceph_service_name_service_infos
     put:
+      operationId: editDedicatedCephServiceInfos
       summary: Update renewal settings
       description: Changes how the service renews; `renew` is the only editable field.
       security:
@@ -900,9 +901,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:serviceInfos/edit
           required: true
-      operationId: put_v1_dedicated_ceph_service_name_service_infos
   /dedicated/ceph/{serviceName}/task:
     get:
+      operationId: getDedicatedCephTasks
       summary: List running tasks
       description: Returns the tasks running on the cluster.
       security:
@@ -920,7 +921,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dedicated_ceph_service_name_taskResponse'
+                $ref: '#/components/schemas/GetDedicatedCephTasksResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -932,14 +933,14 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:task/get
           required: true
-      operationId: get_v1_dedicated_ceph_service_name_task
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dedicated_ceph_service_name_task
-        wrapperName: Get_v1_dedicated_ceph_service_name_taskResponse
+        wrapperKey: dedicated_ceph_tasks
+        wrapperName: GetDedicatedCephTasksResponse
         mediaType: application/json
         scalar: false
   /dedicated/ceph/{serviceName}/task/{taskId}:
     get:
+      operationId: getDedicatedCephTaskSubtasks
       summary: List the subtasks of a task
       description: Returns the subtasks of the task, to follow its progress.
       security:
@@ -963,7 +964,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dedicated_ceph_service_name_task_task_idResponse'
+                $ref: '#/components/schemas/GetDedicatedCephTaskSubtasksResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -975,14 +976,14 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:task/get
           required: true
-      operationId: get_v1_dedicated_ceph_service_name_task_task_id
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dedicated_ceph_service_name_task_task_id
-        wrapperName: Get_v1_dedicated_ceph_service_name_task_task_idResponse
+        wrapperKey: dedicated_ceph_task_subtasks
+        wrapperName: GetDedicatedCephTaskSubtasksResponse
         mediaType: application/json
         scalar: false
   /dedicated/ceph/{serviceName}/terminate:
     post:
+      operationId: terminateDedicatedCeph
       summary: Request termination
       description: Emails a termination token to the admin contact, to use with *Confirm termination*.
       security:
@@ -1012,9 +1013,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:terminate
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_terminate
   /dedicated/ceph/{serviceName}/user:
     get:
+      operationId: getAllDedicatedCephUsers
       summary: List Ceph users
       description: Returns the Ceph users of the cluster.
       security:
@@ -1032,7 +1033,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dedicated_ceph_service_name_userResponse'
+                $ref: '#/components/schemas/GetAllDedicatedCephUsersResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -1046,13 +1047,13 @@ paths:
           required: true
       x-response-identifier: name
       x-expanded-response: DedicatedCephUserGetResponse
-      operationId: get_v1_dedicated_ceph_service_name_user
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dedicated_ceph_service_name_user
-        wrapperName: Get_v1_dedicated_ceph_service_name_userResponse
+        wrapperKey: dedicated_ceph_users
+        wrapperName: GetAllDedicatedCephUsersResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createDedicatedCephUser
       summary: Create a Ceph user
       description: Creates a Ceph user with no pool permissions. The name must contain at least three characters.
       security:
@@ -1088,9 +1089,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:user/create
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_user
   /dedicated/ceph/{serviceName}/user/{userName}:
     delete:
+      operationId: deleteDedicatedCephUser
       summary: Delete a Ceph user
       description: Deletes the Ceph user from the cluster.
       security:
@@ -1126,8 +1127,8 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:user/delete
           required: true
-      operationId: delete_v1_dedicated_ceph_service_name_user_user_name
     get:
+      operationId: getDedicatedCephUser
       summary: Get a Ceph user
       description: Returns a Ceph user. Use its key to connect a client to the cluster.
       security:
@@ -1164,9 +1165,9 @@ paths:
         - name: dedicatedCeph:apiovh:user/get
           required: true
       x-response-identifier: name
-      operationId: get_v1_dedicated_ceph_service_name_user_user_name
   /dedicated/ceph/{serviceName}/user/{userName}/pool:
     get:
+      operationId: getDedicatedCephUserPoolPermissions
       summary: List pool permissions
       description: Returns the permissions of the user on each pool.
       security:
@@ -1190,7 +1191,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_dedicated_ceph_service_name_user_user_name_poolResponse'
+                $ref: '#/components/schemas/GetDedicatedCephUserPoolPermissionsResponse'
       x-developer-hub-navigation:
         - - Storage & Backup
           - Block Storage
@@ -1203,13 +1204,13 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:user/pool/get
           required: true
-      operationId: get_v1_dedicated_ceph_service_name_user_user_name_pool
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_dedicated_ceph_service_name_user_user_name_pool
-        wrapperName: Get_v1_dedicated_ceph_service_name_user_user_name_poolResponse
+        wrapperKey: dedicated_ceph_user_pool_permissions
+        wrapperName: GetDedicatedCephUserPoolPermissionsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: replaceDedicatedCephUserPoolPermissions
       summary: Replace pool permissions
       description: Replaces all pool permissions of the user with the given list. Pools left out of the list lose their permissions.
       security:
@@ -1252,8 +1253,8 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:user/pool/create
           required: true
-      operationId: post_v1_dedicated_ceph_service_name_user_user_name_pool
     put:
+      operationId: editDedicatedCephUserPoolPermission
       summary: Update a pool permission
       description: Updates the permissions of the user on one pool.
       security:
@@ -1296,9 +1297,9 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:user/pool/edit
           required: true
-      operationId: put_v1_dedicated_ceph_service_name_user_user_name_pool
   /dedicated/ceph/{serviceName}/user/{userName}/pool/{poolName}:
     delete:
+      operationId: deleteDedicatedCephUserPoolPermission
       summary: Delete a pool permission
       description: Removes all permissions of the user on the pool.
       security:
@@ -1341,7 +1342,6 @@ paths:
       x-iam-actions:
         - name: dedicatedCeph:apiovh:user/pool/delete
           required: true
-      operationId: delete_v1_dedicated_ceph_service_name_user_user_name_pool_pool_name
 components:
   schemas:
     iam.resource.TagFilter:
@@ -2155,69 +2155,69 @@ components:
         - IN_CREATION
         - OK
         - SUSPENDED
-    Get_v1_dedicated_cephResponse:
+    GetAllDedicatedCephsResponse:
       type: object
       properties:
-        v1_dedicated_ceph:
+        dedicated_cephs:
           type: array
           items:
             $ref: '#/components/schemas/dedicated.ceph.clusterGet.responseWithIAM'
-    Get_v1_dedicated_ceph_service_name_aclResponse:
+    GetAllDedicatedCephAclsResponse:
       type: object
       properties:
-        v1_dedicated_ceph_service_name_acl:
+        dedicated_ceph_acls:
           type: array
           items:
             $ref: '#/components/schemas/dedicated.ceph.aclGet.response'
-    Get_v1_dedicated_ceph_service_name_cephfsResponse:
+    GetAllDedicatedCephCephfsResponse:
       type: object
       properties:
-        v1_dedicated_ceph_service_name_cephfs:
+        dedicated_ceph_cephfs:
           type: array
           items:
             $ref: '#/components/schemas/dedicated.ceph.cephfsGet.response'
-    Post_v1_dedicated_ceph_service_name_change_contactResponse:
+    ChangeDedicatedCephContactResponse:
       type: object
       properties:
-        post_v1_dedicated_ceph_service_name_change_contact:
+        change_dedicated_ceph_contact:
           type: array
           items:
             type: object
             properties:
-              post_v1_dedicated_ceph_service_name_change_contact:
+              change_dedicated_ceph_contact:
                 type: integer
-    Get_v1_dedicated_ceph_service_name_poolResponse:
+    GetAllDedicatedCephPoolsResponse:
       type: object
       properties:
-        v1_dedicated_ceph_service_name_pool:
+        dedicated_ceph_pools:
           type: array
           items:
             $ref: '#/components/schemas/dedicated.ceph.poolGet.response'
-    Get_v1_dedicated_ceph_service_name_taskResponse:
+    GetDedicatedCephTasksResponse:
       type: object
       properties:
-        v1_dedicated_ceph_service_name_task:
+        dedicated_ceph_tasks:
           type: array
           items:
             $ref: '#/components/schemas/dedicated.ceph.taskList.response'
-    Get_v1_dedicated_ceph_service_name_task_task_idResponse:
+    GetDedicatedCephTaskSubtasksResponse:
       type: object
       properties:
-        v1_dedicated_ceph_service_name_task_task_id:
+        dedicated_ceph_task_subtasks:
           type: array
           items:
             $ref: '#/components/schemas/dedicated.ceph.taskGet.response'
-    Get_v1_dedicated_ceph_service_name_userResponse:
+    GetAllDedicatedCephUsersResponse:
       type: object
       properties:
-        v1_dedicated_ceph_service_name_user:
+        dedicated_ceph_users:
           type: array
           items:
             $ref: '#/components/schemas/dedicated.ceph.userGet.response'
-    Get_v1_dedicated_ceph_service_name_user_user_name_poolResponse:
+    GetDedicatedCephUserPoolPermissionsResponse:
       type: object
       properties:
-        v1_dedicated_ceph_service_name_user_user_name_pool:
+        dedicated_ceph_user_pool_permissions:
           type: array
           items:
             $ref: '#/components/schemas/dedicated.ceph.userPoolPermList.response'

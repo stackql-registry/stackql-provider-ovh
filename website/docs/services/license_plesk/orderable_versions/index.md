@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a></td>
     <td></td>
-    <td>Get the orderable Plesk versions and their associated compatibilities</td>
+    <td>Get the orderable Plesk versions. Returns, for the given IP, the versions and their compliant domain numbers, language packs, antivirus, application sets and potential problems.</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get the orderable Plesk versions and their associated compatibilities
+Get the orderable Plesk versions. Returns, for the given IP, the versions and their compliant domain numbers, language packs, antivirus, application sets and potential problems.
 
 ```sql
 SELECT

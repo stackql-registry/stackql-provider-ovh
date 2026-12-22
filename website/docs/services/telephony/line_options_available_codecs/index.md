@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List available codecs</td>
+    <td>List available codecs. Returns the codec combinations available for the line. One of them can be set as the codecs preferences in the line options.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List available codecs
+List available codecs. Returns the codec combinations available for the line. One of them can be set as the codecs preferences in the line options.
 
 ```sql
 SELECT

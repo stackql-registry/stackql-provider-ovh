@@ -283,14 +283,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain_name"><code>domain_name</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns the type and state of the domain, its MX, SRV and SPF records with their validation status, the expected records, its DKIM diagnostics, its MX relay and its aliases. (Alpha version)</td>
+    <td>Returns the type and state of the domain, its MX, SRV and SPF records with their validation status, the expected records, its DKIM diagnostics, its MX relay and its aliases.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service"><code>service</code></a></td>
     <td><a href="#parameter-state"><code>state</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the names of the domains attached to the service. Filter them by `state`, such as ok or suspended. (Alpha version)</td>
+    <td>Returns the names of the domains attached to the service. Filter them by `state`, such as ok or suspended.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -368,7 +368,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the type and state of the domain, its MX, SRV and SPF records with their validation status, the expected records, its DKIM diagnostics, its MX relay and its aliases. (Alpha version)
+Returns the type and state of the domain, its MX, SRV and SPF records with their validation status, the expected records, its DKIM diagnostics, its MX relay and its aliases.
 
 ```sql
 SELECT
@@ -399,7 +399,7 @@ AND service = '{{ service }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the names of the domains attached to the service. Filter them by `state`, such as ok or suspended. (Alpha version)
+Returns the names of the domains attached to the service. Filter them by `state`, such as ok or suspended.
 
 ```sql
 SELECT

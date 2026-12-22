@@ -223,14 +223,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-consumption_id"><code>consumption_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a call record</td>
+    <td>Get a call record. Returns the call record: date, calling, called and dialed numbers, destination, duration, hangup cause, plan and price without tax.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-creation_datetime.from"><code>creation_datetime.from</code></a>, <a href="#parameter-creation_datetime.to"><code>creation_datetime.to</code></a>, <a href="#parameter-destination_type"><code>destination_type</code></a>, <a href="#parameter-plan_type"><code>plan_type</code></a>, <a href="#parameter-way_type"><code>way_type</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List call records</td>
+    <td>List call records. Returns the identifiers of the call records of the current month. Get a call record for its called number, duration and price excluding tax.</td>
 </tr>
 </tbody>
 </table>
@@ -312,7 +312,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a call record
+Get a call record. Returns the call record: date, calling, called and dialed numbers, destination, duration, hangup cause, plan and price without tax.
 
 ```sql
 SELECT
@@ -338,7 +338,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List call records
+List call records. Returns the identifiers of the call records of the current month. Get a call record for its called number, duration and price excluding tax.
 
 ```sql
 SELECT

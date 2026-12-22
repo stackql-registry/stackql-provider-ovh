@@ -173,21 +173,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get this object properties (Beta version)</td>
+    <td>Get a Red Hat license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List available services (Beta version)</td>
+    <td>List your Red Hat licenses. Returns the names of the Red Hat licenses of the account; each name is the service name used by the other calls. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Alter this object properties (Beta version)</td>
+    <td>Update a Red Hat license. Changes the settings that can be modified: the automatic deletion at expiration. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
@@ -258,7 +258,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get this object properties (Beta version)
+Get a Red Hat license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date. (Beta version)
 
 ```sql
 SELECT
@@ -277,7 +277,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List available services (Beta version)
+List your Red Hat licenses. Returns the names of the Red Hat licenses of the account; each name is the service name used by the other calls. (Beta version)
 
 ```sql
 SELECT
@@ -308,7 +308,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Alter this object properties (Beta version)
+Update a Red Hat license. Changes the settings that can be modified: the automatic deletion at expiration. (Beta version)
 
 ```sql
 UPDATE ovh.license_redhat.licenses

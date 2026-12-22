@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-format"><code>format</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Download the message transcript (Beta version)</td>
+    <td>Download the message transcript. Returns a URL to download the transcript of the voicemail message, in JSON or text format. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Download the message transcript (Beta version)
+Download the message transcript. Returns a URL to download the transcript of the voicemail message, in JSON or text format. (Beta version)
 
 ```sql
 SELECT

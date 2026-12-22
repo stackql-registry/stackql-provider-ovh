@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-spare"><code>spare</code></a></td>
     <td></td>
-    <td>List phones replaceable by the spare</td>
+    <td>List phones replaceable by the spare. Returns the phones that the spare can replace. Use one of them to replace a phone with the spare.</td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List phones replaceable by the spare
+List phones replaceable by the spare. Returns the phones that the spare can replace. Use one of them to replace a phone with the spare.
 
 ```sql
 SELECT

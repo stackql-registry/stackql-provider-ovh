@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Check if a procedure is required</td>
+    <td>Check if a procedure is required. Returns true when a procedure, such as an identity check, is required before ordering telephony products.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +115,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Check if a procedure is required
+Check if a procedure is required. Returns true when a procedure, such as an identity check, is required before ordering telephony products.
 
 ```sql
 SELECT

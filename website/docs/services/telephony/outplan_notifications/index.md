@@ -133,28 +133,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get an out-of-plan alert</td>
+    <td>Get an out-of-plan alert. Returns the out-of-plan alert: percentage of the maximum out-of-plan, block applied to the lines and notification email.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List out-of-plan alerts</td>
+    <td>List out-of-plan alerts. Returns the identifiers of the out-of-plan alerts. An alert notifies when out-of-plan consumption reaches a threshold.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-block"><code>block</code></a>, <a href="#parameter-percentage"><code>percentage</code></a></td>
     <td></td>
-    <td>Create an out-of-plan alert</td>
+    <td>Create an out-of-plan alert. Creates an alert at a percentage of the maximum out-of-plan, with a block (none, incoming, outgoing or all calls) and an optional email.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an out-of-plan alert</td>
+    <td>Delete an out-of-plan alert. Deletes the out-of-plan alert. No notification or block is applied any more when its threshold is reached.</td>
 </tr>
 </tbody>
 </table>
@@ -206,7 +206,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an out-of-plan alert
+Get an out-of-plan alert. Returns the out-of-plan alert: percentage of the maximum out-of-plan, block applied to the lines and notification email.
 
 ```sql
 SELECT
@@ -222,7 +222,7 @@ AND id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List out-of-plan alerts
+List out-of-plan alerts. Returns the identifiers of the out-of-plan alerts. An alert notifies when out-of-plan consumption reaches a threshold.
 
 ```sql
 SELECT
@@ -250,7 +250,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create an out-of-plan alert
+Create an out-of-plan alert. Creates an alert at a percentage of the maximum out-of-plan, with a block (none, incoming, outgoing or all calls) and an optional email.
 
 ```sql
 INSERT INTO ovh.telephony.outplan_notifications (
@@ -309,7 +309,7 @@ percentage
 >
 <TabItem value="delete">
 
-Delete an out-of-plan alert
+Delete an out-of-plan alert. Deletes the out-of-plan alert. No notification or block is applied any more when its threshold is reached.
 
 ```sql
 DELETE FROM ovh.telephony.outplan_notifications

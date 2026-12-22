@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List trunks</td>
+    <td>List trunks. Returns the trunks of the customer, across all billing accounts. A trunk connects a customer PBX to OVHcloud over SIP.</td>
 </tr>
 </tbody>
 </table>
@@ -160,7 +160,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List trunks
+List trunks. Returns the trunks of the customer, across all billing accounts. A trunk connects a customer PBX to OVHcloud over SIP.
 
 ```sql
 SELECT

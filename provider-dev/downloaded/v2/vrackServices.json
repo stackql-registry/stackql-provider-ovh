@@ -1015,18 +1015,12 @@
           },
           "remainingIps": {
             "type": "integer",
-            "description": "Number of IPs in the service range still available for managed service endpoints. DHCP associations are outside the service range and never counted.",
+            "description": "Number of IPs still attributable to managed service endpoints. If the service range starts at the subnet's first IP or ends at its last IP, that single IP (subnet network or broadcast IP) is not attributable",
             "readOnly": true
           },
           "remainingReservedIps": {
             "type": "integer",
             "description": "Number of OVHcloud-reserved IPs still free",
-            "nullable": true,
-            "readOnly": true
-          },
-          "reservedIps": {
-            "type": "integer",
-            "description": "Number of OVHcloud-reserved IPs in the Service range. Deprecated: use usedReservedIps and remainingReservedIps",
             "nullable": true,
             "readOnly": true
           },
@@ -1059,12 +1053,12 @@
           },
           "usedIps": {
             "type": "integer",
-            "description": "Number of IPs in the service range allocated to managed service endpoints. DHCP associations are outside the service range and never counted.",
+            "description": "Number of IPs attributed to managed service endpoints. DHCP associations are outside the service range and never counted",
             "readOnly": true
           },
           "usedReservedIps": {
             "type": "integer",
-            "description": "Number of OVHcloud-reserved IPs in use",
+            "description": "Number of OVHcloud-reserved IPs in use, e.g. by the DHCP/netboot serviceIP",
             "nullable": true,
             "readOnly": true
           }
@@ -1996,7 +1990,7 @@
                             "serviceRange": [
                               {
                                 "cidr": "10.120.0.0/28",
-                                "remainingIps": 28,
+                                "remainingIps": 10,
                                 "remainingReservedIps": 4,
                                 "serviceEndpoints": [
                                   {
@@ -2408,7 +2402,7 @@
                           "serviceRange": [
                             {
                               "cidr": "172.16.0.0/28",
-                              "remainingIps": 28,
+                              "remainingIps": 10,
                               "remainingReservedIps": 4,
                               "serviceEndpoints": [
                                 {
@@ -4125,6 +4119,12 @@
                       "message": "Dedicated server interface(s) '{{.dedicatedServerInterfaceUUID}}' not eligible: a dedicated server interface must be bootable, in the vRack of the vRackServices, in the AZ of its Subnet, and the requester needs the IAM action 'dedicatedServer:apiovh:vrackServices/vnicAttach' on its dedicated server to be bound to the vRackServices"
                     }
                   },
+                  "Client::BadRequest::DedicatedServerInterfaceUUIDBadFormat": {
+                    "value": {
+                      "class": "Client::BadRequest::DedicatedServerInterfaceUUIDBadFormat",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP association dedicated server interface UUID '{{.dedicatedServerInterfaceUUID}}' must be a canonical UUID (lowercase hyphenated form xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)"
+                    }
+                  },
                   "Client::BadRequest::DedicatedServerInterfaceUUIDEmpty": {
                     "value": {
                       "class": "Client::BadRequest::DedicatedServerInterfaceUUIDEmpty",
@@ -4514,8 +4514,8 @@
         ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [
@@ -4678,8 +4678,8 @@
         ],
         "x-badges": [
           {
-            "color": "green",
-            "label": "Stable production version"
+            "color": "blue",
+            "label": "Beta version"
           }
         ],
         "x-iam-actions": [

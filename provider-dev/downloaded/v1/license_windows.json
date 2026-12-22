@@ -1299,7 +1299,8 @@
   "paths": {
     "/license/windows": {
       "get": {
-        "summary": "List available services",
+        "summary": "List your Windows licenses",
+        "description": "List your Windows licenses. Returns the names of the Windows licenses of the account; each name is the service name used by the other calls.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1360,6 +1361,7 @@
     "/license/windows/orderableVersions": {
       "get": {
         "summary": "Get the orderable Windows versions",
+        "description": "Get the orderable Windows versions. Returns the versions that can be ordered for the given IP, with their compliant SQL Server versions.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1413,7 +1415,8 @@
     },
     "/license/windows/{serviceName}": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get a Windows license",
+        "description": "Get a Windows license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1462,7 +1465,8 @@
         ]
       },
       "put": {
-        "summary": "Alter this object properties",
+        "summary": "Update a Windows license",
+        "description": "Update a Windows license. Changes the settings that can be modified: the automatic deletion at expiration.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1599,7 +1603,8 @@
     },
     "/license/windows/{serviceName}/option": {
       "get": {
-        "summary": "options attached to this license",
+        "summary": "List the options of a Windows license",
+        "description": "List the options of a Windows license. Returns the labels of the options attached to the license; get an option for its version, quantity and expiration date.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1654,7 +1659,8 @@
     },
     "/license/windows/{serviceName}/option/{label}": {
       "delete": {
-        "summary": "release this Option",
+        "summary": "Release an option from a license",
+        "description": "Release an option from a license. Removes the option from the license and returns the task that performs the release.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1712,7 +1718,8 @@
         ]
       },
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get an option of a license",
+        "description": "Get an option of a license. Returns the label, version, quantity, expiration date and whether the option can be released.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1877,7 +1884,8 @@
     },
     "/license/windows/{serviceName}/sqlServer": {
       "post": {
-        "summary": "Link your own sql server license to this Windows license",
+        "summary": "Attach your own SQL Server license",
+        "description": "Attach your own SQL Server license. Links a SQL Server license, identified by its version and serial number, to the Windows license.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1952,7 +1960,8 @@
     },
     "/license/windows/{serviceName}/tasks": {
       "get": {
-        "summary": "tasks linked to this license",
+        "summary": "List the tasks of a Windows license",
+        "description": "List the tasks of a Windows license. Returns the IDs of the tasks linked to the license, each task records an action such as a version upgrade or an option change.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -2023,7 +2032,8 @@
     },
     "/license/windows/{serviceName}/tasks/{taskId}": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get a license task",
+        "description": "Get a license task. Returns the action, status, creation date, completion date and last update of a task linked to a license.",
         "security": [
           {
             "oAuth2AuthCode": []

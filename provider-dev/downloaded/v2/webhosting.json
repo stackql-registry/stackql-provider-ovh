@@ -983,6 +983,17 @@
           }
         }
       },
+      "webhosting.SshKey": {
+        "type": "object",
+        "description": "SSH key used to deploy websites from Git repositories",
+        "properties": {
+          "publicKey": {
+            "type": "string",
+            "description": "Public key to add to the Git repositories, in OpenSSH format",
+            "readOnly": true
+          }
+        }
+      },
       "webhosting.SslStatusEnum": {
         "type": "string",
         "description": "SSL status enum",
@@ -990,289 +1001,6 @@
           "ACTIVE",
           "NONE"
         ]
-      },
-      "webhosting.User": {
-        "type": "object",
-        "description": "Webhosting User",
-        "properties": {
-          "checksum": {
-            "type": "string",
-            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
-            "readOnly": true
-          },
-          "currentState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserCurrentState"
-              }
-            ],
-            "description": "Current state of the User",
-            "readOnly": true
-          },
-          "currentTasks": {
-            "type": "array",
-            "description": "Ongoing asynchronous tasks related to the User",
-            "nullable": true,
-            "items": {
-              "$ref": "#/components/schemas/common.CurrentTask"
-            },
-            "readOnly": true
-          },
-          "id": {
-            "type": "string",
-            "description": "Unique identifier of the User",
-            "format": "uuid",
-            "readOnly": true
-          },
-          "resourceStatus": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/common.ResourceStatusEnum"
-              }
-            ],
-            "description": "Webhosting User readiness in the system",
-            "readOnly": true
-          },
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserTargetSpec"
-              }
-            ],
-            "description": "Latest target specification of the user",
-            "readOnly": true
-          }
-        }
-      },
-      "webhosting.UserCurrentState": {
-        "type": "object",
-        "description": "Current state of the web hosting User",
-        "properties": {
-          "home": {
-            "type": "string",
-            "description": "Home of the User",
-            "readOnly": true
-          },
-          "login": {
-            "type": "string",
-            "description": "Login of the User",
-            "readOnly": true
-          },
-          "sshState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
-              }
-            ],
-            "description": "SSH state of the User",
-            "readOnly": true
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserStateEnum"
-              }
-            ],
-            "description": "State of the User",
-            "readOnly": true
-          }
-        }
-      },
-      "webhosting.UserPatchPayload": {
-        "type": "object",
-        "description": "Object representing PATCH user route payload",
-        "properties": {
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserPatchTargetSpec"
-              }
-            ],
-            "description": "Patch target specification of the user"
-          }
-        }
-      },
-      "webhosting.UserPatchTargetSpec": {
-        "type": "object",
-        "description": "User patch payload target specification",
-        "properties": {
-          "home": {
-            "type": "string",
-            "description": "User home",
-            "nullable": true
-          },
-          "password": {
-            "type": "string",
-            "description": "User password",
-            "nullable": true
-          },
-          "sshState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
-              }
-            ],
-            "description": "SSH state of the User",
-            "nullable": true
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserStateEnum"
-              }
-            ],
-            "description": "State of the User",
-            "nullable": true
-          }
-        }
-      },
-      "webhosting.UserPostPayload": {
-        "type": "object",
-        "description": "Object representing POST user route payload",
-        "properties": {
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserPostTargetSpec"
-              }
-            ],
-            "description": "Post target specification of the user"
-          }
-        },
-        "required": [
-          "targetSpec"
-        ]
-      },
-      "webhosting.UserPostTargetSpec": {
-        "type": "object",
-        "description": "User post payload target specification",
-        "properties": {
-          "home": {
-            "type": "string",
-            "description": "User home"
-          },
-          "login": {
-            "type": "string",
-            "description": "User login"
-          },
-          "password": {
-            "type": "string",
-            "description": "User password"
-          },
-          "sshState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
-              }
-            ],
-            "description": "SSH state of the User"
-          }
-        },
-        "required": [
-          "home",
-          "login",
-          "password",
-          "sshState"
-        ]
-      },
-      "webhosting.UserPutPayload": {
-        "type": "object",
-        "description": "Object representing PUT user route payload",
-        "properties": {
-          "targetSpec": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserPutTargetSpec"
-              }
-            ],
-            "description": "Put target specification of the user"
-          }
-        },
-        "required": [
-          "targetSpec"
-        ]
-      },
-      "webhosting.UserPutTargetSpec": {
-        "type": "object",
-        "description": "User put payload target specification",
-        "properties": {
-          "home": {
-            "type": "string",
-            "description": "User home"
-          },
-          "password": {
-            "type": "string",
-            "description": "User password"
-          },
-          "sshState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
-              }
-            ],
-            "description": "SSH state of the User"
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserStateEnum"
-              }
-            ],
-            "description": "State of the User"
-          }
-        },
-        "required": [
-          "home",
-          "password",
-          "sshState",
-          "state"
-        ]
-      },
-      "webhosting.UserSSHStateEnum": {
-        "type": "string",
-        "description": "User SSH state enum",
-        "enum": [
-          "ACTIVE",
-          "NONE",
-          "SFTP_ONLY"
-        ]
-      },
-      "webhosting.UserStateEnum": {
-        "type": "string",
-        "description": "User state enum",
-        "enum": [
-          "OFF",
-          "RW"
-        ]
-      },
-      "webhosting.UserTargetSpec": {
-        "type": "object",
-        "description": "Target specification of the user",
-        "properties": {
-          "home": {
-            "type": "string",
-            "description": "User home",
-            "readOnly": true
-          },
-          "sshState": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
-              }
-            ],
-            "description": "SSH state of the User",
-            "readOnly": true
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/webhosting.UserStateEnum"
-              }
-            ],
-            "description": "State of the User",
-            "readOnly": true
-          }
-        }
       },
       "webhosting.Web": {
         "type": "object",
@@ -2151,6 +1879,60 @@
           }
         ],
         "x-response-identifier": "id"
+      }
+    },
+    "/webhosting/resource/{name}/regenerateSshKey": {
+      "post": {
+        "operationId": "regenerateWebHostingSshKey",
+        "summary": "Regenerate the SSH key used to deploy websites from Git",
+        "description": "Replaces the SSH key of the hosting with a new ED25519 key and returns its public key. The previous key stops working immediately. Add the new public key to your Git repositories before the next deployment. Deployments from HTTPS repository URLs do not use this key. Returns 404 when the hosting has no SSH key yet.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "description": "Name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhosting.SshKey"
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "My sites@@@370"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:key/ssh/regenerate",
+            "required": true
+          }
+        ]
       }
     },
     "/webhosting/resource/{name}/spoofing": {

@@ -96,28 +96,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the cloud backup. Returns the cloud backup of the server: its storage and archive containers, its status and the agreements waiting for validation. (Beta version)</td>
+    <td>Get the cloud backup. Returns the cloud backup of the server: its storage and archive containers, its status and the agreements waiting for validation.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Create the cloud backup. Creates the cloud backup of the server, with storage and archive containers in a cloud project. Set cloudProjectId to use an existing project; otherwise a project is created, described by projectDescription. (Beta version)</td>
+    <td>Create the cloud backup. Creates the cloud backup of the server, with storage and archive containers in a cloud project. Set cloudProjectId to use an existing project; otherwise a project is created, described by projectDescription.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Deactivate the cloud backup. Deactivates the cloud backup of the server. The container data is not deleted. (Beta version)</td>
+    <td>Deactivate the cloud backup. Deactivates the cloud backup of the server. The container data is not deleted.</td>
 </tr>
 <tr>
     <td><a href="#password"><CopyableCode code="password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Regenerate cloud backup passwords. Regenerates the cloud backup passwords and returns them: the Swift and SFTP passwords of the storage and archive containers. (Beta version)</td>
+    <td>Regenerate cloud backup passwords. Regenerates the cloud backup passwords and returns them: the Swift and SFTP passwords of the storage and archive containers.</td>
 </tr>
 </tbody>
 </table>
@@ -163,7 +163,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the cloud backup. Returns the cloud backup of the server: its storage and archive containers, its status and the agreements waiting for validation. (Beta version)
+Get the cloud backup. Returns the cloud backup of the server: its storage and archive containers, its status and the agreements waiting for validation.
 
 ```sql
 SELECT
@@ -190,7 +190,7 @@ WHERE service_name = '{{ service_name }}' -- required
 >
 <TabItem value="create">
 
-Create the cloud backup. Creates the cloud backup of the server, with storage and archive containers in a cloud project. Set cloudProjectId to use an existing project; otherwise a project is created, described by projectDescription. (Beta version)
+Create the cloud backup. Creates the cloud backup of the server, with storage and archive containers in a cloud project. Set cloudProjectId to use an existing project; otherwise a project is created, described by projectDescription.
 
 ```sql
 INSERT INTO ovh.dedicated_server.features_backup_clouds (
@@ -242,7 +242,7 @@ storage
 >
 <TabItem value="delete">
 
-Deactivate the cloud backup. Deactivates the cloud backup of the server. The container data is not deleted. (Beta version)
+Deactivate the cloud backup. Deactivates the cloud backup of the server. The container data is not deleted.
 
 ```sql
 DELETE FROM ovh.dedicated_server.features_backup_clouds
@@ -265,7 +265,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="password">
 
-Regenerate cloud backup passwords. Regenerates the cloud backup passwords and returns them: the Swift and SFTP passwords of the storage and archive containers. (Beta version)
+Regenerate cloud backup passwords. Regenerates the cloud backup passwords and returns them: the Swift and SFTP passwords of the storage and archive containers.
 
 ```sql
 EXEC ovh.dedicated_server.features_backup_clouds.password 

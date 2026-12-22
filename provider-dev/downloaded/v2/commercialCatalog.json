@@ -688,11 +688,6 @@
             "type": "integer",
             "description": "Minimum number of commercial offers which may compose the composite offer",
             "readOnly": true
-          },
-          "resourceDeliveryQuantity": {
-            "type": "integer",
-            "description": "Number of services the commercial offer is delivered as within the composite offer. Defaults to 1.",
-            "readOnly": true
           }
         }
       },
@@ -1327,8 +1322,7 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Commercial Catalog"
+            "Product Catalog"
           ]
         ],
         "x-badges": [
@@ -1375,8 +1369,7 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Commercial Catalog"
+            "Product Catalog"
           ]
         ],
         "x-badges": [

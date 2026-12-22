@@ -1852,6 +1852,7 @@ paths:
       x-developer-hub-navigation:
         - - Bare Metal Cloud
           - VPS
+          - Servers@@@125
       x-badges:
         - color: red
           label: Deprecated, will be removed
@@ -2598,7 +2599,7 @@ paths:
       x-expanded-response: VpsTask
   /vps/{serviceName}/tasks/{id}:
     get:
-      operationId: getVpsTask
+      operationId: getVpsTaskV1
       summary: Retrieve details about a specific task for this VPS
       description: Returns the type, state, progress and date of a task of the VPS.
       security:

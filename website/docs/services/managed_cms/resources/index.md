@@ -153,42 +153,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a></td>
     <td></td>
-    <td>Returns the plan, dashboard URLs and disk, visits and websites quotas of the service, with its running tasks. (Alpha version)</td>
+    <td>Returns the plan, dashboard URLs and disk, visits and websites quotas of the service, with its running tasks.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-iam_tags"><code>iam_tags</code></a></td>
-    <td>Returns the Managed CMS services of the account. (Alpha version)</td>
+    <td>Returns the Managed CMS services of the account.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a></td>
     <td></td>
-    <td>Updates the service. Set flushCDNDate to a new date to flush the CDN of all its websites. (Alpha version)</td>
+    <td>Updates the service. Set flushCDNDate to a new date to flush the CDN of all its websites.</td>
 </tr>
 <tr>
     <td><a href="#dashboard_application_password"><CopyableCode code="dashboard_application_password" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-cms"><code>cms</code></a></td>
     <td></td>
-    <td>Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration. (Beta version)</td>
+    <td>Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration.</td>
 </tr>
 <tr>
     <td><a href="#flush_cdn"><CopyableCode code="flush_cdn" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a></td>
     <td></td>
-    <td>Flushes the CDN cache of all the websites of the service and returns the task. Fails if a task is already running on the service. (Alpha version)</td>
+    <td>Flushes the CDN cache of all the websites of the service and returns the task. Fails if a task is already running on the service.</td>
 </tr>
 <tr>
     <td><a href="#log_url"><CopyableCode code="log_url" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-kind"><code>kind</code></a></td>
     <td></td>
-    <td>Generates a temporary URL to read the logs of one kind. Returns the URL and its expiration date. (Beta version)</td>
+    <td>Generates a temporary URL to read the logs of one kind. Returns the URL and its expiration date.</td>
 </tr>
 </tbody>
 </table>
@@ -250,7 +250,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the plan, dashboard URLs and disk, visits and websites quotas of the service, with its running tasks. (Alpha version)
+Returns the plan, dashboard URLs and disk, visits and websites quotas of the service, with its running tasks.
 
 ```sql
 SELECT
@@ -267,7 +267,7 @@ WHERE service_id = '{{ service_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the Managed CMS services of the account. (Alpha version)
+Returns the Managed CMS services of the account.
 
 ```sql
 SELECT
@@ -297,7 +297,7 @@ AND iam_tags = '{{ iam_tags }}'
 >
 <TabItem value="update">
 
-Updates the service. Set flushCDNDate to a new date to flush the CDN of all its websites. (Alpha version)
+Updates the service. Set flushCDNDate to a new date to flush the CDN of all its websites.
 
 ```sql
 UPDATE ovh.managed_cms.resources
@@ -330,7 +330,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="dashboard_application_password">
 
-Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration. (Beta version)
+Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration.
 
 ```sql
 EXEC ovh.managed_cms.resources.dashboard_application_password 
@@ -344,7 +344,7 @@ EXEC ovh.managed_cms.resources.dashboard_application_password
 </TabItem>
 <TabItem value="flush_cdn">
 
-Flushes the CDN cache of all the websites of the service and returns the task. Fails if a task is already running on the service. (Alpha version)
+Flushes the CDN cache of all the websites of the service and returns the task. Fails if a task is already running on the service.
 
 ```sql
 EXEC ovh.managed_cms.resources.flush_cdn 
@@ -354,7 +354,7 @@ EXEC ovh.managed_cms.resources.flush_cdn
 </TabItem>
 <TabItem value="log_url">
 
-Generates a temporary URL to read the logs of one kind. Returns the URL and its expiration date. (Beta version)
+Generates a temporary URL to read the logs of one kind. Returns the URL and its expiration date.
 
 ```sql
 EXEC ovh.managed_cms.resources.log_url 

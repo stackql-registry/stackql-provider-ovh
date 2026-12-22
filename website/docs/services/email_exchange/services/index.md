@@ -378,7 +378,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-exchangeService"><code>exchangeService</code></a>, <a href="#parameter-organizationName"><code>organizationName</code></a>, <a href="#parameter-kind"><code>kind</code></a></td>
     <td></td>
-    <td>Generates a temporary URL to read the logs of one kind. The URL expires. (Alpha version)</td>
+    <td>Generates a temporary URL to read the logs of one kind. The URL expires.</td>
 </tr>
 <tr>
     <td><a href="#renew_ssl"><CopyableCode code="renew_ssl" /></a></td>
@@ -630,7 +630,7 @@ EXEC ovh.email_exchange.services.change_hostname
 </TabItem>
 <TabItem value="log_url">
 
-Generates a temporary URL to read the logs of one kind. The URL expires. (Alpha version)
+Generates a temporary URL to read the logs of one kind. The URL expires.
 
 ```sql
 EXEC ovh.email_exchange.services.log_url 

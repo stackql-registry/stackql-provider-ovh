@@ -163,14 +163,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get this object properties</td>
+    <td>Get a CloudLinux license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List available services</td>
+    <td>List your CloudLinux licenses. Returns the names of the CloudLinux licenses of the account; each name is the service name used by the other calls.</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
@@ -241,7 +241,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get this object properties
+Get a CloudLinux license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.
 
 ```sql
 SELECT
@@ -259,7 +259,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List available services
+List your CloudLinux licenses. Returns the names of the CloudLinux licenses of the account; each name is the service name used by the other calls.
 
 ```sql
 SELECT

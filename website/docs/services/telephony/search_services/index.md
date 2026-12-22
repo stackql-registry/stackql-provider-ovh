@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-axiom"><code>axiom</code></a></td>
     <td></td>
-    <td>Search a service</td>
+    <td>Search a service. Finds services whose number matches the search value, and returns for each one its billing account and service type.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Search a service
+Search a service. Finds services whose number matches the search value, and returns for each one its billing account and service type.
 
 ```sql
 SELECT

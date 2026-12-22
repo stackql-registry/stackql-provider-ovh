@@ -66,6 +66,11 @@ successful operation
     <td><code>object</code></td>
     <td>Configurations on the lifecycle of a domain for the given extension</td>
 </tr>
+<tr>
+    <td><CopyableCode code="order_messages" /></td>
+    <td><code>array</code></td>
+    <td>Messages to show to a customer who orders a domain name with this extension, in display order. Empty when the extension has no message. (wire: orderMessages)</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -138,7 +143,8 @@ Retrieve registry configuration for an extension
 SELECT
 dns,
 domain,
-lifecycle
+lifecycle,
+order_messages
 FROM ovh.domain.extensions_registry_configurations
 WHERE name = '{{ name }}' -- required
 ;

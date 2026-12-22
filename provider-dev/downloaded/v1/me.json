@@ -302,6 +302,86 @@
             "nullable": true,
             "readOnly": true
           },
+          "keystoneClientCreatedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneClientCreatedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_CLIENT_CREATED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneClientDeletedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneClientDeletedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_CLIENT_DELETED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneTrustCreatedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustCreatedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_TRUST_CREATED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneTrustDeletedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustDeletedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_TRUST_DELETED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneUserCreatedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserCreatedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_USER_CREATED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneUserDeletedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDeletedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_USER_DELETED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneUserModifiedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserModifiedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_USER_MODIFIED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneUserPasswordResetDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserPasswordResetDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_USER_PASSWORD_RESET events",
+            "nullable": true,
+            "readOnly": true
+          },
           "loginSuccessDetails": {
             "allOf": [
               {
@@ -487,6 +567,16 @@
         "type": "object",
         "description": "Authentication details",
         "properties": {
+          "keystoneTokenDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogAuthKeystoneTokenDetails"
+              }
+            ],
+            "description": "OpenStack Keystone token details, when the action was done with one",
+            "nullable": true,
+            "readOnly": true
+          },
           "userDetails": {
             "allOf": [
               {
@@ -494,6 +584,64 @@
               }
             ],
             "description": "authenticated user details",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogAuthKeystoneTokenDetails": {
+        "type": "object",
+        "description": "OpenStack Keystone token behind an action",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "Account whose authority the token uses",
+            "readOnly": true
+          },
+          "clientId": {
+            "type": "string",
+            "description": "Identifier of the application credential the token was issued by. Null when the token was not issued by an application credential.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "domain": {
+            "type": "string",
+            "description": "Keystone domain of the Keystone user acting",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneUserId": {
+            "type": "string",
+            "description": "Keystone identifier of the Keystone user acting",
+            "readOnly": true
+          },
+          "method": {
+            "type": "string",
+            "description": "Authentication method the token was issued with",
+            "nullable": true,
+            "readOnly": true
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Identifier of the Public Cloud project the token is scoped to. Null when the token is not scoped to a project.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "trustId": {
+            "type": "string",
+            "description": "Identifier of the trust the token is scoped to. Null when the token is not scoped to a trust.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "trustorUserId": {
+            "type": "string",
+            "description": "Keystone identifier of the trustor of that trust. Null when the token is not scoped to a trust.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the Keystone user acting",
+            "nullable": true,
             "readOnly": true
           }
         }
@@ -632,6 +780,492 @@
             ],
             "description": "Group details before update",
             "nullable": true,
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneClientAccessRule": {
+        "type": "object",
+        "description": "OpenStack API call allowed to the tokens of an application credential",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifier of the access rule",
+            "readOnly": true
+          },
+          "method": {
+            "type": "string",
+            "description": "HTTP method",
+            "readOnly": true
+          },
+          "path": {
+            "type": "string",
+            "description": "Path pattern",
+            "readOnly": true
+          },
+          "service": {
+            "type": "string",
+            "description": "Catalog service type",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneClientCreatedDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_CLIENT_CREATED events",
+        "properties": {
+          "clientCreatedAt": {
+            "type": "string",
+            "description": "Application credential's creation date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "clientId": {
+            "type": "string",
+            "description": "Identifier of the application credential",
+            "readOnly": true
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Name of the application credential",
+            "readOnly": true
+          },
+          "new": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneClientDetails"
+              }
+            ],
+            "description": "Application credential details after creation",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the Keystone user owning the application credential",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneClientDeletedDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_CLIENT_DELETED events",
+        "properties": {
+          "clientCreatedAt": {
+            "type": "string",
+            "description": "Application credential's creation date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "clientId": {
+            "type": "string",
+            "description": "Identifier of the application credential",
+            "readOnly": true
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Name of the application credential",
+            "readOnly": true
+          },
+          "old": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneClientDetails"
+              }
+            ],
+            "description": "Application credential details before deletion",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the Keystone user owning the application credential",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneClientDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_CLIENT events",
+        "properties": {
+          "accessRules": {
+            "type": "array",
+            "description": "Access rules of the application credential",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/audit.LogKeystoneClientAccessRule"
+            },
+            "readOnly": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the application credential",
+            "readOnly": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "Application credential's expiration date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Identifier of the Public Cloud project the application credential is bound to",
+            "readOnly": true
+          },
+          "roles": {
+            "type": "array",
+            "description": "IAM roles of the application credential",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true
+          },
+          "unrestricted": {
+            "type": "boolean",
+            "description": "Whether the tokens of the application credential may manage application credentials and trusts",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneTrustCreatedDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_TRUST_CREATED events",
+        "properties": {
+          "new": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustDetails"
+              }
+            ],
+            "description": "Trust details after creation",
+            "nullable": true,
+            "readOnly": true
+          },
+          "projectOwner": {
+            "type": "string",
+            "description": "Account owning the trust's project",
+            "readOnly": true
+          },
+          "trustCreatedAt": {
+            "type": "string",
+            "description": "Trust's creation date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "trustId": {
+            "type": "string",
+            "description": "Identifier of the trust",
+            "readOnly": true
+          },
+          "trustee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustUser"
+              }
+            ],
+            "description": "Keystone user the roles are delegated to",
+            "readOnly": true
+          },
+          "trustor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustUser"
+              }
+            ],
+            "description": "Keystone user who delegates their roles",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneTrustDeletedDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_TRUST_DELETED events",
+        "properties": {
+          "old": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustDetails"
+              }
+            ],
+            "description": "Trust details before deletion",
+            "nullable": true,
+            "readOnly": true
+          },
+          "projectOwner": {
+            "type": "string",
+            "description": "Account owning the trust's project",
+            "readOnly": true
+          },
+          "trustCreatedAt": {
+            "type": "string",
+            "description": "Trust's creation date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "trustId": {
+            "type": "string",
+            "description": "Identifier of the trust",
+            "readOnly": true
+          },
+          "trustee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustUser"
+              }
+            ],
+            "description": "Keystone user the roles were delegated to",
+            "readOnly": true
+          },
+          "trustor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustUser"
+              }
+            ],
+            "description": "Keystone user who delegated their roles",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneTrustDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_TRUST events",
+        "properties": {
+          "allowRedelegation": {
+            "type": "boolean",
+            "description": "Whether the trustee may create a trust derived from this one",
+            "readOnly": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "Expiration date of the trust. Null when it never expires.",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "impersonation": {
+            "type": "boolean",
+            "description": "Whether the tokens of this trust carry the identity of the trustor",
+            "readOnly": true
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Identifier of the Public Cloud project the roles are delegated on",
+            "readOnly": true
+          },
+          "redelegationCount": {
+            "type": "integer",
+            "description": "Depth of the trust in its delegation chain",
+            "readOnly": true
+          },
+          "remainingUses": {
+            "type": "integer",
+            "description": "Number of tokens the trust may still issue. Null when unlimited.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "roles": {
+            "type": "array",
+            "description": "IAM roles delegated by the trust",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneTrustUser": {
+        "type": "object",
+        "description": "Keystone user taking part in a trust. A user of another account is only shown by its account and identifier",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "Account of the Keystone user",
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user. Null when the Keystone user belongs to another account.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "userId": {
+            "type": "string",
+            "description": "Keystone identifier of the Keystone user",
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the Keystone user. Null when the Keystone user belongs to another account.",
+            "nullable": true,
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneUserCreatedDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_USER_CREATED events",
+        "properties": {
+          "keystoneUserCreatedAt": {
+            "type": "string",
+            "description": "Keystone user's creation date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "new": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDetails"
+              }
+            ],
+            "description": "Keystone user details after creation",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the Keystone user",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneUserDeletedDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_USER_DELETED events",
+        "properties": {
+          "keystoneUserCreatedAt": {
+            "type": "string",
+            "description": "Keystone user's creation date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "old": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDetails"
+              }
+            ],
+            "description": "Keystone user details before deletion",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the Keystone user",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneUserDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_USER events",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Description of the Keystone user",
+            "readOnly": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "Keystone user's expiration date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneUserModifiedDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_USER_MODIFIED events",
+        "properties": {
+          "keystoneUserCreatedAt": {
+            "type": "string",
+            "description": "Keystone user's creation date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "new": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDetails"
+              }
+            ],
+            "description": "Keystone user details after update",
+            "nullable": true,
+            "readOnly": true
+          },
+          "old": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDetails"
+              }
+            ],
+            "description": "Keystone user details before update",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the Keystone user",
+            "readOnly": true
+          }
+        }
+      },
+      "audit.LogKeystoneUserPasswordResetDetails": {
+        "type": "object",
+        "description": "specific fields for KEYSTONE_USER_PASSWORD_RESET events",
+        "properties": {
+          "keystoneUserCreatedAt": {
+            "type": "string",
+            "description": "Keystone user's creation date",
+            "nullable": true,
+            "format": "date-time",
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
+            "readOnly": true
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the Keystone user",
             "readOnly": true
           }
         }
@@ -1219,6 +1853,14 @@
           "GROUP_CREATED",
           "GROUP_DELETED",
           "GROUP_MODIFIED",
+          "KEYSTONE_CLIENT_CREATED",
+          "KEYSTONE_CLIENT_DELETED",
+          "KEYSTONE_TRUST_CREATED",
+          "KEYSTONE_TRUST_DELETED",
+          "KEYSTONE_USER_CREATED",
+          "KEYSTONE_USER_DELETED",
+          "KEYSTONE_USER_MODIFIED",
+          "KEYSTONE_USER_PASSWORD_RESET",
           "LOGIN_SUCCESS",
           "POLICY_CREATED",
           "POLICY_DELETED",
@@ -5788,84 +6430,6 @@
           "READY"
         ]
       },
-      "me.billing.tasks.Task": {
-        "type": "object",
-        "description": "Asynchronous task related to Billing",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "description": "Unique identifier of the Task",
-            "readOnly": true
-          },
-          "metadata": {
-            "type": "array",
-            "description": "Metadata linked to the Task. Will help you determine which object it relates to",
-            "items": {
-              "$ref": "#/components/schemas/me.billing.tasks.TaskMetadatum"
-            },
-            "readOnly": true
-          },
-          "name": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/me.billing.tasks.TaskNameEnum"
-              }
-            ],
-            "description": "Describes which Task is being performed",
-            "readOnly": true
-          },
-          "status": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/me.billing.tasks.TaskStatusEnum"
-              }
-            ],
-            "description": "Current status of the Task",
-            "readOnly": true
-          },
-          "step": {
-            "type": "string",
-            "description": "Current step of the Task. The step depends on the Task name.",
-            "readOnly": true
-          }
-        }
-      },
-      "me.billing.tasks.TaskMetadatum": {
-        "type": "object",
-        "description": "Metadatum linked to a Task",
-        "properties": {
-          "key": {
-            "type": "string",
-            "description": "Metadatum key",
-            "readOnly": true
-          },
-          "value": {
-            "type": "string",
-            "description": "Metadatum value",
-            "readOnly": true
-          }
-        }
-      },
-      "me.billing.tasks.TaskNameEnum": {
-        "type": "string",
-        "description": "Billing tasks names",
-        "enum": [
-          "contact/change"
-        ]
-      },
-      "me.billing.tasks.TaskStatusEnum": {
-        "type": "string",
-        "description": "Billing tasks statuses",
-        "enum": [
-          "CANCELLED",
-          "DOING",
-          "DONE",
-          "ERROR",
-          "INIT",
-          "PROBLEM",
-          "TODO"
-        ]
-      },
       "me.consent.Campaign": {
         "type": "object",
         "description": "Consent campaign",
@@ -8626,133 +9190,6 @@
           "simpleValidation"
         ]
       },
-      "me.repricing.Service": {
-        "type": "object",
-        "description": "Description of a service being repricing",
-        "properties": {
-          "addons": {
-            "type": "array",
-            "description": "Addons of the Service",
-            "items": {
-              "$ref": "#/components/schemas/me.repricing.Service"
-            },
-            "readOnly": true
-          },
-          "applicationDate": {
-            "type": "string",
-            "description": "Date of application of the repricing",
-            "format": "date",
-            "readOnly": true
-          },
-          "description": {
-            "type": "string",
-            "description": "Description of the Service",
-            "readOnly": true
-          },
-          "displayName": {
-            "type": "string",
-            "description": "Custom name for the Service",
-            "readOnly": true
-          },
-          "duration": {
-            "type": "string",
-            "description": "Duration for the price described in the payload (ISO8601)",
-            "readOnly": true
-          },
-          "priceAfterWithTax": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/order.Price"
-              }
-            ],
-            "description": "Price after repricing, tax included",
-            "readOnly": true
-          },
-          "priceAfterWithoutTax": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/order.Price"
-              }
-            ],
-            "description": "Price after repricing, tax excluded",
-            "readOnly": true
-          },
-          "priceBeforeWithTax": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/order.Price"
-              }
-            ],
-            "description": "Price before repricing, tax included",
-            "readOnly": true
-          },
-          "priceBeforeWithoutTax": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/order.Price"
-              }
-            ],
-            "description": "Price before repricing, tax excluded",
-            "readOnly": true
-          },
-          "route": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/services.expanded.Route"
-              }
-            ],
-            "description": "Route",
-            "nullable": true,
-            "readOnly": true
-          },
-          "serviceId": {
-            "type": "integer",
-            "description": "Service ID",
-            "readOnly": true
-          },
-          "serviceName": {
-            "type": "string",
-            "description": "Identifier of the service",
-            "readOnly": true
-          },
-          "totalPriceAfterWithTax": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/order.Price"
-              }
-            ],
-            "description": "Total price (addons included) after repricing, tax included",
-            "readOnly": true
-          },
-          "totalPriceAfterWithoutTax": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/order.Price"
-              }
-            ],
-            "description": "Total price (addons included) after repricing, tax excluded",
-            "readOnly": true
-          },
-          "totalPriceBeforeWithTax": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/order.Price"
-              }
-            ],
-            "description": "Total price (addons included) before repricing, tax included",
-            "readOnly": true
-          },
-          "totalPriceBeforeWithoutTax": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/order.Price"
-              }
-            ],
-            "description": "Total price (addons included) before repricing, tax excluded",
-            "readOnly": true
-          }
-        }
-      },
       "me.tag.AvailableTag": {
         "type": "object",
         "description": "Available tag configuration object for creation",
@@ -8788,6 +9225,20 @@
         },
         "required": [
           "tagName"
+        ]
+      },
+      "me.tag.MigrationStatusEnum": {
+        "type": "string",
+        "description": "Billing migration status",
+        "enum": [
+          "EXCLUDED",
+          "FAILED",
+          "IN_PROGRESS",
+          "MIGRATED",
+          "ON_HOLD",
+          "PENDING",
+          "ROLLED_BACK",
+          "SCHEDULED"
         ]
       },
       "me.tag.StatusEnum": {
@@ -8868,6 +9319,23 @@
           "exemption": {
             "type": "string",
             "description": "Tax exemption",
+            "nullable": true,
+            "readOnly": true
+          },
+          "migratedDate": {
+            "type": "string",
+            "description": "Day the billing migration of the account completed. Null until migrationStatus is MIGRATED, and for tags other than ENTERPRISE_BILLING_MIGRATION.",
+            "nullable": true,
+            "format": "date",
+            "readOnly": true
+          },
+          "migrationStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/me.tag.MigrationStatusEnum"
+              }
+            ],
+            "description": "Status of the billing migration of the account. Null for tags other than ENTERPRISE_BILLING_MIGRATION.",
             "nullable": true,
             "readOnly": true
           }
@@ -10474,38 +10942,6 @@
           "CLIENT_CREDENTIALS"
         ]
       },
-      "oauth2.accessToken": {
-        "type": "object",
-        "description": "An oAuth2 accesss token details",
-        "properties": {
-          "createdAt": {
-            "type": "string",
-            "description": "token's creation date",
-            "format": "date-time",
-            "readOnly": true
-          },
-          "expiresAt": {
-            "type": "string",
-            "description": "token's expiration date",
-            "nullable": true,
-            "format": "date-time",
-            "readOnly": true
-          },
-          "id": {
-            "type": "string",
-            "description": "id of the token",
-            "readOnly": true
-          },
-          "scopes": {
-            "type": "array",
-            "description": "list of scopes the token has",
-            "items": {
-              "type": "string"
-            },
-            "readOnly": true
-          }
-        }
-      },
       "oauth2.client": {
         "type": "object",
         "description": "An oAuth2 Client",
@@ -10601,76 +11037,6 @@
             "type": "string",
             "description": "client's client_secret",
             "format": "password",
-            "readOnly": true
-          }
-        }
-      },
-      "oauth2.token": {
-        "type": "object",
-        "description": "An oAuth2 refresh token details",
-        "properties": {
-          "accessTokens": {
-            "type": "array",
-            "description": "list of access tokens derived from the refresh token",
-            "items": {
-              "$ref": "#/components/schemas/oauth2.accessToken"
-            },
-            "readOnly": true
-          },
-          "clientDescription": {
-            "type": "string",
-            "description": "Description of the OAuth2 client that requested the token",
-            "readOnly": true
-          },
-          "clientId": {
-            "type": "string",
-            "description": "ID of the OAuth2 client that requested the token",
-            "readOnly": true
-          },
-          "clientName": {
-            "type": "string",
-            "description": "Name of the OAuth2 client that requested the token",
-            "readOnly": true
-          },
-          "createdAt": {
-            "type": "string",
-            "description": "token's creation date",
-            "format": "date-time",
-            "readOnly": true
-          },
-          "expiresAt": {
-            "type": "string",
-            "description": "token's expiration date",
-            "nullable": true,
-            "format": "date-time",
-            "readOnly": true
-          },
-          "id": {
-            "type": "string",
-            "description": "id of the refresh token",
-            "readOnly": true
-          },
-          "identities": {
-            "type": "array",
-            "description": "list of identities that the token is associated with",
-            "items": {
-              "type": "string"
-            },
-            "readOnly": true
-          },
-          "lastUsedAt": {
-            "type": "string",
-            "description": "last time the token was used to get a new access token",
-            "nullable": true,
-            "format": "date-time",
-            "readOnly": true
-          },
-          "scopes": {
-            "type": "array",
-            "description": "list of scopes the token has",
-            "items": {
-              "type": "string"
-            },
             "readOnly": true
           }
         }
@@ -11720,32 +12086,6 @@
           }
         }
       },
-      "services.expanded.Route": {
-        "type": "object",
-        "description": "Route of the service",
-        "properties": {
-          "path": {
-            "type": "string",
-            "description": "Path to use in API",
-            "nullable": true,
-            "readOnly": true
-          },
-          "url": {
-            "type": "string",
-            "description": "Path with variables applied",
-            "nullable": true,
-            "readOnly": true
-          },
-          "vars": {
-            "type": "array",
-            "description": "Variables to use in the path",
-            "items": {
-              "$ref": "#/components/schemas/complexType.SafeKeyValue_string"
-            },
-            "readOnly": true
-          }
-        }
-      },
       "telephony.BillingSettings": {
         "type": "object",
         "description": "Billing policies settings",
@@ -12008,6 +12348,7 @@
     },
     "/me/abuse": {
       "get": {
+        "operationId": "getAllMeAbuses",
         "summary": "Retrieve abuse cases list",
         "security": [
           {
@@ -12052,6 +12393,7 @@
     },
     "/me/abuse/{id}": {
       "get": {
+        "operationId": "getMeAbuse",
         "summary": "Check specific abuse case",
         "security": [
           {
@@ -13897,6 +14239,7 @@
     },
     "/me/account": {
       "post": {
+        "operationId": "createMeAccount",
         "summary": "Create a new account whose billing will be linked to your current account's billing",
         "security": [
           {
@@ -14162,6 +14505,7 @@
     },
     "/me/api/application": {
       "get": {
+        "operationId": "getAllMeApiApplications",
         "summary": "Retrieve all applications",
         "security": [
           {
@@ -14207,6 +14551,7 @@
     },
     "/me/api/application/{applicationId}": {
       "delete": {
+        "operationId": "deleteMeApiApplication",
         "summary": "Delete an application. It will revoke all credential belonging to this application",
         "security": [
           {
@@ -14250,6 +14595,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeApiApplication",
         "summary": "Retrieve information about an application",
         "security": [
           {
@@ -14303,6 +14649,7 @@
     },
     "/me/api/credential": {
       "get": {
+        "operationId": "getAllMeApiCredentials",
         "summary": "Retrieve all credentials",
         "security": [
           {
@@ -14365,6 +14712,7 @@
     },
     "/me/api/credential/{credentialId}": {
       "delete": {
+        "operationId": "deleteMeApiCredential",
         "summary": "Delete a credential",
         "security": [
           {
@@ -14407,6 +14755,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeApiCredential",
         "summary": "Retrieve information about a credential",
         "security": [
           {
@@ -14457,6 +14806,7 @@
         "x-response-identifier": "credentialId"
       },
       "put": {
+        "operationId": "editMeApiCredential",
         "summary": "Edit a credential",
         "security": [
           {
@@ -14511,6 +14861,7 @@
     },
     "/me/api/credential/{credentialId}/application": {
       "get": {
+        "operationId": "getMeApiCredentialApplication",
         "summary": "Get associated application",
         "security": [
           {
@@ -14563,6 +14914,7 @@
     },
     "/me/api/log/kind": {
       "get": {
+        "operationId": "getAllMeApiLogKinds",
         "summary": "List available log kinds",
         "security": [
           {
@@ -14609,6 +14961,7 @@
     },
     "/me/api/log/kind/{name}": {
       "get": {
+        "operationId": "getMeApiLogKind",
         "summary": "Get a log kind",
         "security": [
           {
@@ -14663,6 +15016,7 @@
     },
     "/me/api/log/subscription": {
       "get": {
+        "operationId": "getAllMeApiLogSubscriptions",
         "summary": "List subscription IDs for a cluster",
         "security": [
           {
@@ -14718,6 +15072,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createMeApiLogSubscription",
         "summary": "Create a subscription from logs to a pre-existing LDP stream",
         "security": [
           {
@@ -14775,6 +15130,7 @@
     },
     "/me/api/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteMeApiLogSubscription",
         "summary": "Delete a subscription",
         "security": [
           {
@@ -14827,6 +15183,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeApiLogSubscription",
         "summary": "Get subscription details",
         "security": [
           {
@@ -14882,6 +15239,7 @@
     },
     "/me/api/log/url": {
       "post": {
+        "operationId": "createMeApiLogUrl",
         "summary": "Generate a temporary URL to retrieve logs",
         "security": [
           {
@@ -15122,6 +15480,7 @@
     },
     "/me/api/oauth2/client": {
       "get": {
+        "operationId": "getAllMeApiOauth2Clients",
         "summary": "List oAuth2 clients",
         "security": [
           {
@@ -15166,6 +15525,7 @@
         "x-expanded-response": "Oauth2Client"
       },
       "post": {
+        "operationId": "createMeApiOauth2Client",
         "summary": "Create a new oauth2 client",
         "security": [
           {
@@ -15218,6 +15578,7 @@
     },
     "/me/api/oauth2/client/{clientId}": {
       "delete": {
+        "operationId": "deleteMeApiOauth2Client",
         "summary": "Delete an oAuth2 client",
         "security": [
           {
@@ -15262,6 +15623,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeApiOauth2Client",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -15313,6 +15675,7 @@
         "x-response-identifier": "clientId"
       },
       "put": {
+        "operationId": "editMeApiOauth2Client",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -15388,8 +15751,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -15438,8 +15801,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -15479,8 +15842,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -15519,8 +15882,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -15598,8 +15961,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -15668,8 +16031,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -15718,8 +16081,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -15768,8 +16131,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -15829,8 +16192,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -15888,8 +16251,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -15946,8 +16309,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -15996,8 +16359,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -16049,8 +16412,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -16108,8 +16471,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -16158,8 +16521,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -16178,6 +16541,7 @@
     },
     "/me/billing/group": {
       "get": {
+        "operationId": "getAllMeBillingGroups",
         "summary": "Retrieve all billing groups",
         "security": [
           {
@@ -16219,8 +16583,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16238,6 +16602,7 @@
         "x-expanded-response": "MeBillingGroupBillingGroup"
       },
       "post": {
+        "operationId": "createMeBillingGroup",
         "summary": "Create a new billing group",
         "security": [
           {
@@ -16268,8 +16633,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16288,6 +16653,7 @@
     },
     "/me/billing/group/{groupId}": {
       "delete": {
+        "operationId": "deleteMeBillingGroup",
         "summary": "Delete a billing group",
         "security": [
           {
@@ -16312,8 +16678,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16330,6 +16696,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeBillingGroup",
         "summary": "Retrieve information about a billing group",
         "security": [
           {
@@ -16361,8 +16728,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16380,6 +16747,7 @@
         "x-response-identifier": "groupId"
       },
       "put": {
+        "operationId": "editMeBillingGroup",
         "summary": "Edit billing group",
         "security": [
           {
@@ -16414,8 +16782,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16434,6 +16802,7 @@
     },
     "/me/billing/group/{groupId}/service": {
       "get": {
+        "operationId": "getAllMeBillingGroupServices",
         "summary": "Retrieve billing group service ID list",
         "security": [
           {
@@ -16468,8 +16837,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16487,6 +16856,7 @@
         "x-expanded-response": "MeBillingGroupService"
       },
       "post": {
+        "operationId": "createMeBillingGroupService",
         "summary": "Associate a service to a billing group",
         "security": [
           {
@@ -16528,8 +16898,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16548,6 +16918,7 @@
     },
     "/me/billing/group/{groupId}/service/{serviceId}": {
       "delete": {
+        "operationId": "deleteMeBillingGroupService",
         "summary": "Unlink a service from a billing group",
         "security": [
           {
@@ -16581,8 +16952,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16599,6 +16970,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeBillingGroupService",
         "summary": "Retrieve information about a billing group service",
         "security": [
           {
@@ -16639,8 +17011,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing groups"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16680,8 +17052,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16730,8 +17102,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16750,6 +17122,7 @@
     },
     "/me/billing/purchaseOrder": {
       "get": {
+        "operationId": "getAllMeBillingPurchaseOrders",
         "summary": "Retrieve all purchase orders",
         "security": [
           {
@@ -16783,8 +17156,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Purchase Orders"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16802,6 +17175,7 @@
         "x-expanded-response": "MeBillingPurchaseOrderPurchaseOrder"
       },
       "post": {
+        "operationId": "createMeBillingPurchaseOrder",
         "summary": "Create a purchase order",
         "security": [
           {
@@ -16832,8 +17206,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Purchase Orders"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16852,6 +17226,7 @@
     },
     "/me/billing/purchaseOrder/{id}": {
       "delete": {
+        "operationId": "deleteMeBillingPurchaseOrder",
         "summary": "Delete a purchase order",
         "security": [
           {
@@ -16876,8 +17251,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Purchase Orders"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16894,6 +17269,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeBillingPurchaseOrder",
         "summary": "Retrieve information about a purchase order",
         "security": [
           {
@@ -16925,8 +17301,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Purchase Orders"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16944,6 +17320,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editMeBillingPurchaseOrder",
         "summary": "Update a purchase order",
         "security": [
           {
@@ -16978,8 +17355,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Purchase Orders"
+            "Billing",
+            "Billing Settings"
           ]
         ],
         "x-badges": [
@@ -16998,6 +17375,7 @@
     },
     "/me/billing/report/consumption": {
       "get": {
+        "operationId": "getAllMeBillingConsumptionReports",
         "summary": "Retrieve all billing reports of consumption",
         "security": [
           {
@@ -17021,8 +17399,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing"
+            "FinOps",
+            "Consumption"
           ]
         ],
         "x-badges": [
@@ -17040,6 +17418,7 @@
         "x-expanded-response": "MeBillingReportConsumption"
       },
       "post": {
+        "operationId": "createMeBillingConsumptionReport",
         "summary": "Generate consumption billing report for a period",
         "security": [
           {
@@ -17070,8 +17449,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing"
+            "FinOps",
+            "Consumption"
           ]
         ],
         "x-badges": [
@@ -17090,6 +17469,7 @@
     },
     "/me/billing/report/consumption/{taskId}": {
       "get": {
+        "operationId": "getMeBillingConsumptionReport",
         "summary": "Retrieve a consumption billing report with task id",
         "security": [
           {
@@ -17121,8 +17501,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing"
+            "FinOps",
+            "Consumption"
           ]
         ],
         "x-badges": [
@@ -17193,6 +17573,7 @@
     },
     "/me/carbonCalculator/csv": {
       "post": {
+        "operationId": "createMeCarbonCalculatorCsv",
         "summary": "Create a carbon footprint csv generation task",
         "security": [
           {
@@ -17243,6 +17624,7 @@
     },
     "/me/carbonCalculator/hasInvoice": {
       "get": {
+        "operationId": "getMeCarbonCalculatorHasInvoice",
         "summary": "Find out if the account has data to generate invoice",
         "security": [
           {
@@ -17294,6 +17676,7 @@
     },
     "/me/carbonCalculator/pdf": {
       "post": {
+        "operationId": "createMeCarbonCalculatorPdf",
         "summary": "Create a carbon footprint pdf generation task",
         "security": [
           {
@@ -17344,6 +17727,7 @@
     },
     "/me/carbonCalculator/task": {
       "get": {
+        "operationId": "getAllMeCarbonCalculatorTasks",
         "summary": "List all tasks",
         "security": [
           {
@@ -17387,6 +17771,7 @@
         "x-expanded-response": "CarbonCalculatorTask"
       },
       "post": {
+        "operationId": "createMeCarbonCalculatorTask",
         "summary": "Create a carbon footprint generation task",
         "security": [
           {
@@ -17437,6 +17822,7 @@
     },
     "/me/carbonCalculator/task/{taskID}": {
       "get": {
+        "operationId": "getMeCarbonCalculatorTask",
         "summary": "Fetch a task by its ID",
         "security": [
           {
@@ -17629,6 +18015,7 @@
     },
     "/me/consent": {
       "get": {
+        "operationId": "getAllMeConsents",
         "summary": "List all consent campaign available",
         "security": [
           {
@@ -17674,6 +18061,7 @@
     },
     "/me/consent/{campaignName}": {
       "get": {
+        "operationId": "getMeConsent",
         "summary": "Retrieve information about a consent campaign",
         "security": [
           {
@@ -17726,6 +18114,7 @@
     },
     "/me/consent/{campaignName}/decision": {
       "get": {
+        "operationId": "getMeConsentDecision",
         "summary": "Get decision value for a consent campaign",
         "security": [
           {
@@ -17775,6 +18164,7 @@
         ]
       },
       "put": {
+        "operationId": "editMeConsentDecision",
         "summary": "Update decision of a consent campaign",
         "security": [
           {
@@ -17829,6 +18219,7 @@
     },
     "/me/consumption/usage/current": {
       "get": {
+        "operationId": "getMeConsumptionCurrentUsage",
         "summary": "Get on-going consumptions for all services",
         "security": [
           {
@@ -17852,7 +18243,7 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Misc",
+            "FinOps",
             "Consumption"
           ]
         ],
@@ -17872,6 +18263,7 @@
     },
     "/me/consumption/usage/forecast": {
       "get": {
+        "operationId": "getMeConsumptionUsageForecast",
         "summary": "Get forecasted consumptions for all services",
         "security": [
           {
@@ -17895,7 +18287,7 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Misc",
+            "FinOps",
             "Consumption"
           ]
         ],
@@ -17915,6 +18307,7 @@
     },
     "/me/consumption/usage/history": {
       "get": {
+        "operationId": "getMeConsumptionUsageHistory",
         "summary": "Get list of transactions between two dates",
         "security": [
           {
@@ -17960,7 +18353,7 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Misc",
+            "FinOps",
             "Consumption"
           ]
         ],
@@ -17980,6 +18373,7 @@
     },
     "/me/contact": {
       "get": {
+        "operationId": "getAllMeContacts",
         "summary": "Retrieve every contact your created",
         "security": [
           {
@@ -18022,6 +18416,7 @@
         "x-expanded-response": "MeContactContact"
       },
       "post": {
+        "operationId": "createMeContact",
         "summary": "Create a new contact",
         "security": [
           {
@@ -18072,6 +18467,7 @@
     },
     "/me/contact/{contactId}": {
       "get": {
+        "operationId": "getMeContact",
         "summary": "Retrieve information about a contact",
         "security": [
           {
@@ -18122,6 +18518,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editMeContact",
         "summary": "Update an existing contact",
         "security": [
           {
@@ -18183,6 +18580,7 @@
     },
     "/me/contact/{contactId}/fields": {
       "get": {
+        "operationId": "getMeContactFields",
         "summary": "Get mandatory/read-only information about the fields of a contact",
         "security": [
           {
@@ -18296,8 +18694,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18348,8 +18746,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18399,8 +18797,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18461,8 +18859,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18521,8 +18919,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18580,8 +18978,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18631,8 +19029,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18685,8 +19083,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18745,8 +19143,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18796,8 +19194,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -18817,6 +19215,7 @@
     },
     "/me/credit/balance": {
       "get": {
+        "operationId": "getAllMeCreditBalances",
         "summary": "Retrieve all credit balances",
         "security": [
           {
@@ -18850,8 +19249,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -18871,6 +19270,7 @@
     },
     "/me/credit/balance/{balanceName}": {
       "get": {
+        "operationId": "getMeCreditBalance",
         "summary": "Retrieve a credit balance",
         "security": [
           {
@@ -18902,8 +19302,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -18923,6 +19323,7 @@
     },
     "/me/credit/balance/{balanceName}/movement": {
       "get": {
+        "operationId": "getAllMeCreditBalanceMovements",
         "summary": "Retrieve movements for a specific balance",
         "security": [
           {
@@ -18957,8 +19358,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -18978,6 +19379,7 @@
     },
     "/me/credit/balance/{balanceName}/movement/{movementId}": {
       "get": {
+        "operationId": "getMeCreditBalanceMovement",
         "summary": "Retrieve a specific movement for a credit balance",
         "security": [
           {
@@ -19018,8 +19420,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -19039,6 +19441,7 @@
     },
     "/me/credit/code": {
       "post": {
+        "operationId": "validateMeCreditCode",
         "summary": "Validate a code to generate associated credit movement",
         "security": [
           {
@@ -19069,8 +19472,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
-            "Billing"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -19109,8 +19512,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Outstanding Balance"
           ]
         ],
         "x-badges": [
@@ -19152,8 +19555,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Outstanding Balance"
           ]
         ],
         "x-badges": [
@@ -19203,8 +19606,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Outstanding Balance"
           ]
         ],
         "x-badges": [
@@ -19264,8 +19667,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Outstanding Balance"
           ]
         ],
         "x-badges": [
@@ -19323,8 +19726,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Outstanding Balance"
           ]
         ],
         "x-badges": [
@@ -19381,8 +19784,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Outstanding Balance"
           ]
         ],
         "x-badges": [
@@ -19431,8 +19834,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Outstanding Balance"
           ]
         ],
         "x-badges": [
@@ -19471,8 +19874,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Outstanding Balance"
           ]
         ],
         "x-badges": [
@@ -19542,8 +19945,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -19593,8 +19996,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -19646,8 +20049,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -19705,8 +20108,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -19758,8 +20161,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -19817,8 +20220,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -19875,8 +20278,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -19944,8 +20347,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20011,8 +20414,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20077,8 +20480,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20135,8 +20538,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20196,8 +20599,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20263,8 +20666,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20321,8 +20724,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20371,8 +20774,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20759,8 +21162,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20811,8 +21214,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20862,8 +21265,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20924,8 +21327,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -20984,8 +21387,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -21043,8 +21446,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -21094,8 +21497,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -21148,8 +21551,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -21208,8 +21611,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -21259,8 +21662,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -21492,8 +21895,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -21533,8 +21936,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -21592,8 +21995,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -21655,8 +22058,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -21706,8 +22109,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -21726,6 +22129,7 @@
     },
     "/me/geolocation": {
       "post": {
+        "operationId": "fetchMeGeolocation",
         "summary": "Fetch visitor country & region",
         "responses": {
           "200": {
@@ -21749,6 +22153,7 @@
     },
     "/me/identity/group": {
       "get": {
+        "operationId": "getAllMeIdentityGroups",
         "summary": "Retrieve all IAM groups of this account",
         "security": [
           {
@@ -21793,6 +22198,7 @@
         "x-expanded-response": "AuthGroup"
       },
       "post": {
+        "operationId": "createMeIdentityGroup",
         "summary": "Create a new IAM group",
         "security": [
           {
@@ -21845,6 +22251,7 @@
     },
     "/me/identity/group/{group}": {
       "delete": {
+        "operationId": "deleteMeIdentityGroup",
         "summary": "Delete an IAM group",
         "security": [
           {
@@ -21889,6 +22296,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeIdentityGroup",
         "summary": "Get an IAM group",
         "security": [
           {
@@ -21941,6 +22349,7 @@
         "x-response-identifier": "name"
       },
       "put": {
+        "operationId": "editMeIdentityGroup",
         "summary": "Alter an IAM group",
         "security": [
           {
@@ -21997,6 +22406,7 @@
     },
     "/me/identity/group/{group}/user": {
       "get": {
+        "operationId": "getMeIdentityGroupUsers",
         "summary": "List the users of this group",
         "security": [
           {
@@ -22051,6 +22461,7 @@
         ]
       },
       "post": {
+        "operationId": "addMeIdentityGroupUser",
         "summary": "Add a user to the group",
         "security": [
           {
@@ -22107,6 +22518,7 @@
     },
     "/me/identity/group/{group}/user/{user}": {
       "delete": {
+        "operationId": "deleteMeIdentityGroupUser",
         "summary": "Remove a user from the group",
         "security": [
           {
@@ -22162,6 +22574,7 @@
     },
     "/me/identity/provider": {
       "delete": {
+        "operationId": "deleteMeIdentityProvider",
         "summary": "Remove the identity provider",
         "security": [
           {
@@ -22195,6 +22608,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeIdentityProvider",
         "summary": "Get the identity provider linked to this account",
         "security": [
           {
@@ -22235,6 +22649,7 @@
         ]
       },
       "post": {
+        "operationId": "createMeIdentityProvider",
         "summary": "Define an identity provider (SAML 2.0)",
         "security": [
           {
@@ -22285,6 +22700,7 @@
         ]
       },
       "put": {
+        "operationId": "editMeIdentityProvider",
         "summary": "Alter the provider",
         "security": [
           {
@@ -22328,8 +22744,46 @@
         ]
       }
     },
+    "/me/identity/provider/samlServiceProviderInfo": {
+      "get": {
+        "operationId": "getMeIdentityProviderSamlServiceProviderInfo",
+        "summary": "Get information related to OVHcloud as a SAMLv2 service provider",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/auth.ServiceProviderInfo"
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Identity & Access Management",
+            "Identities",
+            "SSO"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ]
+      }
+    },
     "/me/identity/user": {
       "get": {
+        "operationId": "getAllMeIdentityUsers",
         "summary": "Retrieve all IAM users of this account",
         "security": [
           {
@@ -22374,6 +22828,7 @@
         "x-expanded-response": "AuthUser"
       },
       "post": {
+        "operationId": "createMeIdentityUser",
         "summary": "Create a new IAM user",
         "security": [
           {
@@ -22432,6 +22887,7 @@
     },
     "/me/identity/user/{user}": {
       "delete": {
+        "operationId": "deleteMeIdentityUser",
         "summary": "Delete an IAM user",
         "security": [
           {
@@ -22476,6 +22932,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeIdentityUser",
         "summary": "Get an IAM user",
         "security": [
           {
@@ -22528,6 +22985,7 @@
         "x-response-identifier": "login"
       },
       "put": {
+        "operationId": "editMeIdentityUser",
         "summary": "Alter an IAM user",
         "security": [
           {
@@ -22584,6 +23042,7 @@
     },
     "/me/identity/user/{user}/disable": {
       "post": {
+        "operationId": "disableMeIdentityUser",
         "summary": "Disable this user",
         "security": [
           {
@@ -22630,6 +23089,7 @@
     },
     "/me/identity/user/{user}/enable": {
       "post": {
+        "operationId": "enableMeIdentityUser",
         "summary": "Enable this user",
         "security": [
           {
@@ -22676,6 +23136,7 @@
     },
     "/me/identity/user/{user}/token": {
       "get": {
+        "operationId": "getAllMeIdentityUserTokens",
         "summary": "Retrieve all personal access tokens from this user",
         "security": [
           {
@@ -22731,6 +23192,7 @@
         "x-expanded-response": "AuthPersonalAccessToken"
       },
       "post": {
+        "operationId": "createMeIdentityUserToken",
         "summary": "Create a new personal access token",
         "security": [
           {
@@ -22794,6 +23256,7 @@
     },
     "/me/identity/user/{user}/token/{name}": {
       "delete": {
+        "operationId": "deleteMeIdentityUserToken",
         "summary": "Delete a personal access token",
         "security": [
           {
@@ -22847,6 +23310,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeIdentityUserToken",
         "summary": "Get a personal access token's information",
         "security": [
           {
@@ -22908,6 +23372,7 @@
         "x-response-identifier": "name"
       },
       "put": {
+        "operationId": "editMeIdentityUserToken",
         "summary": "Alter a user personal acces token",
         "security": [
           {
@@ -22980,6 +23445,7 @@
     },
     "/me/incident/sbg/migrateServices": {
       "get": {
+        "operationId": "getMeIncidentSbgMigratableServices",
         "summary": "Get all services you can migrate",
         "security": [
           {
@@ -23015,6 +23481,7 @@
         ]
       },
       "post": {
+        "operationId": "migrateMeIncidentSbgServices",
         "summary": "Ask for impacted services migration",
         "security": [
           {
@@ -23059,6 +23526,7 @@
     },
     "/me/insight": {
       "get": {
+        "operationId": "getMeInsight",
         "summary": "Get your insight access token",
         "deprecated": true,
         "x-deprecation-date": "2026-10-17T00:00:00Z",
@@ -23371,6 +23839,7 @@
     },
     "/me/logs/audit": {
       "get": {
+        "operationId": "getMeAuditLogs",
         "summary": "Get your audit logs",
         "security": [
           {
@@ -23416,6 +23885,7 @@
     },
     "/me/logs/audit/log/kind": {
       "get": {
+        "operationId": "getAllMeAuditLogKinds",
         "summary": "List available log kinds",
         "security": [
           {
@@ -23462,6 +23932,7 @@
     },
     "/me/logs/audit/log/kind/{name}": {
       "get": {
+        "operationId": "getMeAuditLogKind",
         "summary": "Get a log kind",
         "security": [
           {
@@ -23516,6 +23987,7 @@
     },
     "/me/logs/audit/log/subscription": {
       "get": {
+        "operationId": "getAllMeAuditLogSubscriptions",
         "summary": "List subscription IDs for a cluster",
         "security": [
           {
@@ -23571,6 +24043,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createMeAuditLogSubscription",
         "summary": "Create a subscription from logs to a pre-existing LDP stream",
         "security": [
           {
@@ -23628,6 +24101,7 @@
     },
     "/me/logs/audit/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deleteMeAuditLogSubscription",
         "summary": "Delete a subscription",
         "security": [
           {
@@ -23680,6 +24154,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeAuditLogSubscription",
         "summary": "Get subscription details",
         "security": [
           {
@@ -23735,6 +24210,7 @@
     },
     "/me/logs/audit/log/url": {
       "post": {
+        "operationId": "createMeAuditLogUrl",
         "summary": "Generate a temporary URL to retrieve logs",
         "security": [
           {
@@ -23887,6 +24363,7 @@
     },
     "/me/marketing": {
       "get": {
+        "operationId": "getMeMarketing",
         "summary": "Retrieve user marketing consent details",
         "security": [
           {
@@ -23925,6 +24402,7 @@
         ]
       },
       "put": {
+        "operationId": "editMeMarketing",
         "summary": "Update user marketing consent",
         "security": [
           {
@@ -23975,6 +24453,7 @@
     },
     "/me/migration": {
       "get": {
+        "operationId": "getAllMeMigrations",
         "summary": "Retrieve all country migrations",
         "security": [
           {
@@ -24019,6 +24498,7 @@
     },
     "/me/migration/{migrationId}": {
       "get": {
+        "operationId": "getMeMigration",
         "summary": "Retrieve information about a country migration",
         "security": [
           {
@@ -24071,6 +24551,7 @@
     },
     "/me/migration/{migrationId}/contract": {
       "get": {
+        "operationId": "getAllMeMigrationContracts",
         "summary": "Retrieve all contracts for a billing country migration",
         "security": [
           {
@@ -24126,6 +24607,7 @@
     },
     "/me/migration/{migrationId}/contract/{contractId}": {
       "get": {
+        "operationId": "getMeMigrationContract",
         "summary": "Retrieve detail about a contract for a billing country migration",
         "security": [
           {
@@ -24187,6 +24669,7 @@
     },
     "/me/migration/{migrationId}/contract/{contractId}/accept": {
       "post": {
+        "operationId": "acceptMeMigrationContract",
         "summary": "Accept contract",
         "security": [
           {
@@ -24247,6 +24730,7 @@
     },
     "/me/migration/{migrationId}/contract/{contractId}/agreement": {
       "get": {
+        "operationId": "getMeMigrationContractAgreement",
         "summary": "Retrieve agreement for this contract",
         "security": [
           {
@@ -24308,6 +24792,7 @@
     },
     "/me/notification/email/history": {
       "get": {
+        "operationId": "getAllMeNotificationEmailHistories",
         "summary": "Retrieve every email sent to you",
         "security": [
           {
@@ -24352,6 +24837,7 @@
     },
     "/me/notification/email/history/{id}": {
       "get": {
+        "operationId": "getMeNotificationEmailHistory",
         "summary": "Retrieve information about an email",
         "security": [
           {
@@ -24447,7 +24933,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24498,7 +24983,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24548,7 +25032,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24601,7 +25084,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24654,7 +25136,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24722,7 +25203,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24774,7 +25254,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24831,7 +25310,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24890,7 +25368,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -24940,7 +25417,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25001,7 +25477,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25060,7 +25535,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25118,7 +25592,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25168,7 +25641,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25221,7 +25693,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25280,7 +25751,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25338,7 +25808,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25400,7 +25869,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25453,7 +25921,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25515,7 +25982,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25581,7 +26047,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25631,7 +26096,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25681,7 +26145,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25731,7 +26194,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25797,7 +26259,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25847,7 +26308,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25890,7 +26350,6 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Offers & Services",
             "Orders"
           ]
         ],
@@ -25933,8 +26392,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -25984,8 +26443,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -26035,8 +26494,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -26104,8 +26563,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -26175,8 +26634,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -26234,8 +26693,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -26304,8 +26763,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -26378,8 +26837,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Prepaid Accounts"
           ]
         ],
         "x-badges": [
@@ -26398,6 +26857,7 @@
     },
     "/me/partnerLevel": {
       "get": {
+        "operationId": "getMePartnerLevel",
         "summary": "Fetch the partner level of the account",
         "security": [
           {
@@ -26484,6 +26944,7 @@
     },
     "/me/payment/availableMethods": {
       "get": {
+        "operationId": "getMePaymentAvailableMethods",
         "summary": "Retrieve available payment method",
         "security": [
           {
@@ -26507,7 +26968,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26526,6 +26988,7 @@
     },
     "/me/payment/method": {
       "get": {
+        "operationId": "getAllMePaymentMethods",
         "summary": "Retrieve payment method list",
         "security": [
           {
@@ -26575,7 +27038,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26593,6 +27057,7 @@
         "x-expanded-response": "MePaymentPaymentMethod"
       },
       "post": {
+        "operationId": "createMePaymentMethod",
         "summary": "Register a new payment method",
         "security": [
           {
@@ -26623,7 +27088,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26642,6 +27108,7 @@
     },
     "/me/payment/method/{paymentMethodId}": {
       "delete": {
+        "operationId": "deleteMePaymentMethod",
         "summary": "Delete a payment method",
         "security": [
           {
@@ -26673,7 +27140,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26690,6 +27158,7 @@
         ]
       },
       "get": {
+        "operationId": "getMePaymentMethod",
         "summary": "Retrieve a payment method",
         "security": [
           {
@@ -26721,7 +27190,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26739,6 +27209,7 @@
         "x-response-identifier": "paymentMethodId"
       },
       "put": {
+        "operationId": "editMePaymentMethod",
         "summary": "Edit payment method",
         "security": [
           {
@@ -26780,7 +27251,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26799,6 +27271,7 @@
     },
     "/me/payment/method/{paymentMethodId}/challenge": {
       "post": {
+        "operationId": "challengeMePaymentMethod",
         "summary": "Challenge your payment method",
         "security": [
           {
@@ -26833,7 +27306,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26852,6 +27326,7 @@
     },
     "/me/payment/method/{paymentMethodId}/details": {
       "post": {
+        "operationId": "addMePaymentMethodDetails",
         "summary": "Add details to your payment method challenge",
         "security": [
           {
@@ -26893,7 +27368,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26912,6 +27388,7 @@
     },
     "/me/payment/method/{paymentMethodId}/finalize": {
       "post": {
+        "operationId": "finalizeMePaymentMethod",
         "summary": "Finalize a payment method registration",
         "security": [
           {
@@ -26953,7 +27430,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -26972,6 +27450,7 @@
     },
     "/me/payment/transaction": {
       "get": {
+        "operationId": "getAllMePaymentTransactions",
         "summary": "Retrieve payment transaction list",
         "security": [
           {
@@ -27013,7 +27492,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Transactions"
           ]
         ],
         "x-badges": [
@@ -27033,6 +27513,7 @@
     },
     "/me/payment/transaction/{transactionId}": {
       "get": {
+        "operationId": "getMePaymentTransaction",
         "summary": "Retrieve a transaction",
         "security": [
           {
@@ -27064,7 +27545,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Transactions"
           ]
         ],
         "x-badges": [
@@ -27084,6 +27566,7 @@
     },
     "/me/paymentMean/bankAccount": {
       "get": {
+        "operationId": "getAllMePaymentMeanBankAccounts",
         "summary": "List of bank accounts",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27121,7 +27604,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27139,6 +27623,7 @@
         "x-expanded-response": "MePaymentMeanBankAccount"
       },
       "post": {
+        "operationId": "createMePaymentMeanBankAccount",
         "summary": "Add a new payment mean bank account",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27173,7 +27658,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27192,6 +27678,7 @@
     },
     "/me/paymentMean/bankAccount/{id}": {
       "delete": {
+        "operationId": "deleteMePaymentMeanBankAccount",
         "summary": "Disable payment through this account",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27220,7 +27707,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27237,6 +27725,7 @@
         ]
       },
       "get": {
+        "operationId": "getMePaymentMeanBankAccount",
         "summary": "Get bank account properties",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27272,7 +27761,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27290,6 +27780,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editMePaymentMeanBankAccount",
         "summary": "Alter this object properties",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27328,7 +27819,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27347,6 +27839,7 @@
     },
     "/me/paymentMean/bankAccount/{id}/challenge": {
       "post": {
+        "operationId": "challengeMePaymentMeanBankAccount",
         "summary": "Challenge your bank account",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27385,7 +27878,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27404,6 +27898,7 @@
     },
     "/me/paymentMean/bankAccount/{id}/chooseAsDefaultPaymentMean": {
       "post": {
+        "operationId": "chooseMePaymentMeanBankAccountAsDefault",
         "summary": "Choose this bank account as your default payment mean. Will cancel the previous choice.",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27432,7 +27927,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27451,6 +27947,7 @@
     },
     "/me/paymentMean/creditCard": {
       "get": {
+        "operationId": "getAllMePaymentMeanCreditCards",
         "summary": "List of payment mean credit cards",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27478,7 +27975,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27496,6 +27994,7 @@
         "x-expanded-response": "MePaymentMeanCreditCard"
       },
       "post": {
+        "operationId": "createMePaymentMeanCreditCard",
         "summary": "Add a new payment mean credit card",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27530,7 +28029,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27549,6 +28049,7 @@
     },
     "/me/paymentMean/creditCard/{id}": {
       "delete": {
+        "operationId": "deleteMePaymentMeanCreditCard",
         "summary": "Disable payment through this credit card",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27577,7 +28078,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27594,6 +28096,7 @@
         ]
       },
       "get": {
+        "operationId": "getMePaymentMeanCreditCard",
         "summary": "Get credit card properties",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27629,7 +28132,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27647,6 +28151,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editMePaymentMeanCreditCard",
         "summary": "Alter this object properties",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27685,7 +28190,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27704,6 +28210,7 @@
     },
     "/me/paymentMean/creditCard/{id}/challenge": {
       "post": {
+        "operationId": "challengeMePaymentMeanCreditCard",
         "summary": "Challenge your credit card",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27742,7 +28249,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27761,6 +28269,7 @@
     },
     "/me/paymentMean/creditCard/{id}/chooseAsDefaultPaymentMean": {
       "post": {
+        "operationId": "chooseMePaymentMeanCreditCardAsDefault",
         "summary": "Choose this credit card as your default payment mean. Will cancel the previous choice.",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -27789,7 +28298,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27808,6 +28318,7 @@
     },
     "/me/paymentMean/deferredPaymentAccount": {
       "get": {
+        "operationId": "getAllMePaymentMeanDeferredPaymentAccounts",
         "summary": "List of payment mean deferred accounts",
         "security": [
           {
@@ -27831,7 +28342,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27851,6 +28363,7 @@
     },
     "/me/paymentMean/deferredPaymentAccount/{id}": {
       "get": {
+        "operationId": "getMePaymentMeanDeferredPaymentAccount",
         "summary": "Get this object properties",
         "security": [
           {
@@ -27882,7 +28395,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27900,6 +28414,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editMePaymentMeanDeferredPaymentAccount",
         "summary": "Alter this object properties",
         "security": [
           {
@@ -27934,7 +28449,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27953,6 +28469,7 @@
     },
     "/me/paymentMean/deferredPaymentAccount/{id}/chooseAsDefaultPaymentMean": {
       "post": {
+        "operationId": "chooseMePaymentMeanDeferredPaymentAccountAsDefault",
         "summary": "Choose this deferred account as your default payment mean. Will cancel the previous choice.",
         "security": [
           {
@@ -27977,7 +28494,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -27996,6 +28514,7 @@
     },
     "/me/paymentMean/paypal": {
       "get": {
+        "operationId": "getAllMePaymentMeanPaypals",
         "summary": "List of payment mean paypals",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -28023,7 +28542,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -28041,6 +28561,7 @@
         "x-expanded-response": "MePaymentMeanPaypal"
       },
       "post": {
+        "operationId": "createMePaymentMeanPaypal",
         "summary": "Add a new payment mean paypal",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -28075,7 +28596,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -28094,6 +28616,7 @@
     },
     "/me/paymentMean/paypal/{id}": {
       "delete": {
+        "operationId": "deleteMePaymentMeanPaypal",
         "summary": "Disable payment through this paypal",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -28122,7 +28645,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -28139,6 +28663,7 @@
         ]
       },
       "get": {
+        "operationId": "getMePaymentMeanPaypal",
         "summary": "Get paypal properties",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -28174,7 +28699,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -28192,6 +28718,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editMePaymentMeanPaypal",
         "summary": "Alter this object properties",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -28230,7 +28757,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -28249,6 +28777,7 @@
     },
     "/me/paymentMean/paypal/{id}/challenge": {
       "post": {
+        "operationId": "challengeMePaymentMeanPaypal",
         "summary": "Challenge your paypal",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -28287,7 +28816,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -28306,6 +28836,7 @@
     },
     "/me/paymentMean/paypal/{id}/chooseAsDefaultPaymentMean": {
       "post": {
+        "operationId": "chooseMePaymentMeanPaypalAsDefault",
         "summary": "Choose this paypal as your default payment mean. Will cancel the previous choice.",
         "deprecated": true,
         "x-deprecation-date": "2023-03-07T00:00:00Z",
@@ -28334,7 +28865,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Payment"
+            "Payments",
+            "Payment Methods"
           ]
         ],
         "x-badges": [
@@ -28353,6 +28885,7 @@
     },
     "/me/recommendations": {
       "get": {
+        "operationId": "getMeRecommendations",
         "summary": "Get this object properties",
         "security": [
           {
@@ -28462,8 +28995,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28532,8 +29065,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28582,8 +29115,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28635,8 +29168,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28694,8 +29227,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28744,8 +29277,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28815,8 +29348,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28866,8 +29399,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28919,8 +29452,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -28978,8 +29511,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -29028,8 +29561,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -29071,8 +29604,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -29123,8 +29656,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -29167,8 +29700,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -29218,8 +29751,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -29272,8 +29805,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -29323,8 +29856,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -29947,6 +30480,7 @@
     },
     "/me/supportLevel": {
       "get": {
+        "operationId": "getMeSupportLevel",
         "summary": "Fetch the support level of the account",
         "security": [
           {
@@ -29987,6 +30521,7 @@
     },
     "/me/tag": {
       "get": {
+        "operationId": "getAllMeTags",
         "summary": "Retrieve customer tags list",
         "security": [
           {
@@ -30029,6 +30564,7 @@
         "x-expanded-response": "MeTagTag"
       },
       "post": {
+        "operationId": "createMeTag",
         "summary": "Activate customer tag",
         "security": [
           {
@@ -30079,6 +30615,7 @@
     },
     "/me/tag/available": {
       "get": {
+        "operationId": "getMeAvailableTags",
         "summary": "Retrieve all available tags",
         "security": [
           {
@@ -30122,6 +30659,7 @@
     },
     "/me/tag/{tag}": {
       "delete": {
+        "operationId": "deleteMeTag",
         "summary": "Delete a customer tag",
         "security": [
           {
@@ -30171,6 +30709,7 @@
         ]
       },
       "get": {
+        "operationId": "getMeTag",
         "summary": "Retrieve a customer tag",
         "security": [
           {
@@ -30510,6 +31049,7 @@
     },
     "/me/task/dns": {
       "get": {
+        "operationId": "getAllMeDnsTasks",
         "summary": "List zone tasks",
         "security": [
           {
@@ -30577,6 +31117,7 @@
     },
     "/me/task/dns/{id}": {
       "get": {
+        "operationId": "getMeDnsTask",
         "summary": "Get a zone task",
         "security": [
           {
@@ -30629,6 +31170,7 @@
     },
     "/me/task/dns/{id}/accelerate": {
       "post": {
+        "operationId": "accelerateMeDnsTask",
         "summary": "Accelerate the task",
         "security": [
           {
@@ -30673,6 +31215,7 @@
     },
     "/me/task/dns/{id}/cancel": {
       "post": {
+        "operationId": "cancelMeDnsTask",
         "summary": "Cancel the task",
         "security": [
           {
@@ -30717,6 +31260,7 @@
     },
     "/me/task/dns/{id}/relaunch": {
       "post": {
+        "operationId": "relaunchMeDnsTask",
         "summary": "Relaunch the task",
         "security": [
           {
@@ -30761,6 +31305,7 @@
     },
     "/me/task/domain": {
       "get": {
+        "operationId": "getAllMeDomainTasks",
         "summary": "List of domain tasks",
         "security": [
           {
@@ -30839,6 +31384,7 @@
     },
     "/me/task/domain/{id}": {
       "get": {
+        "operationId": "getMeDomainTask",
         "summary": "Get this object properties",
         "security": [
           {
@@ -30891,6 +31437,7 @@
     },
     "/me/task/domain/{id}/accelerate": {
       "post": {
+        "operationId": "accelerateMeDomainTask",
         "summary": "Accelerate the task",
         "security": [
           {
@@ -30935,6 +31482,7 @@
     },
     "/me/task/domain/{id}/argument": {
       "get": {
+        "operationId": "getAllMeDomainTaskArguments",
         "summary": "List of arguments",
         "security": [
           {
@@ -30990,6 +31538,7 @@
     },
     "/me/task/domain/{id}/argument/{key}": {
       "get": {
+        "operationId": "getMeDomainTaskArgument",
         "summary": "Get this object properties",
         "security": [
           {
@@ -31049,6 +31598,7 @@
         "x-response-identifier": "key"
       },
       "put": {
+        "operationId": "editMeDomainTaskArgument",
         "summary": "Alter this object properties",
         "security": [
           {
@@ -31112,6 +31662,7 @@
     },
     "/me/task/domain/{id}/cancel": {
       "post": {
+        "operationId": "cancelMeDomainTask",
         "summary": "Cancel the task",
         "security": [
           {
@@ -31156,6 +31707,7 @@
     },
     "/me/task/domain/{id}/progressbar": {
       "get": {
+        "operationId": "getMeDomainTaskProgressBar",
         "summary": "Show progress of a task",
         "security": [
           {
@@ -31207,6 +31759,7 @@
     },
     "/me/task/domain/{id}/relaunch": {
       "post": {
+        "operationId": "relaunchMeDomainTask",
         "summary": "Relaunch the task",
         "security": [
           {
@@ -31845,8 +32398,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Payments",
+            "Credits & Vouchers"
           ]
         ],
         "x-badges": [
@@ -31916,8 +32469,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -31967,8 +32520,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -32020,8 +32573,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -32079,8 +32632,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [
@@ -32129,8 +32682,8 @@
         },
         "x-developer-hub-navigation": [
           [
-            "Account",
-            "Profile"
+            "Billing",
+            "Documents"
           ]
         ],
         "x-badges": [

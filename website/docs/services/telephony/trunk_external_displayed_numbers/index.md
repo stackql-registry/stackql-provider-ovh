@@ -133,35 +133,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-number"><code>number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get an external displayed number</td>
+    <td>Get an external displayed number. Returns the external displayed number, its creation and validation dates and its status: waitingValidation, enabled, toDelete or refused.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List external displayed numbers</td>
+    <td>List external displayed numbers. Returns the external numbers the trunk can display to callees. Each number must be validated by a phone call before use.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-number"><code>number</code></a></td>
     <td></td>
-    <td>Create an external displayed number</td>
+    <td>Create an external displayed number. Adds an external number the trunk can display to callees. The number must then be validated.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-number"><code>number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete an external displayed number</td>
+    <td>Delete an external displayed number. Deletes the external displayed number. The trunk can no longer display it to callees.</td>
 </tr>
 <tr>
     <td><a href="#validate"><CopyableCode code="validate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-number"><code>number</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Validate an external displayed number</td>
+    <td>Validate an external displayed number. Calls the external number to validate it. Type the returned validation code when the call asks for it.</td>
 </tr>
 </tbody>
 </table>
@@ -228,7 +228,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an external displayed number
+Get an external displayed number. Returns the external displayed number, its creation and validation dates and its status: waitingValidation, enabled, toDelete or refused.
 
 ```sql
 SELECT
@@ -245,7 +245,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List external displayed numbers
+List external displayed numbers. Returns the external numbers the trunk can display to callees. Each number must be validated by a phone call before use.
 
 ```sql
 SELECT
@@ -274,7 +274,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create an external displayed number
+Create an external displayed number. Adds an external number the trunk can display to callees. The number must then be validated.
 
 ```sql
 INSERT INTO ovh.telephony.trunk_external_displayed_numbers (
@@ -331,7 +331,7 @@ validated_at
 >
 <TabItem value="delete">
 
-Delete an external displayed number
+Delete an external displayed number. Deletes the external displayed number. The trunk can no longer display it to callees.
 
 ```sql
 DELETE FROM ovh.telephony.trunk_external_displayed_numbers
@@ -356,7 +356,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="validate">
 
-Validate an external displayed number
+Validate an external displayed number. Calls the external number to validate it. Type the returned validation code when the call asks for it.
 
 ```sql
 EXEC ovh.telephony.trunk_external_displayed_numbers.validate 

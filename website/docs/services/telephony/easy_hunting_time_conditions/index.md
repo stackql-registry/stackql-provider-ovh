@@ -121,14 +121,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the time condition settings</td>
+    <td>Get the time condition settings. Returns the time condition settings of the contact center: status, and the action (number or voicemail) of each slot and of the unavailable slot.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the time condition settings</td>
+    <td>Update the time condition settings. Enables or disables the time conditions of the contact center, and sets the action (number or voicemail) and number of each slot.</td>
 </tr>
 </tbody>
 </table>
@@ -174,7 +174,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the time condition settings
+Get the time condition settings. Returns the time condition settings of the contact center: status, and the action (number or voicemail) of each slot and of the unavailable slot.
 
 ```sql
 SELECT
@@ -206,7 +206,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the time condition settings
+Update the time condition settings. Enables or disables the time conditions of the contact center, and sets the action (number or voicemail) and number of each slot.
 
 ```sql
 UPDATE ovh.telephony.easy_hunting_time_conditions

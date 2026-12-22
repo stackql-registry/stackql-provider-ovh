@@ -113,35 +113,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a premium rate number</td>
+    <td>Get a premium rate number. Returns the premium rate number (French SVA numbers subject to the RSVA reform) and its typology, the category of the service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List premium rate numbers</td>
+    <td>List premium rate numbers. Returns the premium rate numbers of the billing account, subject to the French RSVA rules.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a premium rate number</td>
+    <td>Update a premium rate number. Updates the typology of the premium rate number, such as relationship, contents, games, directory or conferencing.</td>
 </tr>
 <tr>
     <td><a href="#cancel_scheduled_rate_code"><CopyableCode code="cancel_scheduled_rate_code" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Cancel the scheduled rate code</td>
+    <td>Cancel the scheduled rate code. Cancels the scheduled change of rate code. It must be done before the cancellation limit date of the scheduled rate code.</td>
 </tr>
 <tr>
     <td><a href="#schedule_rate_code"><CopyableCode code="schedule_rate_code" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-rateCode"><code>rateCode</code></a></td>
     <td></td>
-    <td>Schedule a rate code</td>
+    <td>Schedule a rate code. Schedules a new rate code for the premium rate number. Returns the rate code with its effective date and the price of the change.</td>
 </tr>
 </tbody>
 </table>
@@ -203,7 +203,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a premium rate number
+Get a premium rate number. Returns the premium rate number (French SVA numbers subject to the RSVA reform) and its typology, the category of the service.
 
 ```sql
 SELECT
@@ -217,7 +217,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List premium rate numbers
+List premium rate numbers. Returns the premium rate numbers of the billing account, subject to the French RSVA rules.
 
 ```sql
 SELECT
@@ -242,7 +242,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a premium rate number
+Update a premium rate number. Updates the typology of the premium rate number, such as relationship, contents, games, directory or conferencing.
 
 ```sql
 UPDATE ovh.telephony.rsvas
@@ -269,7 +269,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="cancel_scheduled_rate_code">
 
-Cancel the scheduled rate code
+Cancel the scheduled rate code. Cancels the scheduled change of rate code. It must be done before the cancellation limit date of the scheduled rate code.
 
 ```sql
 EXEC ovh.telephony.rsvas.cancel_scheduled_rate_code 
@@ -280,7 +280,7 @@ EXEC ovh.telephony.rsvas.cancel_scheduled_rate_code
 </TabItem>
 <TabItem value="schedule_rate_code">
 
-Schedule a rate code
+Schedule a rate code. Schedules a new rate code for the premium rate number. Returns the rate code with its effective date and the price of the change.
 
 ```sql
 EXEC ovh.telephony.rsvas.schedule_rate_code 

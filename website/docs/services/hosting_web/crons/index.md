@@ -80,7 +80,7 @@ successful operation
 <tr>
     <td><CopyableCode code="language" /></td>
     <td><code>string</code></td>
-    <td>Cron language (node10, node11, node12, node14, node8, node9, other, php4, php5.2, php5.3, php5.4, php5.5, php5.6, php7.0, php7.1, php7.2, php7.3, php7.4, php8.0, php8.1, php8.2, php8.3, php8.4, php8.5, python2, python3, ruby2.6)</td>
+    <td>Cron language (node10, node11, node12, node14, node8, node9, other, php4, php5.2, php5.3, php5.4, php5.5, php5.6, php7.0, php7.1, php7.2, php7.3, php7.4, php8.0, php8.1, php8.2, php8.3, php8.4, php8.5, php8.6, python2, python3, ruby2.6)</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
@@ -136,7 +136,7 @@ Cron
 <tr>
     <td><CopyableCode code="language" /></td>
     <td><code>string</code></td>
-    <td>Cron language (node10, node11, node12, node14, node8, node9, other, php4, php5.2, php5.3, php5.4, php5.5, php5.6, php7.0, php7.1, php7.2, php7.3, php7.4, php8.0, php8.1, php8.2, php8.3, php8.4, php8.5, python2, python3, ruby2.6)</td>
+    <td>Cron language (node10, node11, node12, node14, node8, node9, other, php4, php5.2, php5.3, php5.4, php5.5, php5.6, php7.0, php7.1, php7.2, php7.3, php7.4, php8.0, php8.1, php8.2, php8.3, php8.4, php8.5, php8.6, python2, python3, ruby2.6)</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
@@ -389,7 +389,7 @@ status
       value: "{{ language }}"
       description: |
         Cron language
-      valid_values: ['node10', 'node11', 'node12', 'node14', 'node8', 'node9', 'other', 'php4', 'php5.2', 'php5.3', 'php5.4', 'php5.5', 'php5.6', 'php7.0', 'php7.1', 'php7.2', 'php7.3', 'php7.4', 'php8.0', 'php8.1', 'php8.2', 'php8.3', 'php8.4', 'php8.5', 'python2', 'python3', 'ruby2.6']
+      valid_values: ['node10', 'node11', 'node12', 'node14', 'node8', 'node9', 'other', 'php4', 'php5.2', 'php5.3', 'php5.4', 'php5.5', 'php5.6', 'php7.0', 'php7.1', 'php7.2', 'php7.3', 'php7.4', 'php8.0', 'php8.1', 'php8.2', 'php8.3', 'php8.4', 'php8.5', 'php8.6', 'python2', 'python3', 'ruby2.6']
     - name: status
       value: "{{ status }}"
       description: |

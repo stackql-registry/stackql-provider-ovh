@@ -111,7 +111,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-day_interval"><code>day_interval</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get diagnostic reports (Deprecated, will be removed)</td>
+    <td>Get diagnostic reports. Returns the diagnostic reports of the service: call quality problems detected on the network, for today or one of the last three days. (Deprecated, will be removed)</td>
 </tr>
 </tbody>
 </table>
@@ -162,7 +162,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get diagnostic reports (Deprecated, will be removed)
+Get diagnostic reports. Returns the diagnostic reports of the service: call quality problems detected on the network, for today or one of the last three days. (Deprecated, will be removed)
 
 ```sql
 SELECT

@@ -153,14 +153,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns a log kind and the additional fields its logs carry. (Beta version)</td>
+    <td>Returns a log kind and the additional fields its logs carry.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the names of the log kinds Managed Dashboards emits, which can be forwarded to a stream. (Beta version)</td>
+    <td>Returns the names of the log kinds Managed Dashboards emits, which can be forwarded to a stream.</td>
 </tr>
 </tbody>
 </table>
@@ -227,7 +227,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns a log kind and the additional fields its logs carry. (Beta version)
+Returns a log kind and the additional fields its logs carry.
 
 ```sql
 SELECT
@@ -246,7 +246,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the names of the log kinds Managed Dashboards emits, which can be forwarded to a stream. (Beta version)
+Returns the names of the log kinds Managed Dashboards emits, which can be forwarded to a stream.
 
 ```sql
 SELECT

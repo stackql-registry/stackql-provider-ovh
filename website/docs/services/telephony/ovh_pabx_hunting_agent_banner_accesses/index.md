@@ -91,21 +91,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the agent banner access</td>
+    <td>Get the agent banner access. Returns the web access to the agent banner application: its URL and creation date.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Create the agent banner access</td>
+    <td>Create the agent banner access. Creates a web access to the agent banner application. Returns its URL.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete the agent banner access</td>
+    <td>Delete the agent banner access. Deletes the web access to the agent banner application. Its URL no longer gives access to the banner.</td>
 </tr>
 </tbody>
 </table>
@@ -156,7 +156,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the agent banner access
+Get the agent banner access. Returns the web access to the agent banner application: its URL and creation date.
 
 ```sql
 SELECT
@@ -184,7 +184,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="create">
 
-Create the agent banner access
+Create the agent banner access. Creates a web access to the agent banner application. Returns its URL.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_hunting_agent_banner_accesses (
@@ -233,7 +233,7 @@ url
 >
 <TabItem value="delete">
 
-Delete the agent banner access
+Delete the agent banner access. Deletes the web access to the agent banner application. Its URL no longer gives access to the banner.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_hunting_agent_banner_accesses

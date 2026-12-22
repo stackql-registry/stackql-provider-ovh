@@ -153,21 +153,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-customer_approval_id"><code>customer_approval_id</code></a></td>
     <td></td>
-    <td>Returns the approved operation, the target resource, the decision and the registration date. (Alpha version)</td>
+    <td>Returns the approved operation, the target resource, the decision and the registration date.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-approval_code"><code>approval_code</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-resource_type"><code>resource_type</code></a></td>
-    <td>Returns the customer approvals of the account. Filter them by approval code, resource type or resource ID. (Alpha version)</td>
+    <td>Returns the customer approvals of the account. Filter them by approval code, resource type or resource ID.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-approval_code"><code>approval_code</code></a>, <a href="#parameter-approved"><code>approved</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-resource_type"><code>resource_type</code></a></td>
     <td></td>
-    <td>Registers whether the customer approves an operation on a resource. (Alpha version)</td>
+    <td>Registers whether the customer approves an operation on a resource.</td>
 </tr>
 </tbody>
 </table>
@@ -234,7 +234,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the approved operation, the target resource, the decision and the registration date. (Alpha version)
+Returns the approved operation, the target resource, the decision and the registration date.
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ WHERE customer_approval_id = '{{ customer_approval_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the customer approvals of the account. Filter them by approval code, resource type or resource ID. (Alpha version)
+Returns the customer approvals of the account. Filter them by approval code, resource type or resource ID.
 
 ```sql
 SELECT
@@ -284,7 +284,7 @@ AND resource_type = '{{ resource_type }}'
 >
 <TabItem value="create">
 
-Registers whether the customer approves an operation on a resource. (Alpha version)
+Registers whether the customer approves an operation on a resource.
 
 ```sql
 INSERT INTO ovh.managed_cms.customer_approvals (

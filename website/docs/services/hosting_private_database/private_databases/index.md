@@ -175,7 +175,7 @@ successful operation
 <tr>
     <td><CopyableCode code="version" /></td>
     <td><code>string</code></td>
-    <td>Private database version (mariadb_10.11, mariadb_11.4, mariadb_11.8, mysql_8.0, mysql_8.4, postgresql_14, postgresql_15, postgresql_16, postgresql_17, postgresql_18, valkey_7.2, valkey_8.1, valkey_9.1)</td>
+    <td>Private database version (mariadb_10.11, mariadb_11.4, mariadb_11.8, mysql_8.4, postgresql_14, postgresql_15, postgresql_16, postgresql_17, postgresql_18, valkey_7.2, valkey_8.1, valkey_9.1)</td>
 </tr>
 <tr>
     <td><CopyableCode code="version_label" /></td>
@@ -326,7 +326,7 @@ Web Cloud Database
 <tr>
     <td><CopyableCode code="version" /></td>
     <td><code>string</code></td>
-    <td>Private database version (mariadb_10.11, mariadb_11.4, mariadb_11.8, mysql_8.0, mysql_8.4, postgresql_14, postgresql_15, postgresql_16, postgresql_17, postgresql_18, valkey_7.2, valkey_8.1, valkey_9.1)</td>
+    <td>Private database version (mariadb_10.11, mariadb_11.4, mariadb_11.8, mysql_8.4, postgresql_14, postgresql_15, postgresql_16, postgresql_17, postgresql_18, valkey_7.2, valkey_8.1, valkey_9.1)</td>
 </tr>
 <tr>
     <td><CopyableCode code="version_label" /></td>

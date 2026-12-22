@@ -203,56 +203,56 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a live call</td>
+    <td>Get a live call. Returns the live call: caller number and name, destination number, agent, queue, state (waiting or answered), hold status and begin, answer and end dates.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List queue live calls</td>
+    <td>List queue live calls. Returns the identifiers of the calls waiting or answered in the queue. Get a live call for its caller, agent, state and dates.</td>
 </tr>
 <tr>
     <td><a href="#eavesdrop"><CopyableCode code="eavesdrop" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-queueId"><code>queueId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-number"><code>number</code></a></td>
     <td></td>
-    <td>Eavesdrop on a call</td>
+    <td>Eavesdrop on a call. Listens to the live call without being heard. The given phone number is called and bridged in the communication. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#hangup"><CopyableCode code="hangup" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-queueId"><code>queueId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Hang up a call</td>
+    <td>Hang up a call. Ends the live call for all participants, the caller and the agent. Returns the task that performs the hang up.</td>
 </tr>
 <tr>
     <td><a href="#hold"><CopyableCode code="hold" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-queueId"><code>queueId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Toggle hold on a call</td>
+    <td>Toggle hold on a call. Puts the live call on hold, or resumes it if it is already on hold. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#intercept"><CopyableCode code="intercept" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-queueId"><code>queueId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-number"><code>number</code></a></td>
     <td></td>
-    <td>Intercept an unanswered call</td>
+    <td>Intercept an unanswered call. Answers a call that is ringing on another line. The given phone number is called and takes the communication. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#transfer"><CopyableCode code="transfer" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-queueId"><code>queueId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-number"><code>number</code></a></td>
     <td></td>
-    <td>Transfer an answered call</td>
+    <td>Transfer an answered call. Transfers the answered call to another phone number, given as a parameter. Returns the task that performs the transfer.</td>
 </tr>
 <tr>
     <td><a href="#whisper"><CopyableCode code="whisper" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-queueId"><code>queueId</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-number"><code>number</code></a>, <a href="#parameter-whisperingMode"><code>whisperingMode</code></a></td>
     <td></td>
-    <td>Whisper on a call</td>
+    <td>Whisper on a call. Speaks during the live call from the given phone number, heard by the agent only or by all participants, depending on the whispering mode.</td>
 </tr>
 </tbody>
 </table>
@@ -329,7 +329,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a live call
+Get a live call. Returns the live call: caller number and name, destination number, agent, queue, state (waiting or answered), hold status and begin, answer and end dates.
 
 ```sql
 SELECT
@@ -354,7 +354,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List queue live calls
+List queue live calls. Returns the identifiers of the calls waiting or answered in the queue. Get a live call for its caller, agent, state and dates.
 
 ```sql
 SELECT
@@ -397,7 +397,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="eavesdrop">
 
-Eavesdrop on a call
+Eavesdrop on a call. Listens to the live call without being heard. The given phone number is called and bridged in the communication. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.eavesdrop 
@@ -414,7 +414,7 @@ EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.eavesdrop
 </TabItem>
 <TabItem value="hangup">
 
-Hang up a call
+Hang up a call. Ends the live call for all participants, the caller and the agent. Returns the task that performs the hang up.
 
 ```sql
 EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.hangup 
@@ -427,7 +427,7 @@ EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.hangup
 </TabItem>
 <TabItem value="hold">
 
-Toggle hold on a call
+Toggle hold on a call. Puts the live call on hold, or resumes it if it is already on hold. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.hold 
@@ -440,7 +440,7 @@ EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.hold
 </TabItem>
 <TabItem value="intercept">
 
-Intercept an unanswered call
+Intercept an unanswered call. Answers a call that is ringing on another line. The given phone number is called and takes the communication. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.intercept 
@@ -457,7 +457,7 @@ EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.intercept
 </TabItem>
 <TabItem value="transfer">
 
-Transfer an answered call
+Transfer an answered call. Transfers the answered call to another phone number, given as a parameter. Returns the task that performs the transfer.
 
 ```sql
 EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.transfer 
@@ -474,7 +474,7 @@ EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.transfer
 </TabItem>
 <TabItem value="whisper">
 
-Whisper on a call
+Whisper on a call. Speaks during the live call from the given phone number, heard by the agent only or by all participants, depending on the whispering mode.
 
 ```sql
 EXEC ovh.telephony.easy_hunting_hunting_queue_live_calls.whisper 

@@ -253,35 +253,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a queue</td>
+    <td>Get a queue. Returns the queue: name, strategy, maximum waiting callers and wait time, sound on hold, call recording, and actions on overflow and on closure.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List queues</td>
+    <td>List queues. Returns the identifiers of the queues. A queue holds incoming calls and dispatches them to its agents with a strategy.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-strategy"><code>strategy</code></a></td>
     <td></td>
-    <td>Create a queue</td>
+    <td>Create a queue. Creates a queue that distributes calls to its agents. Sets the dispatching strategy, the maximum wait time and callers, and the overflow and closure actions.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a queue</td>
+    <td>Update a queue. Updates the queue: name, dispatching strategy, maximum waiting callers and wait time, sound on hold, call recording and overflow and closure actions.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a queue</td>
+    <td>Delete a queue. Deletes the queue. Its agents are no longer assigned to it, and calls are no longer dispatched through it.</td>
 </tr>
 </tbody>
 </table>
@@ -338,7 +338,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a queue
+Get a queue. Returns the queue: name, strategy, maximum waiting callers and wait time, sound on hold, call recording, and actions on overflow and on closure.
 
 ```sql
 SELECT
@@ -367,7 +367,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List queues
+List queues. Returns the identifiers of the queues. A queue holds incoming calls and dispatches them to its agents with a strategy.
 
 ```sql
 SELECT
@@ -408,7 +408,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a queue
+Create a queue. Creates a queue that distributes calls to its agents. Sets the dispatching strategy, the maximum wait time and callers, and the overflow and closure actions.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_hunting_queues (
@@ -548,7 +548,7 @@ strategy
 >
 <TabItem value="update">
 
-Update a queue
+Update a queue. Updates the queue: name, dispatching strategy, maximum waiting callers and wait time, sound on hold, call recording and overflow and closure actions.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_hunting_queues
@@ -587,7 +587,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a queue
+Delete a queue. Deletes the queue. Its agents are no longer assigned to it, and calls are no longer dispatched through it.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_hunting_queues

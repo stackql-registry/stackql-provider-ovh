@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns `true` when the service is billed by the new OVHcloud billing system. (Alpha version)</td>
+    <td>Returns `true` when the service is billed by the new OVHcloud billing system.</td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns `true` when the service is billed by the new OVHcloud billing system. (Alpha version)
+Returns `true` when the service is billed by the new OVHcloud billing system.
 
 ```sql
 SELECT

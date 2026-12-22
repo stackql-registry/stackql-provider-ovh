@@ -113,28 +113,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-dedicated_server_interface"><code>dedicated_server_interface</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a server interface. Returns the attached interface and its vRack.</td>
+    <td>Get an attached dedicated server interface</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List server interfaces. Returns the dedicated server network interfaces attached to the vRack.</td>
+    <td>List attached dedicated server interfaces</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-dedicated_server_interface"><code>dedicated_server_interface</code></a></td>
     <td></td>
-    <td>Attach a server interface. Attaches a dedicated server network interface to the vRack. Returns the task that performs it.</td>
+    <td>Attach a dedicated server interface. Attaches a dedicated server network interface to the vRack. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-dedicated_server_interface"><code>dedicated_server_interface</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Detach a server interface. Detaches the interface from the vRack. Returns the task that performs it.</td>
+    <td>Detach a dedicated server interface</td>
 </tr>
 </tbody>
 </table>
@@ -186,7 +186,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a server interface. Returns the attached interface and its vRack.
+Get an attached dedicated server interface
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List server interfaces. Returns the dedicated server network interfaces attached to the vRack.
+List attached dedicated server interfaces
 
 ```sql
 SELECT
@@ -226,7 +226,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Attach a server interface. Attaches a dedicated server network interface to the vRack. Returns the task that performs it.
+Attach a dedicated server interface. Attaches a dedicated server network interface to the vRack. Returns the task that performs it.
 
 ```sql
 INSERT INTO ovh.vrack.dedicated_server_interfaces (
@@ -276,7 +276,7 @@ todo_date
 >
 <TabItem value="delete">
 
-Detach a server interface. Detaches the interface from the vRack. Returns the task that performs it.
+Detach a dedicated server interface
 
 ```sql
 DELETE FROM ovh.vrack.dedicated_server_interfaces

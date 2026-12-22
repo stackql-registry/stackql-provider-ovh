@@ -1,6 +1,6 @@
 # StackQL OVHcloud provider
 
-The `ovh` provider for [StackQL](https://github.com/stackql/stackql): query, provision and manage OVHcloud resources using SQL. It maps the OVHcloud API (v1 and v2) - 88 API families, 7,313 operations - to 98 services and 2,470 resources: Public Cloud projects and their products, bare metal servers, VPS, Hosted Private Cloud, domains and DNS, IP addresses, vRack, load balancers, web hosting, email, telephony, ordering, the account and IAM.
+The `ovh` provider for [StackQL](https://github.com/stackql/stackql): query, provision and manage OVHcloud resources using SQL. It maps the OVHcloud API (v1 and v2) - 91 API families, 7,609 operations - to 102 services and 2,592 resources: Public Cloud projects and their products, bare metal servers, VPS, Hosted Private Cloud, domains and DNS, IP addresses, vRack, load balancers, web hosting, email, telephony, ordering, the account and IAM.
 
 This repository is the build: a deterministic `make` pipeline from the pinned upstream specs to the generated provider, three credential-free test layers, a live smoke suite, the Docusaurus microsite ([ovh-provider.stackql.io](https://ovh-provider.stackql.io)) and CI. It was created from [stackql-provider-TEMPLATE](https://github.com/stackql-registry/stackql-provider-TEMPLATE); the procedure is the bundled skill, [`.claude/skills/stackql-provider-development`](.claude/skills/stackql-provider-development/SKILL.md), the settled decisions are in [AGENTS.md](AGENTS.md) and the findings behind them in [NOTES.md](NOTES.md).
 
@@ -60,7 +60,7 @@ make refresh-spec    # accept an upstream change (rewrites the pin - review the 
 
 OVHcloud publishes one OpenAPI 3.0.0 document per API family and version: `https://api.eu.ovhcloud.com/<v1|v2>/` lists the families and `<version><family>.json?format=openapi3` is a family's document. `provider-dev/scripts/record_spec_pin.mjs` fetches the family lists and every document, applies the deterministic fix classes (counted in the pin), validates each with `@apidevtools/swagger-parser`, verifies the upstream hashes against `provider-dev/config/spec_pin.json` and only then writes the snapshots into `provider-dev/downloaded/<version>/<family>.json` (committed, so every refresh is a reviewable diff). The EU endpoint is pinned because it serves the superset of families.
 
-Pinned 2026-11-15: 88 documents (70 API v1, 18 API v2), 5,289 paths, 7,313 operations, 28.7 MB upstream. Fix classes applied: `vendor_scalar_type_lowered` 6 (`type: long`, `type: duration`), `code_samples_removed` 7,313 (the console's client snippets). The pinned hash is taken over the parsed document with its `tags` sorted, because upstream serialises that array in an unstable order.
+Pinned 2026-12-22 (first pin 2026-11-15): 91 documents (69 API v1, 22 API v2), 5,495 paths, 7,609 operations, 30.3 MB upstream. Fix classes applied: `vendor_scalar_type_lowered` 6 (`type: long`, `type: duration`), `code_samples_removed` 7,609 (the console's client snippets). The pinned hash is taken over the parsed document with its `tags` sorted, because upstream serialises that array in an unstable order.
 
 Before accepting a refresh: `node .claude/skills/stackql-provider-development/scripts/spec_diff.mjs <pinned> <fetched>` for each changed family, and record the summary in `NOTES.md`.
 
@@ -74,14 +74,14 @@ Writes `provider-dev/config/endpoint_inventory.csv`: one row per operation with 
 
 | | Operations |
 |---|---|
-| Total | 7,313 (API v1 6,369, API v2 944) |
-| Mapped | 6,590 |
-| Skipped: `deprecated_superseded` (deprecated, with a vendor-named replacement route) | 703 |
-| Skipped: `untyped_map_response` / `untyped_map_body` (free-form maps, no columns) | 8 / 7 |
-| Skipped: `no_response_schema` | 3 |
+| Total | 7,609 (API v1 6,423, API v2 1,186) |
+| Mapped | 6,885 |
+| Skipped: `deprecated_superseded` (deprecated, with a vendor-named replacement route) | 704 |
+| Skipped: `untyped_map_response` / `untyped_map_body` (free-form maps, no columns) | 9 / 7 |
+| Skipped: `no_response_schema` | 2 |
 | Skipped: `bare_array_body` | 2 |
-| Mapped and labelled beta / alpha / deprecated | 1,024 / 133 / 123 |
-| Identifier lists expanded into full objects | 817 |
+| Mapped and labelled beta / alpha / deprecated | 586 / 203 / 123 |
+| Identifier lists expanded into full objects | 819 |
 
 The service split is the ordered rules in `provider-dev/config/service_names.json`, matched against the qualified path (the vendor path prefixed with the API version, `/v1/cloud/project/{serviceName}/instance`); first match wins and an unmatched path fails the build. One service per API family; the two Public Cloud families are sub-split by product. Then:
 
@@ -124,7 +124,7 @@ make mappings          # regenerate all_services.csv from scratch and apply the 
 | DELETE | `DELETE` | `<resource>.delete` |
 | any verb on a path with no read (an action segment) | `EXEC` | `<nearest readable ancestor>.<segments>` (`servers.reboot`, `storages.delete_cors`) |
 
-A resource is every static path segment under its family, snake_cased, the last one pluralized (`/ip/{ip}/firewall/{ipOnFirewall}/rule` -> `ovh.ip.firewall_rules`). Result: 3,665 `SELECT`, 895 `INSERT`, 495 `UPDATE`, 586 `DELETE` and 949 `EXEC` methods on 2,470 resources, 2,451 of them selectable.
+A resource is every static path segment under its family, snake_cased, the last one pluralized (`/ip/{ip}/firewall/{ipOnFirewall}/rule` -> `ovh.ip.firewall_rules`). Result: 3,851 `SELECT`, 927 `INSERT`, 521 `UPDATE`, 616 `DELETE` and 970 `EXEC` methods on 2,592 resources, 2,573 of them selectable.
 
 ## 3. Normalize
 
@@ -133,7 +133,7 @@ make pre-normalize   # provider-specific passes in provider-dev/scripts/pre_norm
 make normalize       # provider-utils: allOf flatten, oneOf/anyOf lowering, bare-array wrap
 ```
 
-The pre-normalize passes: (1) identifier lists expanded into full objects - 817 lists get the `X-Pagination-Mode: CachedObjectList-Pages` header as a defaulted parameter and the keyed read's schema as their row type; (2) 255 scalar lists marked for a single `value` column; (3) 63 scalar reads typed as a `value` object; (4) the vendor's status label appended to 1,983 operation descriptions. Normalize wraps 1,681 bare-array responses.
+The pre-normalize passes: (1) identifier lists expanded into full objects - 819 lists get the `X-Pagination-Mode: CachedObjectList-Pages` header as a defaulted parameter and the keyed read's schema as their row type; (2) 255 scalar lists marked for a single `value` column; (3) 63 scalar reads typed as a `value` object; (4) the vendor's status label appended to 1,617 operation descriptions. Normalize wraps 1,770 bare-array responses.
 
 ## 4. Generate
 
@@ -141,14 +141,14 @@ The pre-normalize passes: (1) identifier lists expanded into full objects - 817 
 make generate        # rm output, generate (auth, naive bodies), post-process, GraphQL merge (no-op)
 ```
 
-Output: `provider-dev/openapi/src/ovh/v00.00.00000/provider.yaml` + 98 `services/*.yaml` (committed). `provider-dev/scripts/post_process.mjs` re-applies what the generator cannot express, as numbered rules: path-level `servers` on the 10 root paths of the project-scoped services, `request.nativeCasing: camel` on all 6,590 methods, the response transforms for scalar reads and scalar lists, and `objectKey: $` on the 3 single-object responses that carry an `items` property. OVHcloud has no GraphQL API, so `provider-dev/source-graphql/manifest.yaml` lists no operations.
+Output: `provider-dev/openapi/src/ovh/v00.00.00000/provider.yaml` + 102 `services/*.yaml` (committed). `provider-dev/scripts/post_process.mjs` re-applies what the generator cannot express, as numbered rules: path-level `servers` on the 10 root paths of the project-scoped services, `request.nativeCasing: camel` on all 6,885 methods, the response transforms for scalar reads and scalar lists, and `objectKey: $` on the 5 single-object responses that carry an `items` property. OVHcloud has no GraphQL API, so `provider-dev/source-graphql/manifest.yaml` lists no operations.
 
 ## 5. Test
 
 ```bash
 make test-offline        # SHOW / DESCRIBE against the local file registry (28 checks)
 make test-integration    # mock API, row-level and wire-level assertions (57 checks)
-make test-meta           # meta-route walk over a local stackql server (2,470 resources, about 10 minutes)
+make test-meta           # meta-route walk over a local stackql server (2,592 resources, about 10 minutes)
 make smoke               # live (needs .env)
 ```
 

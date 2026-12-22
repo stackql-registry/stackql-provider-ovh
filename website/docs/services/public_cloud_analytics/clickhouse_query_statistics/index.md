@@ -92,6 +92,11 @@ Statistics for a single query pattern on a managed database service
     <td>Minimum execution time in milliseconds (wire: minTime)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="p_95_time" /></td>
+    <td><code>number</code></td>
+    <td>95th percentile of the execution time in milliseconds. Null when the engine does not compute one. (wire: p95Time)</td>
+</tr>
+<tr>
     <td><CopyableCode code="query" /></td>
     <td><code>string</code></td>
     <td>Representative SQL text of the query pattern</td>
@@ -100,6 +105,11 @@ Statistics for a single query pattern on a managed database service
     <td><CopyableCode code="rows" /></td>
     <td><code>integer</code></td>
     <td>Total number of rows retrieved or affected</td>
+</tr>
+<tr>
+    <td><CopyableCode code="stddev_time" /></td>
+    <td><code>number</code></td>
+    <td>Standard deviation of the execution time in milliseconds. Null when the engine does not compute one. (wire: stddevTime)</td>
 </tr>
 <tr>
     <td><CopyableCode code="total_time" /></td>
@@ -136,7 +146,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a></td>
-    <td>Returns execution statistics for each query pattern: number of calls, rows and execution times. (Beta version)</td>
+    <td>Returns execution statistics for each query pattern: number of calls, rows and execution times.</td>
 </tr>
 </tbody>
 </table>
@@ -202,7 +212,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns execution statistics for each query pattern: number of calls, rows and execution times. (Beta version)
+Returns execution statistics for each query pattern: number of calls, rows and execution times.
 
 ```sql
 SELECT
@@ -214,8 +224,10 @@ last_seen,
 max_time,
 mean_time,
 min_time,
+p_95_time,
 query,
 rows,
+stddev_time,
 total_time,
 username
 FROM ovh.public_cloud_analytics.clickhouse_query_statistics

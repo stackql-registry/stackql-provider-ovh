@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-format"><code>format</code></a></td>
-    <td>Download a greeting</td>
+    <td>Download a greeting. Returns a file to download the greeting as a sound file, in wav, mp3, aiff, flac, ogg or au format.</td>
 </tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Download a greeting
+Download a greeting. Returns a file to download the greeting as a sound file, in wav, mp3, aiff, flac, ogg or au format.
 
 ```sql
 SELECT

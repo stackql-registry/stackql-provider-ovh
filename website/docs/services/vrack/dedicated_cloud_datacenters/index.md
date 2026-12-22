@@ -123,21 +123,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-datacenter"><code>datacenter</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a datacenter. Returns the attached Private Cloud datacenter and its vRack.</td>
+    <td>Get an attached Managed VMware vSphere datacenter</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List datacenters. Returns the Private Cloud datacenters attached to the vRack.</td>
+    <td>List attached Managed VMware vSphere datacenters</td>
 </tr>
 <tr>
     <td><a href="#move"><CopyableCode code="move" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-datacenter"><code>datacenter</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-targetServiceName"><code>targetServiceName</code></a></td>
     <td></td>
-    <td>Move a datacenter. Moves the Private Cloud datacenter to another vRack. Returns the task that performs it.</td>
+    <td>Move a Managed VMware vSphere datacenter. Moves the Private Cloud datacenter to another vRack. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -194,7 +194,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a datacenter. Returns the attached Private Cloud datacenter and its vRack.
+Get an attached Managed VMware vSphere datacenter
 
 ```sql
 SELECT
@@ -209,7 +209,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List datacenters. Returns the Private Cloud datacenters attached to the vRack.
+List attached Managed VMware vSphere datacenters
 
 ```sql
 SELECT
@@ -237,7 +237,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="move">
 
-Move a datacenter. Moves the Private Cloud datacenter to another vRack. Returns the task that performs it.
+Move a Managed VMware vSphere datacenter. Moves the Private Cloud datacenter to another vRack. Returns the task that performs it.
 
 ```sql
 EXEC ovh.vrack.dedicated_cloud_datacenters.move 

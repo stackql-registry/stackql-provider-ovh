@@ -153,8 +153,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-consumer_id"><code>consumer_id</code></a>, <a href="#parameter-container_id"><code>container_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Removes the consumer registration. The resource itself is not deleted. Relies on the OpenStack Barbican component.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Removes the consumer registration. The resource itself is not deleted.</td>
 </tr>
 </tbody>
 </table>
@@ -191,6 +191,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -328,13 +333,14 @@ service
 >
 <TabItem value="delete">
 
-Removes the consumer registration. The resource itself is not deleted. Relies on the OpenStack Barbican component.
+Removes the consumer registration. The resource itself is not deleted.
 
 ```sql
 DELETE FROM ovh.public_cloud.key_manager_container_consumers
 WHERE consumer_id = '{{ consumer_id }}' --required
 AND container_id = '{{ container_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

@@ -36,14 +36,14 @@ const CONCURRENCY = 8;
 
 const EXPECTED_SERVICES = [
   'account', 'all_dom', 'auth', 'backup_services', 'cdn_dedicated', 'cloud', 'cloud_ai', 'cloud_container_registry', 'cloud_database',
-  'cloud_kube', 'cloud_network', 'cloud_storage', 'cluster_hadoop', 'commercial_catalog', 'connectivity', 'contact', 'dbaas_logs',
+  'cloud_hsm', 'cloud_kube', 'cloud_network', 'cloud_storage', 'cluster_hadoop', 'commercial_catalog', 'connectivity', 'contact', 'dbaas_logs',
   'dedicated_ceph', 'dedicated_cloud', 'dedicated_cluster', 'dedicated_housing', 'dedicated_installation_template', 'dedicated_nasha',
-  'dedicated_server', 'dedicated_server_v2', 'domain', 'domain_v2', 'email_domain', 'email_exchange', 'email_mxplan', 'email_pro', 'finops',
+  'dedicated_server', 'dedicated_server_v2', 'dns', 'domain', 'domain_v2', 'email_domain', 'email_exchange', 'email_mxplan', 'email_pro', 'financial_document', 'finops',
   'freefax', 'horizon_view', 'hosting_private_database', 'hosting_web', 'iam', 'ip', 'ip_loadbalancing', 'license_cloud_linux',
   'license_cpanel', 'license_directadmin', 'license_hycu', 'license_office', 'license_office_prepaid', 'license_plesk', 'license_redhat',
   'license_sqlserver', 'license_virtuozzo', 'license_windows', 'license_worklight', 'location', 'managed_cms', 'me', 'metrics',
   'ms_services', 'network_defense', 'new_account', 'notification', 'nutanix', 'okms', 'order', 'over_the_box', 'ovh_cloud_connect',
-  'pack_siptrunk', 'pack_xdsl', 'partner', 'price', 'public_cloud', 'public_cloud_analytics', 'public_cloud_database',
+  'pack_siptrunk', 'pack_xdsl', 'partner', 'price', 'private_vcfaas', 'public_cloud', 'public_cloud_analytics', 'public_cloud_database',
   'public_cloud_kubernetes', 'public_cloud_network', 'public_cloud_storage', 'saas_csp2', 'secret', 'service', 'services', 'sms', 'ssl',
   'ssl_gateway', 'stack_mis', 'startup', 'storage', 'supply_mondial_relay', 'support', 'telephony', 'veeam_cloud_connect',
   'veeam_enterprise', 'videocenter', 'vip', 'vmware_cloud_director', 'vps', 'vrack', 'vrack_services', 'webhosting', 'xdsl', 'zimbra'

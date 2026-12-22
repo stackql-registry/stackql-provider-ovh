@@ -123,14 +123,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a Carrier SIP service</td>
+    <td>Get a Carrier SIP service. Returns the Carrier SIP service and its description. Settings, SIP endpoints and VNO mandates have their own routes.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List Carrier SIP services</td>
+    <td>List Carrier SIP services. Returns the Carrier SIP services of the billing account. Carrier SIP connects an operator network to OVHcloud over SIP.</td>
 </tr>
 </tbody>
 </table>
@@ -182,7 +182,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a Carrier SIP service
+Get a Carrier SIP service. Returns the Carrier SIP service and its description. Settings, SIP endpoints and VNO mandates have their own routes.
 
 ```sql
 SELECT
@@ -197,7 +197,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List Carrier SIP services
+List Carrier SIP services. Returns the Carrier SIP services of the billing account. Carrier SIP connects an operator network to OVHcloud over SIP.
 
 ```sql
 SELECT

@@ -163,14 +163,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a SIP endpoint</td>
+    <td>Get a SIP endpoint. Returns the remote SIP endpoint: IP address, port, protocol (udp, tcp or tls), DNS SRV priority and weight, and whether it receives incoming calls.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List SIP endpoints</td>
+    <td>List SIP endpoints. Returns the identifiers of the remote SIP endpoints of the service. Get an endpoint for its IP address, port, protocol and priority.</td>
 </tr>
 </tbody>
 </table>
@@ -227,7 +227,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a SIP endpoint
+Get a SIP endpoint. Returns the remote SIP endpoint: IP address, port, protocol (udp, tcp or tls), DNS SRV priority and weight, and whether it receives incoming calls.
 
 ```sql
 SELECT
@@ -247,7 +247,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List SIP endpoints
+List SIP endpoints. Returns the identifiers of the remote SIP endpoints of the service. Get an endpoint for its IP address, port, protocol and priority.
 
 ```sql
 SELECT

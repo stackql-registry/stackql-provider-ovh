@@ -153,14 +153,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
-    <td>Get a task</td>
+    <td>Get a task. Returns the operation on the telephony service: action, status (todo, doing, done, error or pause), created object and failure message.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-action"><code>action</code></a>, <a href="#parameter-service_type"><code>service_type</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List tasks</td>
+    <td>List tasks. Returns the identifiers of the operations in progress on the billing account. Get a task for its action, status and failure message.</td>
 </tr>
 </tbody>
 </table>
@@ -227,7 +227,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a task
+Get a task. Returns the operation on the telephony service: action, status (todo, doing, done, error or pause), created object and failure message.
 
 ```sql
 SELECT
@@ -245,7 +245,7 @@ AND task_id = '{{ task_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List tasks
+List tasks. Returns the identifiers of the operations in progress on the billing account. Get a task for its action, status and failure message.
 
 ```sql
 SELECT

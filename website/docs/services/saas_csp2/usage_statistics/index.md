@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-time_period"><code>time_period</code></a></td>
     <td></td>
-    <td>Returns, for each day of the `timePeriod` (last week, month, quarter or year), the peak and end-of-day counts of activated licenses, by license. (Alpha version)</td>
+    <td>Returns, for each day of the `timePeriod` (last week, month, quarter or year), the peak and end-of-day counts of activated licenses, by license.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns, for each day of the `timePeriod` (last week, month, quarter or year), the peak and end-of-day counts of activated licenses, by license. (Alpha version)
+Returns, for each day of the `timePeriod` (last week, month, quarter or year), the peak and end-of-day counts of activated licenses, by license.
 
 ```sql
 SELECT

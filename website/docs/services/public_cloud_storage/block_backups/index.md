@@ -179,7 +179,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-volume_id"><code>volume_id</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-volume_id"><code>volume_id</code></a></td>
     <td>Returns the volume backups of the project.</td>
 </tr>
 <tr>
@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the backup.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the volume backup.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while incremental backups are made on top of it. The error lists these backups and nothing is deleted. With `force` set to true, these incremental backups are deleted, then the backup.&lt;br /&gt;&lt;br /&gt;The backup can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.</td>
 </tr>
 </tbody>
 </table>
@@ -233,6 +233,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to delete the incremental backups made on top of the backup, then the backup. When omitted or false, the deletion is refused while an incremental backup is made on top of the backup.</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-volume_id">
     <td><CopyableCode code="volume_id" /></td>
@@ -299,6 +309,7 @@ FROM ovh.public_cloud_storage.block_backups
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 AND volume_id = '{{ volume_id }}'
 ;
 ```
@@ -408,12 +419,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the backup.
+Deletes the volume backup.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while incremental backups are made on top of it. The error lists these backups and nothing is deleted. With `force` set to true, these incremental backups are deleted, then the backup.&lt;br /&gt;&lt;br /&gt;The backup can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.block_backups
 WHERE id = '{{ id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

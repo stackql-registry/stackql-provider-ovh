@@ -18,7 +18,7 @@ public_cloud_storage service documentation.
 
 :::info[Service Summary]
 
-total resources: __15__  
+total resources: __19__  
 
 :::
 
@@ -32,9 +32,13 @@ total resources: __15__
 <a href="/services/public_cloud_storage/file_share_acls/">file_share_acls</a><br />
 <a href="/services/public_cloud_storage/file_shares/">file_shares</a><br />
 <a href="/services/public_cloud_storage/file_snapshots/">file_snapshots</a><br />
-<a href="/services/public_cloud_storage/object_bucket_lifecycles/">object_bucket_lifecycles</a>
+<a href="/services/public_cloud_storage/object_bucket_lifecycles/">object_bucket_lifecycles</a><br />
+<a href="/services/public_cloud_storage/object_bucket_multipart_uploads/">object_bucket_multipart_uploads</a><br />
+<a href="/services/public_cloud_storage/object_bucket_object_multipart_upload_parts/">object_bucket_object_multipart_upload_parts</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/public_cloud_storage/object_bucket_object_multipart_uploads/">object_bucket_object_multipart_uploads</a><br />
+<a href="/services/public_cloud_storage/object_bucket_object_versions/">object_bucket_object_versions</a><br />
 <a href="/services/public_cloud_storage/object_bucket_objects/">object_bucket_objects</a><br />
 <a href="/services/public_cloud_storage/object_bucket_replication_destinations/">object_bucket_replication_destinations</a><br />
 <a href="/services/public_cloud_storage/object_bucket_replication_triggers/">object_bucket_replication_triggers</a><br />

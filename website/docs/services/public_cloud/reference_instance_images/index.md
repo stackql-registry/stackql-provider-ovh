@@ -255,8 +255,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
-    <td><code>string</code></td>
-    <td>Optional region filter</td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>

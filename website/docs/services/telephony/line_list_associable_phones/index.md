@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>List associable phones</td>
+    <td>List associable phones. Returns the phones with a free slot that the line can be attached to, with their brand, protocol, attached lines and maximum number of lines.</td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +142,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List associable phones
+List associable phones. Returns the phones with a free slot that the line can be attached to, with their brand, protocol, attached lines and maximum number of lines.
 
 ```sql
 SELECT

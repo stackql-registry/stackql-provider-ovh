@@ -81,21 +81,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Get the event token</td>
+    <td>Get the event token. Returns the token used to receive real-time call events. Create a new token when it is missing or expired.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-expiration"><code>expiration</code></a></td>
     <td></td>
-    <td>Create an event token</td>
+    <td>Create an event token. Creates a token to receive real-time call events, valid 5 minutes, 1 hour, 1 day, 30 days or without limit. Returns the token.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Delete the event token</td>
+    <td>Delete the event token. Deletes the event token. It can no longer be used to receive real-time call events.</td>
 </tr>
 </tbody>
 </table>
@@ -136,7 +136,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the event token
+Get the event token. Returns the token used to receive real-time call events. Create a new token when it is missing or expired.
 
 ```sql
 SELECT
@@ -160,7 +160,7 @@ WHERE billing_account = '{{ billing_account }}' -- required
 >
 <TabItem value="create">
 
-Create an event token
+Create an event token. Creates a token to receive real-time call events, valid 5 minutes, 1 hour, 1 day, 30 days or without limit. Returns the token.
 
 ```sql
 INSERT INTO ovh.telephony.event_tokens (
@@ -202,7 +202,7 @@ SELECT
 >
 <TabItem value="delete">
 
-Delete the event token
+Delete the event token. Deletes the event token. It can no longer be used to receive real-time call events.
 
 ```sql
 DELETE FROM ovh.telephony.event_tokens

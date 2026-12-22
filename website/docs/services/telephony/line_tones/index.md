@@ -96,21 +96,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the tones</td>
+    <td>Get the tones. Returns the tones of the line: ringback, on hold, call waiting and end of call. Each tone is a default sound, none or a custom sound.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the tones</td>
+    <td>Update the tones. Updates the tones of the line: ringback, on hold, call waiting and end of call. Custom sounds are uploaded with the tone upload call.</td>
 </tr>
 <tr>
     <td><a href="#tone_upload"><CopyableCode code="tone_upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Upload a tone</td>
+    <td>Upload a tone. Uploads a sound file to use as a tone: ringback, on hold, call waiting or closure. The file is given by a /me/document ID or a URL. Returns the task that tracks the upload.</td>
 </tr>
 </tbody>
 </table>
@@ -166,7 +166,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the tones
+Get the tones. Returns the tones of the line: ringback, on hold, call waiting and end of call. Each tone is a default sound, none or a custom sound.
 
 ```sql
 SELECT
@@ -193,7 +193,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the tones
+Update the tones. Updates the tones of the line: ringback, on hold, call waiting and end of call. Custom sounds are uploaded with the tone upload call.
 
 ```sql
 UPDATE ovh.telephony.line_tones
@@ -222,7 +222,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="tone_upload">
 
-Upload a tone
+Upload a tone. Uploads a sound file to use as a tone: ringback, on hold, call waiting or closure. The file is given by a /me/document ID or a URL. Returns the task that tracks the upload.
 
 ```sql
 EXEC ovh.telephony.line_tones.tone_upload 

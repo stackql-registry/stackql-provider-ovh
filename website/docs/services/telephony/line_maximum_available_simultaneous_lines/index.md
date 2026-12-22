@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the maximum simultaneous lines</td>
+    <td>Get the maximum simultaneous lines. Returns the maximum number of simultaneous calls available for the line. The current, basic and extra channels are in the simultaneous channels details.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the maximum simultaneous lines
+Get the maximum simultaneous lines. Returns the maximum number of simultaneous calls available for the line. The current, basic and extra channels are in the simultaneous channels details.
 
 ```sql
 SELECT

@@ -173,14 +173,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-room_number"><code>room_number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a past conference</td>
+    <td>Get a past conference. Returns the past conference: start and end dates, duration, participants and connections, events, and the recording URL if recorded.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-room_number"><code>room_number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-date_begin.from"><code>date_begin.from</code></a>, <a href="#parameter-date_begin.to"><code>date_begin.to</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List past conferences</td>
+    <td>List past conferences. Returns the identifiers of the past conferences, filtered by start date. Get one for its duration, participants and recording.</td>
 </tr>
 </tbody>
 </table>
@@ -252,7 +252,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a past conference
+Get a past conference. Returns the past conference: start and end dates, duration, participants and connections, events, and the recording URL if recorded.
 
 ```sql
 SELECT
@@ -274,7 +274,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List past conferences
+List past conferences. Returns the identifiers of the past conferences, filtered by start date. Get one for its duration, participants and recording.
 
 ```sql
 SELECT

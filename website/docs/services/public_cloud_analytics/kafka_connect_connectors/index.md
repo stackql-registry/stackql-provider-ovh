@@ -173,42 +173,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the connector type, its configuration and its status. (Beta version)</td>
+    <td>Returns the connector type, its configuration and its status.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the connectors of the service with their status. (Beta version)</td>
+    <td>Returns the connectors of the service with their status.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-configuration"><code>configuration</code></a>, <a href="#parameter-connector_capability_id"><code>connector_capability_id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Creates a connector of a type listed in the capabilities, with its configuration key-value pairs. (Beta version)</td>
+    <td>Creates a connector of a type listed in the capabilities, with its configuration key-value pairs.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-action"><code>action</code></a></td>
     <td></td>
-    <td>Pauses, resumes or restarts the connector, depending on the requested action. (Beta version)</td>
+    <td>Pauses, resumes or restarts the connector, depending on the requested action.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-connector_id"><code>connector_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the connector. (Beta version)</td>
+    <td>Deletes the connector.</td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-connectorId"><code>connectorId</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-configuration"><code>configuration</code></a></td>
     <td></td>
-    <td>Updates the configuration of the connector. Keys omitted from the request are removed. (Beta version)</td>
+    <td>Updates the configuration of the connector. Keys omitted from the request are removed.</td>
 </tr>
 </tbody>
 </table>
@@ -280,7 +280,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the connector type, its configuration and its status. (Beta version)
+Returns the connector type, its configuration and its status.
 
 ```sql
 SELECT
@@ -301,7 +301,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the connectors of the service with their status. (Beta version)
+Returns the connectors of the service with their status.
 
 ```sql
 SELECT
@@ -335,7 +335,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a connector of a type listed in the capabilities, with its configuration key-value pairs. (Beta version)
+Creates a connector of a type listed in the capabilities, with its configuration key-value pairs.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.kafka_connect_connectors (
@@ -402,7 +402,7 @@ updated_at
 >
 <TabItem value="update">
 
-Pauses, resumes or restarts the connector, depending on the requested action. (Beta version)
+Pauses, resumes or restarts the connector, depending on the requested action.
 
 ```sql
 UPDATE ovh.public_cloud_analytics.kafka_connect_connectors
@@ -437,7 +437,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the connector. (Beta version)
+Deletes the connector.
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.kafka_connect_connectors
@@ -462,7 +462,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="replace">
 
-Updates the configuration of the connector. Keys omitted from the request are removed. (Beta version)
+Updates the configuration of the connector. Keys omitted from the request are removed.
 
 ```sql
 EXEC ovh.public_cloud_analytics.kafka_connect_connectors.replace 

@@ -153,35 +153,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a dialplan</td>
+    <td>Get a dialplan. Returns the dialplan: name, last update, transfer timeout, anonymous call rejection and number presented when bridging calls.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List dialplans</td>
+    <td>List dialplans. Returns the identifiers of the dialplans of the PBX. A dialplan routes calls through extensions.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-anonymous_rejection"><code>anonymous_rejection</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-show_caller_number"><code>show_caller_number</code></a>, <a href="#parameter-transfer_timeout"><code>transfer_timeout</code></a></td>
     <td></td>
-    <td>Create a dialplan</td>
+    <td>Create a dialplan. Creates a dialplan on the PABX with a name, a transfer timeout, anonymous call rejection and the number presented when bridging calls.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a dialplan</td>
+    <td>Update a dialplan. Updates the dialplan name, transfer timeout, anonymous call rejection and number presented when bridging calls.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a dialplan</td>
+    <td>Delete a dialplan. Deletes the dialplan and its extensions from the PABX. A dialplan holds the extensions applied to the calls received.</td>
 </tr>
 </tbody>
 </table>
@@ -238,7 +238,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a dialplan
+Get a dialplan. Returns the dialplan: name, last update, transfer timeout, anonymous call rejection and number presented when bridging calls.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List dialplans
+List dialplans. Returns the identifiers of the dialplans of the PBX. A dialplan routes calls through extensions.
 
 ```sql
 SELECT
@@ -288,7 +288,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a dialplan
+Create a dialplan. Creates a dialplan on the PABX with a name, a transfer timeout, anonymous call rejection and the number presented when bridging calls.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_dialplans (
@@ -360,7 +360,7 @@ transfer_timeout
 >
 <TabItem value="update">
 
-Update a dialplan
+Update a dialplan. Updates the dialplan name, transfer timeout, anonymous call rejection and number presented when bridging calls.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_dialplans
@@ -388,7 +388,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a dialplan
+Delete a dialplan. Deletes the dialplan and its extensions from the PABX. A dialplan holds the extensions applied to the calls received.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_dialplans

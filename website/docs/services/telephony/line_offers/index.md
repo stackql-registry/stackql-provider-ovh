@@ -123,7 +123,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the line offer</td>
+    <td>Get the line offer. Returns the public offer of the line: its name, its description and its price. It replaces the deprecated offers property of the line.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -182,7 +182,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the line offer
+Get the line offer. Returns the public offer of the line: its name, its description and its price. It replaces the deprecated offers property of the line.
 
 ```sql
 SELECT

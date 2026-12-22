@@ -136,28 +136,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns the tenant of the prepaid user: display name, contact details, service type, status, and whether the Microsoft Customer Agreement (MCA) is accepted. (Alpha version)</td>
+    <td>Returns the tenant of the prepaid user: display name, contact details, service type, status, and whether the Microsoft Customer Agreement (MCA) is accepted.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Updates the display name of the tenant of the prepaid user. (Alpha version)</td>
+    <td>Updates the display name of the tenant of the prepaid user.</td>
 </tr>
 <tr>
     <td><a href="#accept_agreement"><CopyableCode code="accept_agreement" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Accepts the Microsoft Customer Agreement (MCA) for the parent tenant. (Alpha version)</td>
+    <td>Accepts the Microsoft Customer Agreement (MCA) for the parent tenant.</td>
 </tr>
 <tr>
     <td><a href="#create_attestation"><CopyableCode code="create_attestation" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Creates a Microsoft Customer Agreement attestation for the parent tenant from the signatory company, names, email address, phone number, country and language. Returns the attestation ID and a link to the attestation that can be embedded in an iframe. (Alpha version)</td>
+    <td>Creates a Microsoft Customer Agreement attestation for the parent tenant from the signatory company, names, email address, phone number, country and language. Returns the attestation ID and a link to the attestation that can be embedded in an iframe.</td>
 </tr>
 </tbody>
 </table>
@@ -203,7 +203,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the tenant of the prepaid user: display name, contact details, service type, status, and whether the Microsoft Customer Agreement (MCA) is accepted. (Alpha version)
+Returns the tenant of the prepaid user: display name, contact details, service type, status, and whether the Microsoft Customer Agreement (MCA) is accepted.
 
 ```sql
 SELECT
@@ -237,7 +237,7 @@ WHERE service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Updates the display name of the tenant of the prepaid user. (Alpha version)
+Updates the display name of the tenant of the prepaid user.
 
 ```sql
 UPDATE ovh.license_office_prepaid.parent_tenants
@@ -263,7 +263,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="accept_agreement">
 
-Accepts the Microsoft Customer Agreement (MCA) for the parent tenant. (Alpha version)
+Accepts the Microsoft Customer Agreement (MCA) for the parent tenant.
 
 ```sql
 EXEC ovh.license_office_prepaid.parent_tenants.accept_agreement 
@@ -273,7 +273,7 @@ EXEC ovh.license_office_prepaid.parent_tenants.accept_agreement
 </TabItem>
 <TabItem value="create_attestation">
 
-Creates a Microsoft Customer Agreement attestation for the parent tenant from the signatory company, names, email address, phone number, country and language. Returns the attestation ID and a link to the attestation that can be embedded in an iframe. (Alpha version)
+Creates a Microsoft Customer Agreement attestation for the parent tenant from the signatory company, names, email address, phone number, country and language. Returns the attestation ID and a link to the attestation that can be embedded in an iframe.
 
 ```sql
 EXEC ovh.license_office_prepaid.parent_tenants.create_attestation 

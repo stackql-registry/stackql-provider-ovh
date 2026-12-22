@@ -143,42 +143,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a number</td>
+    <td>Get a number. Returns the number: feature type, description, service type, and the pool it belongs to if it is part of one.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List numbers</td>
+    <td>List numbers. Returns the numbers of the billing account. A number has no phone: it routes incoming calls with a feature.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a number</td>
+    <td>Update a number. Updates the description of the number. The feature type is changed with the changeFeatureType call.</td>
 </tr>
 <tr>
     <td><a href="#cancel_convert_to_line"><CopyableCode code="cancel_convert_to_line" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Cancel a scheduled conversion to line</td>
+    <td>Cancel a scheduled conversion to line. Cancels the scheduled conversion of the number to a line. The number keeps its current feature.</td>
 </tr>
 <tr>
     <td><a href="#change_feature_type"><CopyableCode code="change_feature_type" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-featureType"><code>featureType</code></a></td>
     <td></td>
-    <td>Change the number feature type</td>
+    <td>Change the number feature type. Changes the feature of the number, such as redirect, conference, contact center or PBX. The previous configuration is lost.</td>
 </tr>
 <tr>
     <td><a href="#convert_to_line"><CopyableCode code="convert_to_line" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-offer"><code>offer</code></a></td>
     <td></td>
-    <td>Schedule a conversion to line</td>
+    <td>Schedule a conversion to line. Schedules the conversion of the number to a line with a phone. Returns the offer task.</td>
 </tr>
 </tbody>
 </table>
@@ -240,7 +240,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a number
+Get a number. Returns the number: feature type, description, service type, and the pool it belongs to if it is part of one.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List numbers
+List numbers. Returns the numbers of the billing account. A number has no phone: it routes incoming calls with a feature.
 
 ```sql
 SELECT
@@ -285,7 +285,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a number
+Update a number. Updates the description of the number. The feature type is changed with the changeFeatureType call.
 
 ```sql
 UPDATE ovh.telephony.numbers
@@ -313,7 +313,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="cancel_convert_to_line">
 
-Cancel a scheduled conversion to line
+Cancel a scheduled conversion to line. Cancels the scheduled conversion of the number to a line. The number keeps its current feature.
 
 ```sql
 EXEC ovh.telephony.numbers.cancel_convert_to_line 
@@ -324,7 +324,7 @@ EXEC ovh.telephony.numbers.cancel_convert_to_line
 </TabItem>
 <TabItem value="change_feature_type">
 
-Change the number feature type
+Change the number feature type. Changes the feature of the number, such as redirect, conference, contact center or PBX. The previous configuration is lost.
 
 ```sql
 EXEC ovh.telephony.numbers.change_feature_type 
@@ -339,7 +339,7 @@ EXEC ovh.telephony.numbers.change_feature_type
 </TabItem>
 <TabItem value="convert_to_line">
 
-Schedule a conversion to line
+Schedule a conversion to line. Schedules the conversion of the number to a line with a phone. Returns the offer task.
 
 ```sql
 EXEC ovh.telephony.numbers.convert_to_line 

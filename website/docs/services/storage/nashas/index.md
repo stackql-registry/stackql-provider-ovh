@@ -33,12 +33,15 @@ Creates, updates, deletes, gets or lists a <code>nashas</code> resource.
 The following fields are returned by `SELECT` queries:
 
 <Tabs
-    defaultValue="list"
+    defaultValue="get"
     values={[
+        { label: 'get', value: 'get' },
         { label: 'list', value: 'list' }
     ]}
 >
-<TabItem value="list">
+<TabItem value="get">
+
+successful operation
 
 <table>
 <thead>
@@ -50,9 +53,70 @@ The following fields are returned by `SELECT` queries:
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="value" /></td>
+    <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Unique identifier of the service</td>
+</tr>
+<tr>
+    <td><CopyableCode code="api_path" /></td>
+    <td><code>string</code></td>
+    <td>API path under which the service is managed (/dedicated/nasha, /storage/nasha) (wire: apiPath)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="created_at" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Service creation date (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="iam" /></td>
+    <td><code>object</code></td>
+    <td>IAM resource metadata</td>
+</tr>
+<tr>
+    <td><CopyableCode code="status" /></td>
+    <td><code>string</code></td>
+    <td>Service status (creating, deleted, deleting, error, reopening, running, suspended, suspending)</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="list">
+
+A NAS HA service
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="id" /></td>
+    <td><code>string</code></td>
+    <td>Unique identifier of the service</td>
+</tr>
+<tr>
+    <td><CopyableCode code="api_path" /></td>
+    <td><code>string</code></td>
+    <td>API path under which the service is managed (/dedicated/nasha, /storage/nasha) (wire: apiPath)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="created_at" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Service creation date (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="iam" /></td>
+    <td><code>object</code></td>
+    <td>IAM resource metadata</td>
+</tr>
+<tr>
+    <td><CopyableCode code="status" /></td>
+    <td><code>string</code></td>
+    <td>Service status (creating, deleted, deleting, error, reopening, running, suspended, suspending)</td>
 </tr>
 </tbody>
 </table>
@@ -75,32 +139,39 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
+    <td><a href="#get"><CopyableCode code="get" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a></td>
+    <td></td>
+    <td>Returns the service and its status. (Beta version)</td>
+</tr>
+<tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a></td>
-    <td>List available services</td>
+    <td>Returns your services. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#change_contact"><CopyableCode code="change_contact" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.</td>
+    <td>Starts the change of the admin, tech or billing contact and returns the request IDs. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-token"><code>token</code></a></td>
     <td></td>
-    <td>Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.</td>
+    <td>Confirms the termination with the emailed token and records your reason. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#terminate"><CopyableCode code="terminate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.</td>
+    <td>Emails a termination token to the admin contact, to use with *Confirm service termination*. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -126,7 +197,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-serviceName">
     <td><CopyableCode code="serviceName" /></td>
     <td><code>string</code></td>
-    <td>The nasha storage id</td>
+    <td>Service name</td>
+</tr>
+<tr id="parameter-service_name">
+    <td><CopyableCode code="service_name" /></td>
+    <td><code>string</code></td>
+    <td>Service name (wire: serviceName)</td>
 </tr>
 <tr id="parameter-iam_tags">
     <td><CopyableCode code="iam_tags" /></td>
@@ -139,18 +215,39 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 ## `SELECT` examples
 
 <Tabs
-    defaultValue="list"
+    defaultValue="get"
     values={[
+        { label: 'get', value: 'get' },
         { label: 'list', value: 'list' }
     ]}
 >
-<TabItem value="list">
+<TabItem value="get">
 
-List available services
+Returns the service and its status. (Beta version)
 
 ```sql
 SELECT
-value
+id,
+api_path,
+created_at,
+iam,
+status
+FROM ovh.storage.nashas
+WHERE service_name = '{{ service_name }}' -- required
+;
+```
+</TabItem>
+<TabItem value="list">
+
+Returns your services. (Beta version)
+
+```sql
+SELECT
+id,
+api_path,
+created_at,
+iam,
+status
 FROM ovh.storage.nashas
 WHERE iam_tags = '{{ iam_tags }}'
 ;
@@ -173,7 +270,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_contact">
 
-Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.
+Starts the change of the admin, tech or billing contact and returns the request IDs. (Beta version)
 
 ```sql
 EXEC ovh.storage.nashas.change_contact 
@@ -189,7 +286,7 @@ EXEC ovh.storage.nashas.change_contact
 </TabItem>
 <TabItem value="confirm_termination">
 
-Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.
+Confirms the termination with the emailed token and records your reason. (Beta version)
 
 ```sql
 EXEC ovh.storage.nashas.confirm_termination 
@@ -197,6 +294,8 @@ EXEC ovh.storage.nashas.confirm_termination
 @@json=
 '{
 "commentary": "{{ commentary }}", 
+"commentaryFutureUse": "{{ commentaryFutureUse }}", 
+"commentaryReason": "{{ commentaryReason }}", 
 "futureUse": "{{ futureUse }}", 
 "reason": "{{ reason }}", 
 "token": "{{ token }}"
@@ -206,7 +305,7 @@ EXEC ovh.storage.nashas.confirm_termination
 </TabItem>
 <TabItem value="terminate">
 
-Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.
+Emails a termination token to the admin contact, to use with *Confirm service termination*. (Beta version)
 
 ```sql
 EXEC ovh.storage.nashas.terminate 

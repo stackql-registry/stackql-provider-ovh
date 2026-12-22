@@ -133,28 +133,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a filtering condition</td>
+    <td>Get a filtering condition. Returns the filtering condition of the extension: caller number or destination number, and screen list type (whitelist or blacklist).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List filtering conditions</td>
+    <td>List filtering conditions. Returns the identifiers of the filtering conditions of the extension, checked against the screen list type of the extension.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Create a filtering condition</td>
+    <td>Create a filtering condition. Creates a filtering condition on the caller or the called number. The screen list type sets whether matching calls are allowed or blocked.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-dialplan_id"><code>dialplan_id</code></a>, <a href="#parameter-extension_id"><code>extension_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a filtering condition</td>
+    <td>Delete a filtering condition. Deletes the filtering condition. Calls are no longer checked against its caller number or destination number.</td>
 </tr>
 </tbody>
 </table>
@@ -221,7 +221,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a filtering condition
+Get a filtering condition. Returns the filtering condition of the extension: caller number or destination number, and screen list type (whitelist or blacklist).
 
 ```sql
 SELECT
@@ -240,7 +240,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List filtering conditions
+List filtering conditions. Returns the identifiers of the filtering conditions of the extension, checked against the screen list type of the extension.
 
 ```sql
 SELECT
@@ -271,7 +271,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a filtering condition
+Create a filtering condition. Creates a filtering condition on the caller or the called number. The screen list type sets whether matching calls are allowed or blocked.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_dialplan_extension_condition_screen_lists (
@@ -345,7 +345,7 @@ screen_list_type
 >
 <TabItem value="delete">
 
-Delete a filtering condition
+Delete a filtering condition. Deletes the filtering condition. Calls are no longer checked against its caller number or destination number.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_dialplan_extension_condition_screen_lists

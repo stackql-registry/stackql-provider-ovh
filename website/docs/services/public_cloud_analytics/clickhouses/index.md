@@ -173,56 +173,56 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the target specification of the service, its current state and its running tasks. (Beta version)</td>
+    <td>Returns the target specification of the service, its current state and its running tasks.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the ClickHouse services of the project. (Beta version)</td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td>Returns the ClickHouse services of the project.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Creates a ClickHouse service from a plan, a flavor and an engine version. Creation is asynchronous: follow resourceStatus until READY. Set forkSourceServiceId to create it from a backup of another service. (Beta version)</td>
+    <td>Creates a ClickHouse service from a plan, a flavor and an engine version. Creation is asynchronous: follow resourceStatus until READY. Set forkSourceServiceId to create it from a backup of another service.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Partially updates the target specification of the service, for example its plan, flavor, version or number of nodes. Omitted fields keep their current value. A new target specification is accepted only in READY status. (Beta version)</td>
+    <td>Partially updates the target specification of the service, for example its plan, flavor, version or number of nodes. Omitted fields keep their current value. A new target specification is accepted only in READY status.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the service. A service with deletion protection enabled cannot be deleted. (Beta version)</td>
+    <td>Deletes the service. A service with deletion protection enabled cannot be deleted.</td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-targetSpec"><code>targetSpec</code></a></td>
     <td></td>
-    <td>Updates the target specification of the service, for example its plan, flavor, version or number of nodes. Every field is required: the request describes the whole configuration. A new target specification is accepted only in READY status. (Beta version)</td>
+    <td>Updates the target specification of the service, for example its plan, flavor, version or number of nodes. Every field is required: the request describes the whole configuration. A new target specification is accepted only in READY status.</td>
 </tr>
 <tr>
     <td><a href="#enable_writes"><CopyableCode code="enable_writes" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Enables temporary write permissions on a service locked in read-only mode because its disk is full. Returns the date when they are revoked. (Beta version)</td>
+    <td>Enables temporary write permissions on a service locked in read-only mode because its disk is full. Returns the date when they are revoked.</td>
 </tr>
 <tr>
     <td><a href="#log_url"><CopyableCode code="log_url" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-kind"><code>kind</code></a></td>
     <td></td>
-    <td>Generates a temporary URL to read the logs of one kind. The URL expires. (Beta version)</td>
+    <td>Generates a temporary URL to read the logs of one kind. The URL expires.</td>
 </tr>
 </tbody>
 </table>
@@ -260,6 +260,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (uuid)</code></td>
     <td>Service ID (wire: serviceId)</td>
 </tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions of the services to return. When omitted, every service is returned.</td>
+</tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
     <td><code>string</code></td>
@@ -284,7 +289,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the target specification of the service, its current state and its running tasks. (Beta version)
+Returns the target specification of the service, its current state and its running tasks.
 
 ```sql
 SELECT
@@ -304,7 +309,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the ClickHouse services of the project. (Beta version)
+Returns the ClickHouse services of the project.
 
 ```sql
 SELECT
@@ -320,6 +325,7 @@ FROM ovh.public_cloud_analytics.clickhouses
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -337,7 +343,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a ClickHouse service from a plan, a flavor and an engine version. Creation is asynchronous: follow resourceStatus until READY. Set forkSourceServiceId to create it from a backup of another service. (Beta version)
+Creates a ClickHouse service from a plan, a flavor and an engine version. Creation is asynchronous: follow resourceStatus until READY. Set forkSourceServiceId to create it from a backup of another service.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.clickhouses (
@@ -418,7 +424,7 @@ updated_at
 >
 <TabItem value="update">
 
-Partially updates the target specification of the service, for example its plan, flavor, version or number of nodes. Omitted fields keep their current value. A new target specification is accepted only in READY status. (Beta version)
+Partially updates the target specification of the service, for example its plan, flavor, version or number of nodes. Omitted fields keep their current value. A new target specification is accepted only in READY status.
 
 ```sql
 UPDATE ovh.public_cloud_analytics.clickhouses
@@ -452,7 +458,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the service. A service with deletion protection enabled cannot be deleted. (Beta version)
+Deletes the service. A service with deletion protection enabled cannot be deleted.
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.clickhouses
@@ -478,7 +484,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="replace">
 
-Updates the target specification of the service, for example its plan, flavor, version or number of nodes. Every field is required: the request describes the whole configuration. A new target specification is accepted only in READY status. (Beta version)
+Updates the target specification of the service, for example its plan, flavor, version or number of nodes. Every field is required: the request describes the whole configuration. A new target specification is accepted only in READY status.
 
 ```sql
 EXEC ovh.public_cloud_analytics.clickhouses.replace 
@@ -493,7 +499,7 @@ EXEC ovh.public_cloud_analytics.clickhouses.replace
 </TabItem>
 <TabItem value="enable_writes">
 
-Enables temporary write permissions on a service locked in read-only mode because its disk is full. Returns the date when they are revoked. (Beta version)
+Enables temporary write permissions on a service locked in read-only mode because its disk is full. Returns the date when they are revoked.
 
 ```sql
 EXEC ovh.public_cloud_analytics.clickhouses.enable_writes 
@@ -504,7 +510,7 @@ EXEC ovh.public_cloud_analytics.clickhouses.enable_writes
 </TabItem>
 <TabItem value="log_url">
 
-Generates a temporary URL to read the logs of one kind. The URL expires. (Beta version)
+Generates a temporary URL to read the logs of one kind. The URL expires.
 
 ```sql
 EXEC ovh.public_cloud_analytics.clickhouses.log_url 

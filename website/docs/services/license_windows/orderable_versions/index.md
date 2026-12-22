@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a></td>
     <td></td>
-    <td>Get the orderable Windows versions</td>
+    <td>Get the orderable Windows versions. Returns the versions that can be ordered for the given IP, with their compliant SQL Server versions.</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get the orderable Windows versions
+Get the orderable Windows versions. Returns the versions that can be ordered for the given IP, with their compliant SQL Server versions.
 
 ```sql
 SELECT

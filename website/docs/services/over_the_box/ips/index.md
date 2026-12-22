@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns an IP address of the OverTheBox service with its version (v4 or v6), CIDR prefix, status and geolocation. (Beta version)</td>
+    <td>Returns an IP address of the OverTheBox service with its version (v4 or v6), CIDR prefix, status and geolocation.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the IP addresses attached to the OverTheBox service. Get an IP for its version, prefix, status and geolocation. (Beta version)</td>
+    <td>Returns the IP addresses attached to the OverTheBox service. Get an IP for its version, prefix, status and geolocation.</td>
 </tr>
 </tbody>
 </table>
@@ -202,7 +202,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns an IP address of the OverTheBox service with its version (v4 or v6), CIDR prefix, status and geolocation. (Beta version)
+Returns an IP address of the OverTheBox service with its version (v4 or v6), CIDR prefix, status and geolocation.
 
 ```sql
 SELECT
@@ -219,7 +219,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the IP addresses attached to the OverTheBox service. Get an IP for its version, prefix, status and geolocation. (Beta version)
+Returns the IP addresses attached to the OverTheBox service. Get an IP for its version, prefix, status and geolocation.
 
 ```sql
 SELECT

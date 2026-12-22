@@ -113,14 +113,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vrack_services"><code>vrack_services</code></a></td>
     <td></td>
-    <td>Get a vRack Services. Returns the attached vRack Services and its vRack.</td>
+    <td>Get an attached vRack Services</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List vRack Services. Returns the vRack Services attached to the vRack.</td>
+    <td>List attached vRack Services</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -186,7 +186,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a vRack Services. Returns the attached vRack Services and its vRack.
+Get an attached vRack Services
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND vrack_services = '{{ vrack_services }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List vRack Services. Returns the vRack Services attached to the vRack.
+List attached vRack Services
 
 ```sql
 SELECT

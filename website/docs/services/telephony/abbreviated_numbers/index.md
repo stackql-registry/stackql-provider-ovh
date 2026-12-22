@@ -133,35 +133,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Get a speed dial number</td>
+    <td>Get a speed dial number. Returns the speed dial number of the billing account: short code, destination number, name and surname. The short code starts with 7.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List speed dial numbers</td>
+    <td>List speed dial numbers. Returns the speed dial numbers shared by all the lines of the billing account. A speed dial number is a short code for a number.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-destination_number"><code>destination_number</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-surname"><code>surname</code></a></td>
     <td></td>
-    <td>Create a speed dial number</td>
+    <td>Create a speed dial number. Creates a speed dial number shared by all the lines of the billing account. The short code starts with 7 and has 3 or 4 digits.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Update a speed dial number</td>
+    <td>Update a speed dial number. Updates the speed dial number of the billing account: destination number, name and surname. The short code starts with 7 and has 3 or 4 digits.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-abbreviated_number"><code>abbreviated_number</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Delete a speed dial number</td>
+    <td>Delete a speed dial number. Deletes the speed dial number of the billing account. Its short code no longer calls the destination number from the lines.</td>
 </tr>
 </tbody>
 </table>
@@ -213,7 +213,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a speed dial number
+Get a speed dial number. Returns the speed dial number of the billing account: short code, destination number, name and surname. The short code starts with 7.
 
 ```sql
 SELECT
@@ -229,7 +229,7 @@ AND billing_account = '{{ billing_account }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List speed dial numbers
+List speed dial numbers. Returns the speed dial numbers shared by all the lines of the billing account. A speed dial number is a short code for a number.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a speed dial number
+Create a speed dial number. Creates a speed dial number shared by all the lines of the billing account. The short code starts with 7 and has 3 or 4 digits.
 
 ```sql
 INSERT INTO ovh.telephony.abbreviated_numbers (
@@ -317,7 +317,7 @@ surname
 >
 <TabItem value="update">
 
-Update a speed dial number
+Update a speed dial number. Updates the speed dial number of the billing account: destination number, name and surname. The short code starts with 7 and has 3 or 4 digits.
 
 ```sql
 UPDATE ovh.telephony.abbreviated_numbers
@@ -343,7 +343,7 @@ AND billing_account = '{{ billing_account }}' --required;
 >
 <TabItem value="delete">
 
-Delete a speed dial number
+Delete a speed dial number. Deletes the speed dial number of the billing account. Its short code no longer calls the destination number from the lines.
 
 ```sql
 DELETE FROM ovh.telephony.abbreviated_numbers

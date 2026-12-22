@@ -143,28 +143,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get a procedure</td>
+    <td>Get a procedure. Returns the procedure: status (pretodo, todo, doing, done, stop or cancel), request date, finish date and the URL of its document.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List procedures (Deprecated, will be removed)</td>
+    <td>List procedures. Returns the identifiers of the procedures of the customer, such as identity checks needed to order telephony products. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>Create a procedure (Deprecated, will be removed)</td>
+    <td>Create a procedure. Creates a procedure needed to order telephony products. A SEPA payment mean is given by its ID, or by the owner name, address, IBAN and BIC. (Deprecated, will be removed)</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Cancel a procedure</td>
+    <td>Cancel a procedure. Cancels the procedure linked to the account. Its status becomes cancel and it is no longer processed.</td>
 </tr>
 </tbody>
 </table>
@@ -211,7 +211,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a procedure
+Get a procedure. Returns the procedure: status (pretodo, todo, doing, done, stop or cancel), request date, finish date and the URL of its document.
 
 ```sql
 SELECT
@@ -227,7 +227,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List procedures (Deprecated, will be removed)
+List procedures. Returns the identifiers of the procedures of the customer, such as identity checks needed to order telephony products. (Deprecated, will be removed)
 
 ```sql
 SELECT
@@ -255,7 +255,7 @@ WHERE x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a procedure (Deprecated, will be removed)
+Create a procedure. Creates a procedure needed to order telephony products. A SEPA payment mean is given by its ID, or by the owner name, address, IBAN and BIC. (Deprecated, will be removed)
 
 ```sql
 INSERT INTO ovh.telephony.procedures (
@@ -323,7 +323,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="cancel">
 
-Cancel a procedure
+Cancel a procedure. Cancels the procedure linked to the account. Its status becomes cancel and it is no longer processed.
 
 ```sql
 EXEC ovh.telephony.procedures.cancel 

@@ -174,7 +174,7 @@ SELECT
 '{{ coupon }}' /* required */,
 '{{ cart_id }}'
 RETURNING
-post_v1_order_cart_cart_id_coupon
+add_order_cart_coupon
 ;
 ```
 </TabItem>

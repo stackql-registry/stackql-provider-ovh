@@ -183,21 +183,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a call recording</td>
+    <td>Get a call recording. Returns the call recording and the URL to download it, with the caller and destination numbers, agent, start and end dates and duration.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List call recordings</td>
+    <td>List call recordings. Returns the identifiers of the call recordings of the line. Get a recording for its numbers, dates, duration and download URL.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a call recording</td>
+    <td>Delete a call recording. Deletes the call recording of the service. Its sound file can no longer be downloaded from its URL.</td>
 </tr>
 </tbody>
 </table>
@@ -254,7 +254,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a call recording
+Get a call recording. Returns the call recording and the URL to download it, with the caller and destination numbers, agent, start and end dates and duration.
 
 ```sql
 SELECT
@@ -276,7 +276,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List call recordings
+List call recordings. Returns the identifiers of the call recordings of the line. Get a recording for its numbers, dates, duration and download URL.
 
 ```sql
 SELECT
@@ -309,7 +309,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="delete">
 
-Delete a call recording
+Delete a call recording. Deletes the call recording of the service. Its sound file can no longer be downloaded from its URL.
 
 ```sql
 DELETE FROM ovh.telephony.line_records

@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Check if the porting can be canceled</td>
+    <td>Check if the porting can be canceled. Returns whether the number porting can still be canceled. Cancel the porting with the cancel call.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Check if the porting can be canceled
+Check if the porting can be canceled. Returns whether the number porting can still be canceled. Cancel the porting with the cancel call.
 
 ```sql
 SELECT

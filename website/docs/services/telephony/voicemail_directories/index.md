@@ -153,28 +153,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a voicemail message</td>
+    <td>Get a voicemail message. Returns the voicemail message: caller and callee numbers, folder, creation date and duration in seconds.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-dir"><code>dir</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List voicemail messages</td>
+    <td>List voicemail messages. Returns the identifiers of the voicemail messages, filtered by folder. Get a message for its caller, date and duration.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a voicemail message</td>
+    <td>Delete a voicemail message. Deletes the voicemail message. It no longer appears in the folders of the voicemail.</td>
 </tr>
 <tr>
     <td><a href="#move"><CopyableCode code="move" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-dir"><code>dir</code></a></td>
     <td></td>
-    <td>Move a voicemail message</td>
+    <td>Move a voicemail message. Moves the voicemail message to another folder: inbox, old, work, family, friends or urgent.</td>
 </tr>
 </tbody>
 </table>
@@ -246,7 +246,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a voicemail message
+Get a voicemail message. Returns the voicemail message: caller and callee numbers, folder, creation date and duration in seconds.
 
 ```sql
 SELECT
@@ -265,7 +265,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List voicemail messages
+List voicemail messages. Returns the identifiers of the voicemail messages, filtered by folder. Get a message for its caller, date and duration.
 
 ```sql
 SELECT
@@ -296,7 +296,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="delete">
 
-Delete a voicemail message
+Delete a voicemail message. Deletes the voicemail message. It no longer appears in the folders of the voicemail.
 
 ```sql
 DELETE FROM ovh.telephony.voicemail_directories
@@ -321,7 +321,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="move">
 
-Move a voicemail message
+Move a voicemail message. Moves the voicemail message to another folder: inbox, old, work, family, friends or urgent.
 
 ```sql
 EXEC ovh.telephony.voicemail_directories.move 

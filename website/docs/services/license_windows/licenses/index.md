@@ -173,21 +173,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get this object properties</td>
+    <td>Get a Windows license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List available services</td>
+    <td>List your Windows licenses. Returns the names of the Windows licenses of the account; each name is the service name used by the other calls.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Alter this object properties</td>
+    <td>Update a Windows license. Changes the settings that can be modified: the automatic deletion at expiration.</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-licenseId"><code>licenseId</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td></td>
-    <td>Link your own sql server license to this Windows license</td>
+    <td>Attach your own SQL Server license. Links a SQL Server license, identified by its version and serial number, to the Windows license.</td>
 </tr>
 <tr>
     <td><a href="#terminate"><CopyableCode code="terminate" /></a></td>
@@ -265,7 +265,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get this object properties
+Get a Windows license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.
 
 ```sql
 SELECT
@@ -284,7 +284,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List available services
+List your Windows licenses. Returns the names of the Windows licenses of the account; each name is the service name used by the other calls.
 
 ```sql
 SELECT
@@ -315,7 +315,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Alter this object properties
+Update a Windows license. Changes the settings that can be modified: the automatic deletion at expiration.
 
 ```sql
 UPDATE ovh.license_windows.licenses
@@ -359,7 +359,7 @@ EXEC ovh.license_windows.licenses.confirm_termination
 </TabItem>
 <TabItem value="sql_server">
 
-Link your own sql server license to this Windows license
+Attach your own SQL Server license. Links a SQL Server license, identified by its version and serial number, to the Windows license.
 
 ```sql
 EXEC ovh.license_windows.licenses.sql_server 

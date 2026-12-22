@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-quantity"><code>quantity</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the best channel packs</td>
+    <td>Get the best channel packs. Returns the best combination of channel packs for a number of simultaneous channels.</td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +142,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the best channel packs
+Get the best channel packs. Returns the best combination of channel packs for a number of simultaneous channels.
 
 ```sql
 SELECT

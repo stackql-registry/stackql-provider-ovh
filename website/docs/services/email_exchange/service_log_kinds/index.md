@@ -153,14 +153,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a></td>
     <td></td>
-    <td>Returns a log kind and the additional fields its logs carry. (Alpha version)</td>
+    <td>Returns a log kind and the additional fields its logs carry.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the names of the log kinds Exchange emits, which can be forwarded to a stream. (Alpha version)</td>
+    <td>Returns the names of the log kinds Exchange emits, which can be forwarded to a stream.</td>
 </tr>
 </tbody>
 </table>
@@ -217,7 +217,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns a log kind and the additional fields its logs carry. (Alpha version)
+Returns a log kind and the additional fields its logs carry.
 
 ```sql
 SELECT
@@ -236,7 +236,7 @@ AND organization_name = '{{ organization_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the names of the log kinds Exchange emits, which can be forwarded to a stream. (Alpha version)
+Returns the names of the log kinds Exchange emits, which can be forwarded to a stream.
 
 ```sql
 SELECT

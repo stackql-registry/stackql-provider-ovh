@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the agent live status</td>
+    <td>Get the agent live status. Returns the live status of the agent: state, last status change, and the number and total duration of the calls taken on the current day.</td>
 </tr>
 </tbody>
 </table>
@@ -147,7 +147,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the agent live status
+Get the agent live status. Returns the live status of the agent: state, last status change, and the number and total duration of the calls taken on the current day.
 
 ```sql
 SELECT

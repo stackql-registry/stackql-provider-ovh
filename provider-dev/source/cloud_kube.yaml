@@ -8,6 +8,7 @@ info:
 paths:
   /capabilities/kube/admissionplugins:
     get:
+      operationId: getCloudCapabilitiesKubeAdmissionPlugins
       summary: List of admissionPlugins managed by MKS product that can be enabled or disabled.
       security:
         - oAuth2AuthCode: []
@@ -18,23 +19,23 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_capabilities_kube_admissionpluginsResponse'
+                $ref: '#/components/schemas/GetCloudCapabilitiesKubeAdmissionPluginsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:capabilities/kube/admissionplugins/get
           required: true
-      operationId: get_v1_cloud_project_service_name_capabilities_kube_admissionplugins
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_cloud_project_service_name_capabilities_kube_admissionpluginsResponse
+        wrapperName: GetCloudCapabilitiesKubeAdmissionPluginsResponse
         mediaType: application/json
         scalar: true
         columnName: value
       description: List of admissionPlugins managed by MKS product that can be enabled or disabled.
   /capabilities/kube/flavors:
     get:
+      operationId: getCloudCapabilitiesKubeFlavors
       summary: List Kubernetes available flavors for a region
       security:
         - oAuth2AuthCode: []
@@ -50,22 +51,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_capabilities_kube_flavorsResponse'
+                $ref: '#/components/schemas/GetCloudCapabilitiesKubeFlavorsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:capabilities/kube/flavors/get
           required: true
-      operationId: get_v1_cloud_project_service_name_capabilities_kube_flavors
       description: List Kubernetes available flavors for a region
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_capabilities_kube_flavors
-        wrapperName: Get_v1_cloud_project_service_name_capabilities_kube_flavorsResponse
+        wrapperKey: cloud_capabilities_kube_flavors
+        wrapperName: GetCloudCapabilitiesKubeFlavorsResponse
         mediaType: application/json
         scalar: false
   /capabilities/kube/log/kind:
     get:
+      operationId: getAllCloudCapabilitiesKubeLogKinds
       summary: List available log kinds
       security:
         - oAuth2AuthCode: []
@@ -83,7 +84,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_capabilities_kube_log_kindResponse'
+                $ref: '#/components/schemas/GetAllCloudCapabilitiesKubeLogKindsResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -91,15 +92,15 @@ paths:
         - name: publicCloudProject:apiovh:capabilities/kube/log/kind/get
           required: true
       x-expanded-response: DbaasLogsLogKind
-      operationId: get_v1_cloud_project_service_name_capabilities_kube_log_kind
       description: List available log kinds
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_capabilities_kube_log_kind
-        wrapperName: Get_v1_cloud_project_service_name_capabilities_kube_log_kindResponse
+        wrapperKey: cloud_capabilities_kube_log_kinds
+        wrapperName: GetAllCloudCapabilitiesKubeLogKindsResponse
         mediaType: application/json
         scalar: false
   /capabilities/kube/log/kind/{name}:
     get:
+      operationId: getCloudCapabilitiesKubeLogKind
       summary: Get a log kind
       security:
         - oAuth2AuthCode: []
@@ -124,10 +125,10 @@ paths:
         - name: publicCloudProject:apiovh:capabilities/kube/log/kind/get
           required: true
       x-response-identifier: name
-      operationId: get_v1_cloud_project_service_name_capabilities_kube_log_kind_name
       description: Get a log kind
   /capabilities/kube/regions:
     get:
+      operationId: getCloudCapabilitiesKubeRegions
       summary: List Kubernetes regions where cluster creation is possible.
       security:
         - oAuth2AuthCode: []
@@ -138,23 +139,23 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_capabilities_kube_regionsResponse'
+                $ref: '#/components/schemas/GetCloudCapabilitiesKubeRegionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:capabilities/kube/regions/get
           required: true
-      operationId: get_v1_cloud_project_service_name_capabilities_kube_regions
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_cloud_project_service_name_capabilities_kube_regionsResponse
+        wrapperName: GetCloudCapabilitiesKubeRegionsResponse
         mediaType: application/json
         scalar: true
         columnName: value
       description: List Kubernetes regions where cluster creation is possible.
   /kube:
     get:
+      operationId: getAllCloudKubes
       summary: List your managed Kubernetes clusters
       security:
         - oAuth2AuthCode: []
@@ -172,7 +173,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_kubeResponse'
+                $ref: '#/components/schemas/GetAllCloudKubesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -180,14 +181,14 @@ paths:
         - name: publicCloudProject:apiovh:kube/get
           required: true
       x-expanded-response: CloudKubeCluster
-      operationId: get_v1_cloud_project_service_name_kube
       description: List your managed Kubernetes clusters
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_kube
-        wrapperName: Get_v1_cloud_project_service_name_kubeResponse
+        wrapperKey: cloud_kubes
+        wrapperName: GetAllCloudKubesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudKube
       summary: Create a new managed Kubernetes cluster
       security:
         - oAuth2AuthCode: []
@@ -358,10 +359,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/create
           required: true
-      operationId: post_v1_cloud_project_service_name_kube
       description: Create a new managed Kubernetes cluster
   /kube/{kubeId}:
     delete:
+      operationId: deleteCloudKube
       summary: Delete your managed Kubernetes cluster
       security:
         - oAuth2AuthCode: []
@@ -381,9 +382,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_kube_kube_id
       description: Delete your managed Kubernetes cluster
     get:
+      operationId: getCloudKube
       summary: Get information about your managed Kubernetes cluster
       security:
         - oAuth2AuthCode: []
@@ -408,9 +409,9 @@ paths:
         - name: publicCloudProject:apiovh:kube/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_kube_kube_id
       description: Get information about your managed Kubernetes cluster
     put:
+      operationId: editCloudKube
       summary: Update information about your managed Kubernetes cluster
       security:
         - oAuth2AuthCode: []
@@ -436,10 +437,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_kube_kube_id
       description: Update information about your managed Kubernetes cluster
   /kube/{kubeId}/auditLogs:
     post:
+      operationId: generateCloudKubeAuditLogUrl
       summary: Generate a temporary URL to retrieve audit logs
       deprecated: true
       x-deprecation-date: '2024-01-30T00:00:00Z'
@@ -466,10 +467,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/auditLogs/create
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_audit_logs
       description: Generate a temporary URL to retrieve audit logs (Deprecated, will be removed)
   /kube/{kubeId}/customization:
     get:
+      operationId: getCloudKubeCustomization
       summary: Get cluster customization
       security:
         - oAuth2AuthCode: []
@@ -493,9 +494,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/customization/get
           required: true
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_customization
       description: Get cluster customization
     put:
+      operationId: editCloudKubeCustomization
       summary: Update cluster customization
       security:
         - oAuth2AuthCode: []
@@ -525,10 +526,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/customization/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_kube_kube_id_customization
       description: Update cluster customization
   /kube/{kubeId}/flavors:
     get:
+      operationId: getCloudKubeFlavors
       summary: List all flavors available
       security:
         - oAuth2AuthCode: []
@@ -545,22 +546,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_kube_kube_id_flavorsResponse'
+                $ref: '#/components/schemas/GetCloudKubeFlavorsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/flavors/get
           required: true
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_flavors
       description: List all flavors available
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_kube_kube_id_flavors
-        wrapperName: Get_v1_cloud_project_service_name_kube_kube_id_flavorsResponse
+        wrapperKey: cloud_kube_flavors
+        wrapperName: GetCloudKubeFlavorsResponse
         mediaType: application/json
         scalar: false
   /kube/{kubeId}/ipRestrictions:
     get:
+      operationId: getCloudKubeIpRestrictions
       summary: List your ip restrictions on your cluster
       security:
         - oAuth2AuthCode: []
@@ -577,22 +578,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse'
+                $ref: '#/components/schemas/GetCloudKubeIpRestrictionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/ipRestrictions/get
           required: true
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_ip_restrictions
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse
+        wrapperName: GetCloudKubeIpRestrictionsResponse
         mediaType: application/json
         scalar: true
         columnName: value
       description: List your ip restrictions on your cluster
     post:
+      operationId: addCloudKubeIpRestrictions
       summary: Append a list of ip restrictions on your cluster
       security:
         - oAuth2AuthCode: []
@@ -615,21 +616,21 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Post_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse'
+                $ref: '#/components/schemas/AddCloudKubeIpRestrictionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/ipRestrictions/create
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_ip_restrictions
       description: Append a list of ip restrictions on your cluster
       x-stackql-bare-array-wrap:
-        wrapperKey: post_v1_cloud_project_service_name_kube_kube_id_ip_restrictions
-        wrapperName: Post_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse
+        wrapperKey: add_cloud_kube_ip_restrictions
+        wrapperName: AddCloudKubeIpRestrictionsResponse
         mediaType: application/json
         scalar: false
     put:
+      operationId: editCloudKubeIpRestrictions
       summary: Remove the current list and add a list of ip restrictions on your cluster
       security:
         - oAuth2AuthCode: []
@@ -652,22 +653,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Put_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse'
+                $ref: '#/components/schemas/EditCloudKubeIpRestrictionsResponse'
       x-badges:
         - color: green
           label: Stable production version
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/ipRestrictions/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_kube_kube_id_ip_restrictions
       description: Remove the current list and add a list of ip restrictions on your cluster
       x-stackql-bare-array-wrap:
-        wrapperKey: put_v1_cloud_project_service_name_kube_kube_id_ip_restrictions
-        wrapperName: Put_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse
+        wrapperKey: edit_cloud_kube_ip_restrictions
+        wrapperName: EditCloudKubeIpRestrictionsResponse
         mediaType: application/json
         scalar: false
   /kube/{kubeId}/ipRestrictions/{ip}:
     delete:
+      operationId: deleteCloudKubeIpRestriction
       summary: Delete an ip restriction from your cluster
       security:
         - oAuth2AuthCode: []
@@ -693,10 +694,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/ipRestrictions/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_kube_kube_id_ip_restrictions_ip
       description: Delete an ip restriction from your cluster
   /kube/{kubeId}/kubeconfig:
     post:
+      operationId: generateCloudKubeKubeconfig
       summary: Generate kubeconfig file
       security:
         - oAuth2AuthCode: []
@@ -720,10 +721,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/kubeconfig/create
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_kubeconfig
       description: Generate kubeconfig file
   /kube/{kubeId}/kubeconfig/reset:
     post:
+      operationId: resetCloudKubeKubeconfig
       summary: 'Reset kubeconfig: Certificates will be regenerated, nodes will be reinstalled'
       security:
         - oAuth2AuthCode: []
@@ -743,10 +744,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/kubeconfig/reset
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_kubeconfig_reset
       description: 'Reset kubeconfig: Certificates will be regenerated, nodes will be reinstalled'
   /kube/{kubeId}/log/subscription:
     get:
+      operationId: getAllCloudKubeLogSubscriptions
       summary: List log subscriptions
       description: Returns the identifiers of the Managed Kubernetes log subscriptions. Set `kind` to restrict the list to one log kind.
       security:
@@ -776,7 +777,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_kube_kube_id_log_subscriptionResponse'
+                $ref: '#/components/schemas/GetAllCloudKubeLogSubscriptionsResponse'
       x-developer-hub-navigation:
         - - Public Cloud
           - Container
@@ -789,13 +790,13 @@ paths:
         - name: publicCloudProject:apiovh:kube/log/subscription/get
           required: true
       x-expanded-response: DbaasLogsLogSubscription
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_log_subscription
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_kube_kube_id_log_subscription
-        wrapperName: Get_v1_cloud_project_service_name_kube_kube_id_log_subscriptionResponse
+        wrapperKey: cloud_kube_log_subscriptions
+        wrapperName: GetAllCloudKubeLogSubscriptionsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudKubeLogSubscription
       summary: Create a log subscription
       description: Forwards Managed Kubernetes logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.
       security:
@@ -840,9 +841,9 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/forwardTo
           description: Required on the targeted LDP service
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_log_subscription
   /kube/{kubeId}/log/subscription/{subscriptionId}:
     delete:
+      operationId: deleteCloudKubeLogSubscription
       summary: Delete a log subscription
       description: Deletes the subscription and stops forwarding Managed Kubernetes logs to the stream.
       security:
@@ -879,8 +880,8 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/log/subscription/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_kube_kube_id_log_subscription_subscription_id
     get:
+      operationId: getCloudKubeLogSubscription
       summary: Get a log subscription
       description: Returns the log kind and the destination stream of a subscription.
       security:
@@ -918,9 +919,9 @@ paths:
         - name: publicCloudProject:apiovh:kube/log/subscription/get
           required: true
       x-response-identifier: subscriptionId
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_log_subscription_subscription_id
   /kube/{kubeId}/log/url:
     post:
+      operationId: generateCloudKubeLogUrl
       summary: Generate a temporary log URL
       description: Generates a temporary URL to read the logs of one kind. The URL expires.
       security:
@@ -956,9 +957,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/log/url/create
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_log_url
   /kube/{kubeId}/metrics/etcdUsage:
     get:
+      operationId: getCloudKubeEtcdUsage
       summary: List available metrics for this cluster
       security:
         - oAuth2AuthCode: []
@@ -982,10 +983,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/metrics/etcdUsage/get
           required: true
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_metrics_etcd_usage
       description: List available metrics for this cluster
   /kube/{kubeId}/node:
     get:
+      operationId: getAllCloudKubeNodes
       summary: List your nodes
       security:
         - oAuth2AuthCode: []
@@ -1012,7 +1013,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_kube_kube_id_nodeResponse'
+                $ref: '#/components/schemas/GetAllCloudKubeNodesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -1021,15 +1022,15 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudKubeNode
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_node
       description: List your nodes
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_kube_kube_id_node
-        wrapperName: Get_v1_cloud_project_service_name_kube_kube_id_nodeResponse
+        wrapperKey: cloud_kube_nodes
+        wrapperName: GetAllCloudKubeNodesResponse
         mediaType: application/json
         scalar: false
   /kube/{kubeId}/node/{nodeId}:
     delete:
+      operationId: deleteCloudKubeNode
       summary: Delete a specific node on your cluster
       description: Delete a specific node on your cluster. This will also decrease by one the desirednodes value of its nodepool.
       security:
@@ -1056,8 +1057,8 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/node/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_kube_kube_id_node_node_id
     get:
+      operationId: getCloudKubeNode
       summary: Get information on a specific node on your cluster
       security:
         - oAuth2AuthCode: []
@@ -1088,10 +1089,10 @@ paths:
         - name: publicCloudProject:apiovh:kube/node/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_node_node_id
       description: Get information on a specific node on your cluster
   /kube/{kubeId}/nodepool:
     get:
+      operationId: getAllCloudKubeNodepools
       summary: List your nodepools
       security:
         - oAuth2AuthCode: []
@@ -1108,7 +1109,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_kube_kube_id_nodepoolResponse'
+                $ref: '#/components/schemas/GetAllCloudKubeNodepoolsResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -1117,14 +1118,14 @@ paths:
           required: true
       x-response-identifier: id
       x-expanded-response: CloudKubeNodePool
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_nodepool
       description: List your nodepools
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_kube_kube_id_nodepool
-        wrapperName: Get_v1_cloud_project_service_name_kube_kube_id_nodepoolResponse
+        wrapperKey: cloud_kube_nodepools
+        wrapperName: GetAllCloudKubeNodepoolsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createCloudKubeNodepool
       summary: Create a nodepool on your cluster
       security:
         - oAuth2AuthCode: []
@@ -1203,10 +1204,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/nodepool/create
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_nodepool
       description: Create a nodepool on your cluster
   /kube/{kubeId}/nodepool/{nodePoolId}:
     delete:
+      operationId: deleteCloudKubeNodepool
       summary: Delete a nodepool from your cluster
       security:
         - oAuth2AuthCode: []
@@ -1232,9 +1233,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/nodepool/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id
       description: Delete a nodepool from your cluster
     get:
+      operationId: getCloudKubeNodepool
       summary: Get information on a specific nodepool on your cluster
       security:
         - oAuth2AuthCode: []
@@ -1265,9 +1266,9 @@ paths:
         - name: publicCloudProject:apiovh:kube/nodepool/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id
       description: Get information on a specific nodepool on your cluster
     put:
+      operationId: editCloudKubeNodepool
       summary: Update your nodepool information
       security:
         - oAuth2AuthCode: []
@@ -1299,10 +1300,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/nodepool/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id
       description: Update your nodepool information
   /kube/{kubeId}/nodepool/{nodePoolId}/nodes:
     get:
+      operationId: getCloudKubeNodepoolNodes
       summary: List all nodes contained in a nodepool
       security:
         - oAuth2AuthCode: []
@@ -1335,7 +1336,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id_nodesResponse'
+                $ref: '#/components/schemas/GetCloudKubeNodepoolNodesResponse'
       x-badges:
         - color: green
           label: Stable production version
@@ -1343,15 +1344,15 @@ paths:
         - name: publicCloudProject:apiovh:kube/nodepool/nodes/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id_nodes
       description: List all nodes contained in a nodepool
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id_nodes
-        wrapperName: Get_v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id_nodesResponse
+        wrapperKey: cloud_kube_nodepool_nodes
+        wrapperName: GetCloudKubeNodepoolNodesResponse
         mediaType: application/json
         scalar: false
   /kube/{kubeId}/openIdConnect:
     delete:
+      operationId: deleteCloudKubeOpenIdConnect
       summary: Remove OpenIdConnect integration from APIServer
       security:
         - oAuth2AuthCode: []
@@ -1371,9 +1372,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/openIdConnect/delete
           required: true
-      operationId: delete_v1_cloud_project_service_name_kube_kube_id_open_id_connect
       description: Remove OpenIdConnect integration from APIServer
     get:
+      operationId: getCloudKubeOpenIdConnect
       summary: Get openIdConnect integration parameters
       security:
         - oAuth2AuthCode: []
@@ -1397,9 +1398,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/openIdConnect/get
           required: true
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_open_id_connect
       description: Get openIdConnect integration parameters
     post:
+      operationId: createCloudKubeOpenIdConnect
       summary: Configure APIServer for OpenIdConnect
       security:
         - oAuth2AuthCode: []
@@ -1429,9 +1430,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/openIdConnect/create
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_open_id_connect
       description: Configure APIServer for OpenIdConnect
     put:
+      operationId: editCloudKubeOpenIdConnect
       summary: Update parameters and reconfigure APIServer
       security:
         - oAuth2AuthCode: []
@@ -1457,10 +1458,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/openIdConnect/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_kube_kube_id_open_id_connect
       description: Update parameters and reconfigure APIServer
   /kube/{kubeId}/privateNetworkConfiguration:
     get:
+      operationId: getCloudKubePrivateNetworkConfiguration
       summary: Get private network configuration
       security:
         - oAuth2AuthCode: []
@@ -1484,9 +1485,9 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/privateNetworkConfiguration/get
           required: true
-      operationId: get_v1_cloud_project_service_name_kube_kube_id_private_network_configuration
       description: Get private network configuration
     put:
+      operationId: editCloudKubePrivateNetworkConfiguration
       summary: Update private network configuration
       security:
         - oAuth2AuthCode: []
@@ -1516,10 +1517,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/privateNetworkConfiguration/edit
           required: true
-      operationId: put_v1_cloud_project_service_name_kube_kube_id_private_network_configuration
       description: Update private network configuration
   /kube/{kubeId}/reset:
     post:
+      operationId: resetCloudKube
       summary: 'Reset cluster: all Kubernetes data will be erased (pods, services, configuration, etc), nodes will be either deleted or reinstalled'
       security:
         - oAuth2AuthCode: []
@@ -1545,10 +1546,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/reset
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_reset
       description: 'Reset cluster: all Kubernetes data will be erased (pods, services, configuration, etc), nodes will be either deleted or reinstalled'
   /kube/{kubeId}/restart:
     post:
+      operationId: restartCloudKube
       summary: Restarting your control plane apiserver to invalidate cache without downtime (using force will create a slight downtime)
       security:
         - oAuth2AuthCode: []
@@ -1574,10 +1575,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/restart
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_restart
       description: Restarting your control plane apiserver to invalidate cache without downtime (using force will create a slight downtime)
   /kube/{kubeId}/update:
     post:
+      operationId: forceCloudKubeUpdate
       summary: Force cluster and node update to the latest patch within minor version or next minor version
       security:
         - oAuth2AuthCode: []
@@ -1603,10 +1604,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/update
           required: true
-      operationId: post_v1_cloud_project_service_name_kube_kube_id_update
       description: Force cluster and node update to the latest patch within minor version or next minor version
   /kube/{kubeId}/updateLoadBalancersSubnetId:
     put:
+      operationId: editCloudKubeLoadBalancersSubnetId
       summary: Updates the load balancers subnet ID
       security:
         - oAuth2AuthCode: []
@@ -1632,10 +1633,10 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/updateLoadBalancersSubnetId
           required: true
-      operationId: put_v1_cloud_project_service_name_kube_kube_id_update_load_balancers_subnet_id
       description: Updates the load balancers subnet ID
   /kube/{kubeId}/updatePolicy:
     put:
+      operationId: editCloudKubeUpdatePolicy
       summary: Change the update policy of your cluster
       security:
         - oAuth2AuthCode: []
@@ -1661,7 +1662,6 @@ paths:
       x-iam-actions:
         - name: publicCloudProject:apiovh:kube/updatePolicy
           required: true
-      operationId: put_v1_cloud_project_service_name_kube_kube_id_update_policy
       description: Change the update policy of your cluster
 components:
   schemas:
@@ -2087,7 +2087,7 @@ components:
                   properties:
                     taints:
                       type: array
-                      description: Taints to apply to each nodes
+                      description: A Kubernetes taint, made of a key, a value and an effect (NoSchedule, PreferNoSchedule or NoExecute). Pods that do not tolerate it are kept off the nodes according to this effect.
                       items:
                         $ref: '#/components/schemas/cloud.kube.Taint'
                     unschedulable:
@@ -2150,6 +2150,7 @@ components:
             - '1.33'
             - '1.34'
             - '1.35'
+            - '1.36'
       required:
         - region
     cloud.kube.Cluster:
@@ -3115,7 +3116,7 @@ components:
               properties:
                 taints:
                   type: array
-                  description: Taints to apply to each nodes
+                  description: A Kubernetes taint, made of a key, a value and an effect (NoSchedule, PreferNoSchedule or NoExecute). Pods that do not tolerate it are kept off the nodes according to this effect.
                   items:
                     $ref: '#/components/schemas/cloud.kube.Taint'
                 unschedulable:
@@ -3227,7 +3228,7 @@ components:
               properties:
                 taints:
                   type: array
-                  description: Taints to apply to each nodes
+                  description: A Kubernetes taint, made of a key, a value and an effect (NoSchedule, PreferNoSchedule or NoExecute). Pods that do not tolerate it are kept off the nodes according to this effect.
                   items:
                     $ref: '#/components/schemas/cloud.kube.Taint'
                 unschedulable:
@@ -3317,7 +3318,7 @@ components:
               properties:
                 taints:
                   type: array
-                  description: Taints to apply to each nodes
+                  description: A Kubernetes taint, made of a key, a value and an effect (NoSchedule, PreferNoSchedule or NoExecute). Pods that do not tolerate it are kept off the nodes according to this effect.
                   items:
                     $ref: '#/components/schemas/cloud.kube.Taint'
                 unschedulable:
@@ -3768,6 +3769,7 @@ components:
             - '1.33'
             - '1.34'
             - '1.35'
+            - '1.36'
         workerNodesPolicy:
           description: Worker nodes reset policy, default is delete
           type: string
@@ -3951,7 +3953,7 @@ components:
               properties:
                 taints:
                   type: array
-                  description: Taints to apply to each nodes
+                  description: A Kubernetes taint, made of a key, a value and an effect (NoSchedule, PreferNoSchedule or NoExecute). Pods that do not tolerate it are kept off the nodes according to this effect.
                   items:
                     $ref: '#/components/schemas/cloud.kube.Taint'
                 unschedulable:
@@ -3980,6 +3982,7 @@ components:
         - '1.33'
         - '1.34'
         - '1.35'
+        - '1.36'
     cloud.kube.ClusterStatusEnum:
       type: string
       description: Enum values for Status
@@ -4326,7 +4329,7 @@ components:
           properties:
             taints:
               type: array
-              description: Taints to apply to each nodes
+              description: A Kubernetes taint, made of a key, a value and an effect (NoSchedule, PreferNoSchedule or NoExecute). Pods that do not tolerate it are kept off the nodes according to this effect.
               items:
                 $ref: '#/components/schemas/cloud.kube.Taint'
             unschedulable:
@@ -4599,7 +4602,7 @@ components:
       properties:
         taints:
           type: array
-          description: Taints to apply to each nodes
+          description: A Kubernetes taint, made of a key, a value and an effect (NoSchedule, PreferNoSchedule or NoExecute). Pods that do not tolerate it are kept off the nodes according to this effect.
           items:
             $ref: '#/components/schemas/cloud.kube.Taint'
         unschedulable:
@@ -4713,7 +4716,7 @@ components:
         - sh
     cloud.kube.Taint:
       type: object
-      description: Kubernetes taint object
+      description: A Kubernetes taint, made of a key, a value and an effect (NoSchedule, PreferNoSchedule or NoExecute). Pods that do not tolerate it are kept off the nodes according to this effect.
       properties:
         effect:
           description: The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute
@@ -4787,7 +4790,7 @@ components:
           type: string
           description: 'memory resource (format according to Kubernetes specification. e.g. memory: 512Mi)'
           nullable: true
-    Get_v1_cloud_project_service_name_capabilities_kube_admissionpluginsResponse:
+    GetCloudCapabilitiesKubeAdmissionPluginsResponse:
       type: object
       properties:
         items:
@@ -4797,7 +4800,7 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_cloud_project_service_name_capabilities_kube_regionsResponse:
+    GetCloudCapabilitiesKubeRegionsResponse:
       type: object
       properties:
         items:
@@ -4807,7 +4810,7 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse:
+    GetCloudKubeIpRestrictionsResponse:
       type: object
       properties:
         items:
@@ -4817,73 +4820,73 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_cloud_project_service_name_capabilities_kube_flavorsResponse:
+    GetCloudCapabilitiesKubeFlavorsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_capabilities_kube_flavors:
+        cloud_capabilities_kube_flavors:
           type: array
           items:
             $ref: '#/components/schemas/cloud.kube.Flavor'
-    Get_v1_cloud_project_service_name_capabilities_kube_log_kindResponse:
+    GetAllCloudCapabilitiesKubeLogKindsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_capabilities_kube_log_kind:
+        cloud_capabilities_kube_log_kinds:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogKind'
-    Get_v1_cloud_project_service_name_kubeResponse:
+    GetAllCloudKubesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_kube:
+        cloud_kubes:
           type: array
           items:
             $ref: '#/components/schemas/cloud.kube.Cluster'
-    Get_v1_cloud_project_service_name_kube_kube_id_flavorsResponse:
+    GetCloudKubeFlavorsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_kube_kube_id_flavors:
+        cloud_kube_flavors:
           type: array
           items:
             $ref: '#/components/schemas/cloud.kube.Flavor'
-    Post_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse:
+    AddCloudKubeIpRestrictionsResponse:
       type: object
       properties:
-        post_v1_cloud_project_service_name_kube_kube_id_ip_restrictions:
+        add_cloud_kube_ip_restrictions:
           type: array
           items:
             $ref: '#/components/schemas/ipBlock'
-    Put_v1_cloud_project_service_name_kube_kube_id_ip_restrictionsResponse:
+    EditCloudKubeIpRestrictionsResponse:
       type: object
       properties:
-        put_v1_cloud_project_service_name_kube_kube_id_ip_restrictions:
+        edit_cloud_kube_ip_restrictions:
           type: array
           items:
             $ref: '#/components/schemas/ipBlock'
-    Get_v1_cloud_project_service_name_kube_kube_id_log_subscriptionResponse:
+    GetAllCloudKubeLogSubscriptionsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_kube_kube_id_log_subscription:
+        cloud_kube_log_subscriptions:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogSubscription'
-    Get_v1_cloud_project_service_name_kube_kube_id_nodeResponse:
+    GetAllCloudKubeNodesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_kube_kube_id_node:
+        cloud_kube_nodes:
           type: array
           items:
             $ref: '#/components/schemas/cloud.kube.Node'
-    Get_v1_cloud_project_service_name_kube_kube_id_nodepoolResponse:
+    GetAllCloudKubeNodepoolsResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_kube_kube_id_nodepool:
+        cloud_kube_nodepools:
           type: array
           items:
             $ref: '#/components/schemas/cloud.kube.NodePool'
-    Get_v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id_nodesResponse:
+    GetCloudKubeNodepoolNodesResponse:
       type: object
       properties:
-        v1_cloud_project_service_name_kube_kube_id_nodepool_node_pool_id_nodes:
+        cloud_kube_nodepool_nodes:
           type: array
           items:
             $ref: '#/components/schemas/cloud.kube.Node'

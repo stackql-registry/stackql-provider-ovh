@@ -1457,54 +1457,6 @@
           }
         }
       },
-      "services.contacts.ContactChangeRequest": {
-        "type": "object",
-        "description": "Contact change request",
-        "properties": {
-          "admin": {
-            "type": "array",
-            "description": "List of accounts you want to be considered as 'admin' of the service",
-            "items": {
-              "type": "string"
-            }
-          },
-          "billing": {
-            "type": "array",
-            "description": "List of accounts you want to be considered as 'billing' contact",
-            "items": {
-              "type": "string"
-            }
-          },
-          "technical": {
-            "type": "array",
-            "description": "List of accounts you want to be considered as 'technical' contact",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "admin",
-          "billing",
-          "technical"
-        ]
-      },
-      "services.contacts.Task": {
-        "type": "object",
-        "description": "Contact change task",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "description": "Unique identifier of the Task",
-            "readOnly": true
-          },
-          "route": {
-            "type": "string",
-            "description": "Computed API route to fetch and manage the Task created",
-            "readOnly": true
-          }
-        }
-      },
       "services.expanded.Billing": {
         "type": "object",
         "description": "Billing information of the service",
@@ -3535,6 +3487,7 @@
   "paths": {
     "/services": {
       "get": {
+        "operationId": "getAllServices",
         "summary": "List available services",
         "security": [
           {
@@ -3590,6 +3543,11 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3607,6 +3565,7 @@
     },
     "/services/{serviceId}": {
       "delete": {
+        "operationId": "deleteService",
         "summary": "Delete a service without asking for confirmation",
         "security": [
           {
@@ -3636,6 +3595,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Renewal & Termination"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3650,6 +3615,7 @@
         ]
       },
       "get": {
+        "operationId": "getService",
         "summary": "Get details about a service",
         "security": [
           {
@@ -3679,6 +3645,11 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3694,6 +3665,7 @@
         "x-response-identifier": "serviceId"
       },
       "put": {
+        "operationId": "editService",
         "summary": "Update service information",
         "security": [
           {
@@ -3726,6 +3698,11 @@
             "description": "successful operation"
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3742,6 +3719,7 @@
     },
     "/services/{serviceId}/billing/engagement": {
       "get": {
+        "operationId": "getServicesEngagement",
         "summary": "Get engagement details",
         "security": [
           {
@@ -3771,6 +3749,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Engagements"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3787,6 +3771,7 @@
     },
     "/services/{serviceId}/billing/engagement/available": {
       "get": {
+        "operationId": "getServicesAvailableEngagements",
         "summary": "List all available engagements a given service can subscribe to",
         "security": [
           {
@@ -3819,6 +3804,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Engagements"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3835,6 +3826,7 @@
     },
     "/services/{serviceId}/billing/engagement/endRule": {
       "put": {
+        "operationId": "editServicesEngagementEndRule",
         "summary": "Change your Engagement end rules",
         "security": [
           {
@@ -3867,6 +3859,12 @@
             "description": "successful operation"
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Engagements"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3883,6 +3881,7 @@
     },
     "/services/{serviceId}/billing/engagement/flush": {
       "post": {
+        "operationId": "flushServicesEngagement",
         "summary": "Flush the engagement of this service",
         "security": [
           {
@@ -3922,6 +3921,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Engagements"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3938,6 +3943,7 @@
     },
     "/services/{serviceId}/billing/engagement/request": {
       "delete": {
+        "operationId": "deleteServicesEngagementRequest",
         "summary": "Delete the ongoing Engagement request on this Service",
         "security": [
           {
@@ -3960,6 +3966,12 @@
             "description": "successful operation"
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Engagements"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -3974,6 +3986,7 @@
         ]
       },
       "get": {
+        "operationId": "getServicesEngagementRequest",
         "summary": "Get the ongoing Engagement request on this Service",
         "security": [
           {
@@ -4003,6 +4016,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Engagements"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4017,6 +4036,7 @@
         ]
       },
       "post": {
+        "operationId": "createServicesEngagementRequest",
         "summary": "Request an Engagement on this Service",
         "security": [
           {
@@ -4056,6 +4076,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Engagements"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4072,6 +4098,7 @@
     },
     "/services/{serviceId}/billing/invoices": {
       "get": {
+        "operationId": "getAllServicesInvoices",
         "summary": "List available invoices",
         "security": [
           {
@@ -4104,6 +4131,13 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Billing",
+            "Documents",
+            "Invoices"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4121,6 +4155,7 @@
     },
     "/services/{serviceId}/billing/invoices/{invoiceId}": {
       "get": {
+        "operationId": "getServicesInvoice",
         "summary": "Get service's invoices",
         "security": [
           {
@@ -4159,6 +4194,13 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Billing",
+            "Documents",
+            "Invoices"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4176,6 +4218,7 @@
     },
     "/services/{serviceId}/consumption": {
       "get": {
+        "operationId": "getServicesConsumption",
         "summary": "Get a summary of the ongoing consumption of your service",
         "security": [
           {
@@ -4205,6 +4248,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "FinOps",
+            "Consumption"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4222,6 +4271,7 @@
     },
     "/services/{serviceId}/consumption/element": {
       "get": {
+        "operationId": "getServicesConsumptionElements",
         "summary": "Get each resource consumed by your service",
         "security": [
           {
@@ -4270,6 +4320,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "FinOps",
+            "Consumption"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4286,6 +4342,7 @@
     },
     "/services/{serviceId}/consumption/forecast": {
       "get": {
+        "operationId": "getServicesConsumptionForecast",
         "summary": "Get a summary of the forecasted consumption of your service",
         "security": [
           {
@@ -4315,6 +4372,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "FinOps",
+            "Consumption"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4332,6 +4395,7 @@
     },
     "/services/{serviceId}/consumption/forecast/element": {
       "get": {
+        "operationId": "getServicesConsumptionForecastElements",
         "summary": "Get each resource forecasted consumption of your service",
         "security": [
           {
@@ -4380,6 +4444,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "FinOps",
+            "Consumption"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4396,6 +4466,7 @@
     },
     "/services/{serviceId}/consumption/history": {
       "get": {
+        "operationId": "getAllServicesConsumptionHistories",
         "summary": "List consumption history of your service",
         "security": [
           {
@@ -4444,6 +4515,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "FinOps",
+            "Consumption"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4461,6 +4538,7 @@
     },
     "/services/{serviceId}/consumption/history/{id}": {
       "get": {
+        "operationId": "getServicesConsumptionHistory",
         "summary": "Get a summary of the past consumption of your service",
         "security": [
           {
@@ -4499,6 +4577,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "FinOps",
+            "Consumption"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4516,6 +4600,7 @@
     },
     "/services/{serviceId}/consumption/history/{id}/element": {
       "get": {
+        "operationId": "getServicesConsumptionHistoryElements",
         "summary": "Get each resource consumed for the given history",
         "security": [
           {
@@ -4573,6 +4658,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "FinOps",
+            "Consumption"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4589,6 +4680,7 @@
     },
     "/services/{serviceId}/detach": {
       "get": {
+        "operationId": "getAllServicesDetachOffers",
         "summary": "List offers this option can be converted to",
         "security": [
           {
@@ -4621,6 +4713,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4639,6 +4737,7 @@
     },
     "/services/{serviceId}/detach/{planCode}": {
       "get": {
+        "operationId": "getServicesDetachOffer",
         "summary": "View an offer this option can be converted to",
         "security": [
           {
@@ -4677,6 +4776,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4694,6 +4799,7 @@
     },
     "/services/{serviceId}/detach/{planCode}/execute": {
       "post": {
+        "operationId": "executeServicesDetach",
         "summary": "Perform the migration to a standalone offer. May require you to pay an Order",
         "security": [
           {
@@ -4742,6 +4848,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4758,6 +4870,7 @@
     },
     "/services/{serviceId}/detach/{planCode}/options": {
       "get": {
+        "operationId": "getServicesDetachOptions",
         "summary": "View all offers compatible for the detachment for the given option offer",
         "security": [
           {
@@ -4799,6 +4912,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4815,6 +4934,7 @@
     },
     "/services/{serviceId}/detach/{planCode}/simulate": {
       "post": {
+        "operationId": "simulateServicesDetach",
         "summary": "Simulate the migration to a standalone offer",
         "description": "Simulate the migration to a standalone offer. It won't generate any Order or issue any changes to your Service.",
         "security": [
@@ -4864,6 +4984,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4880,6 +5006,7 @@
     },
     "/services/{serviceId}/form": {
       "get": {
+        "operationId": "getAllServicesForms",
         "summary": "List available forms for service",
         "security": [
           {
@@ -4912,6 +5039,11 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4930,6 +5062,7 @@
     },
     "/services/{serviceId}/form/{formName}": {
       "get": {
+        "operationId": "getServicesForm",
         "summary": "Get specified form description for service",
         "security": [
           {
@@ -4968,6 +5101,11 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -4985,6 +5123,7 @@
     },
     "/services/{serviceId}/form/{formName}/answer": {
       "post": {
+        "operationId": "answerServicesForm",
         "summary": "Post answers to the form for your service",
         "security": [
           {
@@ -5033,6 +5172,11 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -5049,6 +5193,7 @@
     },
     "/services/{serviceId}/options": {
       "get": {
+        "operationId": "getServicesOptions",
         "summary": "Get options of a service",
         "security": [
           {
@@ -5081,6 +5226,11 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -5098,6 +5248,7 @@
     },
     "/services/{serviceId}/renewPeriodCapacities": {
       "get": {
+        "operationId": "getServicesRenewPeriodCapacities",
         "summary": "Get possible renew periods of a service",
         "security": [
           {
@@ -5131,6 +5282,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Renewal & Termination"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -5147,6 +5304,7 @@
     },
     "/services/{serviceId}/savingsPlans/contracts": {
       "get": {
+        "operationId": "getServicesSavingsPlanContracts",
         "summary": "List contracts automatically agreed when subscribing to savings plan for this project",
         "security": [
           {
@@ -5237,6 +5395,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -5258,6 +5422,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribable": {
       "get": {
+        "operationId": "getServicesSubscribableSavingsPlans",
         "summary": "List subscribable Savings Plan commercial offers for a given Subscription",
         "security": [
           {
@@ -5356,6 +5521,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -5377,6 +5548,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribe/execute": {
       "post": {
+        "operationId": "subscribeServicesSavingsPlan",
         "summary": "Subscribe to a Savings Plan, applicable contracts will be automatically agreed to.",
         "security": [
           {
@@ -5510,6 +5682,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -5531,6 +5709,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribe/simulate": {
       "post": {
+        "operationId": "simulateServicesSavingsPlanSubscription",
         "summary": "Simulate a Subscription to a Savings Plan",
         "security": [
           {
@@ -5664,6 +5843,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -5685,6 +5870,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribed": {
       "get": {
+        "operationId": "getAllServicesSavingsPlans",
         "summary": "List subscribed Savings Plans",
         "security": [
           {
@@ -5775,6 +5961,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -5798,6 +5990,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribed/{savingsPlanId}": {
       "get": {
+        "operationId": "getServicesSavingsPlan",
         "summary": "Fetch a subscribed Savings Plan",
         "security": [
           {
@@ -5901,6 +6094,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -5921,6 +6120,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editServicesSavingsPlan",
         "summary": "Update a subscribed Savings Plan",
         "security": [
           {
@@ -6063,6 +6263,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -6084,6 +6290,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribed/{savingsPlanId}/changePeriodEndAction": {
       "post": {
+        "operationId": "changeServicesSavingsPlanPeriodEndAction",
         "summary": "Change the action occurring at the end of the Savings Plan period",
         "security": [
           {
@@ -6250,6 +6457,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -6271,6 +6484,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribed/{savingsPlanId}/changeSize": {
       "post": {
+        "operationId": "changeServicesSavingsPlanSize",
         "summary": "Resize the Savings Plan",
         "security": [
           {
@@ -6449,6 +6663,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -6470,6 +6690,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribed/{savingsPlanId}/periods": {
       "get": {
+        "operationId": "getServicesSavingsPlanPeriods",
         "summary": "List the period history of a given Savings Plan",
         "security": [
           {
@@ -6576,6 +6797,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -6598,6 +6825,7 @@
     },
     "/services/{serviceId}/savingsPlans/subscribed/{savingsPlanId}/terminate": {
       "post": {
+        "operationId": "terminateServicesSavingsPlan",
         "summary": "Terminate the Savings Plan",
         "security": [
           {
@@ -6758,6 +6986,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Savings Plans"
+          ]
+        ],
         "x-badges": [
           {
             "color": "green",
@@ -6779,6 +7013,7 @@
     },
     "/services/{serviceId}/technicalDetails": {
       "get": {
+        "operationId": "getServicesTechnicalDetails",
         "summary": "View the technical details of the service",
         "security": [
           {
@@ -6808,6 +7043,11 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -6824,6 +7064,7 @@
     },
     "/services/{serviceId}/terminate": {
       "post": {
+        "operationId": "terminateService",
         "summary": "Request service termination",
         "security": [
           {
@@ -6853,6 +7094,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Renewal & Termination"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -6869,6 +7116,7 @@
     },
     "/services/{serviceId}/terminate/confirm": {
       "post": {
+        "operationId": "confirmServiceTermination",
         "summary": "Confirm service termination",
         "security": [
           {
@@ -6908,6 +7156,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Renewal & Termination"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -6924,6 +7178,7 @@
     },
     "/services/{serviceId}/terminate/skipRetentionPeriod": {
       "post": {
+        "operationId": "skipServiceTerminationRetentionPeriod",
         "summary": "Immediately release the resources associated to this Service.",
         "description": "Immediately release the resources associated to this Service. This API can be called on services that are already terminated",
         "security": [
@@ -6947,6 +7202,12 @@
             "description": "successful operation"
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Renewal & Termination"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -6963,6 +7224,7 @@
     },
     "/services/{serviceId}/upgrade": {
       "get": {
+        "operationId": "getAllServicesUpgradeOffers",
         "summary": "List offers this option can be converted to",
         "security": [
           {
@@ -6995,6 +7257,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -7013,6 +7281,7 @@
     },
     "/services/{serviceId}/upgrade/{planCode}": {
       "get": {
+        "operationId": "getServicesUpgradeOffer",
         "summary": "View an offer this option can be converted to",
         "security": [
           {
@@ -7051,6 +7320,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -7068,6 +7343,7 @@
     },
     "/services/{serviceId}/upgrade/{planCode}/execute": {
       "post": {
+        "operationId": "executeServicesUpgrade",
         "summary": "Perform the migration to another offer. May require you to pay an Order",
         "security": [
           {
@@ -7116,6 +7392,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",
@@ -7132,6 +7414,7 @@
     },
     "/services/{serviceId}/upgrade/{planCode}/simulate": {
       "post": {
+        "operationId": "simulateServicesUpgrade",
         "summary": "Simulate the conversion to another offer",
         "description": "Simulate the conversion to another offer. It won't generate any Order or issue any changes to your Service.",
         "security": [
@@ -7181,6 +7464,12 @@
             }
           }
         },
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions",
+            "Offer Changes"
+          ]
+        ],
         "x-badges": [
           {
             "color": "blue",

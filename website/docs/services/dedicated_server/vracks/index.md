@@ -113,7 +113,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vrack"><code>vrack</code></a></td>
     <td></td>
-    <td>Get a server link (legacy). Returns the attached server and its vRack. This is the legacy whole-server link, not an interface link.</td>
+    <td>Get an attached dedicated server (legacy). Returns the attached server and its vRack. This is the legacy whole-server link, not an interface link.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -127,7 +127,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vrack"><code>vrack</code></a></td>
     <td></td>
-    <td>Detach a server (legacy). Detaches a whole dedicated server from the vRack, in the legacy mode. Returns the task that performs it.</td>
+    <td>Detach a dedicated server (legacy). Detaches a whole dedicated server from the vRack, in the legacy mode. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -179,7 +179,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a server link (legacy). Returns the attached server and its vRack. This is the legacy whole-server link, not an interface link.
+Get an attached dedicated server (legacy). Returns the attached server and its vRack. This is the legacy whole-server link, not an interface link.
 
 ```sql
 SELECT
@@ -218,7 +218,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="delete">
 
-Detach a server (legacy). Detaches a whole dedicated server from the vRack, in the legacy mode. Returns the task that performs it.
+Detach a dedicated server (legacy). Detaches a whole dedicated server from the vRack, in the legacy mode. Returns the task that performs it.
 
 ```sql
 DELETE FROM ovh.dedicated_server.vracks

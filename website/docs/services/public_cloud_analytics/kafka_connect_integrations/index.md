@@ -183,28 +183,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-integration_id"><code>integration_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the integration type, its source and destination services and its status. (Beta version)</td>
+    <td>Returns the integration type, its source and destination services and its status.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the integrations of the service with other services. (Beta version)</td>
+    <td>Returns the integrations of the service with other services.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-destination_service_id"><code>destination_service_id</code></a>, <a href="#parameter-source_service_id"><code>source_service_id</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Integrates the service with another database or analytics service. sourceServiceId must be the identifier of this service. Compatible engine pairs are listed on the capabilities endpoint. (Beta version)</td>
+    <td>Integrates the service with another database or analytics service. sourceServiceId must be the identifier of this service. Compatible engine pairs are listed on the capabilities endpoint.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-integration_id"><code>integration_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the integration. (Beta version)</td>
+    <td>Deletes the integration.</td>
 </tr>
 </tbody>
 </table>
@@ -266,7 +266,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the integration type, its source and destination services and its status. (Beta version)
+Returns the integration type, its source and destination services and its status.
 
 ```sql
 SELECT
@@ -288,7 +288,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the integrations of the service with other services. (Beta version)
+Returns the integrations of the service with other services.
 
 ```sql
 SELECT
@@ -323,7 +323,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Integrates the service with another database or analytics service. sourceServiceId must be the identifier of this service. Compatible engine pairs are listed on the capabilities endpoint. (Beta version)
+Integrates the service with another database or analytics service. sourceServiceId must be the identifier of this service. Compatible engine pairs are listed on the capabilities endpoint.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.kafka_connect_integrations (
@@ -398,7 +398,7 @@ updated_at
 >
 <TabItem value="delete">
 
-Deletes the integration. (Beta version)
+Deletes the integration.
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.kafka_connect_integrations

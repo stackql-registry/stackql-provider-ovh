@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-pool_id"><code>pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the pool.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the pool. Its members and its health monitor are always deleted with it.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 `ResourceInUse` while an L7 policy of any listener redirects to the pool. The error lists those L7 policies, and nothing is deleted. With `force` set to true, those L7 policies are deleted, then the pool.&lt;br /&gt;&lt;br /&gt;A listener that uses it as default pool is kept and runs without it.</td>
 </tr>
 </tbody>
 </table>
@@ -243,6 +243,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="algorithm" /></td>
     <td><code>array</code></td>
     <td>Filter by pool load balancing algorithm. Repeatable.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to delete the L7 policies that redirect to the pool, then the pool. When omitted or false, the deletion is refused while an L7 policy redirects to the pool.</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -446,13 +451,14 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the pool.
+Deletes the pool. Its members and its health monitor are always deleted with it.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 `ResourceInUse` while an L7 policy of any listener redirects to the pool. The error lists those L7 policies, and nothing is deleted. With `force` set to true, those L7 policies are deleted, then the pool.&lt;br /&gt;&lt;br /&gt;A listener that uses it as default pool is kept and runs without it.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.loadbalancer_pools
 WHERE loadbalancer_id = '{{ loadbalancer_id }}' --required
 AND pool_id = '{{ pool_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

@@ -173,35 +173,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a contact</td>
+    <td>Get a contact. Returns the contact of the phonebook: name, surname, group, and office and home phone numbers, landline and mobile.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List contacts</td>
+    <td>List contacts. Returns the identifiers of the contacts of the phonebook. Get a contact for its name, group and phone numbers.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-group"><code>group</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-surname"><code>surname</code></a></td>
     <td></td>
-    <td>Create a contact</td>
+    <td>Create a contact. Creates a contact in the phonebook with a name, surname, group and phone numbers. Returns its identifier.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a contact</td>
+    <td>Update a contact. Updates the contact of the phonebook: name, surname, group, and office and home phone numbers, landline and mobile.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a contact</td>
+    <td>Delete a contact. Deletes the contact from the phonebook, with its name, group and office and home phone numbers.</td>
 </tr>
 </tbody>
 </table>
@@ -263,7 +263,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a contact
+Get a contact. Returns the contact of the phonebook: name, surname, group, and office and home phone numbers, landline and mobile.
 
 ```sql
 SELECT
@@ -285,7 +285,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List contacts
+List contacts. Returns the identifiers of the contacts of the phonebook. Get a contact for its name, group and phone numbers.
 
 ```sql
 SELECT
@@ -319,7 +319,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a contact
+Create a contact. Creates a contact in the phonebook with a name, surname, group and phone numbers. Returns its identifier.
 
 ```sql
 INSERT INTO ovh.telephony.line_phone_phonebook_phonebook_contacts (
@@ -406,7 +406,7 @@ SELECT
 >
 <TabItem value="update">
 
-Update a contact
+Update a contact. Updates the contact of the phonebook: name, surname, group, and office and home phone numbers, landline and mobile.
 
 ```sql
 UPDATE ovh.telephony.line_phone_phonebook_phonebook_contacts
@@ -438,7 +438,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a contact
+Delete a contact. Deletes the contact from the phonebook, with its name, group and office and home phone numbers.
 
 ```sql
 DELETE FROM ovh.telephony.line_phone_phonebook_phonebook_contacts

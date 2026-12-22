@@ -173,14 +173,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns a database service whatever its engine, with its target specification, current state and running tasks. (Beta version)</td>
+    <td>Returns a database service whatever its engine, with its target specification, current state and running tasks.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-category"><code>category</code></a></td>
-    <td>Returns the database services of the project, across all engines. (Beta version)</td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-category"><code>category</code></a>, <a href="#parameter-region"><code>region</code></a></td>
+    <td>Returns the database services of the project, across all engines.</td>
 </tr>
 </tbody>
 </table>
@@ -218,6 +218,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Filter services by engine category</td>
 </tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions of the services to return. When omitted, every service is returned.</td>
+</tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
     <td><code>string</code></td>
@@ -242,7 +247,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns a database service whatever its engine, with its target specification, current state and running tasks. (Beta version)
+Returns a database service whatever its engine, with its target specification, current state and running tasks.
 
 ```sql
 SELECT
@@ -262,7 +267,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the database services of the project, across all engines. (Beta version)
+Returns the database services of the project, across all engines.
 
 ```sql
 SELECT
@@ -279,6 +284,7 @@ WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVI
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
 AND category = '{{ category }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>

@@ -46,6 +46,11 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Managed Veeam for Public VCF aaS@@@20
+        - - Private Cloud
+          - Managed VMware
+          - Public VCF as-a-Service
+          - Backup
+          - Managed Veeam for Public VCF aaS@@@20
       x-badges:
         - color: green
           label: Stable production version
@@ -79,6 +84,11 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Managed Veeam for Public VCF aaS@@@30
+        - - Private Cloud
+          - Managed VMware
+          - Public VCF as-a-Service
+          - Backup
           - Managed Veeam for Public VCF aaS@@@30
       x-badges:
         - color: green
@@ -117,6 +127,11 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Managed Veeam for Public VCF aaS@@@60
+        - - Private Cloud
+          - Managed VMware
+          - Public VCF as-a-Service
+          - Backup
           - Managed Veeam for Public VCF aaS@@@60
       x-badges:
         - color: green
@@ -161,6 +176,11 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Managed Veeam for Public VCF aaS@@@10
+        - - Private Cloud
+          - Managed VMware
+          - Public VCF as-a-Service
+          - Backup
+          - Managed Veeam for Public VCF aaS@@@10
       x-badges:
         - color: green
           label: Stable production version
@@ -202,6 +222,11 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Managed Veeam for Public VCF aaS@@@50
+        - - Private Cloud
+          - Managed VMware
+          - Public VCF as-a-Service
+          - Backup
           - Managed Veeam for Public VCF aaS@@@50
       x-badges:
         - color: green
@@ -248,6 +273,7 @@ paths:
         - Migration
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Migration@@@10
       x-badges:
@@ -282,6 +308,7 @@ paths:
         - Migration
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Migration@@@20
       x-badges:
@@ -320,6 +347,7 @@ paths:
         - Migration
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Migration@@@30
       x-badges:
@@ -366,6 +394,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@10
       x-badges:
@@ -400,6 +429,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@130
       x-badges:
@@ -438,6 +468,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@360
       x-badges:
@@ -481,6 +512,7 @@ paths:
         - IpSpace
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@40
       x-badges:
@@ -523,6 +555,7 @@ paths:
         - IpSpace
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@150
       x-badges:
@@ -569,6 +602,7 @@ paths:
         - IpSpace
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@370
       x-badges:
@@ -619,6 +653,7 @@ paths:
         - IpSpace
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@30
       x-badges:
@@ -668,6 +703,7 @@ paths:
         - IpSpace
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@160
       x-badges:
@@ -712,6 +748,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@50
       x-badges:
@@ -754,6 +791,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@170
       x-badges:
@@ -800,6 +838,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@380
       x-badges:
@@ -829,6 +868,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@300
       x-badges:
@@ -872,6 +912,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@60
       x-badges:
@@ -914,6 +955,7 @@ paths:
         - Organization
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@180
       x-badges:
@@ -967,6 +1009,7 @@ paths:
         - VirtualDataCenter
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@100
       x-badges:
@@ -1007,6 +1050,7 @@ paths:
         - VirtualDataCenter
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@190
       x-badges:
@@ -1051,6 +1095,7 @@ paths:
         - VirtualDataCenter
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@390
       x-badges:
@@ -1100,6 +1145,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@70
       x-badges:
@@ -1144,6 +1190,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@340
       x-badges:
@@ -1189,6 +1236,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@210
       x-badges:
@@ -1239,6 +1287,7 @@ paths:
         - EdgeGateway
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@90
       x-badges:
@@ -1285,6 +1334,7 @@ paths:
         - EdgeGateway
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@310
       x-badges:
@@ -1327,6 +1377,7 @@ paths:
         - EdgeGateway
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@320
       x-badges:
@@ -1372,6 +1423,7 @@ paths:
         - EdgeGateway
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@260
       x-badges:
@@ -1424,6 +1476,7 @@ paths:
         - EdgeGateway
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@400
       x-badges:
@@ -1480,6 +1533,7 @@ paths:
         - EdgeGateway
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@20
       x-badges:
@@ -1535,6 +1589,7 @@ paths:
         - EdgeGateway
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@200
       x-badges:
@@ -1575,6 +1630,7 @@ paths:
         - VirtualDataCenter
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@290
       x-badges:
@@ -1624,6 +1680,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@80
       x-badges:
@@ -1668,6 +1725,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@330
       x-badges:
@@ -1713,6 +1771,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@220
       x-badges:
@@ -1763,6 +1822,7 @@ paths:
         - VirtualDataCenter
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@110
       x-badges:
@@ -1811,6 +1871,7 @@ paths:
         - VirtualDataCenter
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@230
       x-badges:
@@ -1861,6 +1922,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@120
       x-badges:
@@ -1909,6 +1971,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@350
       x-badges:
@@ -1954,6 +2017,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@240
       x-badges:
@@ -2006,6 +2070,7 @@ paths:
         - Resource
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@410
       x-badges:
@@ -2062,6 +2127,7 @@ paths:
         - VirtualDataCenter
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@125
       x-badges:
@@ -2117,6 +2183,7 @@ paths:
         - VirtualDataCenter
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@270
       x-badges:
@@ -2155,6 +2222,7 @@ paths:
         - Reference
       x-developer-hub-navigation:
         - - Private Cloud
+          - Managed VMware
           - Public VCF as-a-Service
           - Organization@@@280
       x-badges:

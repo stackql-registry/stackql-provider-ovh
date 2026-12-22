@@ -173,35 +173,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-menu_id"><code>menu_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a menu</td>
+    <td>Get a menu. Returns the voice menu: name, greeting sound or text to speech, invalid key sound or text to speech, and the key entry and menu timeouts.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List menus</td>
+    <td>List menus. Returns the identifiers of the voice menus (IVR) of the PBX. A menu plays a sound and routes the call according to the key pressed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Create a menu</td>
+    <td>Create a menu. Creates a voice menu: a greeting and the keys callers can press. Add the keys and their actions afterwards with menu entries.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-menu_id"><code>menu_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a menu</td>
+    <td>Update a menu. Updates the voice menu: name, greeting and invalid key sounds or text to speech, and the key entry and menu timeouts in milliseconds.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-menu_id"><code>menu_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a menu</td>
+    <td>Delete a menu. Deletes the voice menu and its entries. Callers no longer hear its greeting or reach its actions.</td>
 </tr>
 </tbody>
 </table>
@@ -258,7 +258,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a menu
+Get a menu. Returns the voice menu: name, greeting sound or text to speech, invalid key sound or text to speech, and the key entry and menu timeouts.
 
 ```sql
 SELECT
@@ -279,7 +279,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List menus
+List menus. Returns the identifiers of the voice menus (IVR) of the PBX. A menu plays a sound and routes the call according to the key pressed.
 
 ```sql
 SELECT
@@ -312,7 +312,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a menu
+Create a menu. Creates a voice menu: a greeting and the keys callers can press. Add the keys and their actions afterwards with menu entries.
 
 ```sql
 INSERT INTO ovh.telephony.ovh_pabx_menus (
@@ -403,7 +403,7 @@ timeout
 >
 <TabItem value="update">
 
-Update a menu
+Update a menu. Updates the voice menu: name, greeting and invalid key sounds or text to speech, and the key entry and menu timeouts in milliseconds.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabx_menus
@@ -434,7 +434,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a menu
+Delete a menu. Deletes the voice menu and its entries. Callers no longer hear its greeting or reach its actions.
 
 ```sql
 DELETE FROM ovh.telephony.ovh_pabx_menus

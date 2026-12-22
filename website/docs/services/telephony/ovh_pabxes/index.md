@@ -143,28 +143,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a PBX service</td>
+    <td>Get a PBX service. Returns the PBX service (call queues and IVR): feature type, description and whether the extended CCS options are enabled.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List PBX services</td>
+    <td>List PBX services. Returns the PBX services of the billing account: voice menus (IVR), dialplans and call queues.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a PBX service</td>
+    <td>Update a PBX service. Updates the description of the PBX service. Its dialplans, menus and queues are managed with their own routes.</td>
 </tr>
 <tr>
     <td><a href="#sound_upload"><CopyableCode code="sound_upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Upload a sound</td>
+    <td>Upload a sound. Uploads a sound file to the service, from a /me/document identifier or a URL, with an optional name. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -226,7 +226,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a PBX service
+Get a PBX service. Returns the PBX service (call queues and IVR): feature type, description and whether the extended CCS options are enabled.
 
 ```sql
 SELECT
@@ -243,7 +243,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List PBX services
+List PBX services. Returns the PBX services of the billing account: voice menus (IVR), dialplans and call queues.
 
 ```sql
 SELECT
@@ -271,7 +271,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a PBX service
+Update a PBX service. Updates the description of the PBX service. Its dialplans, menus and queues are managed with their own routes.
 
 ```sql
 UPDATE ovh.telephony.ovh_pabxes
@@ -297,7 +297,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="sound_upload">
 
-Upload a sound
+Upload a sound. Uploads a sound file to the service, from a /me/document identifier or a URL, with an optional name. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.ovh_pabxes.sound_upload 

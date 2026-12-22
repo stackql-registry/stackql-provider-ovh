@@ -52,6 +52,11 @@ successful operation
 </thead>
 <tbody>
 <tr>
+    <td><CopyableCode code="deprecated" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether the key is deprecated and has to be regenerated as an ED25519 key</td>
+</tr>
+<tr>
     <td><CopyableCode code="public_key" /></td>
     <td><code>string</code></td>
     <td>Public key (wire: publicKey)</td>
@@ -133,6 +138,7 @@ Returns the SSH public key of the hosting.
 
 ```sql
 SELECT
+deprecated,
 public_key
 FROM ovh.hosting_web.key_sshes
 WHERE service_name = '{{ service_name }}' -- required
@@ -162,6 +168,7 @@ service_name
 SELECT 
 '{{ service_name }}'
 RETURNING
+deprecated,
 public_key
 ;
 ```

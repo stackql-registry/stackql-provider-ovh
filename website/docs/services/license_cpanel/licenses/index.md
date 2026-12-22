@@ -173,28 +173,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get this object properties</td>
+    <td>Get a cPanel license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List available services</td>
+    <td>List your cPanel licenses. Returns the names of the cPanel licenses of the account; each name is the service name used by the other calls.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Alter this object properties</td>
+    <td>Update a cPanel license. Changes the settings that can be modified: the automatic deletion at expiration.</td>
 </tr>
 <tr>
     <td><a href="#change_ip"><CopyableCode code="change_ip" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-destinationIp"><code>destinationIp</code></a></td>
     <td></td>
-    <td>Move this license to another Ip</td>
+    <td>Move a cPanel license to another IP. Starts the move of the license to the given IP and returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
@@ -265,7 +265,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get this object properties
+Get a cPanel license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.
 
 ```sql
 SELECT
@@ -284,7 +284,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List available services
+List your cPanel licenses. Returns the names of the cPanel licenses of the account; each name is the service name used by the other calls.
 
 ```sql
 SELECT
@@ -315,7 +315,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Alter this object properties
+Update a cPanel license. Changes the settings that can be modified: the automatic deletion at expiration.
 
 ```sql
 UPDATE ovh.license_cpanel.licenses
@@ -342,7 +342,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_ip">
 
-Move this license to another Ip
+Move a cPanel license to another IP. Starts the move of the license to the given IP and returns the task that performs it.
 
 ```sql
 EXEC ovh.license_cpanel.licenses.change_ip 

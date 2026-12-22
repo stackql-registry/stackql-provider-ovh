@@ -155,7 +155,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List lines</td>
+    <td>List lines. Returns the lines of the customer, across all billing accounts. Get a line or trunk for the service without its billing account.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -304,7 +304,7 @@ AND zones = '{{ zones }}'
 </TabItem>
 <TabItem value="list">
 
-List lines
+List lines. Returns the lines of the customer, across all billing accounts. Get a line or trunk for the service without its billing account.
 
 ```sql
 SELECT

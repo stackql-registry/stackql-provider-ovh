@@ -810,6 +810,7 @@
   "paths": {
     "/saas/csp2": {
       "get": {
+        "operationId": "getAllSaasCsp2s",
         "summary": "List tenants",
         "description": "Returns the service names of the tenants.",
         "security": [
@@ -858,8 +859,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -873,6 +874,7 @@
     },
     "/saas/csp2/{serviceName}": {
       "get": {
+        "operationId": "getSaasCsp2",
         "summary": "Get a tenant",
         "description": "Returns the display name, contact details, Microsoft Partner Network ID, status and creation date of the tenant, and whether the 2025 Microsoft Customer Agreement is accepted.",
         "security": [
@@ -913,8 +915,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -925,6 +927,7 @@
         ]
       },
       "put": {
+        "operationId": "editSaasCsp2",
         "summary": "Update a tenant",
         "description": "Updates the display name, the contact details and the Microsoft Partner Network ID (`mpnId`) of the tenant.",
         "security": [
@@ -968,8 +971,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -982,6 +985,7 @@
     },
     "/saas/csp2/{serviceName}/billingPeriodPeaks": {
       "get": {
+        "operationId": "getSaasCsp2BillingPeriodPeaks",
         "summary": "Get billing period peaks",
         "description": "Returns the start and end dates of the current billing period and, for each license, the maximum count of simultaneously activated licenses.",
         "security": [
@@ -1022,8 +1026,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1036,6 +1040,7 @@
     },
     "/saas/csp2/{serviceName}/orderableLicenses": {
       "get": {
+        "operationId": "getAllSaasCsp2OrderableLicenses",
         "summary": "List orderable licenses",
         "description": "Returns the IDs of the licenses that can be ordered for the tenant.",
         "security": [
@@ -1079,8 +1084,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1094,6 +1099,7 @@
     },
     "/saas/csp2/{serviceName}/orderableLicenses/{id}": {
       "get": {
+        "operationId": "getSaasCsp2OrderableLicense",
         "summary": "Get an orderable license",
         "description": "Returns the name and type of the license, standalone or add-on, the maximum quantity that can be purchased, and whether it allows new subscriptions and new seats.",
         "security": [
@@ -1143,8 +1149,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1197,8 +1203,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1252,8 +1258,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1266,6 +1272,7 @@
     },
     "/saas/csp2/{serviceName}/subscription": {
       "get": {
+        "operationId": "getAllSaasCsp2Subscriptions",
         "summary": "List subscriptions",
         "description": "Returns the IDs of the subscriptions of the tenant.",
         "security": [
@@ -1309,8 +1316,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1322,6 +1329,7 @@
         "x-expanded-response": "SaasCsp2OfficeSubscription"
       },
       "post": {
+        "operationId": "createSaasCsp2Subscription",
         "summary": "Create a subscription",
         "description": "Creates a subscription for `quantity` licenses of the license `licenseId`, and returns the task. Get the license IDs from orderableLicenses.",
         "security": [
@@ -1372,8 +1380,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1386,6 +1394,7 @@
     },
     "/saas/csp2/{serviceName}/subscription/{id}": {
       "delete": {
+        "operationId": "deleteSaasCsp2Subscription",
         "summary": "Delete a subscription",
         "description": "Deletes the subscription from the tenant and returns the task.",
         "security": [
@@ -1435,8 +1444,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1447,6 +1456,7 @@
         ]
       },
       "get": {
+        "operationId": "getSaasCsp2Subscription",
         "summary": "Get a subscription",
         "description": "Returns the license ID, number of licenses, status, and creation and last update dates of the subscription.",
         "security": [
@@ -1496,8 +1506,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1510,6 +1520,7 @@
     },
     "/saas/csp2/{serviceName}/subscription/{id}/addonsSubscriptionIds": {
       "get": {
+        "operationId": "getSaasCsp2SubscriptionAddons",
         "summary": "List add-on subscriptions",
         "description": "Returns the IDs of the add-on subscriptions attached to the subscription.",
         "security": [
@@ -1562,8 +1573,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1576,6 +1587,7 @@
     },
     "/saas/csp2/{serviceName}/subscription/{id}/availableAddonLicenses": {
       "get": {
+        "operationId": "getSaasCsp2SubscriptionAvailableAddonLicenses",
         "summary": "List available add-on licenses",
         "description": "Returns the IDs of the licenses that can be ordered as an add-on for the subscription.",
         "security": [
@@ -1628,8 +1640,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1642,6 +1654,7 @@
     },
     "/saas/csp2/{serviceName}/subscription/{id}/changeQuantity": {
       "post": {
+        "operationId": "changeSaasCsp2SubscriptionQuantity",
         "summary": "Change a subscription quantity",
         "description": "Sets the number of seats of the subscription to `quantity`, and returns the task.",
         "security": [
@@ -1701,8 +1714,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1715,6 +1728,7 @@
     },
     "/saas/csp2/{serviceName}/subscription/{id}/orderAddon": {
       "post": {
+        "operationId": "orderSaasCsp2SubscriptionAddon",
         "summary": "Order an add-on subscription",
         "description": "Creates an add-on subscription for the subscription, with `quantity` seats of the license `licenseId`, and returns the task. Get the license IDs from availableAddonLicenses.",
         "security": [
@@ -1774,8 +1788,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1788,6 +1802,7 @@
     },
     "/saas/csp2/{serviceName}/task": {
       "get": {
+        "operationId": "getAllSaasCsp2Tasks",
         "summary": "List tasks",
         "description": "Returns the IDs of the pending tasks of the tenant.",
         "security": [
@@ -1831,8 +1846,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1846,6 +1861,7 @@
     },
     "/saas/csp2/{serviceName}/task/{id}": {
       "get": {
+        "operationId": "getSaasCsp2Task",
         "summary": "Get a task",
         "description": "Returns the function, status, creation date and completion date of the task.",
         "security": [
@@ -1895,8 +1911,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1909,6 +1925,7 @@
     },
     "/saas/csp2/{serviceName}/usageStatistics": {
       "get": {
+        "operationId": "getSaasCsp2UsageStatistics",
         "summary": "Get usage statistics",
         "description": "Returns, for each day of the `timePeriod` (last week, month, quarter or year), the peak and end-of-day counts of activated licenses, by license.",
         "security": [
@@ -1961,8 +1978,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Alpha version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [

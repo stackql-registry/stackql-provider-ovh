@@ -133,28 +133,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a voicemail</td>
+    <td>Get a voicemail. Returns the voicemail service: description and offers. Settings, messages and greetings have their own routes.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List voicemails</td>
+    <td>List voicemails. Returns the voicemails of the billing account. Get the voicemail settings for its greetings and email notifications.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a voicemail</td>
+    <td>Update a voicemail. Updates the description of the voicemail service. The voicemail behaviour is changed in its settings.</td>
 </tr>
 <tr>
     <td><a href="#migrate_on_new_version"><CopyableCode code="migrate_on_new_version" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Migrate the voicemail to the new version</td>
+    <td>Migrate the voicemail to the new version. Migrates the voicemail to the new version, with greetings, folders and extra features.</td>
 </tr>
 </tbody>
 </table>
@@ -216,7 +216,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a voicemail
+Get a voicemail. Returns the voicemail service: description and offers. Settings, messages and greetings have their own routes.
 
 ```sql
 SELECT
@@ -232,7 +232,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List voicemails
+List voicemails. Returns the voicemails of the billing account. Get the voicemail settings for its greetings and email notifications.
 
 ```sql
 SELECT
@@ -259,7 +259,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a voicemail
+Update a voicemail. Updates the description of the voicemail service. The voicemail behaviour is changed in its settings.
 
 ```sql
 UPDATE ovh.telephony.voicemails
@@ -285,7 +285,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="migrate_on_new_version">
 
-Migrate the voicemail to the new version
+Migrate the voicemail to the new version. Migrates the voicemail to the new version, with greetings, folders and extra features.
 
 ```sql
 EXEC ovh.telephony.voicemails.migrate_on_new_version 

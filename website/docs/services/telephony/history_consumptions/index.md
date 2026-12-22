@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-date"><code>date</code></a></td>
     <td></td>
-    <td>Get a billed consumption</td>
+    <td>Get a billed consumption. Returns the billed consumption: date, price, out-of-plan price and status of the bill.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List billed consumptions</td>
+    <td>List billed consumptions. Returns the dates of the billed consumptions. Get a billed consumption for its price, out-of-plan price and status.</td>
 </tr>
 </tbody>
 </table>
@@ -192,7 +192,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a billed consumption
+Get a billed consumption. Returns the billed consumption: date, price, out-of-plan price and status of the bill.
 
 ```sql
 SELECT
@@ -208,7 +208,7 @@ AND date = '{{ date }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List billed consumptions
+List billed consumptions. Returns the dates of the billed consumptions. Get a billed consumption for its price, out-of-plan price and status.
 
 ```sql
 SELECT

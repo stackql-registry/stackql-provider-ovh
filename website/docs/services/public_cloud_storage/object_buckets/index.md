@@ -55,7 +55,7 @@ successful operation
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>Bucket name (used as unique identifier)</td>
+    <td>Unique identifier of the bucket, built as `&lt;REGION&gt;_&lt;name&gt;`, for example `GRA_my-data-bucket`</td>
 </tr>
 <tr>
     <td><CopyableCode code="checksum" /></td>
@@ -111,7 +111,7 @@ An S3™ compatible object storage bucket
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>Bucket name (used as unique identifier)</td>
+    <td>Unique identifier of the bucket, built as `&lt;REGION&gt;_&lt;name&gt;`, for example `GRA_my-data-bucket`</td>
 </tr>
 <tr>
     <td><CopyableCode code="checksum" /></td>
@@ -179,7 +179,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td>Returns the buckets of the project.</td>
 </tr>
 <tr>
@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the bucket.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the bucket. Its objects, object versions, delete markers, unfinished multipart uploads, lifecycle rules and replication rules are always deleted with it.&lt;br /&gt;&lt;br /&gt;While an Object Lock retention or legal hold is active on one of its object versions, the deletion stops before anything is deleted, with or without `force`. The bucket goes to `ERROR`, keeps all its objects, and its task error names the locked object.</td>
 </tr>
 <tr>
     <td><a href="#bulk_delete_objects"><CopyableCode code="bulk_delete_objects" /></a></td>
@@ -252,6 +252,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. An active Object Lock retention or legal hold always stops the deletion.</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -313,6 +323,7 @@ FROM ovh.public_cloud_storage.object_buckets
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -429,12 +440,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the bucket.
+Deletes the bucket. Its objects, object versions, delete markers, unfinished multipart uploads, lifecycle rules and replication rules are always deleted with it.&lt;br /&gt;&lt;br /&gt;While an Object Lock retention or legal hold is active on one of its object versions, the deletion stops before anything is deleted, with or without `force`. The bucket goes to `ERROR`, keeps all its objects, and its task error names the locked object.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.object_buckets
 WHERE bucket_name = '{{ bucket_name }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

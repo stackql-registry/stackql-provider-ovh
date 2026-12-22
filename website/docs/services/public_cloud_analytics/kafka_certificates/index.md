@@ -81,7 +81,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the CA certificate, in PEM format, used to verify the connection to the service. (Beta version)</td>
+    <td>Returns the CA certificate, in PEM format, used to verify the connection to the service.</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the CA certificate, in PEM format, used to verify the connection to the service. (Beta version)
+Returns the CA certificate, in PEM format, used to verify the connection to the service.
 
 ```sql
 SELECT

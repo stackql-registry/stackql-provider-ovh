@@ -8,6 +8,7 @@ info:
 paths:
   /hosting/privateDatabase:
     get:
+      operationId: getAllPrivateDatabases
       summary: List Web Cloud Databases
       description: Returns the service names of the Web Cloud Databases of the account.
       security:
@@ -35,7 +36,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_databaseResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabasesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -47,14 +48,14 @@ paths:
         - name: webCloudDatabases:apiovh:get
           required: true
       x-expanded-response: HostingPrivateDatabaseServiceWithIAM
-      operationId: get_v1_hosting_private_database
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database
-        wrapperName: Get_v1_hosting_private_databaseResponse
+        wrapperKey: private_databases
+        wrapperName: GetAllPrivateDatabasesResponse
         mediaType: application/json
         scalar: false
   /hosting/privateDatabase/availableOrderCapacities:
     get:
+      operationId: getPrivateDatabaseAvailableOrderCapacities
       summary: Get available order capacities
       description: Returns the datacenters, RAM sizes and DBMS versions available for the requested offer.
       security:
@@ -82,9 +83,9 @@ paths:
       x-iam-actions:
         - name: account:apiovh:webCloudDatabases/availableOrderCapacities/get
           required: true
-      operationId: get_v1_hosting_private_database_available_order_capacities
   /hosting/privateDatabase/{serviceName}:
     get:
+      operationId: getPrivateDatabase
       summary: Get a Web Cloud Database
       description: Returns the service properties, such as offer, DBMS type and version, hostname and ports, RAM, quota and state.
       security:
@@ -113,8 +114,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:get
           required: true
-      operationId: get_v1_hosting_private_database_service_name
     put:
+      operationId: editPrivateDatabase
       summary: Update a Web Cloud Database
       description: Updates the editable properties of the service, such as the display name (50 characters maximum).
       security:
@@ -145,9 +146,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:put
           required: true
-      operationId: put_v1_hosting_private_database_service_name
   /hosting/privateDatabase/{serviceName}/availableVersions:
     get:
+      operationId: getPrivateDatabaseAvailableVersions
       summary: List available DBMS versions
       description: Returns the DBMS versions available for the service. Use one of them to change the DBMS version.
       security:
@@ -165,7 +166,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_available_versionsResponse'
+                $ref: '#/components/schemas/GetPrivateDatabaseAvailableVersionsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -176,15 +177,15 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:availableVersions/get
           required: true
-      operationId: get_v1_hosting_private_database_service_name_available_versions
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_hosting_private_database_service_name_available_versionsResponse
+        wrapperName: GetPrivateDatabaseAvailableVersionsResponse
         mediaType: application/json
         scalar: true
         columnName: value
   /hosting/privateDatabase/{serviceName}/changeContact:
     post:
+      operationId: changePrivateDatabaseContact
       summary: Change the contacts
       description: Starts a change procedure for the admin, billing or tech contact of the service. Returns the IDs of the account contact change tasks, which are not listed in the service tasks.
       security:
@@ -208,7 +209,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Post_v1_hosting_private_database_service_name_change_contactResponse'
+                $ref: '#/components/schemas/ChangePrivateDatabaseContactResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -219,15 +220,15 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:changeContact
           required: true
-      operationId: post_v1_hosting_private_database_service_name_change_contact
       x-stackql-bare-array-wrap:
-        wrapperKey: post_v1_hosting_private_database_service_name_change_contact
-        wrapperName: Post_v1_hosting_private_database_service_name_change_contactResponse
+        wrapperKey: change_private_database_contact
+        wrapperName: ChangePrivateDatabaseContactResponse
         mediaType: application/json
         scalar: true
-        columnName: post_v1_hosting_private_database_service_name_change_contact
+        columnName: change_private_database_contact
   /hosting/privateDatabase/{serviceName}/changeFtpPassword:
     post:
+      operationId: changePrivateDatabaseFtpPassword
       summary: Change the FTP password
       description: Changes the FTP admin password of the service. The password must be alphanumeric and at least 8 characters long.
       security:
@@ -262,9 +263,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:changeFtpPassword
           required: true
-      operationId: post_v1_hosting_private_database_service_name_change_ftp_password
   /hosting/privateDatabase/{serviceName}/changeVersion:
     post:
+      operationId: changePrivateDatabaseVersion
       summary: Change the DBMS version
       description: Changes the DBMS version of the service to one of the available versions. Returns a task to follow the change.
       security:
@@ -299,9 +300,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:changeVersion
           required: true
-      operationId: post_v1_hosting_private_database_service_name_change_version
   /hosting/privateDatabase/{serviceName}/config:
     get:
+      operationId: getPrivateDatabaseConfig
       summary: Get the configuration
       description: Returns the configuration parameters with their current, default and available values, and whether the last update is applied.
       security:
@@ -330,9 +331,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:config/get
           required: true
-      operationId: get_v1_hosting_private_database_service_name_config
   /hosting/privateDatabase/{serviceName}/config/update:
     post:
+      operationId: updatePrivateDatabaseConfig
       summary: Update the configuration
       description: Updates the given configuration parameters as key-value pairs. Returns the configuration, whose status stays at updating until the change is applied.
       security:
@@ -367,9 +368,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:config/update
           required: true
-      operationId: post_v1_hosting_private_database_service_name_config_update
   /hosting/privateDatabase/{serviceName}/confirmTermination:
     post:
+      operationId: confirmPrivateDatabaseTermination
       summary: Confirm the termination
       description: Confirms the termination of the service with the token sent by email to the admin contact.
       security:
@@ -404,9 +405,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:confirmTermination
           required: true
-      operationId: post_v1_hosting_private_database_service_name_confirm_termination
   /hosting/privateDatabase/{serviceName}/cpuThrottle:
     get:
+      operationId: getPrivateDatabaseCpuThrottles
       summary: List CPU throttling events
       description: Returns the start and end dates of each period when the CPU of the service was throttled.
       security:
@@ -424,7 +425,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_cpu_throttleResponse'
+                $ref: '#/components/schemas/GetPrivateDatabaseCpuThrottlesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -435,14 +436,14 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:cpuThrottle/get
           required: true
-      operationId: get_v1_hosting_private_database_service_name_cpu_throttle
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_cpu_throttle
-        wrapperName: Get_v1_hosting_private_database_service_name_cpu_throttleResponse
+        wrapperKey: private_database_cpu_throttles
+        wrapperName: GetPrivateDatabaseCpuThrottlesResponse
         mediaType: application/json
         scalar: false
   /hosting/privateDatabase/{serviceName}/database:
     get:
+      operationId: getAllPrivateDatabaseDatabases
       summary: List databases
       description: Returns the names of the databases of the service.
       security:
@@ -467,7 +468,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_databaseResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseDatabasesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -479,13 +480,13 @@ paths:
         - name: webCloudDatabases:apiovh:database/get
           required: true
       x-expanded-response: HostingPrivateDatabaseDatabase
-      operationId: get_v1_hosting_private_database_service_name_database
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_database
-        wrapperName: Get_v1_hosting_private_database_service_name_databaseResponse
+        wrapperKey: private_database_databases
+        wrapperName: GetAllPrivateDatabaseDatabasesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createPrivateDatabaseDatabase
       summary: Create a database
       description: Creates an empty database on the service and returns a task to follow the creation. To also create a user with access to it, use the database wizard.
       security:
@@ -520,9 +521,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database
   /hosting/privateDatabase/{serviceName}/database/{databaseName}:
     delete:
+      operationId: deletePrivateDatabaseDatabase
       summary: Delete a database
       description: Deletes the database and returns a task to follow the deletion. Its dumps are kept as orphan dumps.
       security:
@@ -557,8 +558,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_database_database_name
     get:
+      operationId: getPrivateDatabaseDatabase
       summary: Get a database
       description: Returns the size and creation date of the database, its daily backup time and the users granted on it.
       security:
@@ -594,9 +595,9 @@ paths:
         - name: webCloudDatabases:apiovh:database/get
           required: true
       x-response-identifier: databaseName
-      operationId: get_v1_hosting_private_database_service_name_database_database_name
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/copy:
     get:
+      operationId: getAllPrivateDatabaseDatabaseCopies
       summary: List database copies
       description: Returns the IDs of the copies of the database.
       security:
@@ -627,7 +628,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_database_database_name_copyResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseDatabaseCopiesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -640,13 +641,13 @@ paths:
         - name: webCloudDatabases:apiovh:database/copy/get
           required: true
       x-expanded-response: HostingPrivateDatabaseDatabaseCopy
-      operationId: get_v1_hosting_private_database_service_name_database_database_name_copy
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_database_database_name_copy
-        wrapperName: Get_v1_hosting_private_database_service_name_database_database_name_copyResponse
+        wrapperKey: private_database_database_copies
+        wrapperName: GetAllPrivateDatabaseDatabaseCopiesResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createPrivateDatabaseDatabaseCopy
       summary: Create a database copy
       description: Creates a copy of the database. The copy expires at the expiration date given in the response.
       security:
@@ -682,9 +683,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/copy/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database_database_name_copy
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/copy/{id}:
     delete:
+      operationId: deletePrivateDatabaseDatabaseCopy
       summary: Delete a database copy
       description: Deletes the copy immediately, before its expiration date. A deleted copy can no longer be restored.
       security:
@@ -723,8 +724,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/copy/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_database_database_name_copy_id
     get:
+      operationId: getPrivateDatabaseDatabaseCopy
       summary: Get a database copy
       description: Returns the status, creation date and expiration date of the copy.
       security:
@@ -768,9 +769,9 @@ paths:
         - name: webCloudDatabases:apiovh:database/copy/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_hosting_private_database_service_name_database_database_name_copy_id
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/copyRestore:
     post:
+      operationId: restorePrivateDatabaseDatabaseCopy
       summary: Restore a database copy
       description: Restores a copy into the database. The database is not flushed before the restore unless requested.
       security:
@@ -812,9 +813,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/copyRestore
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database_database_name_copy_restore
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/dump:
     get:
+      operationId: getAllPrivateDatabaseDatabaseDumps
       summary: List database dumps
       description: Returns the IDs of the dumps of the database. To include dumps of deleted databases, list the dumps of the service.
       security:
@@ -845,7 +846,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_database_database_name_dumpResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseDatabaseDumpsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -858,13 +859,13 @@ paths:
         - name: webCloudDatabases:apiovh:database/dump/get
           required: true
       x-expanded-response: HostingPrivateDatabaseDatabaseDump
-      operationId: get_v1_hosting_private_database_service_name_database_database_name_dump
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_database_database_name_dump
-        wrapperName: Get_v1_hosting_private_database_service_name_database_database_name_dumpResponse
+        wrapperKey: private_database_database_dumps
+        wrapperName: GetAllPrivateDatabaseDatabaseDumpsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createPrivateDatabaseDatabaseDump
       summary: Create a database dump
       description: Creates a dump of the database and returns a task to follow it. The download link is valid for 30 days and is sent by email only when requested.
       security:
@@ -906,9 +907,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/dump/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database_database_name_dump
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/dump/{id}:
     delete:
+      operationId: deletePrivateDatabaseDatabaseDump
       summary: Delete a database dump
       description: Deletes the dump before its automatic deletion date.
       security:
@@ -950,8 +951,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/dump/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_database_database_name_dump_id
     get:
+      operationId: getPrivateDatabaseDatabaseDump
       summary: Get a database dump
       description: Returns the creation date, automatic deletion date and download URL of the dump.
       security:
@@ -994,9 +995,9 @@ paths:
         - name: webCloudDatabases:apiovh:database/dump/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_hosting_private_database_service_name_database_database_name_dump_id
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/dump/{id}/restore:
     post:
+      operationId: restorePrivateDatabaseDatabaseDump
       summary: Restore a dump
       description: Restores the dump into the database it was taken from. By default, the database is flushed before the restore.
       security:
@@ -1044,9 +1045,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/dump/restore
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database_database_name_dump_id_restore
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/extension:
     get:
+      operationId: getAllPrivateDatabaseDatabaseExtensions
       summary: List database extensions
       description: Returns the names of the extensions available for the database.
       security:
@@ -1087,7 +1088,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_database_database_name_extensionResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseDatabaseExtensionsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -1100,14 +1101,14 @@ paths:
         - name: webCloudDatabases:apiovh:database/extension/get
           required: true
       x-expanded-response: HostingPrivateDatabaseExtension
-      operationId: get_v1_hosting_private_database_service_name_database_database_name_extension
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_database_database_name_extension
-        wrapperName: Get_v1_hosting_private_database_service_name_database_database_name_extensionResponse
+        wrapperKey: private_database_database_extensions
+        wrapperName: GetAllPrivateDatabaseDatabaseExtensionsResponse
         mediaType: application/json
         scalar: false
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/extension/{extensionName}:
     get:
+      operationId: getPrivateDatabaseDatabaseExtension
       summary: Get a database extension
       description: Returns the status and description of the extension, and the extensions it requires.
       security:
@@ -1150,9 +1151,9 @@ paths:
         - name: webCloudDatabases:apiovh:database/extension/get
           required: true
       x-response-identifier: extensionName
-      operationId: get_v1_hosting_private_database_service_name_database_database_name_extension_extension_name
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/extension/{extensionName}/disable:
     post:
+      operationId: disablePrivateDatabaseDatabaseExtension
       summary: Disable an extension
       description: Disables the extension on the database. Returns a task to follow the change.
       security:
@@ -1194,9 +1195,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/extension/disable
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database_database_name_extension_extension_name_disable
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/extension/{extensionName}/enable:
     post:
+      operationId: enablePrivateDatabaseDatabaseExtension
       summary: Enable an extension
       description: 'Enables the extension on the database. The extensions it requires are not enabled automatically: enable them first.'
       security:
@@ -1238,9 +1239,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/extension/enable
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database_database_name_extension_extension_name_enable
   /hosting/privateDatabase/{serviceName}/database/{databaseName}/import:
     post:
+      operationId: importPrivateDatabaseDatabaseDump
       summary: Import a dump
       description: Imports a dump file stored in /me/document into the database. The database is not flushed before the import unless requested.
       security:
@@ -1282,9 +1283,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:database/import
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database_database_name_import
   /hosting/privateDatabase/{serviceName}/databaseWizard:
     post:
+      operationId: createPrivateDatabaseDatabaseWithUser
       summary: Create a database with a user
       description: Creates a database and a user in one call, and grants the user the chosen rights on the database. The password must be alphanumeric and at least 8 characters long.
       security:
@@ -1319,9 +1320,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:databaseWizard/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_database_wizard
   /hosting/privateDatabase/{serviceName}/dump:
     get:
+      operationId: getAllPrivateDatabaseDumps
       summary: List all dumps
       description: Returns the IDs of the dumps of all databases of the service, including orphan dumps whose database no longer exists.
       security:
@@ -1356,7 +1357,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_dumpResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseDumpsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -1368,14 +1369,14 @@ paths:
         - name: webCloudDatabases:apiovh:dump/get
           required: true
       x-expanded-response: HostingPrivateDatabaseDump
-      operationId: get_v1_hosting_private_database_service_name_dump
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_dump
-        wrapperName: Get_v1_hosting_private_database_service_name_dumpResponse
+        wrapperKey: private_database_dumps
+        wrapperName: GetAllPrivateDatabaseDumpsResponse
         mediaType: application/json
         scalar: false
   /hosting/privateDatabase/{serviceName}/dump/{dumpId}:
     delete:
+      operationId: deletePrivateDatabaseDump
       summary: Delete a dump
       description: Deletes the dump before its automatic deletion date. Returns a task to follow the deletion.
       security:
@@ -1410,8 +1411,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:dump/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_dump_dump_id
     get:
+      operationId: getPrivateDatabaseDump
       summary: Get a dump
       description: Returns the database name, creation date, automatic deletion date and download URL of the dump, and whether it is orphan.
       security:
@@ -1447,9 +1448,9 @@ paths:
         - name: webCloudDatabases:apiovh:dump/get
           required: true
       x-response-identifier: dumpId
-      operationId: get_v1_hosting_private_database_service_name_dump_dump_id
   /hosting/privateDatabase/{serviceName}/dump/{dumpId}/restore:
     post:
+      operationId: restorePrivateDatabaseDump
       summary: Restore a dump into a database
       description: Restores the dump into the given database, which can differ from the database it was taken from. By default, the database is flushed before the restore.
       security:
@@ -1490,9 +1491,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:dump/restore
           required: true
-      operationId: post_v1_hosting_private_database_service_name_dump_dump_id_restore
   /hosting/privateDatabase/{serviceName}/generateTemporaryLogsLink:
     post:
+      operationId: generatePrivateDatabaseTemporaryLogsLink
       summary: Generate a temporary logs link
       description: Returns a temporary URL to access the logs of the service, with its expiration date.
       security:
@@ -1521,9 +1522,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:generateTemporaryLogsLink
           required: true
-      operationId: post_v1_hosting_private_database_service_name_generate_temporary_logs_link
   /hosting/privateDatabase/{serviceName}/log/kind:
     get:
+      operationId: getAllPrivateDatabaseLogKinds
       summary: List log kinds
       description: Returns the names of the log kinds Web Cloud Databases emits, which can be forwarded to a stream.
       security:
@@ -1548,7 +1549,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_log_kindResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseLogKindsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -1560,14 +1561,14 @@ paths:
         - name: webCloudDatabases:apiovh:log/kind/get
           required: true
       x-expanded-response: DbaasLogsLogKind
-      operationId: get_v1_hosting_private_database_service_name_log_kind
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_log_kind
-        wrapperName: Get_v1_hosting_private_database_service_name_log_kindResponse
+        wrapperKey: private_database_log_kinds
+        wrapperName: GetAllPrivateDatabaseLogKindsResponse
         mediaType: application/json
         scalar: false
   /hosting/privateDatabase/{serviceName}/log/kind/{name}:
     get:
+      operationId: getPrivateDatabaseLogKind
       summary: Get a log kind
       description: Returns a log kind and the additional fields its logs carry.
       security:
@@ -1603,9 +1604,9 @@ paths:
         - name: webCloudDatabases:apiovh:log/kind/get
           required: true
       x-response-identifier: name
-      operationId: get_v1_hosting_private_database_service_name_log_kind_name
   /hosting/privateDatabase/{serviceName}/log/subscription:
     get:
+      operationId: getAllPrivateDatabaseLogSubscriptions
       summary: List log subscriptions
       description: Returns the identifiers of the Web Cloud Databases log subscriptions. Set `kind` to restrict the list to one log kind.
       security:
@@ -1635,7 +1636,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_log_subscriptionResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseLogSubscriptionsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -1647,13 +1648,13 @@ paths:
         - name: webCloudDatabases:apiovh:log/subscription/get
           required: true
       x-expanded-response: DbaasLogsLogSubscription
-      operationId: get_v1_hosting_private_database_service_name_log_subscription
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_log_subscription
-        wrapperName: Get_v1_hosting_private_database_service_name_log_subscriptionResponse
+        wrapperKey: private_database_log_subscriptions
+        wrapperName: GetAllPrivateDatabaseLogSubscriptionsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createPrivateDatabaseLogSubscription
       summary: Create a log subscription
       description: Forwards Web Cloud Databases logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.
       security:
@@ -1691,9 +1692,9 @@ paths:
         - name: ldp:apiovh:output/graylog/stream/forwardTo
           description: Required on the targeted LDP service
           required: true
-      operationId: post_v1_hosting_private_database_service_name_log_subscription
   /hosting/privateDatabase/{serviceName}/log/subscription/{subscriptionId}:
     delete:
+      operationId: deletePrivateDatabaseLogSubscription
       summary: Delete a log subscription
       description: Deletes the subscription and stops forwarding Web Cloud Databases logs to the stream.
       security:
@@ -1729,8 +1730,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:log/subscription/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_log_subscription_subscription_id
     get:
+      operationId: getPrivateDatabaseLogSubscription
       summary: Get a log subscription
       description: Returns the log kind and the destination stream of a subscription.
       security:
@@ -1767,9 +1768,9 @@ paths:
         - name: webCloudDatabases:apiovh:log/subscription/get
           required: true
       x-response-identifier: subscriptionId
-      operationId: get_v1_hosting_private_database_service_name_log_subscription_subscription_id
   /hosting/privateDatabase/{serviceName}/log/url:
     post:
+      operationId: createPrivateDatabaseLogUrl
       summary: Generate a temporary log URL
       description: Generates a temporary URL to read the logs of one kind. The URL expires.
       security:
@@ -1804,9 +1805,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:log/url/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_log_url
   /hosting/privateDatabase/{serviceName}/metricsToken:
     get:
+      operationId: getPrivateDatabaseMetricsToken
       summary: Get a metrics token
       description: Generates a new token at each call and returns it with the endpoint to query the metrics of the service.
       security:
@@ -1835,9 +1836,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:metricsToken/get
           required: true
-      operationId: get_v1_hosting_private_database_service_name_metrics_token
   /hosting/privateDatabase/{serviceName}/oom:
     get:
+      operationId: getPrivateDatabaseOomEvents
       summary: List out-of-memory kill events
       description: Returns the date and the memory size reached for each out-of-memory kill on the service.
       security:
@@ -1855,7 +1856,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_oomResponse'
+                $ref: '#/components/schemas/GetPrivateDatabaseOomEventsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -1866,14 +1867,14 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:oom/get
           required: true
-      operationId: get_v1_hosting_private_database_service_name_oom
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_oom
-        wrapperName: Get_v1_hosting_private_database_service_name_oomResponse
+        wrapperKey: private_database_oom_events
+        wrapperName: GetPrivateDatabaseOomEventsResponse
         mediaType: application/json
         scalar: false
   /hosting/privateDatabase/{serviceName}/quotaRefresh:
     post:
+      operationId: refreshPrivateDatabaseQuota
       summary: Refresh the quota
       description: Recalculates the disk space used by the service. Returns a task to follow the refresh.
       security:
@@ -1902,9 +1903,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:quotaRefresh
           required: true
-      operationId: post_v1_hosting_private_database_service_name_quota_refresh
   /hosting/privateDatabase/{serviceName}/restart:
     post:
+      operationId: restartPrivateDatabase
       summary: Restart the service
       description: Restarts the service, which is unavailable for a few seconds. Returns a task to follow the restart.
       security:
@@ -1933,9 +1934,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:restart
           required: true
-      operationId: post_v1_hosting_private_database_service_name_restart
   /hosting/privateDatabase/{serviceName}/serviceInfos:
     get:
+      operationId: getPrivateDatabaseServiceInfos
       summary: Get service information
       description: Returns the billing information of the service, such as creation and expiration dates, contacts and renewal settings.
       security:
@@ -1964,8 +1965,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:serviceInfos/get
           required: true
-      operationId: get_v1_hosting_private_database_service_name_service_infos
     put:
+      operationId: editPrivateDatabaseServiceInfos
       summary: Update service information
       description: Updates the editable service information, such as the renewal settings.
       security:
@@ -1996,9 +1997,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:serviceInfos/edit
           required: true
-      operationId: put_v1_hosting_private_database_service_name_service_infos
   /hosting/privateDatabase/{serviceName}/tasks:
     get:
+      operationId: getAllPrivateDatabaseTasks
       summary: List tasks
       description: Returns the IDs of the tasks of the service.
       security:
@@ -2033,7 +2034,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_tasksResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseTasksResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -2045,14 +2046,14 @@ paths:
         - name: webCloudDatabases:apiovh:tasks/get
           required: true
       x-expanded-response: HostingPrivateDatabaseTask
-      operationId: get_v1_hosting_private_database_service_name_tasks
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_tasks
-        wrapperName: Get_v1_hosting_private_database_service_name_tasksResponse
+        wrapperKey: private_database_tasks
+        wrapperName: GetAllPrivateDatabaseTasksResponse
         mediaType: application/json
         scalar: false
   /hosting/privateDatabase/{serviceName}/tasks/{id}:
     get:
+      operationId: getPrivateDatabaseTask
       summary: Get a task
       description: Returns the function, status and dates of the task, and the database, user or dump it works on.
       security:
@@ -2088,9 +2089,9 @@ paths:
         - name: webCloudDatabases:apiovh:tasks/get
           required: true
       x-response-identifier: id
-      operationId: get_v1_hosting_private_database_service_name_tasks_id
   /hosting/privateDatabase/{serviceName}/terminate:
     post:
+      operationId: terminatePrivateDatabase
       summary: Request the termination
       description: Starts the termination of the service and sends a confirmation token by email to the admin contact. Confirm it with the termination confirmation.
       security:
@@ -2119,9 +2120,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:terminate
           required: true
-      operationId: post_v1_hosting_private_database_service_name_terminate
   /hosting/privateDatabase/{serviceName}/user:
     get:
+      operationId: getAllPrivateDatabaseUsers
       summary: List users
       description: Returns the names of the users of the service.
       security:
@@ -2146,7 +2147,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_userResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseUsersResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -2159,13 +2160,13 @@ paths:
         - name: webCloudDatabases:apiovh:user/get
           required: true
       x-expanded-response: HostingPrivateDatabaseUser
-      operationId: get_v1_hosting_private_database_service_name_user
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_user
-        wrapperName: Get_v1_hosting_private_database_service_name_userResponse
+        wrapperKey: private_database_users
+        wrapperName: GetAllPrivateDatabaseUsersResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createPrivateDatabaseUser
       summary: Create a user
       description: Creates a user on the service, with no rights on any database until a grant is added. The password must be alphanumeric and at least 8 characters long.
       security:
@@ -2201,9 +2202,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:user/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_user
   /hosting/privateDatabase/{serviceName}/user/{userName}:
     delete:
+      operationId: deletePrivateDatabaseUser
       summary: Delete a user
       description: Deletes the user and its grants. The databases are kept.
       security:
@@ -2239,8 +2240,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:user/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_user_user_name
     get:
+      operationId: getPrivateDatabaseUser
       summary: Get a user
       description: Returns the creation date of the user and the databases it is granted on, with its rights.
       security:
@@ -2277,9 +2278,9 @@ paths:
         - name: webCloudDatabases:apiovh:user/get
           required: true
       x-response-identifier: userName
-      operationId: get_v1_hosting_private_database_service_name_user_user_name
   /hosting/privateDatabase/{serviceName}/user/{userName}/changePassword:
     post:
+      operationId: changePrivateDatabaseUserPassword
       summary: Change a user password
       description: Changes the password of the user. The password must be alphanumeric and at least 8 characters long.
       security:
@@ -2321,9 +2322,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:user/changePassword
           required: true
-      operationId: post_v1_hosting_private_database_service_name_user_user_name_change_password
   /hosting/privateDatabase/{serviceName}/user/{userName}/grant:
     get:
+      operationId: getAllPrivateDatabaseUserGrants
       summary: List user grants
       description: Returns the names of the databases the user has a grant on.
       security:
@@ -2354,7 +2355,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_user_user_name_grantResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseUserGrantsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -2367,13 +2368,13 @@ paths:
         - name: webCloudDatabases:apiovh:user/grant/get
           required: true
       x-expanded-response: HostingPrivateDatabaseUserGrant
-      operationId: get_v1_hosting_private_database_service_name_user_user_name_grant
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_user_user_name_grant
-        wrapperName: Get_v1_hosting_private_database_service_name_user_user_name_grantResponse
+        wrapperKey: private_database_user_grants
+        wrapperName: GetAllPrivateDatabaseUserGrantsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createPrivateDatabaseUserGrant
       summary: Create a user grant
       description: Grants the user rights on a database. Returns a task to follow the change.
       security:
@@ -2415,9 +2416,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:user/grant/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_user_user_name_grant
   /hosting/privateDatabase/{serviceName}/user/{userName}/grant/{databaseName}:
     delete:
+      operationId: deletePrivateDatabaseUserGrant
       summary: Delete a user grant
       description: Revokes the rights of the user on the database. The user and the database are kept.
       security:
@@ -2459,8 +2460,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:user/grant/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_user_user_name_grant_database_name
     get:
+      operationId: getPrivateDatabaseUserGrant
       summary: Get a user grant
       description: Returns the rights of the user on the database and the creation date of the grant.
       security:
@@ -2503,9 +2504,9 @@ paths:
         - name: webCloudDatabases:apiovh:user/grant/get
           required: true
       x-response-identifier: databaseName
-      operationId: get_v1_hosting_private_database_service_name_user_user_name_grant_database_name
   /hosting/privateDatabase/{serviceName}/user/{userName}/grant/{databaseName}/update:
     post:
+      operationId: updatePrivateDatabaseUserGrant
       summary: Update a user grant
       description: Changes the rights of the user on the database. Returns a task to follow the change.
       security:
@@ -2553,9 +2554,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:user/grant/update
           required: true
-      operationId: post_v1_hosting_private_database_service_name_user_user_name_grant_database_name_update
   /hosting/privateDatabase/{serviceName}/webhostingNetwork:
     delete:
+      operationId: deletePrivateDatabaseWebhostingNetwork
       summary: Disable web hosting network access
       description: Blocks connections from OVHcloud web hostings to the service. Returns a task to follow the change.
       security:
@@ -2584,8 +2585,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:webhostingNetwork/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_webhosting_network
     get:
+      operationId: getPrivateDatabaseWebhostingNetwork
       summary: Get web hosting network access
       description: 'Returns whether OVHcloud web hostings can reach the service: enabled, disabled, or being changed.'
       security:
@@ -2614,8 +2615,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:webhostingNetwork/get
           required: true
-      operationId: get_v1_hosting_private_database_service_name_webhosting_network
     post:
+      operationId: enablePrivateDatabaseWebhostingNetwork
       summary: Enable web hosting network access
       description: Allows connections from OVHcloud web hostings to the service. Returns a task to follow the change.
       security:
@@ -2644,9 +2645,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:webhostingNetwork/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_webhosting_network
   /hosting/privateDatabase/{serviceName}/webs:
     get:
+      operationId: getPrivateDatabaseLinkedWebHostings
       summary: List linked web hostings
       description: Returns the service names of the web hostings linked to the service.
       security:
@@ -2664,7 +2665,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_websResponse'
+                $ref: '#/components/schemas/GetPrivateDatabaseLinkedWebHostingsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -2675,15 +2676,15 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:webs/get
           required: true
-      operationId: get_v1_hosting_private_database_service_name_webs
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_hosting_private_database_service_name_websResponse
+        wrapperName: GetPrivateDatabaseLinkedWebHostingsResponse
         mediaType: application/json
         scalar: true
         columnName: value
   /hosting/privateDatabase/{serviceName}/whitelist:
     get:
+      operationId: getAllPrivateDatabaseWhitelists
       summary: List allowed IPs
       description: Returns the IPs and IP blocks allowed to access the service.
       security:
@@ -2723,7 +2724,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_hosting_private_database_service_name_whitelistResponse'
+                $ref: '#/components/schemas/GetAllPrivateDatabaseWhitelistsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Web Cloud DB
@@ -2735,13 +2736,13 @@ paths:
         - name: webCloudDatabases:apiovh:whitelist/get
           required: true
       x-expanded-response: HostingPrivateDatabaseWhitelist
-      operationId: get_v1_hosting_private_database_service_name_whitelist
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_hosting_private_database_service_name_whitelist
-        wrapperName: Get_v1_hosting_private_database_service_name_whitelistResponse
+        wrapperKey: private_database_whitelists
+        wrapperName: GetAllPrivateDatabaseWhitelistsResponse
         mediaType: application/json
         scalar: false
     post:
+      operationId: createPrivateDatabaseWhitelist
       summary: Add an allowed IP
       description: Allows an IP or IP block to access the service port, the SFTP port, or both. Returns a task to follow the change.
       security:
@@ -2776,9 +2777,9 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:whitelist/create
           required: true
-      operationId: post_v1_hosting_private_database_service_name_whitelist
   /hosting/privateDatabase/{serviceName}/whitelist/{ip}:
     delete:
+      operationId: deletePrivateDatabaseWhitelist
       summary: Delete an allowed IP
       description: Removes the IP from the allowed list, so it can no longer access the service.
       security:
@@ -2813,8 +2814,8 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:whitelist/delete
           required: true
-      operationId: delete_v1_hosting_private_database_service_name_whitelist_ip
     get:
+      operationId: getPrivateDatabaseWhitelist
       summary: Get an allowed IP
       description: Returns the name and status of the allowed IP, and whether it can access the service port and the SFTP port.
       security:
@@ -2850,8 +2851,8 @@ paths:
         - name: webCloudDatabases:apiovh:whitelist/get
           required: true
       x-response-identifier: ip
-      operationId: get_v1_hosting_private_database_service_name_whitelist_ip
     put:
+      operationId: editPrivateDatabaseWhitelist
       summary: Update an allowed IP
       description: Updates the name of the allowed IP and its access to the service port and the SFTP port.
       security:
@@ -2888,7 +2889,6 @@ paths:
       x-iam-actions:
         - name: webCloudDatabases:apiovh:whitelist/edit
           required: true
-      operationId: put_v1_hosting_private_database_service_name_whitelist_ip
 components:
   schemas:
     iam.resource.TagFilter:
@@ -3158,7 +3158,6 @@ components:
             - mariadb_10.11
             - mariadb_11.4
             - mariadb_11.8
-            - mysql_8.0
             - mysql_8.4
             - postgresql_14
             - postgresql_15
@@ -3351,7 +3350,6 @@ components:
             - mariadb_10.11
             - mariadb_11.4
             - mariadb_11.8
-            - mysql_8.0
             - mysql_8.4
             - postgresql_14
             - postgresql_15
@@ -3376,7 +3374,6 @@ components:
         - mariadb_10.11
         - mariadb_11.4
         - mariadb_11.8
-        - mysql_8.0
         - mysql_8.4
         - postgresql_14
         - postgresql_15
@@ -3514,7 +3511,6 @@ components:
             - mariadb_10.11
             - mariadb_11.4
             - mariadb_11.8
-            - mysql_8.0
             - mysql_8.4
             - postgresql_14
             - postgresql_15
@@ -4511,7 +4507,6 @@ components:
         - mariadb_10.11
         - mariadb_11.4
         - mariadb_11.8
-        - mysql_8.0
         - mysql_8.4
         - postgresql_14
         - postgresql_15
@@ -4765,7 +4760,7 @@ components:
         - boolean
         - number
         - string
-    Get_v1_hosting_private_database_service_name_available_versionsResponse:
+    GetPrivateDatabaseAvailableVersionsResponse:
       type: object
       properties:
         items:
@@ -4775,7 +4770,7 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_hosting_private_database_service_name_websResponse:
+    GetPrivateDatabaseLinkedWebHostingsResponse:
       type: object
       properties:
         items:
@@ -4785,111 +4780,111 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_hosting_private_databaseResponse:
+    GetAllPrivateDatabasesResponse:
       type: object
       properties:
-        v1_hosting_private_database:
+        private_databases:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.ServiceWithIAM'
-    Post_v1_hosting_private_database_service_name_change_contactResponse:
+    ChangePrivateDatabaseContactResponse:
       type: object
       properties:
-        post_v1_hosting_private_database_service_name_change_contact:
+        change_private_database_contact:
           type: array
           items:
             type: object
             properties:
-              post_v1_hosting_private_database_service_name_change_contact:
+              change_private_database_contact:
                 type: integer
-    Get_v1_hosting_private_database_service_name_cpu_throttleResponse:
+    GetPrivateDatabaseCpuThrottlesResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_cpu_throttle:
+        private_database_cpu_throttles:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.CpuThrottle'
-    Get_v1_hosting_private_database_service_name_databaseResponse:
+    GetAllPrivateDatabaseDatabasesResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_database:
+        private_database_databases:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.Database'
-    Get_v1_hosting_private_database_service_name_database_database_name_copyResponse:
+    GetAllPrivateDatabaseDatabaseCopiesResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_database_database_name_copy:
+        private_database_database_copies:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.Database.Copy'
-    Get_v1_hosting_private_database_service_name_database_database_name_dumpResponse:
+    GetAllPrivateDatabaseDatabaseDumpsResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_database_database_name_dump:
+        private_database_database_dumps:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.Database.Dump'
-    Get_v1_hosting_private_database_service_name_database_database_name_extensionResponse:
+    GetAllPrivateDatabaseDatabaseExtensionsResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_database_database_name_extension:
+        private_database_database_extensions:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.Extension'
-    Get_v1_hosting_private_database_service_name_dumpResponse:
+    GetAllPrivateDatabaseDumpsResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_dump:
+        private_database_dumps:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.Dump'
-    Get_v1_hosting_private_database_service_name_log_kindResponse:
+    GetAllPrivateDatabaseLogKindsResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_log_kind:
+        private_database_log_kinds:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogKind'
-    Get_v1_hosting_private_database_service_name_log_subscriptionResponse:
+    GetAllPrivateDatabaseLogSubscriptionsResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_log_subscription:
+        private_database_log_subscriptions:
           type: array
           items:
             $ref: '#/components/schemas/dbaas.logs.LogSubscription'
-    Get_v1_hosting_private_database_service_name_oomResponse:
+    GetPrivateDatabaseOomEventsResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_oom:
+        private_database_oom_events:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.Oom'
-    Get_v1_hosting_private_database_service_name_tasksResponse:
+    GetAllPrivateDatabaseTasksResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_tasks:
+        private_database_tasks:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.Task'
-    Get_v1_hosting_private_database_service_name_userResponse:
+    GetAllPrivateDatabaseUsersResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_user:
+        private_database_users:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.User'
-    Get_v1_hosting_private_database_service_name_user_user_name_grantResponse:
+    GetAllPrivateDatabaseUserGrantsResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_user_user_name_grant:
+        private_database_user_grants:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.User.Grant'
-    Get_v1_hosting_private_database_service_name_whitelistResponse:
+    GetAllPrivateDatabaseWhitelistsResponse:
       type: object
       properties:
-        v1_hosting_private_database_service_name_whitelist:
+        private_database_whitelists:
           type: array
           items:
             $ref: '#/components/schemas/hosting.privateDatabase.Whitelist'

@@ -18,7 +18,7 @@ nutanix service documentation.
 
 :::info[Service Summary]
 
-total resources: __7__  
+total resources: __8__  
 
 :::
 
@@ -33,6 +33,7 @@ total resources: __7__
 <div class="providerDocColumn">
 <a href="/services/nutanix/nodes/">nodes</a><br />
 <a href="/services/nutanix/requirements/">requirements</a><br />
-<a href="/services/nutanix/service_infos/">service_infos</a>
+<a href="/services/nutanix/service_infos/">service_infos</a><br />
+<a href="/services/nutanix/tasks/">tasks</a>
 </div>
 </div>

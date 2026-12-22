@@ -163,28 +163,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a>, <a href="#parameter-subscription_id"><code>subscription_id</code></a></td>
     <td></td>
-    <td>Returns the log kind and the destination stream of a subscription. (Alpha version)</td>
+    <td>Returns the log kind and the destination stream of a subscription.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a></td>
     <td><a href="#parameter-kind"><code>kind</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the identifiers of the Exchange log subscriptions. Set `kind` to restrict the list to one log kind. (Alpha version)</td>
+    <td>Returns the identifiers of the Exchange log subscriptions. Set `kind` to restrict the list to one log kind.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a>, <a href="#parameter-kind"><code>kind</code></a>, <a href="#parameter-stream_id"><code>stream_id</code></a></td>
     <td></td>
-    <td>Forwards Exchange logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier. (Alpha version)</td>
+    <td>Forwards Exchange logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a>, <a href="#parameter-subscription_id"><code>subscription_id</code></a></td>
     <td></td>
-    <td>Deletes the subscription and stops forwarding Exchange logs to the stream. (Alpha version)</td>
+    <td>Deletes the subscription and stops forwarding Exchange logs to the stream.</td>
 </tr>
 </tbody>
 </table>
@@ -246,7 +246,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the log kind and the destination stream of a subscription. (Alpha version)
+Returns the log kind and the destination stream of a subscription.
 
 ```sql
 SELECT
@@ -266,7 +266,7 @@ AND subscription_id = '{{ subscription_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the identifiers of the Exchange log subscriptions. Set `kind` to restrict the list to one log kind. (Alpha version)
+Returns the identifiers of the Exchange log subscriptions. Set `kind` to restrict the list to one log kind.
 
 ```sql
 SELECT
@@ -299,7 +299,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Forwards Exchange logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier. (Alpha version)
+Forwards Exchange logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.
 
 ```sql
 INSERT INTO ovh.email_exchange.service_log_subscriptions (
@@ -354,7 +354,7 @@ service_name
 >
 <TabItem value="delete">
 
-Deletes the subscription and stops forwarding Exchange logs to the stream. (Alpha version)
+Deletes the subscription and stops forwarding Exchange logs to the stream.
 
 ```sql
 DELETE FROM ovh.email_exchange.service_log_subscriptions

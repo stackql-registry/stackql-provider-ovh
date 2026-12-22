@@ -435,7 +435,7 @@
   "paths": {
     "/allDom": {
       "get": {
-        "operationId": "getAllDoms",
+        "operationId": "getAllDomsV1",
         "summary": "List available AllDom services",
         "security": [
           {
@@ -478,6 +478,11 @@
             "Web Cloud",
             "Domains",
             "AllDom@@@50"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "AllDom@@@50"
           ]
         ],
         "x-badges": [
@@ -497,7 +502,7 @@
     },
     "/allDom/{serviceName}": {
       "get": {
-        "operationId": "getAllDom",
+        "operationId": "getAllDomV1",
         "summary": "Get this AllDom properties",
         "security": [
           {
@@ -530,6 +535,11 @@
         "x-developer-hub-navigation": [
           [
             "Web Cloud",
+            "Domains",
+            "AllDom@@@60"
+          ],
+          [
+            "DNS",
             "Domains",
             "AllDom@@@60"
           ]
@@ -596,6 +606,11 @@
             "Web Cloud",
             "Domains",
             "AllDom@@@70"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "AllDom@@@70"
           ]
         ],
         "x-badges": [
@@ -659,6 +674,11 @@
             "Web Cloud",
             "Domains",
             "AllDom@@@80"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "AllDom@@@80"
           ]
         ],
         "x-badges": [
@@ -678,6 +698,7 @@
     },
     "/allDom/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getAllDomServiceInfos",
         "summary": "Get service information",
         "security": [
           {
@@ -712,6 +733,11 @@
             "Web Cloud",
             "Domains",
             "AllDom@@@90"
+          ],
+          [
+            "DNS",
+            "Domains",
+            "AllDom@@@90"
           ]
         ],
         "x-badges": [
@@ -728,6 +754,7 @@
         ]
       },
       "put": {
+        "operationId": "editAllDomServiceInfos",
         "summary": "Update service information",
         "security": [
           {
@@ -763,6 +790,11 @@
         "x-developer-hub-navigation": [
           [
             "Web Cloud",
+            "Domains",
+            "AllDom@@@100"
+          ],
+          [
+            "DNS",
             "Domains",
             "AllDom@@@100"
           ]

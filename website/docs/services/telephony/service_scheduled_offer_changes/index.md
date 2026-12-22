@@ -81,21 +81,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the scheduled offer change</td>
+    <td>Get the scheduled offer change. Returns the offer that will replace the current offer of the service on the next renewal.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-offer"><code>offer</code></a></td>
     <td></td>
-    <td>Schedule an offer change</td>
+    <td>Schedule an offer change. Schedules a change of offer for the service. The new offer replaces the current one on the next renewal.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Cancel the scheduled offer change</td>
+    <td>Cancel the scheduled offer change. Cancels the scheduled offer change. The service keeps its current offer on the next renewal.</td>
 </tr>
 </tbody>
 </table>
@@ -141,7 +141,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the scheduled offer change
+Get the scheduled offer change. Returns the offer that will replace the current offer of the service on the next renewal.
 
 ```sql
 SELECT
@@ -166,7 +166,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="create">
 
-Schedule an offer change
+Schedule an offer change. Schedules a change of offer for the service. The new offer replaces the current one on the next renewal.
 
 ```sql
 INSERT INTO ovh.telephony.service_scheduled_offer_changes (
@@ -212,7 +212,7 @@ SELECT
 >
 <TabItem value="delete">
 
-Cancel the scheduled offer change
+Cancel the scheduled offer change. Cancels the scheduled offer change. The service keeps its current offer on the next renewal.
 
 ```sql
 DELETE FROM ovh.telephony.service_scheduled_offer_changes

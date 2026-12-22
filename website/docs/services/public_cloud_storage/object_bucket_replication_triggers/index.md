@@ -163,21 +163,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the progress of a batch replication job: total, completed, failed and stuck objects. (Alpha version)</td>
+    <td>Returns the progress of a batch replication job: total, completed, failed and stuck objects.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the batch replication jobs of the bucket and their progress. (Alpha version)</td>
+    <td>Returns the batch replication jobs of the bucket and their progress.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Applies the current replication rules to the objects already in the bucket. (Alpha version)</td>
+    <td>Applies the current replication rules to the objects already in the bucket.</td>
 </tr>
 </tbody>
 </table>
@@ -239,7 +239,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the progress of a batch replication job: total, completed, failed and stuck objects. (Alpha version)
+Returns the progress of a batch replication job: total, completed, failed and stuck objects.
 
 ```sql
 SELECT
@@ -259,7 +259,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the batch replication jobs of the bucket and their progress. (Alpha version)
+Returns the batch replication jobs of the bucket and their progress.
 
 ```sql
 SELECT
@@ -292,7 +292,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Applies the current replication rules to the objects already in the bucket. (Alpha version)
+Applies the current replication rules to the objects already in the bucket.
 
 ```sql
 INSERT INTO ovh.public_cloud_storage.object_bucket_replication_triggers (

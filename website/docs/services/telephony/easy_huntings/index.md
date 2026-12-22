@@ -243,28 +243,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a contact center service</td>
+    <td>Get a contact center service. Returns the contact center service: queue strategy and size, maximum wait time, tones, voicemail and caller number presentation.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List contact center services</td>
+    <td>List contact center services. Returns the contact center services of the billing account. A contact center routes calls to agents through queues.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a contact center service</td>
+    <td>Update a contact center service. Updates the queue strategy and size, the maximum wait time, the tones, the voicemail, anonymous call rejection and the status IVR.</td>
 </tr>
 <tr>
     <td><a href="#sound_upload"><CopyableCode code="sound_upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Upload a sound</td>
+    <td>Upload a sound. Uploads a sound file to the service, from a /me/document identifier or a URL, with an optional name. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -326,7 +326,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a contact center service
+Get a contact center service. Returns the contact center service: queue strategy and size, maximum wait time, tones, voicemail and caller number presentation.
 
 ```sql
 SELECT
@@ -353,7 +353,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List contact center services
+List contact center services. Returns the contact center services of the billing account. A contact center routes calls to agents through queues.
 
 ```sql
 SELECT
@@ -391,7 +391,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a contact center service
+Update a contact center service. Updates the queue strategy and size, the maximum wait time, the tones, the voicemail, anonymous call rejection and the status IVR.
 
 ```sql
 UPDATE ovh.telephony.easy_huntings
@@ -427,7 +427,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="sound_upload">
 
-Upload a sound
+Upload a sound. Uploads a sound file to the service, from a /me/document identifier or a URL, with an optional name. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.easy_huntings.sound_upload 

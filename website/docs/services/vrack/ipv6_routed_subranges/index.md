@@ -113,28 +113,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ipv_6"><code>ipv_6</code></a>, <a href="#parameter-routed_subrange"><code>routed_subrange</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a routed subrange. Returns the subrange and its next hop.</td>
+    <td>Get a routed IPv6 subrange</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ipv_6"><code>ipv_6</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List routed subranges. Returns the subranges of the block routed in the vRack.</td>
+    <td>List routed IPv6 subranges</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-ipv_6"><code>ipv_6</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-nexthop"><code>nexthop</code></a>, <a href="#parameter-routed_subrange"><code>routed_subrange</code></a></td>
     <td></td>
-    <td>Route a subrange. Routes a subrange of the block to a next hop. The next hop must belong to a bridged subrange. Returns the task that performs it.</td>
+    <td>Route an IPv6 subrange. Routes a subrange of the block to a next hop. The next hop must belong to a bridged subrange. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-ipv_6"><code>ipv_6</code></a>, <a href="#parameter-routed_subrange"><code>routed_subrange</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Unroute a subrange. Removes the route of the subrange. Returns the task that performs it.</td>
+    <td>Unroute an IPv6 subrange</td>
 </tr>
 </tbody>
 </table>
@@ -191,7 +191,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a routed subrange. Returns the subrange and its next hop.
+Get a routed IPv6 subrange
 
 ```sql
 SELECT
@@ -206,7 +206,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List routed subranges. Returns the subranges of the block routed in the vRack.
+List routed IPv6 subranges
 
 ```sql
 SELECT
@@ -233,7 +233,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Route a subrange. Routes a subrange of the block to a next hop. The next hop must belong to a bridged subrange. Returns the task that performs it.
+Route an IPv6 subrange. Routes a subrange of the block to a next hop. The next hop must belong to a bridged subrange. Returns the task that performs it.
 
 ```sql
 INSERT INTO ovh.vrack.ipv6_routed_subranges (
@@ -294,7 +294,7 @@ todo_date
 >
 <TabItem value="delete">
 
-Unroute a subrange. Removes the route of the subrange. Returns the task that performs it.
+Unroute an IPv6 subrange
 
 ```sql
 DELETE FROM ovh.vrack.ipv6_routed_subranges

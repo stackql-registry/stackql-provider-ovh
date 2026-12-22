@@ -141,14 +141,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.</td>
+    <td>Returns contacts, creation and expiration dates, and renewal settings. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.</td>
+    <td>Changes how the service renews; `renew` is the only editable field. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -174,7 +174,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-service_name">
     <td><CopyableCode code="service_name" /></td>
     <td><code>string</code></td>
-    <td>The nasha storage id (wire: serviceName)</td>
+    <td>Service name (wire: serviceName)</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.
+Returns contacts, creation and expiration dates, and renewal settings. (Beta version)
 
 ```sql
 SELECT
@@ -224,7 +224,7 @@ WHERE service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.
+Changes how the service renews; `renew` is the only editable field. (Beta version)
 
 ```sql
 UPDATE ovh.storage.nasha_service_infos

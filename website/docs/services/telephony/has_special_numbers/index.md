@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td></td>
-    <td>Check for special numbers</td>
+    <td>Check for special numbers. Returns true when the billing account has at least one special number, such as a premium rate number.</td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Check for special numbers
+Check for special numbers. Returns true when the billing account has at least one special number, such as a premium rate number.
 
 ```sql
 SELECT

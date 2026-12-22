@@ -133,21 +133,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a></td>
     <td></td>
-    <td>Get a service (Alpha version)</td>
+    <td>Get a service</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-iam_tags"><code>iam_tags</code></a></td>
-    <td>Get all services (Alpha version)</td>
+    <td>Get all services</td>
 </tr>
 <tr>
     <td><a href="#auth_token"><CopyableCode code="auth_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-language"><code>language</code></a></td>
     <td></td>
-    <td>Generate an Auth Token (Alpha version)</td>
+    <td>Generate an Auth Token</td>
 </tr>
 </tbody>
 </table>
@@ -209,7 +209,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a service (Alpha version)
+Get a service
 
 ```sql
 SELECT
@@ -224,7 +224,7 @@ WHERE service_id = '{{ service_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Get all services (Alpha version)
+Get all services
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="auth_token">
 
-Generate an Auth Token (Alpha version)
+Generate an Auth Token
 
 ```sql
 EXEC ovh.videocenter.resources.auth_token 

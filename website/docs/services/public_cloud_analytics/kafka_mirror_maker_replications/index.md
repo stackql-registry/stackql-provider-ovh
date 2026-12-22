@@ -223,42 +223,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-replication_id"><code>replication_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the source and target integrations of the flow, its topic patterns and its sync settings. (Beta version)</td>
+    <td>Returns the source and target integrations of the flow, its topic patterns and its sync settings.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the replication flows of the service, with their source and target integrations and whether they are enabled. (Beta version)</td>
+    <td>Returns the replication flows of the service, with their source and target integrations and whether they are enabled.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-enabled"><code>enabled</code></a>, <a href="#parameter-source_integration_id"><code>source_integration_id</code></a>, <a href="#parameter-target_integration_id"><code>target_integration_id</code></a></td>
     <td></td>
-    <td>Creates a replication flow from a source integration to a target integration. Topics matching the include patterns are replicated, except those matching the exclude patterns. (Beta version)</td>
+    <td>Creates a replication flow from a source integration to a target integration. Topics matching the include patterns are replicated, except those matching the exclude patterns.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-replication_id"><code>replication_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Partially updates the topic patterns, sync settings or state of the flow. The source and target integrations cannot be changed. (Beta version)</td>
+    <td>Partially updates the topic patterns, sync settings or state of the flow. The source and target integrations cannot be changed.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-replication_id"><code>replication_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the replication flow and stops the replication. (Beta version)</td>
+    <td>Deletes the replication flow and stops the replication.</td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-replicationId"><code>replicationId</code></a>, <a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-emitHeartbeats"><code>emitHeartbeats</code></a>, <a href="#parameter-enabled"><code>enabled</code></a>, <a href="#parameter-replicationPolicyClass"><code>replicationPolicyClass</code></a>, <a href="#parameter-syncGroupOffsetsEnabled"><code>syncGroupOffsetsEnabled</code></a>, <a href="#parameter-syncInterval"><code>syncInterval</code></a>, <a href="#parameter-topicExcludeList"><code>topicExcludeList</code></a>, <a href="#parameter-topicIncludeList"><code>topicIncludeList</code></a></td>
     <td></td>
-    <td>Updates the topic patterns, sync settings and state of the flow. Every field is required. The source and target integrations cannot be changed. (Beta version)</td>
+    <td>Updates the topic patterns, sync settings and state of the flow. Every field is required. The source and target integrations cannot be changed.</td>
 </tr>
 </tbody>
 </table>
@@ -330,7 +330,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the source and target integrations of the flow, its topic patterns and its sync settings. (Beta version)
+Returns the source and target integrations of the flow, its topic patterns and its sync settings.
 
 ```sql
 SELECT
@@ -356,7 +356,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the replication flows of the service, with their source and target integrations and whether they are enabled. (Beta version)
+Returns the replication flows of the service, with their source and target integrations and whether they are enabled.
 
 ```sql
 SELECT
@@ -395,7 +395,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a replication flow from a source integration to a target integration. Topics matching the include patterns are replicated, except those matching the exclude patterns. (Beta version)
+Creates a replication flow from a source integration to a target integration. Topics matching the include patterns are replicated, except those matching the exclude patterns.
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.kafka_mirror_maker_replications (
@@ -506,7 +506,7 @@ updated_at
 >
 <TabItem value="update">
 
-Partially updates the topic patterns, sync settings or state of the flow. The source and target integrations cannot be changed. (Beta version)
+Partially updates the topic patterns, sync settings or state of the flow. The source and target integrations cannot be changed.
 
 ```sql
 UPDATE ovh.public_cloud_analytics.kafka_mirror_maker_replications
@@ -551,7 +551,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the replication flow and stops the replication. (Beta version)
+Deletes the replication flow and stops the replication.
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.kafka_mirror_maker_replications
@@ -576,7 +576,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="replace">
 
-Updates the topic patterns, sync settings and state of the flow. Every field is required. The source and target integrations cannot be changed. (Beta version)
+Updates the topic patterns, sync settings and state of the flow. Every field is required. The source and target integrations cannot be changed.
 
 ```sql
 EXEC ovh.public_cloud_analytics.kafka_mirror_maker_replications.replace 

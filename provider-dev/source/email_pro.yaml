@@ -8,8 +8,9 @@ info:
 paths:
   /email/pro:
     get:
+      operationId: getAllEmailPros
       summary: List Email Pro services
-      description: Returns the names of the Email Pro services of the account. Filter them by IAM tags with `iamTags`. (Alpha version)
+      description: Returns the names of the Email Pro services of the account. Filter them by IAM tags with `iamTags`.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -35,7 +36,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_proResponse'
+                $ref: '#/components/schemas/GetAllEmailProsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -43,22 +44,22 @@ paths:
           - Email Pro
           - General Information@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:get
           required: true
       x-expanded-response: EmailProServiceNativeWithIAM
-      operationId: get_v1_email_pro
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro
-        wrapperName: Get_v1_email_proResponse
+        wrapperKey: email_pros
+        wrapperName: GetAllEmailProsResponse
         mediaType: application/json
         scalar: false
   /email/pro/{service}:
     get:
+      operationId: getEmailPro
       summary: Get the Email Pro service
-      description: Returns the state, offer, hostname and web interface URL of the service, its message size limits, its password and lockout policy, and its spam and virus configuration. (Alpha version)
+      description: Returns the state, offer, hostname and web interface URL of the service, its message size limits, its password and lockout policy, and its spam and virus configuration.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -82,12 +83,11 @@ paths:
           - Email Pro
           - General Information@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:get
           required: true
-      operationId: get_v1_email_pro_service
     put:
       summary: Update the Email Pro service
       description: Update the Email Pro service. Updates the display name, message size limits, password and lockout policy, and spam and virus configuration of the service.
@@ -124,8 +124,9 @@ paths:
       operationId: put_v1_email_pro_service
   /email/pro/{service}/account:
     get:
+      operationId: getAllEmailProAccounts
       summary: List email accounts
-      description: Returns the email addresses of the email accounts of the service. Filter them by `primaryEmailAddress` or `id`. (Alpha version)
+      description: Returns the email addresses of the email accounts of the service. Filter them by `primaryEmailAddress` or `id`.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -158,7 +159,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_accountResponse'
+                $ref: '#/components/schemas/GetAllEmailProAccountsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -166,16 +167,15 @@ paths:
           - Email Pro
           - Email Accounts@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/get
           required: true
       x-expanded-response: EmailProAccountNative
-      operationId: get_v1_email_pro_service_account
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_account
-        wrapperName: Get_v1_email_pro_service_accountResponse
+        wrapperKey: email_pro_accounts
+        wrapperName: GetAllEmailProAccountsResponse
         mediaType: application/json
         scalar: false
   /email/pro/{service}/account/{email}:
@@ -218,8 +218,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_account_email
     get:
+      operationId: getEmailProAccount
       summary: Get an email account
-      description: Returns the login, names, domain, state, quota and usage of the email account, its renewal and expiration settings, and its spam and virus configuration. (Alpha version)
+      description: Returns the login, names, domain, state, quota and usage of the email account, its renewal and expiration settings, and its spam and virus configuration.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -249,13 +250,12 @@ paths:
           - Email Pro
           - Email Accounts@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/get
           required: true
       x-response-identifier: primaryEmailAddress
-      operationId: get_v1_email_pro_service_account_email
     put:
       summary: Update an email account
       description: Update an email account. Updates the login, names, domain, quota, renewal period, deletion at expiration, Global Address List visibility and spam and virus configuration of the email account.
@@ -298,8 +298,9 @@ paths:
       operationId: put_v1_email_pro_service_account_email
   /email/pro/{service}/account/{email}/alias:
     get:
+      operationId: getAllEmailProAccountAliases
       summary: List account aliases
-      description: 'Returns the aliases of the email account: extra addresses that deliver to the same mailbox. (Alpha version)'
+      description: 'Returns the aliases of the email account: extra addresses that deliver to the same mailbox.'
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -328,7 +329,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_account_email_aliasResponse'
+                $ref: '#/components/schemas/GetAllEmailProAccountAliasesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -336,16 +337,15 @@ paths:
           - Email Pro
           - Email Accounts@@@70
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/alias/get
           required: true
       x-expanded-response: EmailProAccountAlias
-      operationId: get_v1_email_pro_service_account_email_alias
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_account_email_alias
-        wrapperName: Get_v1_email_pro_service_account_email_aliasResponse
+        wrapperKey: email_pro_account_aliases
+        wrapperName: GetAllEmailProAccountAliasesResponse
         mediaType: application/json
         scalar: false
     post:
@@ -444,8 +444,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_account_email_alias_alias
     get:
+      operationId: getEmailProAccountAlias
       summary: Get an account alias
-      description: Returns the alias address, its creation date and the ID of its pending task, if any (`taskPendingId`). (Alpha version)
+      description: Returns the alias address, its creation date and the ID of its pending task, if any (`taskPendingId`).
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -481,12 +482,11 @@ paths:
           - Email Pro
           - Email Accounts@@@80
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/alias/get
           required: true
-      operationId: get_v1_email_pro_service_account_email_alias_alias
   /email/pro/{service}/account/{email}/changePassword:
     post:
       summary: Change an email account password
@@ -541,8 +541,9 @@ paths:
       operationId: post_v1_email_pro_service_account_email_change_password
   /email/pro/{service}/account/{email}/diagnostics:
     get:
+      operationId: getEmailProAccountDiagnostics
       summary: Get the account diagnosis
-      description: 'Returns the results of the last diagnosis of the email account: account locked, suspended or flagged as spammer, login with its credentials, MX and SRV records, and sending and receiving of emails. (Alpha version)'
+      description: 'Returns the results of the last diagnosis of the email account: account locked, suspended or flagged as spammer, login with its credentials, MX and SRV records, and sending and receiving of emails.'
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -572,12 +573,11 @@ paths:
           - Email Pro
           - Diagnostics@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/diagnostics/get
           required: true
-      operationId: get_v1_email_pro_service_account_email_diagnostics
     post:
       summary: Run an account diagnosis
       description: Run an account diagnosis. Starts a diagnosis of the email account, which requires the account `password`, and returns the task.
@@ -630,8 +630,9 @@ paths:
       operationId: post_v1_email_pro_service_account_email_diagnostics
   /email/pro/{service}/account/{email}/fullAccess:
     get:
+      operationId: getAllEmailProAccountFullAccesses
       summary: List full access permissions
-      description: Returns the IDs of the accounts that have full access to the email account. (Alpha version)
+      description: Returns the IDs of the accounts that have full access to the email account.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -660,7 +661,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_account_email_full_accessResponse'
+                $ref: '#/components/schemas/GetAllEmailProAccountFullAccessesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -668,16 +669,15 @@ paths:
           - Email Pro
           - Email Accounts@@@110
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/fullAccess/get
           required: true
       x-expanded-response: EmailProAccountFullAccess
-      operationId: get_v1_email_pro_service_account_email_full_access
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_account_email_full_access
-        wrapperName: Get_v1_email_pro_service_account_email_full_accessResponse
+        wrapperKey: email_pro_account_full_accesses
+        wrapperName: GetAllEmailProAccountFullAccessesResponse
         mediaType: application/json
         scalar: false
     post:
@@ -776,8 +776,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_account_email_full_access_allowed_account_id
     get:
+      operationId: getEmailProAccountFullAccess
       summary: Get a full access permission
-      description: Returns the ID of the account that has full access to the email account, and the creation date of the permission. (Alpha version)
+      description: Returns the ID of the account that has full access to the email account, and the creation date of the permission.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -813,16 +814,16 @@ paths:
           - Email Pro
           - Email Accounts@@@120
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/fullAccess/get
           required: true
-      operationId: get_v1_email_pro_service_account_email_full_access_allowed_account_id
   /email/pro/{service}/account/{email}/sendAs:
     get:
+      operationId: getAllEmailProAccountSendAs
       summary: List send as permissions
-      description: Returns the IDs of the accounts allowed to send emails as the email account. (Alpha version)
+      description: Returns the IDs of the accounts allowed to send emails as the email account.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -851,7 +852,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_account_email_send_asResponse'
+                $ref: '#/components/schemas/GetAllEmailProAccountSendAsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -859,16 +860,15 @@ paths:
           - Email Pro
           - Email Accounts@@@150
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/sendAs/get
           required: true
       x-expanded-response: EmailProAccountSendAs
-      operationId: get_v1_email_pro_service_account_email_send_as
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_account_email_send_as
-        wrapperName: Get_v1_email_pro_service_account_email_send_asResponse
+        wrapperKey: email_pro_account_send_as
+        wrapperName: GetAllEmailProAccountSendAsResponse
         mediaType: application/json
         scalar: false
     post:
@@ -967,8 +967,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_account_email_send_as_allowed_account_id
     get:
+      operationId: getEmailProAccountSendAs
       summary: Get a send as permission
-      description: Returns the ID of the account allowed to send emails as the email account, and the creation date of the permission. (Alpha version)
+      description: Returns the ID of the account allowed to send emails as the email account, and the creation date of the permission.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1004,16 +1005,16 @@ paths:
           - Email Pro
           - Email Accounts@@@160
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/sendAs/get
           required: true
-      operationId: get_v1_email_pro_service_account_email_send_as_allowed_account_id
   /email/pro/{service}/account/{email}/sendOnBehalfTo:
     get:
+      operationId: getAllEmailProAccountSendOnBehalfTos
       summary: List send on behalf permissions
-      description: Returns the IDs of the accounts allowed to send emails on behalf of the email account. (Alpha version)
+      description: Returns the IDs of the accounts allowed to send emails on behalf of the email account.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1042,7 +1043,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_account_email_send_on_behalf_toResponse'
+                $ref: '#/components/schemas/GetAllEmailProAccountSendOnBehalfTosResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -1050,16 +1051,15 @@ paths:
           - Email Pro
           - Email Accounts@@@190
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/sendOnBehalfTo/get
           required: true
       x-expanded-response: EmailProAccountSendOnBehalfTo
-      operationId: get_v1_email_pro_service_account_email_send_on_behalf_to
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_account_email_send_on_behalf_to
-        wrapperName: Get_v1_email_pro_service_account_email_send_on_behalf_toResponse
+        wrapperKey: email_pro_account_send_on_behalf_tos
+        wrapperName: GetAllEmailProAccountSendOnBehalfTosResponse
         mediaType: application/json
         scalar: false
     post:
@@ -1158,8 +1158,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_account_email_send_on_behalf_to_allowed_account_id
     get:
+      operationId: getEmailProAccountSendOnBehalfTo
       summary: Get a send on behalf permission
-      description: Returns the ID of the account allowed to send emails on behalf of the email account, and the creation date of the permission. (Alpha version)
+      description: Returns the ID of the account allowed to send emails on behalf of the email account, and the creation date of the permission.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1195,16 +1196,16 @@ paths:
           - Email Pro
           - Email Accounts@@@200
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/sendOnBehalfTo/get
           required: true
-      operationId: get_v1_email_pro_service_account_email_send_on_behalf_to_allowed_account_id
   /email/pro/{service}/account/{email}/tasks:
     get:
+      operationId: getAllEmailProAccountTasks
       summary: List email account tasks
-      description: Returns the IDs of the tasks of the email account. Read one with `GET /email/pro/{service}/task/{id}`. (Alpha version)
+      description: Returns the IDs of the tasks of the email account. Read one with `GET /email/pro/{service}/task/{id}`.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1233,7 +1234,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_account_email_tasksResponse'
+                $ref: '#/components/schemas/GetAllEmailProAccountTasksResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -1241,22 +1242,22 @@ paths:
           - Email Pro
           - Tasks@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/tasks/get
           required: true
       x-expanded-response: EmailProTask
-      operationId: get_v1_email_pro_service_account_email_tasks
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_account_email_tasks
-        wrapperName: Get_v1_email_pro_service_account_email_tasksResponse
+        wrapperKey: email_pro_account_tasks
+        wrapperName: GetAllEmailProAccountTasksResponse
         mediaType: application/json
         scalar: false
   /email/pro/{service}/account/{email}/tasks/{id}:
     get:
+      operationId: getEmailProAccountTask
       summary: Get a task
-      description: Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled. (Alpha version)
+      description: Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1292,12 +1293,11 @@ paths:
           - Email Pro
           - Tasks@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:account/tasks/get
           required: true
-      operationId: get_v1_email_pro_service_account_email_tasks_id
   /email/pro/{service}/account/{email}/terminate:
     post:
       summary: Terminate an email account at expiration
@@ -1339,8 +1339,9 @@ paths:
       operationId: post_v1_email_pro_service_account_email_terminate
   /email/pro/{service}/billingMigrated:
     get:
+      operationId: getEmailProBillingMigrated
       summary: Get the billing migration status
-      description: Returns `true` when the service is billed by the new OVHcloud billing system. (Alpha version)
+      description: Returns `true` when the service is billed by the new OVHcloud billing system.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1367,19 +1368,19 @@ paths:
           - Email Pro
           - General Information@@@40
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:billingMigrated/get
           required: true
-      operationId: get_v1_email_pro_service_billing_migrated
       x-stackQL-scalarWrap:
         column: value
         type: boolean
   /email/pro/{service}/billingPlan:
     get:
+      operationId: getEmailProBillingPlan
       summary: Get the billing plan
-      description: Returns the name of the billing plan of the service. (Alpha version)
+      description: Returns the name of the billing plan of the service.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1406,12 +1407,11 @@ paths:
           - Email Pro
           - General Information@@@50
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:billingPlan/get
           required: true
-      operationId: get_v1_email_pro_service_billing_plan
       x-stackQL-scalarWrap:
         column: value
         type: string
@@ -1472,8 +1472,9 @@ paths:
         columnName: post_v1_email_pro_service_change_contact
   /email/pro/{service}/domain:
     get:
+      operationId: getAllEmailProDomains
       summary: List domains
-      description: Returns the names of the domains attached to the service. Filter them by `state`, such as ok or suspended. (Alpha version)
+      description: Returns the names of the domains attached to the service. Filter them by `state`, such as ok or suspended.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1501,7 +1502,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_domainResponse'
+                $ref: '#/components/schemas/GetAllEmailProDomainsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -1509,16 +1510,15 @@ paths:
           - Email Pro
           - Domains@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:domain/get
           required: true
       x-expanded-response: EmailProDomainNative
-      operationId: get_v1_email_pro_service_domain
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_domain
-        wrapperName: Get_v1_email_pro_service_domainResponse
+        wrapperKey: email_pro_domains
+        wrapperName: GetAllEmailProDomainsResponse
         mediaType: application/json
         scalar: false
     post:
@@ -1627,8 +1627,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_domain_domain_name
     get:
+      operationId: getEmailProDomain
       summary: Get a domain
-      description: Returns the type and state of the domain, its MX, SRV and SPF records with their validation status, the expected records, its DKIM diagnostics, its MX relay and its aliases. (Alpha version)
+      description: Returns the type and state of the domain, its MX, SRV and SPF records with their validation status, the expected records, its DKIM diagnostics, its MX relay and its aliases.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1658,13 +1659,12 @@ paths:
           - Email Pro
           - Domains@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:domain/get
           required: true
       x-response-identifier: name
-      operationId: get_v1_email_pro_service_domain_domain_name
     put:
       summary: Update a domain
       description: Update a domain. Updates the `type` of the domain, authoritative or nonAuthoritative, and its `mxRelay`, the domain that receives the emails sent to addresses that do not exist.
@@ -1745,8 +1745,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_domain_domain_name_disclaimer
     get:
+      operationId: getEmailProDomainDisclaimer
       summary: Get the disclaimer
-      description: Returns the content of the disclaimer added at the bottom of the emails of the domain, and whether it is added only to external emails. (Alpha version)
+      description: Returns the content of the disclaimer added at the bottom of the emails of the domain, and whether it is added only to external emails.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1776,12 +1777,11 @@ paths:
           - Email Pro
           - Disclaimers@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:domain/disclaimer/get
           required: true
-      operationId: get_v1_email_pro_service_domain_domain_name_disclaimer
     post:
       summary: Create a disclaimer
       description: Create a disclaimer. Creates the disclaimer added at the bottom of the emails of the domain, and returns the task. Set `outsideOnly` to true to add it only to external emails. Insert Active Directory attributes in `content` as `%%AttributeName%%`.
@@ -1877,8 +1877,9 @@ paths:
       operationId: put_v1_email_pro_service_domain_domain_name_disclaimer
   /email/pro/{service}/domain/{domainName}/disclaimerAttribute:
     get:
+      operationId: getEmailProDomainDisclaimerAttributes
       summary: List disclaimer attributes
-      description: Returns the Active Directory attributes that can be substituted in the disclaimer content, such as DisplayName, Email or PhoneNumber. Insert one in the disclaimer content as `%%AttributeName%%`. (Alpha version)
+      description: Returns the Active Directory attributes that can be substituted in the disclaimer content, such as DisplayName, Email or PhoneNumber. Insert one in the disclaimer content as `%%AttributeName%%`.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1900,7 +1901,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_domain_domain_name_disclaimer_attributeResponse'
+                $ref: '#/components/schemas/GetEmailProDomainDisclaimerAttributesResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -1908,22 +1909,22 @@ paths:
           - Email Pro
           - Disclaimers@@@50
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:domain/disclaimerAttribute/get
           required: true
-      operationId: get_v1_email_pro_service_domain_domain_name_disclaimer_attribute
       x-stackql-bare-array-wrap:
         wrapperKey: items
-        wrapperName: Get_v1_email_pro_service_domain_domain_name_disclaimer_attributeResponse
+        wrapperName: GetEmailProDomainDisclaimerAttributesResponse
         mediaType: application/json
         scalar: true
         columnName: value
   /email/pro/{service}/domain/{domainName}/dkim:
     get:
+      operationId: getAllEmailProDomainDkims
       summary: List DKIM selectors
-      description: Returns the names of the DKIM selectors of the domain. Get one to read its DNS record and its status. (Alpha version)
+      description: Returns the names of the DKIM selectors of the domain. Get one to read its DNS record and its status.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -1952,7 +1953,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_domain_domain_name_dkimResponse'
+                $ref: '#/components/schemas/GetAllEmailProDomainDkimsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -1960,16 +1961,15 @@ paths:
           - Email Pro
           - Domains@@@60
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:domain/dkim/get
           required: true
       x-expanded-response: EmailProDkim
-      operationId: get_v1_email_pro_service_domain_domain_name_dkim
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_domain_domain_name_dkim
-        wrapperName: Get_v1_email_pro_service_domain_domain_name_dkimResponse
+        wrapperKey: email_pro_domain_dkims
+        wrapperName: GetAllEmailProDomainDkimsResponse
         mediaType: application/json
         scalar: false
     post:
@@ -2074,8 +2074,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_domain_domain_name_dkim_selector_name
     get:
+      operationId: getEmailProDomainDkim
       summary: Get a DKIM selector
-      description: Returns the status of the DKIM selector, the CNAME record to add to the DNS zone with its target and validation status, and the header used for the DKIM signature. (Alpha version)
+      description: Returns the status of the DKIM selector, the CNAME record to add to the DNS zone with its target and validation status, and the header used for the DKIM signature.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2111,13 +2112,12 @@ paths:
           - Email Pro
           - Domains@@@70
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:domain/dkim/get
           required: true
       x-response-identifier: selectorName
-      operationId: get_v1_email_pro_service_domain_domain_name_dkim_selector_name
   /email/pro/{service}/domain/{domainName}/dkim/{selectorName}/disable:
     post:
       summary: Disable DKIM signing
@@ -2255,8 +2255,9 @@ paths:
         columnName: value
   /email/pro/{service}/externalContact:
     get:
+      operationId: getAllEmailProExternalContacts
       summary: List external contacts
-      description: Returns the email addresses of the external contacts of the service. Filter them by `externalEmailAddress`, `firstName`, `lastName`, `displayName` or `id`. (Alpha version)
+      description: Returns the email addresses of the external contacts of the service. Filter them by `externalEmailAddress`, `firstName`, `lastName`, `displayName` or `id`.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2304,7 +2305,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_external_contactResponse'
+                $ref: '#/components/schemas/GetAllEmailProExternalContactsResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -2312,16 +2313,15 @@ paths:
           - Email Pro
           - External Contacts@@@10
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:externalContact/get
           required: true
       x-expanded-response: EmailProExternalContactNative
-      operationId: get_v1_email_pro_service_external_contact
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_external_contact
-        wrapperName: Get_v1_email_pro_service_external_contactResponse
+        wrapperKey: email_pro_external_contacts
+        wrapperName: GetAllEmailProExternalContactsResponse
         mediaType: application/json
         scalar: false
     post:
@@ -2423,8 +2423,9 @@ paths:
           required: true
       operationId: delete_v1_email_pro_service_external_contact_external_email_address
     get:
+      operationId: getEmailProExternalContact
       summary: Get an external contact
-      description: Returns the email address, names, state and Global Address List visibility of the external contact. (Alpha version)
+      description: Returns the email address, names, state and Global Address List visibility of the external contact.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2454,13 +2455,12 @@ paths:
           - Email Pro
           - External Contacts@@@20
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:externalContact/get
           required: true
       x-response-identifier: externalEmailAddress
-      operationId: get_v1_email_pro_service_external_contact_external_email_address
     put:
       summary: Update an external contact
       description: Update an external contact. Updates the email address, names, initials and Global Address List visibility of the external contact.
@@ -2503,8 +2503,9 @@ paths:
       operationId: put_v1_email_pro_service_external_contact_external_email_address
   /email/pro/{service}/server:
     get:
+      operationId: getEmailProServer
       summary: Get the server
-      description: Returns the state, IPv4 and IPv6 addresses, version and disk usage of the server, and whether its A, AAAA and PTR DNS records are valid. (Alpha version)
+      description: Returns the state, IPv4 and IPv6 addresses, version and disk usage of the server, and whether its A, AAAA and PTR DNS records are valid.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2528,12 +2529,11 @@ paths:
           - Email Pro
           - General Information@@@70
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:server/get
           required: true
-      operationId: get_v1_email_pro_service_server
   /email/pro/{service}/serviceInfos:
     get:
       summary: Get service information
@@ -2603,8 +2603,9 @@ paths:
       operationId: put_v1_email_pro_service_service_infos
   /email/pro/{service}/task:
     get:
+      operationId: getAllEmailProTasks
       summary: List service tasks
-      description: Returns the IDs of the tasks of the service. Get one to follow its function, status and dates. (Alpha version)
+      description: Returns the IDs of the tasks of the service. Get one to follow its function, status and dates.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2627,7 +2628,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Get_v1_email_pro_service_taskResponse'
+                $ref: '#/components/schemas/GetAllEmailProTasksResponse'
       x-developer-hub-navigation:
         - - Web Cloud
           - Email and Collaborative Solutions
@@ -2635,22 +2636,22 @@ paths:
           - Email Pro
           - Tasks@@@30
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:task/get
           required: true
       x-expanded-response: EmailProTask
-      operationId: get_v1_email_pro_service_task
       x-stackql-bare-array-wrap:
-        wrapperKey: v1_email_pro_service_task
-        wrapperName: Get_v1_email_pro_service_taskResponse
+        wrapperKey: email_pro_tasks
+        wrapperName: GetAllEmailProTasksResponse
         mediaType: application/json
         scalar: false
   /email/pro/{service}/task/{id}:
     get:
+      operationId: getEmailProTask
       summary: Get a task
-      description: Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled. (Alpha version)
+      description: Returns the function, status, creation date and completion date of the task. The status is todo, doing, done, error or cancelled.
       security:
         - oAuth2AuthCode: []
       parameters:
@@ -2680,12 +2681,11 @@ paths:
           - Email Pro
           - Tasks@@@40
       x-badges:
-        - color: blue
-          label: Alpha version
+        - color: green
+          label: Stable production version
       x-iam-actions:
         - name: emailPro:apiovh:task/get
           required: true
-      operationId: get_v1_email_pro_service_task_id
   /email/pro/{service}/updateFlagsOnAllAccounts:
     post:
       summary: Update spam and virus flags
@@ -4446,7 +4446,7 @@ components:
         - error
         - inProgress
         - toConfigure
-    Get_v1_email_pro_service_domain_domain_name_disclaimer_attributeResponse:
+    GetEmailProDomainDisclaimerAttributesResponse:
       type: object
       properties:
         items:
@@ -4466,52 +4466,52 @@ components:
             properties:
               value:
                 type: string
-    Get_v1_email_proResponse:
+    GetAllEmailProsResponse:
       type: object
       properties:
-        v1_email_pro:
+        email_pros:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.ServiceNativeWithIAM'
-    Get_v1_email_pro_service_accountResponse:
+    GetAllEmailProAccountsResponse:
       type: object
       properties:
-        v1_email_pro_service_account:
+        email_pro_accounts:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.AccountNative'
-    Get_v1_email_pro_service_account_email_aliasResponse:
+    GetAllEmailProAccountAliasesResponse:
       type: object
       properties:
-        v1_email_pro_service_account_email_alias:
+        email_pro_account_aliases:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.AccountAlias'
-    Get_v1_email_pro_service_account_email_full_accessResponse:
+    GetAllEmailProAccountFullAccessesResponse:
       type: object
       properties:
-        v1_email_pro_service_account_email_full_access:
+        email_pro_account_full_accesses:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.AccountFullAccess'
-    Get_v1_email_pro_service_account_email_send_asResponse:
+    GetAllEmailProAccountSendAsResponse:
       type: object
       properties:
-        v1_email_pro_service_account_email_send_as:
+        email_pro_account_send_as:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.AccountSendAs'
-    Get_v1_email_pro_service_account_email_send_on_behalf_toResponse:
+    GetAllEmailProAccountSendOnBehalfTosResponse:
       type: object
       properties:
-        v1_email_pro_service_account_email_send_on_behalf_to:
+        email_pro_account_send_on_behalf_tos:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.AccountSendOnBehalfTo'
-    Get_v1_email_pro_service_account_email_tasksResponse:
+    GetAllEmailProAccountTasksResponse:
       type: object
       properties:
-        v1_email_pro_service_account_email_tasks:
+        email_pro_account_tasks:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.Task'
@@ -4525,31 +4525,31 @@ components:
             properties:
               post_v1_email_pro_service_change_contact:
                 type: integer
-    Get_v1_email_pro_service_domainResponse:
+    GetAllEmailProDomainsResponse:
       type: object
       properties:
-        v1_email_pro_service_domain:
+        email_pro_domains:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.DomainNative'
-    Get_v1_email_pro_service_domain_domain_name_dkimResponse:
+    GetAllEmailProDomainDkimsResponse:
       type: object
       properties:
-        v1_email_pro_service_domain_domain_name_dkim:
+        email_pro_domain_dkims:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.Dkim'
-    Get_v1_email_pro_service_external_contactResponse:
+    GetAllEmailProExternalContactsResponse:
       type: object
       properties:
-        v1_email_pro_service_external_contact:
+        email_pro_external_contacts:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.ExternalContactNative'
-    Get_v1_email_pro_service_taskResponse:
+    GetAllEmailProTasksResponse:
       type: object
       properties:
-        v1_email_pro_service_task:
+        email_pro_tasks:
           type: array
           items:
             $ref: '#/components/schemas/email.pro.Task'

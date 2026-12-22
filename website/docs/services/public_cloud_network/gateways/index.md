@@ -180,7 +180,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td>Returns the gateways of the project. Filter by region with the `region` query parameter.</td>
+    <td>Returns the gateways of the project. Filter them by region with `region`, which can be repeated. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-gateway_id"><code>gateway_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the gateway.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.</td>
 </tr>
 </tbody>
 </table>
@@ -234,10 +234,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
 </tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to detach the resources that use the gateway and keep them. When omitted or false, the deletion is refused while another resource uses the gateway.</td>
+</tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
-    <td><code>string</code></td>
-    <td>Optional region filter</td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -283,7 +288,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the gateways of the project. Filter by region with the `region` query parameter.
+Returns the gateways of the project. Filter them by region with `region`, which can be repeated. A region that does not exist or is not activated on the project is rejected with a 400.
 
 ```sql
 SELECT
@@ -412,12 +417,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the gateway.
+Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.gateways
 WHERE gateway_id = '{{ gateway_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

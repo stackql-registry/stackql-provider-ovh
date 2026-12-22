@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the client certificate, in PEM format, and its private key, used for SSL authentication of the user. (Beta version)</td>
+    <td>Returns the client certificate, in PEM format, and its private key, used for SSL authentication of the user.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the client certificate, in PEM format, and its private key, used for SSL authentication of the user. (Beta version)
+Returns the client certificate, in PEM format, and its private key, used for SSL authentication of the user.
 
 ```sql
 SELECT

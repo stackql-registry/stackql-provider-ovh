@@ -608,6 +608,7 @@
   "paths": {
     "/ssl": {
       "get": {
+        "operationId": "getAllSsls",
         "summary": "List SSL certificates",
         "description": "Returns the identifiers of the SSL certificates of the account.",
         "security": [
@@ -670,6 +671,7 @@
     },
     "/ssl/{serviceName}": {
       "get": {
+        "operationId": "getSsl",
         "summary": "Get an SSL certificate",
         "description": "Returns an SSL certificate: status, type (DV, OV or EV), issuing authority, common name, alternative names, validity dates, and the certificate and its issuer chain once issued.",
         "security": [
@@ -723,6 +725,7 @@
     },
     "/ssl/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getSslServiceInfos",
         "summary": "Get subscription",
         "description": "Returns the subscription of an SSL certificate: creation and expiration dates, and contacts.",
         "security": [
@@ -774,6 +777,7 @@
         ]
       },
       "put": {
+        "operationId": "editSslServiceInfos",
         "summary": "Update subscription",
         "description": "Updates the subscription of an SSL certificate. Certificates are not renewed automatically.",
         "security": [
@@ -830,6 +834,7 @@
     },
     "/ssl/{serviceName}/tasks": {
       "get": {
+        "operationId": "getAllSslTasks",
         "summary": "List tasks",
         "description": "Returns the identifiers of the tasks of an SSL certificate.",
         "security": [
@@ -887,6 +892,7 @@
     },
     "/ssl/{serviceName}/tasks/{taskId}": {
       "get": {
+        "operationId": "getSslTask",
         "summary": "Get a task",
         "description": "Returns a task of an SSL certificate: function, status (todo, doing, done, error or cancelled), and creation, update and completion dates.",
         "security": [

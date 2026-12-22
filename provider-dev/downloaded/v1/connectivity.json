@@ -187,6 +187,18 @@
         "type": "object",
         "description": "Details of a Building",
         "properties": {
+          "latitude": {
+            "type": "string",
+            "description": "Building latitude (WGS84)",
+            "nullable": true,
+            "readOnly": true
+          },
+          "longitude": {
+            "type": "string",
+            "description": "Building longitude (WGS84)",
+            "nullable": true,
+            "readOnly": true
+          },
           "name": {
             "type": "string",
             "description": "Building name",
@@ -2164,6 +2176,7 @@
   "paths": {
     "/connectivity/eligibility/recall": {
       "get": {
+        "operationId": "getAllConnectivityEligibilityRecalls",
         "summary": "List eligibility recalls",
         "description": "Returns the eligibility recalls of the account, with their address or building reference, the requested fiber offers and whether each one is completed.",
         "security": [
@@ -2210,6 +2223,7 @@
         "x-expanded-response": "ConnectivityEligibilityEligibilityRecall"
       },
       "post": {
+        "operationId": "createConnectivityEligibilityRecall",
         "summary": "Create an eligibility recall",
         "description": "Creates a recall on an address or building reference, to check again its eligibility to Pro Fiber FTTH or Dedicated Fiber FTTO/FTTE. Returns the created recall.",
         "security": [
@@ -2263,6 +2277,7 @@
     },
     "/connectivity/eligibility/recall/{id}": {
       "delete": {
+        "operationId": "deleteConnectivityEligibilityRecall",
         "summary": "Delete an eligibility recall",
         "description": "Deletes the eligibility recall of an address or building reference.",
         "security": [
@@ -2308,6 +2323,7 @@
         ]
       },
       "get": {
+        "operationId": "getConnectivityEligibilityRecall",
         "summary": "Get an eligibility recall",
         "description": "Returns an eligibility recall: its address or building reference, the fiber offers it checks (Pro Fiber FTTH, Dedicated Fiber FTTO/FTTE), and its creation, update and completion dates.",
         "security": [
@@ -2361,6 +2377,7 @@
         "x-response-identifier": "id"
       },
       "put": {
+        "operationId": "editConnectivityEligibilityRecall",
         "summary": "Update an eligibility recall",
         "description": "Updates the reference and the fiber offers to check of an eligibility recall. Returns the updated recall.",
         "security": [

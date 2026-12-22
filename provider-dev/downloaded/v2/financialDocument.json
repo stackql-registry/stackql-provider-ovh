@@ -1,0 +1,453 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "OVHcloud API specification",
+    "description": "Specification for OVHcloud API",
+    "version": "1.0",
+    "contact": {
+      "name": "OVH",
+      "email": "api@ml.ovh.net"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.eu.ovhcloud.com/v2"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "duration": {
+        "type": "string",
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S"
+      },
+      "email": {
+        "type": "string",
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "format": "email",
+        "example": "api@ml.ovh.net"
+      },
+      "financialDocument.CurrencyEnum": {
+        "type": "string",
+        "description": "Unit every amount of a financial document is stated in. An ISO 4217 code, or `PTS` for loyalty points.",
+        "enum": [
+          "AUD",
+          "CAD",
+          "CZK",
+          "EUR",
+          "GBP",
+          "INR",
+          "MAD",
+          "PLN",
+          "PTS",
+          "SGD",
+          "TND",
+          "USD",
+          "XOF"
+        ]
+      },
+      "financialDocument.Document": {
+        "type": "object",
+        "description": "A financial document issued to a customer, whatever its kind",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/financialDocument.CurrencyEnum"
+              }
+            ],
+            "description": "Unit every amount of the document is stated in",
+            "readOnly": true
+          },
+          "documentType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/financialDocument.DocumentTypeEnum"
+              }
+            ],
+            "description": "Kind of document",
+            "readOnly": true
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the document, as printed on it",
+            "readOnly": true
+          },
+          "issuedAt": {
+            "type": "string",
+            "description": "Date the document was issued",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "totalPrice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/financialDocument.Price"
+              }
+            ],
+            "description": "Total of the document, before taxes on a document that assesses tax",
+            "readOnly": true
+          }
+        }
+      },
+      "financialDocument.DocumentTypeEnum": {
+        "type": "string",
+        "description": "Kind of financial document. `INVOICE`: an invoice, corrective invoices included. `CREDIT_NOTE`: a credit note. `DOWN_PAYMENT`: a down payment. `CREDIT_INVOICE`: an invoice settled in loyalty points. `CREDIT_CREDIT_NOTE`: a credit note settled in loyalty points. `PROOF_OF_PAYMENT`: a proof of payment. `PROOF_OF_PAYMENT_CANCELLATION`: the cancellation of a proof of payment.",
+        "enum": [
+          "CREDIT_CREDIT_NOTE",
+          "CREDIT_INVOICE",
+          "CREDIT_NOTE",
+          "DOWN_PAYMENT",
+          "INVOICE",
+          "PROOF_OF_PAYMENT",
+          "PROOF_OF_PAYMENT_CANCELLATION"
+        ]
+      },
+      "financialDocument.Price": {
+        "type": "object",
+        "description": "A monetary amount, as a number and as the text printed on the document",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The amount as printed on the document, with its currency symbol",
+            "readOnly": true
+          },
+          "value": {
+            "type": "number",
+            "description": "Amount as a number, in the currency of the document",
+            "readOnly": true
+          }
+        }
+      },
+      "internationalPhoneNumber": {
+        "type": "string",
+        "description": "International phone number",
+        "format": "phone-number"
+      },
+      "ip": {
+        "type": "string",
+        "description": "IP address (e.g., 192.0.2.0)",
+        "format": "ipv4",
+        "example": "192.0.2.0"
+      },
+      "ipBlock": {
+        "type": "string",
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "format": "ip-block",
+        "example": "192.0.2.0/24"
+      },
+      "ipInterface": {
+        "type": "string",
+        "description": "IP address (e.g., 192.0.2.0)",
+        "format": "ipv4",
+        "example": "192.0.2.0"
+      },
+      "ipv4": {
+        "type": "string",
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "format": "ipv4",
+        "example": "192.0.2.0"
+      },
+      "ipv4Block": {
+        "type": "string",
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "format": "ipv4-block",
+        "example": "192.0.2.0/24"
+      },
+      "ipv6": {
+        "type": "string",
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "format": "ipv6",
+        "example": "2001:41d0:1:1994::1"
+      },
+      "ipv6Block": {
+        "type": "string",
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "format": "ipv6-block",
+        "example": "2001:41d0::/128"
+      },
+      "macAddress": {
+        "type": "string",
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "format": "mac-address",
+        "example": "00:00:5e:00:53:01"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "description": "Phone number",
+        "format": "phone-number"
+      },
+      "time": {
+        "type": "string",
+        "description": "Time (e.g., 15:04:05)",
+        "format": "time",
+        "example": "15:04:05"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "type": "oauth2",
+        "description": "Oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/financialDocument/document": {
+      "get": {
+        "operationId": "getAllDocuments",
+        "summary": "List the financial documents issued to your account",
+        "description": "List the accounted documents your account is the buyer of, of every kind.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "description": "Pagination cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "description": "Pagination size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "documentType",
+            "description": "Keep only the documents of this kind. `INVOICE` also keeps the corrective invoices.",
+            "schema": {
+              "$ref": "#/components/schemas/financialDocument.DocumentTypeEnum"
+            }
+          },
+          {
+            "in": "query",
+            "name": "issuedAfter",
+            "description": "Keep only the documents issued at this instant or after it",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "issuedBefore",
+            "description": "Keep only the documents issued at this instant or before it",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/financialDocument.Document"
+                  }
+                },
+                "examples": {
+                  "Two documents": {
+                    "value": [
+                      {
+                        "currency": "EUR",
+                        "documentType": "INVOICE",
+                        "id": "FR12345678",
+                        "issuedAt": "2026-05-01T06:00:00Z",
+                        "totalPrice": {
+                          "text": "€12.00",
+                          "value": 12
+                        }
+                      },
+                      {
+                        "currency": "EUR",
+                        "documentType": "PROOF_OF_PAYMENT",
+                        "id": "PA12345678",
+                        "issuedAt": "2026-05-02T06:00:00Z",
+                        "totalPrice": {
+                          "text": "€14.40",
+                          "value": 14.4
+                        }
+                      }
+                    ],
+                    "summary": "An invoice and the proof of its payment"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Billing",
+            "Documents"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:financialDocument/document/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id",
+        "x-expanded-response": "FinancialDocumentDocument"
+      }
+    },
+    "/financialDocument/document/{documentId}": {
+      "get": {
+        "operationId": "getDocument",
+        "summary": "Get one financial document issued to your account",
+        "description": "Answer an accounted document your account is the buyer of. Any other document answers a 404.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "documentId",
+            "description": "Document ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialDocument.Document"
+                },
+                "examples": {
+                  "An invoice": {
+                    "value": {
+                      "currency": "EUR",
+                      "documentType": "INVOICE",
+                      "id": "FR12345678",
+                      "issuedAt": "2026-05-01T06:00:00Z",
+                      "totalPrice": {
+                        "text": "€12.00",
+                        "value": 12
+                      }
+                    },
+                    "summary": "One accounted invoice"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Billing",
+            "Documents"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:financialDocument/document/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/financialDocument/document/{documentId}/ubl": {
+      "get": {
+        "operationId": "getDocumentUbl",
+        "summary": "Get a financial document as a UBL 2.1 XML document",
+        "description": "Answer the UBL 2.1 XML (EN 16931) of the document. Only some invoices and credit notes have one. Any other document, a document of another account or a document not accounted yet answers a 404.",
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "documentId",
+            "description": "Document ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          }
+        },
+        "x-developer-hub-navigation": [
+          [
+            "Billing",
+            "Documents"
+          ]
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:financialDocument/document/get",
+            "required": true
+          }
+        ]
+      }
+    }
+  }
+}

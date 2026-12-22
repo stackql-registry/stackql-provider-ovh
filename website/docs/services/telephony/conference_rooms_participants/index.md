@@ -183,56 +183,56 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-room_number"><code>room_number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a participant</td>
+    <td>Get a participant. Returns the participant: number, name, arrival time and audio state (talking, can speak, can hear, audio level).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-room_number"><code>room_number</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List participants</td>
+    <td>List participants. Returns the identifiers of the participants currently in the conference. Get a participant for its number, name and audio state.</td>
 </tr>
 <tr>
     <td><a href="#deaf"><CopyableCode code="deaf" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-roomNumber"><code>roomNumber</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Deafen a participant</td>
+    <td>Deafen a participant. Stops the participant from hearing the conference. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#energy"><CopyableCode code="energy" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-roomNumber"><code>roomNumber</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-value"><code>value</code></a></td>
     <td></td>
-    <td>Change a participant audio level</td>
+    <td>Change a participant audio level. Changes the audio level (energy) the participant must reach to be heard. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#kick"><CopyableCode code="kick" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-roomNumber"><code>roomNumber</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Eject a participant</td>
+    <td>Eject a participant. Removes the participant from the conference room. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#mute"><CopyableCode code="mute" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-roomNumber"><code>roomNumber</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Mute a participant</td>
+    <td>Mute a participant. Mutes the participant, who can still hear the conference. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#undeaf"><CopyableCode code="undeaf" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-roomNumber"><code>roomNumber</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Undeafen a participant</td>
+    <td>Undeafen a participant. Lets the participant hear the conference again. Returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#unmute"><CopyableCode code="unmute" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-roomNumber"><code>roomNumber</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a></td>
     <td></td>
-    <td>Unmute a participant</td>
+    <td>Unmute a participant. Unmutes the participant, who can talk in the conference again. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -309,7 +309,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a participant
+Get a participant. Returns the participant: number, name, arrival time and audio state (talking, can speak, can hear, audio level).
 
 ```sql
 SELECT
@@ -332,7 +332,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List participants
+List participants. Returns the identifiers of the participants currently in the conference. Get a participant for its number, name and audio state.
 
 ```sql
 SELECT
@@ -373,7 +373,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="deaf">
 
-Deafen a participant
+Deafen a participant. Stops the participant from hearing the conference. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conference_rooms_participants.deaf 
@@ -386,7 +386,7 @@ EXEC ovh.telephony.conference_rooms_participants.deaf
 </TabItem>
 <TabItem value="energy">
 
-Change a participant audio level
+Change a participant audio level. Changes the audio level (energy) the participant must reach to be heard. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conference_rooms_participants.energy 
@@ -403,7 +403,7 @@ EXEC ovh.telephony.conference_rooms_participants.energy
 </TabItem>
 <TabItem value="kick">
 
-Eject a participant
+Eject a participant. Removes the participant from the conference room. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conference_rooms_participants.kick 
@@ -416,7 +416,7 @@ EXEC ovh.telephony.conference_rooms_participants.kick
 </TabItem>
 <TabItem value="mute">
 
-Mute a participant
+Mute a participant. Mutes the participant, who can still hear the conference. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conference_rooms_participants.mute 
@@ -429,7 +429,7 @@ EXEC ovh.telephony.conference_rooms_participants.mute
 </TabItem>
 <TabItem value="undeaf">
 
-Undeafen a participant
+Undeafen a participant. Lets the participant hear the conference again. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conference_rooms_participants.undeaf 
@@ -442,7 +442,7 @@ EXEC ovh.telephony.conference_rooms_participants.undeaf
 </TabItem>
 <TabItem value="unmute">
 
-Unmute a participant
+Unmute a participant. Unmutes the participant, who can talk in the conference again. Returns the task that performs it.
 
 ```sql
 EXEC ovh.telephony.conference_rooms_participants.unmute 

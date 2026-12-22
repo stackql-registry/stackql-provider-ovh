@@ -177,28 +177,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a trunk</td>
+    <td>Get a trunk. Returns the trunk service: service name, service type and description. External displayed numbers and channel packs have their own calls.</td>
 </tr>
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a line or trunk</td>
+    <td>Get a line or trunk. Returns the line or trunk service, without its billing account. Use it to find a service across all billing accounts.</td>
 </tr>
 <tr>
     <td><a href="#list_by_billing_account"><CopyableCode code="list_by_billing_account" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List trunks</td>
+    <td>List trunks. Returns the trunks of the billing account. A trunk connects a customer PBX to OVHcloud over SIP.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List trunks</td>
+    <td>List trunks. Returns the trunks of the customer, across all billing accounts. A trunk connects a customer PBX to OVHcloud over SIP.</td>
 </tr>
 <tr>
     <td><a href="#change_contact"><CopyableCode code="change_contact" /></a></td>
@@ -269,7 +269,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_by_service_name">
 
-Get a trunk
+Get a trunk. Returns the trunk service: service name, service type and description. External displayed numbers and channel packs have their own calls.
 
 ```sql
 SELECT
@@ -284,7 +284,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="get">
 
-Get a line or trunk
+Get a line or trunk. Returns the line or trunk service, without its billing account. Use it to find a service across all billing accounts.
 
 ```sql
 SELECT
@@ -297,7 +297,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list_by_billing_account">
 
-List trunks
+List trunks. Returns the trunks of the billing account. A trunk connects a customer PBX to OVHcloud over SIP.
 
 ```sql
 SELECT
@@ -312,7 +312,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </TabItem>
 <TabItem value="list">
 
-List trunks
+List trunks. Returns the trunks of the customer, across all billing accounts. A trunk connects a customer PBX to OVHcloud over SIP.
 
 ```sql
 SELECT

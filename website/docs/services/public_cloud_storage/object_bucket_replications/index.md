@@ -81,14 +81,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the rules that copy new objects to other buckets. (Alpha version)</td>
+    <td>Returns the rules that copy new objects to other buckets.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-rules"><code>rules</code></a></td>
     <td></td>
-    <td>Replaces all replication rules of the bucket. An empty list deletes all rules. (Alpha version)</td>
+    <td>Replaces all replication rules of the bucket. An empty list deletes all rules.</td>
 </tr>
 </tbody>
 </table>
@@ -134,7 +134,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the rules that copy new objects to other buckets. (Alpha version)
+Returns the rules that copy new objects to other buckets.
 
 ```sql
 SELECT
@@ -158,7 +158,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 >
 <TabItem value="update">
 
-Replaces all replication rules of the bucket. An empty list deletes all rules. (Alpha version)
+Replaces all replication rules of the bucket. An empty list deletes all rules.
 
 ```sql
 UPDATE ovh.public_cloud_storage.object_bucket_replications

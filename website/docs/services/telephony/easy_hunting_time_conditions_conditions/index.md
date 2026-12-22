@@ -143,35 +143,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a time condition</td>
+    <td>Get a time condition. Returns the time condition of the contact center: day of the week, start and end times, and policy (slot1, slot2, slot3 or available).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-policy"><code>policy</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List time conditions</td>
+    <td>List time conditions. Returns the identifiers of the time conditions of the contact center, optionally filtered by policy. Each one defines a day and a time slot.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-policy"><code>policy</code></a>, <a href="#parameter-time_from"><code>time_from</code></a>, <a href="#parameter-time_to"><code>time_to</code></a>, <a href="#parameter-week_day"><code>week_day</code></a></td>
     <td></td>
-    <td>Create a time condition</td>
+    <td>Create a time condition. Creates a time condition on the contact center: a day of the week, start and end times, and the policy to apply during it.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a time condition</td>
+    <td>Update a time condition. Updates the day of the week, the start and end times and the policy of the time condition of the contact center.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a time condition</td>
+    <td>Delete a time condition. Deletes the time condition of the contact center. Its time slot no longer applies to the calls received.</td>
 </tr>
 </tbody>
 </table>
@@ -233,7 +233,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a time condition
+Get a time condition. Returns the time condition of the contact center: day of the week, start and end times, and policy (slot1, slot2, slot3 or available).
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List time conditions
+List time conditions. Returns the identifiers of the time conditions of the contact center, optionally filtered by policy. Each one defines a day and a time slot.
 
 ```sql
 SELECT
@@ -282,7 +282,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a time condition
+Create a time condition. Creates a time condition on the contact center: a day of the week, start and end times, and the policy to apply during it.
 
 ```sql
 INSERT INTO ovh.telephony.easy_hunting_time_conditions_conditions (
@@ -354,7 +354,7 @@ week_day
 >
 <TabItem value="update">
 
-Update a time condition
+Update a time condition. Updates the day of the week, the start and end times and the policy of the time condition of the contact center.
 
 ```sql
 UPDATE ovh.telephony.easy_hunting_time_conditions_conditions
@@ -382,7 +382,7 @@ AND service_name = '{{ service_name }}' --required;
 >
 <TabItem value="delete">
 
-Delete a time condition
+Delete a time condition. Deletes the time condition of the contact center. Its time slot no longer applies to the calls received.
 
 ```sql
 DELETE FROM ovh.telephony.easy_hunting_time_conditions_conditions

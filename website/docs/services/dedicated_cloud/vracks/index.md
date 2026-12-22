@@ -123,7 +123,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vrack"><code>vrack</code></a></td>
     <td></td>
-    <td>Get a service. Returns the attached Hosted Private Cloud service and its vRack.</td>
+    <td>Get an attached Managed VMware vSphere service</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -137,7 +137,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-vrack"><code>vrack</code></a></td>
     <td></td>
-    <td>Detach a service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.</td>
+    <td>Detach a Managed VMware vSphere service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a service. Returns the attached Hosted Private Cloud service and its vRack.
+Get an attached Managed VMware vSphere service
 
 ```sql
 SELECT
@@ -230,7 +230,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="delete">
 
-Detach a service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.
+Detach a Managed VMware vSphere service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.
 
 ```sql
 DELETE FROM ovh.dedicated_cloud.vracks

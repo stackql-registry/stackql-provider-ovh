@@ -22,10 +22,14 @@ paths:
                 additionalProperties:
                   $ref: '#/components/schemas/backup.reference.ManagedBackupVaultRegion'
       x-developer-hub-navigation:
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Managed Backup for VMware
       x-badges:
         - color: green
           label: Stable production version
@@ -67,13 +71,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -112,13 +133,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -170,13 +208,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -221,13 +276,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -271,13 +343,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -326,13 +415,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -385,13 +491,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -439,13 +562,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -496,13 +636,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -548,13 +705,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -599,13 +773,30 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Managed Backup for VMware
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -655,6 +846,10 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
       x-badges:
         - color: green
           label: Stable production version
@@ -702,6 +897,10 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Agent
       x-badges:
         - color: green
           label: Stable production version
@@ -743,6 +942,10 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Agent
       x-badges:
         - color: green
@@ -788,6 +991,10 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Agent
       x-badges:
         - color: green
@@ -836,6 +1043,10 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Agent
       x-badges:
         - color: green
@@ -895,6 +1106,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -945,6 +1165,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Licenses
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Licenses
       x-badges:
         - color: green
@@ -1000,6 +1229,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Licenses
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Licenses
       x-badges:
         - color: green
@@ -1058,6 +1296,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -1105,6 +1352,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Licenses
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Licenses
       x-badges:
         - color: green
@@ -1156,6 +1412,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Licenses
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Licenses
       x-badges:
         - color: green
@@ -1215,6 +1480,15 @@ paths:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
           - Backup Licenses
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
+          - Backup Licenses
       x-badges:
         - color: green
           label: Stable production version
@@ -1263,6 +1537,10 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Agent
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Agent
       x-badges:
         - color: green
@@ -1325,10 +1603,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/GetAllManagedBackupsResponse'
       x-developer-hub-navigation:
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Managed Backup for VMware
       x-badges:
         - color: green
           label: Stable production version
@@ -1377,10 +1659,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/backup.tenant.vspc.managedBackupWithIAM'
       x-developer-hub-navigation:
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Managed Backup for VMware
       x-badges:
         - color: green
           label: Stable production version
@@ -1428,10 +1714,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/backup.tenant.vspc.managedBackup'
       x-developer-hub-navigation:
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Managed Backup for VMware
       x-badges:
         - color: green
           label: Stable production version
@@ -1474,10 +1764,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/backup.tenant.vspc.managedBackup.Consumption'
       x-developer-hub-navigation:
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Managed Backup for VMware
       x-badges:
         - color: green
           label: Stable production version
@@ -1559,10 +1853,14 @@ paths:
                     class: Client::Conflict::ResourceInInvalidState
                     message: The Managed Backup service is not in a status that allows this action
       x-developer-hub-navigation:
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Managed Backup for VMware
       x-badges:
         - color: green
           label: Stable production version
@@ -1614,10 +1912,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/GetAllManagedBackupVirtualMachinesResponse'
       x-developer-hub-navigation:
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Managed Backup for VMware
       x-badges:
         - color: green
           label: Stable production version
@@ -1711,10 +2013,14 @@ paths:
                     class: Client::NotFound::VirtualMachineDoesNotExist
                     message: This virtual machine is not known to the Managed Backup service
       x-developer-hub-navigation:
+        - - Storage & Backup
+          - Backup & Disaster recovery solutions
+          - Managed Backup for VMware
         - - Private Cloud
+          - Managed VMware
           - Managed VMware vSphere
           - Backup & Replication
-          - Veeam Managed Backup
+          - Managed Backup for VMware
       x-badges:
         - color: green
           label: Stable production version
@@ -1754,6 +2060,15 @@ paths:
       x-developer-hub-navigation:
         - - Storage & Backup
           - Backup & Disaster recovery solutions
+          - Backup Licenses
+        - - Private Cloud
+          - Managed VMware
+          - Managed VMware vSphere
+          - Backup & Replication
+          - Backup Licenses
+        - - Bare Metal Cloud
+          - Dedicated Servers
+          - Backup
           - Backup Licenses
       x-badges:
         - color: green
@@ -3198,6 +3513,28 @@ components:
               description: Unique identifier of the backup server
               format: uuid
               readOnly: true
+            licenseAutoUpdateEnabled:
+              type: boolean
+              description: Whether the backup server renews its license key automatically. Null until discovery reports it.
+              nullable: true
+              readOnly: true
+            licenseExpiresAt:
+              type: string
+              description: Expiration date of the license key installed on the backup server. Null when no license key is installed or discovery has not reported it yet.
+              nullable: true
+              format: date-time
+              readOnly: true
+            licenseIssue:
+              description: License issue that requires an action from you on the backup server. Only one issue is reported at a time. Null when there is no issue or the backup server has not been checked yet.
+              nullable: true
+              readOnly: true
+              type: string
+              enum:
+                - KEY_EXPIRED
+                - KEY_EXPIRING
+                - MANAGED_BY_ENTERPRISE_MANAGER
+                - SERVER_OFFLINE
+                - SERVER_UNSUPPORTED
             licenseStatus:
               description: Installation status of the Veeam license
               readOnly: true
@@ -4481,6 +4818,28 @@ components:
           description: Unique identifier of the backup server
           format: uuid
           readOnly: true
+        licenseAutoUpdateEnabled:
+          type: boolean
+          description: Whether the backup server renews its license key automatically. Null until discovery reports it.
+          nullable: true
+          readOnly: true
+        licenseExpiresAt:
+          type: string
+          description: Expiration date of the license key installed on the backup server. Null when no license key is installed or discovery has not reported it yet.
+          nullable: true
+          format: date-time
+          readOnly: true
+        licenseIssue:
+          description: License issue that requires an action from you on the backup server. Only one issue is reported at a time. Null when there is no issue or the backup server has not been checked yet.
+          nullable: true
+          readOnly: true
+          type: string
+          enum:
+            - KEY_EXPIRED
+            - KEY_EXPIRING
+            - MANAGED_BY_ENTERPRISE_MANAGER
+            - SERVER_OFFLINE
+            - SERVER_UNSUPPORTED
         licenseStatus:
           description: Installation status of the Veeam license
           readOnly: true
@@ -4934,6 +5293,17 @@ components:
           description: Unique identifier of the backup server
           format: uuid
           readOnly: true
+        licenseIssue:
+          description: License issue that requires an action from you on the backup server. Only one issue is reported at a time. Null when there is no issue or the backup server has not been checked yet.
+          nullable: true
+          readOnly: true
+          type: string
+          enum:
+            - KEY_EXPIRED
+            - KEY_EXPIRING
+            - MANAGED_BY_ENTERPRISE_MANAGER
+            - SERVER_OFFLINE
+            - SERVER_UNSUPPORTED
         licenseStatus:
           description: Installation status of the Veeam license
           readOnly: true
@@ -5006,9 +5376,18 @@ components:
             - NOT_CONFIGURED
             - NOT_INSTALLED
             - UPDATING
+    backupServices.LicenseIssueEnum:
+      type: string
+      description: 'License issue that requires an action from you on the backup server. `KEY_EXPIRED`: the license key expired and OVHcloud could not renew it on the backup server. `KEY_EXPIRING`: the license key expires soon and OVHcloud could not renew it on the backup server. `MANAGED_BY_ENTERPRISE_MANAGER`: a Veeam Backup Enterprise Manager manages the backup server and refuses the license key. `SERVER_OFFLINE`: the backup server is offline or cannot be reached. `SERVER_UNSUPPORTED`: the version or operating system of the backup server does not support the license type requested.'
+      enum:
+        - KEY_EXPIRED
+        - KEY_EXPIRING
+        - MANAGED_BY_ENTERPRISE_MANAGER
+        - SERVER_OFFLINE
+        - SERVER_UNSUPPORTED
     backup.LicenseStatusEnum:
       type: string
-      description: Indicates the installation status of the Veeam license on the backup server
+      description: 'Installation status of the Veeam license on the backup server. `CREATING`: the license is being installed. `DELETING`: the license is being removed with the backup server. `EXPIRED`: the installed license key has expired. `INSTALLED`: a valid license is installed. `NOT_INSTALLED`: no usable license is installed. `NOT_SUPPORTED`: the backup server does not support the license type requested. `UPDATING`: the license is being changed. The status describes the license key installed on the backup server, and `licenseIssue` says whether you have to act. With `EXPIRED`, `licenseIssue` is `KEY_EXPIRED` only once OVHcloud failed to renew the key. With `NOT_SUPPORTED`, `licenseIssue` is `SERVER_UNSUPPORTED`.'
       enum:
         - CREATING
         - DELETING

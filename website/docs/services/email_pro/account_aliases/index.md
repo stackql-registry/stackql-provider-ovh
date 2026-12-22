@@ -123,14 +123,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-alias"><code>alias</code></a>, <a href="#parameter-email"><code>email</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Returns the alias address, its creation date and the ID of its pending task, if any (`taskPendingId`). (Alpha version)</td>
+    <td>Returns the alias address, its creation date and the ID of its pending task, if any (`taskPendingId`).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-email"><code>email</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>Returns the aliases of the email account: extra addresses that deliver to the same mailbox. (Alpha version)</td>
+    <td>Returns the aliases of the email account: extra addresses that deliver to the same mailbox.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -201,7 +201,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the alias address, its creation date and the ID of its pending task, if any (`taskPendingId`). (Alpha version)
+Returns the alias address, its creation date and the ID of its pending task, if any (`taskPendingId`).
 
 ```sql
 SELECT
@@ -217,7 +217,7 @@ AND service = '{{ service }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Returns the aliases of the email account: extra addresses that deliver to the same mailbox. (Alpha version)
+Returns the aliases of the email account: extra addresses that deliver to the same mailbox.
 
 ```sql
 SELECT

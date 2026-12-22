@@ -213,28 +213,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get this object properties</td>
+    <td>Get a Plesk license. Returns the license ID, version, status, IP address, domain number and the license, product and information keys.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List available services</td>
+    <td>List your Plesk licenses. Returns the names of the Plesk licenses of the account; each name is the service name used by the other calls.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Alter this object properties</td>
+    <td>Update a Plesk license. Changes the settings that can be modified: the automatic deletion at expiration.</td>
 </tr>
 <tr>
     <td><a href="#change_ip"><CopyableCode code="change_ip" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-destinationIp"><code>destinationIp</code></a></td>
     <td></td>
-    <td>Move this license to another Ip</td>
+    <td>Move a Plesk license to another IP. Starts the move of the license to the given IP and returns the task that performs it.</td>
 </tr>
 <tr>
     <td><a href="#confirm_termination"><CopyableCode code="confirm_termination" /></a></td>
@@ -305,7 +305,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get this object properties
+Get a Plesk license. Returns the license ID, version, status, IP address, domain number and the license, product and information keys.
 
 ```sql
 SELECT
@@ -328,7 +328,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List available services
+List your Plesk licenses. Returns the names of the Plesk licenses of the account; each name is the service name used by the other calls.
 
 ```sql
 SELECT
@@ -363,7 +363,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Alter this object properties
+Update a Plesk license. Changes the settings that can be modified: the automatic deletion at expiration.
 
 ```sql
 UPDATE ovh.license_plesk.licenses
@@ -390,7 +390,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="change_ip">
 
-Move this license to another Ip
+Move a Plesk license to another IP. Starts the move of the license to the given IP and returns the task that performs it.
 
 ```sql
 EXEC ovh.license_plesk.licenses.change_ip 

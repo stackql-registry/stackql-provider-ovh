@@ -54,7 +54,7 @@ successful operation
 <tr>
     <td><CopyableCode code="endpoint" /></td>
     <td><code>object</code></td>
-    <td>Wireguard server connection endpoint</td>
+    <td>WireGuard server connection endpoint</td>
 </tr>
 <tr>
     <td><CopyableCode code="max_peer_active" /></td>
@@ -69,12 +69,12 @@ successful operation
 <tr>
     <td><CopyableCode code="private_ipv_4" /></td>
     <td><code>string (ipv4-block)</code></td>
-    <td>Wireguard server private IP block (example: 192.0.2.0/24) (wire: privateIpv4)</td>
+    <td>WireGuard server private IP block (example: 192.0.2.0/24) (wire: privateIpv4)</td>
 </tr>
 <tr>
     <td><CopyableCode code="public_key" /></td>
     <td><code>string</code></td>
-    <td>Wireguard server public key (wire: publicKey)</td>
+    <td>WireGuard server public key (wire: publicKey)</td>
 </tr>
 </tbody>
 </table>

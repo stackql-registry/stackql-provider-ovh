@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List billing accounts</td>
+    <td>List billing accounts. Returns the billing accounts of the customer. A billing account groups telephony services billed together.</td>
 </tr>
 </tbody>
 </table>
@@ -160,7 +160,7 @@ WHERE billing_account = '{{ billing_account }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List billing accounts
+List billing accounts. Returns the billing accounts of the customer. A billing account groups telephony services billed together.
 
 ```sql
 SELECT

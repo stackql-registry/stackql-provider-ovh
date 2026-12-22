@@ -18,7 +18,7 @@ over_the_box service documentation.
 
 :::info[Service Summary]
 
-total resources: __21__  
+total resources: __22__  
 
 :::
 
@@ -47,6 +47,7 @@ total resources: __21__
 <a href="/services/over_the_box/statistics/">statistics</a><br />
 <a href="/services/over_the_box/tasks/">tasks</a><br />
 <a href="/services/over_the_box/wireguard_peers/">wireguard_peers</a><br />
+<a href="/services/over_the_box/wireguard_peers_qrcodes/">wireguard_peers_qrcodes</a><br />
 <a href="/services/over_the_box/wireguards/">wireguards</a>
 </div>
 </div>

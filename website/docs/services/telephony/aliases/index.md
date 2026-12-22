@@ -113,14 +113,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a number service</td>
+    <td>Get a number service. Returns the number service, without its billing account. Use it to find a number across all billing accounts.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-iam_tags"><code>iam_tags</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List numbers</td>
+    <td>List numbers. Returns the numbers of the customer, across all billing accounts. Get a number service for its billing account and settings.</td>
 </tr>
 <tr>
     <td><a href="#change_contact"><CopyableCode code="change_contact" /></a></td>
@@ -184,7 +184,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a number service
+Get a number service. Returns the number service, without its billing account. Use it to find a number across all billing accounts.
 
 ```sql
 SELECT
@@ -197,7 +197,7 @@ WHERE service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List numbers
+List numbers. Returns the numbers of the customer, across all billing accounts. Get a number service for its billing account and settings.
 
 ```sql
 SELECT

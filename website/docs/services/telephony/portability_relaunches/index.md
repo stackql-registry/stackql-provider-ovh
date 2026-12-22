@@ -86,14 +86,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Check if the porting can be relaunched</td>
+    <td>Check if the porting can be relaunched. Returns whether the porting error can be fixed, and the fields to correct.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-parameters"><code>parameters</code></a></td>
     <td></td>
-    <td>Relaunch the porting</td>
+    <td>Relaunch the porting. Fixes the porting error with the given values and relaunches the number porting.</td>
 </tr>
 </tbody>
 </table>
@@ -139,7 +139,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Check if the porting can be relaunched
+Check if the porting can be relaunched. Returns whether the porting error can be fixed, and the fields to correct.
 
 ```sql
 SELECT
@@ -165,7 +165,7 @@ AND id = '{{ id }}' -- required
 >
 <TabItem value="create">
 
-Relaunch the porting
+Relaunch the porting. Fixes the porting error with the given values and relaunches the number porting.
 
 ```sql
 INSERT INTO ovh.telephony.portability_relaunches (

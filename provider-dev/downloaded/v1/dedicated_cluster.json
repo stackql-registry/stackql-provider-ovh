@@ -733,6 +733,7 @@
   "paths": {
     "/dedicated/cluster": {
       "get": {
+        "operationId": "getAllDedicatedClusters",
         "summary": "List dedicated clusters",
         "description": "Returns the IDs of the dedicated clusters of the account.",
         "security": [
@@ -781,8 +782,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -796,6 +797,7 @@
     },
     "/dedicated/cluster/availabilities": {
       "get": {
+        "operationId": "getDedicatedClusterAvailabilities",
         "summary": "List cluster configuration availability",
         "description": "Returns the cluster configurations that match the requested quantity, hardware parts and plan code, with their availability for each region. This call does not require authentication.",
         "deprecated": true,
@@ -884,6 +886,7 @@
     },
     "/dedicated/cluster/availabilities/raw": {
       "get": {
+        "operationId": "getDedicatedClusterRawAvailabilities",
         "summary": "List the raw cluster hardware availability",
         "description": "Returns the raw availability of cluster hardware: for each region, the real stock, the real stock including parent references, and the last rule applied. Filter by quantity, hardware parts, plan code and regions, and set excludeRegions to return every region except those listed.",
         "security": [
@@ -982,14 +985,15 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ]
       }
     },
     "/dedicated/cluster/{serviceName}": {
       "get": {
+        "operationId": "getDedicatedCluster",
         "summary": "Get a dedicated cluster",
         "description": "Returns the ID, model, region and status of a dedicated cluster, and its nodes.",
         "security": [
@@ -1030,8 +1034,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1044,6 +1048,7 @@
     },
     "/dedicated/cluster/{serviceName}/changeContact": {
       "post": {
+        "operationId": "changeDedicatedClusterContact",
         "summary": "Launch a contact change procedure",
         "description": "Starts a contact change procedure for the admin, billing or tech contact of the cluster. Returns the IDs of the contact change tasks.",
         "security": [
@@ -1097,8 +1102,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1111,6 +1116,7 @@
     },
     "/dedicated/cluster/{serviceName}/confirmTermination": {
       "post": {
+        "operationId": "confirmDedicatedClusterTermination",
         "summary": "Confirm service termination",
         "description": "Confirms the termination of the cluster with the token sent by email to the admin contact.",
         "security": [
@@ -1161,8 +1167,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1175,6 +1181,7 @@
     },
     "/dedicated/cluster/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getDedicatedClusterServiceInfos",
         "summary": "Get service information",
         "description": "Returns the billing information of the cluster, such as creation and expiration dates, contacts and renewal settings.",
         "security": [
@@ -1215,8 +1222,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1227,6 +1234,7 @@
         ]
       },
       "put": {
+        "operationId": "editDedicatedClusterServiceInfos",
         "summary": "Update service information",
         "description": "Updates the renewal settings of the cluster.",
         "security": [
@@ -1270,8 +1278,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [
@@ -1284,6 +1292,7 @@
     },
     "/dedicated/cluster/{serviceName}/terminate": {
       "post": {
+        "operationId": "terminateDedicatedCluster",
         "summary": "Ask for the termination of your service",
         "description": "Starts the termination of the cluster and sends a confirmation token by email to the admin contact. Confirm it with the termination confirmation.",
         "security": [
@@ -1324,8 +1333,8 @@
         ],
         "x-badges": [
           {
-            "color": "blue",
-            "label": "Beta version"
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-iam-actions": [

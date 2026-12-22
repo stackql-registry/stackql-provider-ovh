@@ -615,7 +615,8 @@
   "paths": {
     "/license/cloudLinux": {
       "get": {
-        "summary": "List available services",
+        "summary": "List your CloudLinux licenses",
+        "description": "List your CloudLinux licenses. Returns the names of the CloudLinux licenses of the account; each name is the service name used by the other calls.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -676,6 +677,7 @@
     "/license/cloudLinux/orderableVersions": {
       "get": {
         "summary": "Get the orderable CloudLinux versions",
+        "description": "Get the orderable CloudLinux versions. Returns the versions that can be ordered for the given IP, grouped by service type.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -729,7 +731,8 @@
     },
     "/license/cloudLinux/{serviceName}": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get a CloudLinux license",
+        "description": "Get a CloudLinux license. Returns the license ID, version, status, the IP address the license is attached to, and the creation date.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -968,7 +971,8 @@
     },
     "/license/cloudLinux/{serviceName}/tasks": {
       "get": {
-        "summary": "Tasks linked to this license",
+        "summary": "List the tasks of a CloudLinux license",
+        "description": "List the tasks of a CloudLinux license. Returns the IDs of the tasks linked to the license, which can be filtered by status and action.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -1039,7 +1043,8 @@
     },
     "/license/cloudLinux/{serviceName}/tasks/{taskId}": {
       "get": {
-        "summary": "Get this object properties",
+        "summary": "Get a license task",
+        "description": "Get a license task. Returns the action, status, creation date, completion date and last update of a task linked to a license.",
         "security": [
           {
             "oAuth2AuthCode": []

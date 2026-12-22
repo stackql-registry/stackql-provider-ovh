@@ -163,14 +163,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-task_id"><code>task_id</code></a></td>
     <td></td>
-    <td>Get this object properties</td>
+    <td>Get a license task. Returns the action, status, creation date, completion date and last update of a task linked to a license.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-action"><code>action</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>tasks linked to this license</td>
+    <td>List the tasks of a Plesk license. Returns the IDs of the tasks linked to the license, each task records an action such as a version upgrade, an option change or an IP change.</td>
 </tr>
 </tbody>
 </table>
@@ -232,7 +232,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get this object properties
+Get a license task. Returns the action, status, creation date, completion date and last update of a task linked to a license.
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ AND task_id = '{{ task_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-tasks linked to this license
+List the tasks of a Plesk license. Returns the IDs of the tasks linked to the license, each task records an action such as a version upgrade, an option change or an IP change.
 
 ```sql
 SELECT

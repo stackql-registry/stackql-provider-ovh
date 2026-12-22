@@ -91,14 +91,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the settings</td>
+    <td>Get the settings. Returns the Carrier SIP settings: description, maximum call establishments per second and maximum concurrent calls.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the settings</td>
+    <td>Update the settings. Updates the Carrier SIP settings. Only the description can be changed; the call limits are read only.</td>
 </tr>
 </tbody>
 </table>
@@ -144,7 +144,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the settings
+Get the settings. Returns the Carrier SIP settings: description, maximum call establishments per second and maximum concurrent calls.
 
 ```sql
 SELECT
@@ -170,7 +170,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the settings
+Update the settings. Updates the Carrier SIP settings. Only the description can be changed; the call limits are read only.
 
 ```sql
 UPDATE ovh.telephony.carrier_sip_settings

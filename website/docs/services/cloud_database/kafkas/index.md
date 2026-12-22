@@ -552,6 +552,7 @@ INSERT INTO ovh.cloud_database.kafkas (
 backup,
 backup_time,
 backups,
+deletion_protection,
 description,
 disk,
 fork_from,
@@ -569,6 +570,7 @@ SELECT
 '{{ backup }}',
 '{{ backup_time }}',
 '{{ backups }}',
+{{ deletion_protection }},
 '{{ description }}',
 '{{ disk }}',
 '{{ fork_from }}',
@@ -640,6 +642,10 @@ version
           - "{{ regions }}"
         retentionDays: {{ retentionDays }}
         time: "{{ time }}"
+    - name: deletion_protection
+      value: {{ deletion_protection }}
+      description: |
+        Whether to protect the cluster from deletion. Defaults to false.
     - name: description
       value: "{{ description }}"
       description: |

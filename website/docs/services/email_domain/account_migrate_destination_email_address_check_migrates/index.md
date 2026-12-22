@@ -101,7 +101,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-account_name"><code>account_name</code></a>, <a href="#parameter-destination_email_address"><code>destination_email_address</code></a>, <a href="#parameter-destination_service_name"><code>destination_service_name</code></a>, <a href="#parameter-domain"><code>domain</code></a></td>
     <td></td>
-    <td>Check an email account migration. Returns the errors and warnings found for the migration to the destination account, and the aliases, filters and forwards found. (Beta version)</td>
+    <td>Check an email account migration. Returns the errors and warnings found for the migration to the destination account, and the aliases, filters and forwards found.</td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Check an email account migration. Returns the errors and warnings found for the migration to the destination account, and the aliases, filters and forwards found. (Beta version)
+Check an email account migration. Returns the errors and warnings found for the migration to the destination account, and the aliases, filters and forwards found.
 
 ```sql
 SELECT

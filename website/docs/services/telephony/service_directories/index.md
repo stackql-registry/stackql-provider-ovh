@@ -256,21 +256,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the directory listing</td>
+    <td>Get the directory listing. Returns the directory listing of the service: name, address and display options.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update the directory listing</td>
+    <td>Update the directory listing. Updates the directory listing of the service: name, company details, address, contact email and display options in the directories.</td>
 </tr>
 <tr>
     <td><a href="#fetch_entreprise_informations"><CopyableCode code="fetch_entreprise_informations" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-entrepriseNumber"><code>entrepriseNumber</code></a></td>
     <td></td>
-    <td>Fetch company information</td>
+    <td>Fetch company information. Returns the company information for a company registration number. The result is given by a task to check until it ends.</td>
 </tr>
 </tbody>
 </table>
@@ -326,7 +326,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the directory listing
+Get the directory listing. Returns the directory listing of the service: name, address and display options.
 
 ```sql
 SELECT
@@ -385,7 +385,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update the directory listing
+Update the directory listing. Updates the directory listing of the service: name, company details, address, contact email and display options in the directories.
 
 ```sql
 UPDATE ovh.telephony.service_directories
@@ -440,7 +440,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="fetch_entreprise_informations">
 
-Fetch company information
+Fetch company information. Returns the company information for a company registration number. The result is given by a task to check until it ends.
 
 ```sql
 EXEC ovh.telephony.service_directories.fetch_entreprise_informations 

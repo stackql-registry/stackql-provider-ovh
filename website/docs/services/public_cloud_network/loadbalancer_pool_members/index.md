@@ -200,7 +200,7 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-member_id"><code>member_id</code></a>, <a href="#parameter-pool_id"><code>pool_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
     <td>Deletes the pool member.</td>
 </tr>
 </tbody>
@@ -248,6 +248,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="address" /></td>
     <td><code>array</code></td>
     <td>Filter by member IP address (exact match). Repeatable.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.</td>
 </tr>
 <tr id="parameter-name">
     <td><CopyableCode code="name" /></td>
@@ -452,6 +457,7 @@ WHERE loadbalancer_id = '{{ loadbalancer_id }}' --required
 AND member_id = '{{ member_id }}' --required
 AND pool_id = '{{ pool_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

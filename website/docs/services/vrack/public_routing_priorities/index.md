@@ -150,7 +150,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List priorities. Returns the identifiers of the 3-AZ failover priorities of the vRack.</td>
+    <td>List 3-AZ failover priorities</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -240,7 +240,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List priorities. Returns the identifiers of the 3-AZ failover priorities of the vRack.
+List 3-AZ failover priorities
 
 ```sql
 SELECT

@@ -65,7 +65,7 @@ successful operation
 <tr>
     <td><CopyableCode code="function" /></td>
     <td><code>string</code></td>
-    <td>All function CDN task can be (flush, flushAll, generateSsl, installSsl, reinstallSsl, removeDomain, uninstallSsl, updateCacheRule)</td>
+    <td>All function CDN task can be (flush, flushAll, flushXKey, generateSsl, installSsl, reinstallSsl, removeDomain, uninstallSsl, updateCacheRule)</td>
 </tr>
 <tr>
     <td><CopyableCode code="status" /></td>
@@ -101,7 +101,7 @@ Task on a CDN
 <tr>
     <td><CopyableCode code="function" /></td>
     <td><code>string</code></td>
-    <td>All function CDN task can be (flush, flushAll, generateSsl, installSsl, reinstallSsl, removeDomain, uninstallSsl, updateCacheRule)</td>
+    <td>All function CDN task can be (flush, flushAll, flushXKey, generateSsl, installSsl, reinstallSsl, removeDomain, uninstallSsl, updateCacheRule)</td>
 </tr>
 <tr>
     <td><CopyableCode code="status" /></td>

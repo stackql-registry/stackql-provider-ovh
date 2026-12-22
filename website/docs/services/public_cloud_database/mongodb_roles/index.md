@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-role_id"><code>role_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns a role that can be assigned to users. (Beta version)</td>
+    <td>Returns a role that can be assigned to users.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the roles that can be assigned to users. (Beta version)</td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-advanced"><code>advanced</code></a></td>
+    <td>Returns the roles that can be assigned to users. When `advanced` is omitted or `false`, only the roles that apply to every database are returned, and their names can omit the database. When `advanced` is `true`, every role is returned, each named with its database, for example `clusterMonitor@admin`. To assign a role named with `(defined db)`, replace `(defined db)` with the name of a database.</td>
 </tr>
 </tbody>
 </table>
@@ -188,6 +188,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (uuid)</code></td>
     <td>Service ID (wire: serviceId)</td>
 </tr>
+<tr id="parameter-advanced">
+    <td><CopyableCode code="advanced" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to return every role. Defaults to false.</td>
+</tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
     <td><code>string</code></td>
@@ -212,7 +217,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns a role that can be assigned to users. (Beta version)
+Returns a role that can be assigned to users.
 
 ```sql
 SELECT
@@ -230,7 +235,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the roles that can be assigned to users. (Beta version)
+Returns the roles that can be assigned to users. When `advanced` is omitted or `false`, only the roles that apply to every database are returned, and their names can omit the database. When `advanced` is `true`, every role is returned, each named with its database, for example `clusterMonitor@admin`. To assign a role named with `(defined db)`, replace `(defined db)` with the name of a database.
 
 ```sql
 SELECT
@@ -244,6 +249,7 @@ WHERE service_id = '{{ service_id }}' -- required
 AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND advanced = '{{ advanced }}'
 ;
 ```
 </TabItem>

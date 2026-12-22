@@ -116,7 +116,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the scheduled rate code</td>
+    <td>Get the scheduled rate code. Returns the rate code scheduled for the premium rate number, with its effective date and the date until which it can be cancelled.</td>
 </tr>
 </tbody>
 </table>
@@ -162,7 +162,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the scheduled rate code
+Get the scheduled rate code. Returns the rate code scheduled for the premium rate number, with its effective date and the date until which it can be cancelled.
 
 ```sql
 SELECT

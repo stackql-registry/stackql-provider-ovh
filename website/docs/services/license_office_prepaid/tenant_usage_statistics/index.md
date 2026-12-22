@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a></td>
-    <td>Returns, for each day between `from` and `to`, the peak and end-of-day counts of activated licenses of the parent tenant, by license type. (Alpha version)</td>
+    <td>Returns, for each day between `from` and `to`, the peak and end-of-day counts of activated licenses of the parent tenant, by license type.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns, for each day between `from` and `to`, the peak and end-of-day counts of activated licenses of the parent tenant, by license type. (Alpha version)
+Returns, for each day between `from` and `to`, the peak and end-of-day counts of activated licenses of the parent tenant, by license type.
 
 ```sql
 SELECT

@@ -333,7 +333,6 @@
           "mariadb_10.11",
           "mariadb_11.4",
           "mariadb_11.8",
-          "mysql_8.0",
           "mysql_8.4",
           "postgresql_14",
           "postgresql_15",
@@ -401,43 +400,6 @@
         "required": [
           "version"
         ]
-      },
-      "hosting.privateDatabase.ChangeVersionTest": {
-        "type": "object",
-        "description": "Upgrade test of a Web Cloud Database towards a DBMS version",
-        "properties": {
-          "date": {
-            "type": "string",
-            "description": "Date of the last status change, null when no test was run nor requested",
-            "nullable": true,
-            "format": "date-time",
-            "readOnly": true
-          },
-          "message": {
-            "type": "string",
-            "description": "Outcome of the test, null when no test was run nor requested",
-            "nullable": true,
-            "readOnly": true
-          },
-          "status": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/hosting.privateDatabase.changeVersionTest.StatusEnum"
-              }
-            ],
-            "description": "Test status",
-            "readOnly": true
-          },
-          "version": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/hosting.privateDatabase.AvailableVersionEnum"
-              }
-            ],
-            "description": "DBMS version the test upgrades to",
-            "readOnly": true
-          }
-        }
       },
       "hosting.privateDatabase.ConfigDetail": {
         "type": "object",
@@ -1649,7 +1611,6 @@
           "mariadb_10.11",
           "mariadb_11.4",
           "mariadb_11.8",
-          "mysql_8.0",
           "mysql_8.4",
           "postgresql_14",
           "postgresql_15",
@@ -1780,19 +1741,6 @@
             "readOnly": true
           }
         }
-      },
-      "hosting.privateDatabase.changeVersionTest.StatusEnum": {
-        "type": "string",
-        "description": "Upgrade test status",
-        "enum": [
-          "failed",
-          "in_progress",
-          "interrupted",
-          "none",
-          "ok",
-          "queued",
-          "skipped"
-        ]
       },
       "hosting.privateDatabase.config.StatusEnum": {
         "type": "string",
@@ -2331,6 +2279,7 @@
   "paths": {
     "/hosting/privateDatabase": {
       "get": {
+        "operationId": "getAllPrivateDatabases",
         "summary": "List Web Cloud Databases",
         "description": "Returns the service names of the Web Cloud Databases of the account.",
         "security": [
@@ -2393,6 +2342,7 @@
     },
     "/hosting/privateDatabase/availableOrderCapacities": {
       "get": {
+        "operationId": "getPrivateDatabaseAvailableOrderCapacities",
         "summary": "Get available order capacities",
         "description": "Returns the datacenters, RAM sizes and DBMS versions available for the requested offer.",
         "security": [
@@ -2445,6 +2395,7 @@
     },
     "/hosting/privateDatabase/{serviceName}": {
       "get": {
+        "operationId": "getPrivateDatabase",
         "summary": "Get a Web Cloud Database",
         "description": "Returns the service properties, such as offer, DBMS type and version, hostname and ports, RAM, quota and state.",
         "security": [
@@ -2496,6 +2447,7 @@
         ]
       },
       "put": {
+        "operationId": "editPrivateDatabase",
         "summary": "Update a Web Cloud Database",
         "description": "Updates the editable properties of the service, such as the display name (50 characters maximum).",
         "security": [
@@ -2552,6 +2504,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/availableVersions": {
       "get": {
+        "operationId": "getPrivateDatabaseAvailableVersions",
         "summary": "List available DBMS versions",
         "description": "Returns the DBMS versions available for the service. Use one of them to change the DBMS version.",
         "security": [
@@ -2608,6 +2561,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/changeContact": {
       "post": {
+        "operationId": "changePrivateDatabaseContact",
         "summary": "Change the contacts",
         "description": "Starts a change procedure for the admin, billing or tech contact of the service. Returns the IDs of the account contact change tasks, which are not listed in the service tasks.",
         "security": [
@@ -2674,6 +2628,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/changeFtpPassword": {
       "post": {
+        "operationId": "changePrivateDatabaseFtpPassword",
         "summary": "Change the FTP password",
         "description": "Changes the FTP admin password of the service. The password must be alphanumeric and at least 8 characters long.",
         "security": [
@@ -2737,6 +2692,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/changeVersion": {
       "post": {
+        "operationId": "changePrivateDatabaseVersion",
         "summary": "Change the DBMS version",
         "description": "Changes the DBMS version of the service to one of the available versions. Returns a task to follow the change.",
         "security": [
@@ -2800,6 +2756,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/config": {
       "get": {
+        "operationId": "getPrivateDatabaseConfig",
         "summary": "Get the configuration",
         "description": "Returns the configuration parameters with their current, default and available values, and whether the last update is applied.",
         "security": [
@@ -2853,6 +2810,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/config/update": {
       "post": {
+        "operationId": "updatePrivateDatabaseConfig",
         "summary": "Update the configuration",
         "description": "Updates the given configuration parameters as key-value pairs. Returns the configuration, whose status stays at updating until the change is applied.",
         "security": [
@@ -2916,6 +2874,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/confirmTermination": {
       "post": {
+        "operationId": "confirmPrivateDatabaseTermination",
         "summary": "Confirm the termination",
         "description": "Confirms the termination of the service with the token sent by email to the admin contact.",
         "security": [
@@ -2979,6 +2938,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/cpuThrottle": {
       "get": {
+        "operationId": "getPrivateDatabaseCpuThrottles",
         "summary": "List CPU throttling events",
         "description": "Returns the start and end dates of each period when the CPU of the service was throttled.",
         "security": [
@@ -3035,6 +2995,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database": {
       "get": {
+        "operationId": "getAllPrivateDatabaseDatabases",
         "summary": "List databases",
         "description": "Returns the names of the databases of the service.",
         "security": [
@@ -3090,6 +3051,7 @@
         "x-expanded-response": "HostingPrivateDatabaseDatabase"
       },
       "post": {
+        "operationId": "createPrivateDatabaseDatabase",
         "summary": "Create a database",
         "description": "Creates an empty database on the service and returns a task to follow the creation. To also create a user with access to it, use the database wizard.",
         "security": [
@@ -3153,6 +3115,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}": {
       "delete": {
+        "operationId": "deletePrivateDatabaseDatabase",
         "summary": "Delete a database",
         "description": "Deletes the database and returns a task to follow the deletion. Its dumps are kept as orphan dumps.",
         "security": [
@@ -3213,6 +3176,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseDatabase",
         "summary": "Get a database",
         "description": "Returns the size and creation date of the database, its daily backup time and the users granted on it.",
         "security": [
@@ -3276,6 +3240,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/copy": {
       "get": {
+        "operationId": "getAllPrivateDatabaseDatabaseCopies",
         "summary": "List database copies",
         "description": "Returns the IDs of the copies of the database.",
         "security": [
@@ -3342,6 +3307,7 @@
         "x-expanded-response": "HostingPrivateDatabaseDatabaseCopy"
       },
       "post": {
+        "operationId": "createPrivateDatabaseDatabaseCopy",
         "summary": "Create a database copy",
         "description": "Creates a copy of the database. The copy expires at the expiration date given in the response.",
         "security": [
@@ -3405,6 +3371,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/copy/{id}": {
       "delete": {
+        "operationId": "deletePrivateDatabaseDatabaseCopy",
         "summary": "Delete a database copy",
         "description": "Deletes the copy immediately, before its expiration date. A deleted copy can no longer be restored.",
         "security": [
@@ -3469,6 +3436,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseDatabaseCopy",
         "summary": "Get a database copy",
         "description": "Returns the status, creation date and expiration date of the copy.",
         "security": [
@@ -3543,6 +3511,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/copyRestore": {
       "post": {
+        "operationId": "restorePrivateDatabaseDatabaseCopy",
         "summary": "Restore a database copy",
         "description": "Restores a copy into the database. The database is not flushed before the restore unless requested.",
         "security": [
@@ -3616,6 +3585,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/dump": {
       "get": {
+        "operationId": "getAllPrivateDatabaseDatabaseDumps",
         "summary": "List database dumps",
         "description": "Returns the IDs of the dumps of the database. To include dumps of deleted databases, list the dumps of the service.",
         "security": [
@@ -3681,6 +3651,7 @@
         "x-expanded-response": "HostingPrivateDatabaseDatabaseDump"
       },
       "post": {
+        "operationId": "createPrivateDatabaseDatabaseDump",
         "summary": "Create a database dump",
         "description": "Creates a dump of the database and returns a task to follow it. The download link is valid for 30 days and is sent by email only when requested.",
         "security": [
@@ -3754,6 +3725,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/dump/{id}": {
       "delete": {
+        "operationId": "deletePrivateDatabaseDatabaseDump",
         "summary": "Delete a database dump",
         "description": "Deletes the dump before its automatic deletion date.",
         "security": [
@@ -3824,6 +3796,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseDatabaseDump",
         "summary": "Get a database dump",
         "description": "Returns the creation date, automatic deletion date and download URL of the dump.",
         "security": [
@@ -3897,6 +3870,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/dump/{id}/restore": {
       "post": {
+        "operationId": "restorePrivateDatabaseDatabaseDump",
         "summary": "Restore a dump",
         "description": "Restores the dump into the database it was taken from. By default, the database is flushed before the restore.",
         "security": [
@@ -3979,6 +3953,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/extension": {
       "get": {
+        "operationId": "getAllPrivateDatabaseDatabaseExtensions",
         "summary": "List database extensions",
         "description": "Returns the names of the extensions available for the database.",
         "security": [
@@ -4062,6 +4037,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/extension/{extensionName}": {
       "get": {
+        "operationId": "getPrivateDatabaseDatabaseExtension",
         "summary": "Get a database extension",
         "description": "Returns the status and description of the extension, and the extensions it requires.",
         "security": [
@@ -4135,6 +4111,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/extension/{extensionName}/disable": {
       "post": {
+        "operationId": "disablePrivateDatabaseDatabaseExtension",
         "summary": "Disable an extension",
         "description": "Disables the extension on the database. Returns a task to follow the change.",
         "security": [
@@ -4207,6 +4184,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/extension/{extensionName}/enable": {
       "post": {
+        "operationId": "enablePrivateDatabaseDatabaseExtension",
         "summary": "Enable an extension",
         "description": "Enables the extension on the database. The extensions it requires are not enabled automatically: enable them first.",
         "security": [
@@ -4279,6 +4257,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/database/{databaseName}/import": {
       "post": {
+        "operationId": "importPrivateDatabaseDatabaseDump",
         "summary": "Import a dump",
         "description": "Imports a dump file stored in /me/document into the database. The database is not flushed before the import unless requested.",
         "security": [
@@ -4352,6 +4331,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/databaseWizard": {
       "post": {
+        "operationId": "createPrivateDatabaseDatabaseWithUser",
         "summary": "Create a database with a user",
         "description": "Creates a database and a user in one call, and grants the user the chosen rights on the database. The password must be alphanumeric and at least 8 characters long.",
         "security": [
@@ -4415,6 +4395,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/dump": {
       "get": {
+        "operationId": "getAllPrivateDatabaseDumps",
         "summary": "List all dumps",
         "description": "Returns the IDs of the dumps of all databases of the service, including orphan dumps whose database no longer exists.",
         "security": [
@@ -4488,6 +4469,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/dump/{dumpId}": {
       "delete": {
+        "operationId": "deletePrivateDatabaseDump",
         "summary": "Delete a dump",
         "description": "Deletes the dump before its automatic deletion date. Returns a task to follow the deletion.",
         "security": [
@@ -4548,6 +4530,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseDump",
         "summary": "Get a dump",
         "description": "Returns the database name, creation date, automatic deletion date and download URL of the dump, and whether it is orphan.",
         "security": [
@@ -4611,6 +4594,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/dump/{dumpId}/restore": {
       "post": {
+        "operationId": "restorePrivateDatabaseDump",
         "summary": "Restore a dump into a database",
         "description": "Restores the dump into the given database, which can differ from the database it was taken from. By default, the database is flushed before the restore.",
         "security": [
@@ -4683,6 +4667,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/generateTemporaryLogsLink": {
       "post": {
+        "operationId": "generatePrivateDatabaseTemporaryLogsLink",
         "summary": "Generate a temporary logs link",
         "description": "Returns a temporary URL to access the logs of the service, with its expiration date.",
         "security": [
@@ -4736,6 +4721,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/log/kind": {
       "get": {
+        "operationId": "getAllPrivateDatabaseLogKinds",
         "summary": "List log kinds",
         "description": "Returns the names of the log kinds Web Cloud Databases emits, which can be forwarded to a stream.",
         "security": [
@@ -4793,6 +4779,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/log/kind/{name}": {
       "get": {
+        "operationId": "getPrivateDatabaseLogKind",
         "summary": "Get a log kind",
         "description": "Returns a log kind and the additional fields its logs carry.",
         "security": [
@@ -4856,6 +4843,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/log/subscription": {
       "get": {
+        "operationId": "getAllPrivateDatabaseLogSubscriptions",
         "summary": "List log subscriptions",
         "description": "Returns the identifiers of the Web Cloud Databases log subscriptions. Set `kind` to restrict the list to one log kind.",
         "security": [
@@ -4920,6 +4908,7 @@
         "x-expanded-response": "DbaasLogsLogSubscription"
       },
       "post": {
+        "operationId": "createPrivateDatabaseLogSubscription",
         "summary": "Create a log subscription",
         "description": "Forwards Web Cloud Databases logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
         "security": [
@@ -4988,6 +4977,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/log/subscription/{subscriptionId}": {
       "delete": {
+        "operationId": "deletePrivateDatabaseLogSubscription",
         "summary": "Delete a log subscription",
         "description": "Deletes the subscription and stops forwarding Web Cloud Databases logs to the stream.",
         "security": [
@@ -5049,6 +5039,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseLogSubscription",
         "summary": "Get a log subscription",
         "description": "Returns the log kind and the destination stream of a subscription.",
         "security": [
@@ -5113,6 +5104,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/log/url": {
       "post": {
+        "operationId": "createPrivateDatabaseLogUrl",
         "summary": "Generate a temporary log URL",
         "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
         "security": [
@@ -5176,6 +5168,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/metricsToken": {
       "get": {
+        "operationId": "getPrivateDatabaseMetricsToken",
         "summary": "Get a metrics token",
         "description": "Generates a new token at each call and returns it with the endpoint to query the metrics of the service.",
         "security": [
@@ -5229,6 +5222,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/oom": {
       "get": {
+        "operationId": "getPrivateDatabaseOomEvents",
         "summary": "List out-of-memory kill events",
         "description": "Returns the date and the memory size reached for each out-of-memory kill on the service.",
         "security": [
@@ -5285,6 +5279,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/quotaRefresh": {
       "post": {
+        "operationId": "refreshPrivateDatabaseQuota",
         "summary": "Refresh the quota",
         "description": "Recalculates the disk space used by the service. Returns a task to follow the refresh.",
         "security": [
@@ -5338,6 +5333,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/restart": {
       "post": {
+        "operationId": "restartPrivateDatabase",
         "summary": "Restart the service",
         "description": "Restarts the service, which is unavailable for a few seconds. Returns a task to follow the restart.",
         "security": [
@@ -5391,6 +5387,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/serviceInfos": {
       "get": {
+        "operationId": "getPrivateDatabaseServiceInfos",
         "summary": "Get service information",
         "description": "Returns the billing information of the service, such as creation and expiration dates, contacts and renewal settings.",
         "security": [
@@ -5442,6 +5439,7 @@
         ]
       },
       "put": {
+        "operationId": "editPrivateDatabaseServiceInfos",
         "summary": "Update service information",
         "description": "Updates the editable service information, such as the renewal settings.",
         "security": [
@@ -5498,6 +5496,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/tasks": {
       "get": {
+        "operationId": "getAllPrivateDatabaseTasks",
         "summary": "List tasks",
         "description": "Returns the IDs of the tasks of the service.",
         "security": [
@@ -5571,6 +5570,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/tasks/{id}": {
       "get": {
+        "operationId": "getPrivateDatabaseTask",
         "summary": "Get a task",
         "description": "Returns the function, status and dates of the task, and the database, user or dump it works on.",
         "security": [
@@ -5634,6 +5634,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/terminate": {
       "post": {
+        "operationId": "terminatePrivateDatabase",
         "summary": "Request the termination",
         "description": "Starts the termination of the service and sends a confirmation token by email to the admin contact. Confirm it with the termination confirmation.",
         "security": [
@@ -5687,6 +5688,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/user": {
       "get": {
+        "operationId": "getAllPrivateDatabaseUsers",
         "summary": "List users",
         "description": "Returns the names of the users of the service.",
         "security": [
@@ -5743,6 +5745,7 @@
         "x-expanded-response": "HostingPrivateDatabaseUser"
       },
       "post": {
+        "operationId": "createPrivateDatabaseUser",
         "summary": "Create a user",
         "description": "Creates a user on the service, with no rights on any database until a grant is added. The password must be alphanumeric and at least 8 characters long.",
         "security": [
@@ -5807,6 +5810,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/user/{userName}": {
       "delete": {
+        "operationId": "deletePrivateDatabaseUser",
         "summary": "Delete a user",
         "description": "Deletes the user and its grants. The databases are kept.",
         "security": [
@@ -5868,6 +5872,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseUser",
         "summary": "Get a user",
         "description": "Returns the creation date of the user and the databases it is granted on, with its rights.",
         "security": [
@@ -5932,6 +5937,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/user/{userName}/changePassword": {
       "post": {
+        "operationId": "changePrivateDatabaseUserPassword",
         "summary": "Change a user password",
         "description": "Changes the password of the user. The password must be alphanumeric and at least 8 characters long.",
         "security": [
@@ -6005,6 +6011,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/user/{userName}/grant": {
       "get": {
+        "operationId": "getAllPrivateDatabaseUserGrants",
         "summary": "List user grants",
         "description": "Returns the names of the databases the user has a grant on.",
         "security": [
@@ -6070,6 +6077,7 @@
         "x-expanded-response": "HostingPrivateDatabaseUserGrant"
       },
       "post": {
+        "operationId": "createPrivateDatabaseUserGrant",
         "summary": "Create a user grant",
         "description": "Grants the user rights on a database. Returns a task to follow the change.",
         "security": [
@@ -6143,6 +6151,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/user/{userName}/grant/{databaseName}": {
       "delete": {
+        "operationId": "deletePrivateDatabaseUserGrant",
         "summary": "Delete a user grant",
         "description": "Revokes the rights of the user on the database. The user and the database are kept.",
         "security": [
@@ -6213,6 +6222,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseUserGrant",
         "summary": "Get a user grant",
         "description": "Returns the rights of the user on the database and the creation date of the grant.",
         "security": [
@@ -6286,6 +6296,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/user/{userName}/grant/{databaseName}/update": {
       "post": {
+        "operationId": "updatePrivateDatabaseUserGrant",
         "summary": "Update a user grant",
         "description": "Changes the rights of the user on the database. Returns a task to follow the change.",
         "security": [
@@ -6368,6 +6379,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/webhostingNetwork": {
       "delete": {
+        "operationId": "deletePrivateDatabaseWebhostingNetwork",
         "summary": "Disable web hosting network access",
         "description": "Blocks connections from OVHcloud web hostings to the service. Returns a task to follow the change.",
         "security": [
@@ -6419,6 +6431,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseWebhostingNetwork",
         "summary": "Get web hosting network access",
         "description": "Returns whether OVHcloud web hostings can reach the service: enabled, disabled, or being changed.",
         "security": [
@@ -6470,6 +6483,7 @@
         ]
       },
       "post": {
+        "operationId": "enablePrivateDatabaseWebhostingNetwork",
         "summary": "Enable web hosting network access",
         "description": "Allows connections from OVHcloud web hostings to the service. Returns a task to follow the change.",
         "security": [
@@ -6523,6 +6537,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/webs": {
       "get": {
+        "operationId": "getPrivateDatabaseLinkedWebHostings",
         "summary": "List linked web hostings",
         "description": "Returns the service names of the web hostings linked to the service.",
         "security": [
@@ -6579,6 +6594,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/whitelist": {
       "get": {
+        "operationId": "getAllPrivateDatabaseWhitelists",
         "summary": "List allowed IPs",
         "description": "Returns the IPs and IP blocks allowed to access the service.",
         "security": [
@@ -6658,6 +6674,7 @@
         "x-expanded-response": "HostingPrivateDatabaseWhitelist"
       },
       "post": {
+        "operationId": "createPrivateDatabaseWhitelist",
         "summary": "Add an allowed IP",
         "description": "Allows an IP or IP block to access the service port, the SFTP port, or both. Returns a task to follow the change.",
         "security": [
@@ -6721,6 +6738,7 @@
     },
     "/hosting/privateDatabase/{serviceName}/whitelist/{ip}": {
       "delete": {
+        "operationId": "deletePrivateDatabaseWhitelist",
         "summary": "Delete an allowed IP",
         "description": "Removes the IP from the allowed list, so it can no longer access the service.",
         "security": [
@@ -6781,6 +6799,7 @@
         ]
       },
       "get": {
+        "operationId": "getPrivateDatabaseWhitelist",
         "summary": "Get an allowed IP",
         "description": "Returns the name and status of the allowed IP, and whether it can access the service port and the SFTP port.",
         "security": [
@@ -6842,6 +6861,7 @@
         "x-response-identifier": "ip"
       },
       "put": {
+        "operationId": "editPrivateDatabaseWhitelist",
         "summary": "Update an allowed IP",
         "description": "Updates the name of the allowed IP and its access to the service port and the SFTP port.",
         "security": [

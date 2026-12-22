@@ -70,7 +70,7 @@ successful operation
 <tr>
     <td><CopyableCode code="send_connector_id" /></td>
     <td><code>integer</code></td>
-    <td>Custom sendConnectorId used to send mails when SBR is configured (wire: sendConnectorId)</td>
+    <td>Send connector id used to send mails from this account. Setting it removes a legacy sbrDestination (wire: sendConnectorId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="task_pending_id" /></td>
@@ -310,7 +310,7 @@ successful operation
 <tr>
     <td><CopyableCode code="sbr_destination" /></td>
     <td><code>string</code></td>
-    <td>Relay domain address that will be used to all e-mails send from this account (wire: sbrDestination)</td>
+    <td>Deprecated, replaced by sendConnectorId. Legacy relay domain of this account: it can only be removed (null), a new value is refused (wire: sbrDestination)</td>
 </tr>
 <tr>
     <td><CopyableCode code="spam_and_virus_configuration" /></td>
@@ -376,7 +376,7 @@ Exchange mailbox
 <tr>
     <td><CopyableCode code="send_connector_id" /></td>
     <td><code>integer</code></td>
-    <td>Custom sendConnectorId used to send mails when SBR is configured (wire: sendConnectorId)</td>
+    <td>Send connector id used to send mails from this account. Setting it removes a legacy sbrDestination (wire: sendConnectorId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="task_pending_id" /></td>
@@ -616,7 +616,7 @@ Exchange mailbox
 <tr>
     <td><CopyableCode code="sbr_destination" /></td>
     <td><code>string</code></td>
-    <td>Relay domain address that will be used to all e-mails send from this account (wire: sbrDestination)</td>
+    <td>Deprecated, replaced by sendConnectorId. Legacy relay domain of this account: it can only be removed (null), a new value is refused (wire: sbrDestination)</td>
 </tr>
 <tr>
     <td><CopyableCode code="spam_and_virus_configuration" /></td>
@@ -1191,11 +1191,11 @@ todo_date
     - name: sbr_destination
       value: "{{ sbr_destination }}"
       description: |
-        Sender base routing destination domain
+        Deprecated, refused: use sendConnectorId
     - name: send_connector_id
       value: {{ send_connector_id }}
       description: |
-        Send connector id used to send mails when SBR is defined
+        Send connector id used to send mails from this account
     - name: spam_and_virus_configuration
       description: |
         Antispam and Antivirus configuration

@@ -18,7 +18,7 @@ public_cloud_database service documentation.
 
 :::info[Service Summary]
 
-total resources: __52__  
+total resources: __53__  
 
 :::
 
@@ -28,6 +28,7 @@ total resources: __52__
 <a href="/services/public_cloud_database/availabilities/">availabilities</a><br />
 <a href="/services/public_cloud_database/availability_suggestions/">availability_suggestions</a><br />
 <a href="/services/public_cloud_database/backups/">backups</a><br />
+<a href="/services/public_cloud_database/capabilities/">capabilities</a><br />
 <a href="/services/public_cloud_database/capabilities_disks/">capabilities_disks</a><br />
 <a href="/services/public_cloud_database/capabilities_engines/">capabilities_engines</a><br />
 <a href="/services/public_cloud_database/capabilities_flavors/">capabilities_flavors</a><br />

@@ -179,7 +179,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
+    <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td>Returns the volumes of the project.</td>
 </tr>
 <tr>
@@ -187,21 +187,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Creates a volume, blank or from a backup, a snapshot or an image. `volumeType` is required for a blank volume or one created from an image. The source and the encryption can only be set at creation.</td>
+    <td>Creates a volume, blank or from a backup, a snapshot or an image. `volumeType` and `size` are required for a blank volume or one created from an image. The source, the encryption and `bootable` can only be set at creation.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Replaces the volume's target specification as a whole. The body carries the complete desired state of every field `publicCloud.blockStorage.BlockUpdateTargetSpec` exposes (`name`, `size` and `volumeType`), so read the volume first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only fields `location`, `encryption` and `createFrom` cannot be changed once the volume exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` and `size` are both required. `size` can only grow: restate the volume's current size to keep it, or send a larger value to extend it, because shrinking a volume is not supported. Leaving `size` out, or sending 0, is rejected with a 400. Restate `volumeType` to keep it. Sending a different type triggers an online retype (migration).&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the volume's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
+    <td>Changes only the fields `targetSpec` carries, as a JSON merge patch (RFC 7396). A field left out keeps its current value. A field sent as null is removed, when the field can be removed. Use `PUT` to replace the whole target specification.&lt;br /&gt;&lt;br /&gt;`name`, `size` and `volumeType` can be sent alone or together. An empty `targetSpec` changes nothing. When omitted, `name`, `size` and `volumeType` keep the live values of the volume. A null `name` sets the name to an empty string. A null `size` or `volumeType` is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`size` can only grow: send a larger value to extend the volume. Shrinking a volume is not supported, and a `size` of 0 is rejected with a 400. A different `volumeType` triggers an online retype (migration).&lt;br /&gt;&lt;br /&gt;The create-only fields `location`, `encryption` and `createFrom` cannot be changed once the volume exists. Sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the volume's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the volume. A data volume attached to an instance is always detached first, and the instance is kept. Its backups are kept.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while the volume has snapshots. The error lists these snapshots and nothing is deleted. With `force` set to true, these snapshots are deleted, then the volume.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the volume is the boot disk of an instance, or when a volume created from one of its snapshots is still linked to it.&lt;br /&gt;&lt;br /&gt;The volume can be deleted only while its status is `AVAILABLE`, `IN_USE`, `ERROR`, `ERROR_RESTORING` or `ERROR_EXTENDING`. In any other status, the deletion is refused with a 409.</td>
+</tr>
+<tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-targetSpec"><code>targetSpec</code></a></td>
     <td></td>
-    <td>Deletes the volume. An attached volume cannot be deleted: detach it first.</td>
+    <td>Replaces the volume's target specification as a whole. The body carries the complete desired state of every field `publicCloud.blockStorage.BlockUpdateTargetSpec` exposes (`name`, `size` and `volumeType`), so read the volume first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only fields `location`, `encryption` and `createFrom` cannot be changed once the volume exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` and `size` are both required. `size` can only grow: restate the volume's current size to keep it, or send a larger value to extend it, because shrinking a volume is not supported. Leaving `size` out, or sending 0, is rejected with a 400. Restate `volumeType` to keep it. Sending a different type triggers an online retype (migration).&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the volume's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
 </tr>
 <tr>
     <td><a href="#action"><CopyableCode code="action" /></a></td>
@@ -240,6 +247,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to delete the snapshots of the volume, then the volume. When omitted or false, the deletion is refused while the volume has snapshots.</td>
+</tr>
+<tr id="parameter-region">
+    <td><CopyableCode code="region" /></td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -301,6 +318,7 @@ FROM ovh.public_cloud_storage.block_volumes
 WHERE project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE is set
 AND x_pagination_cursor = '{{ x_pagination_cursor }}'
 AND x_pagination_size = '{{ x_pagination_size }}'
+AND region = '{{ region }}'
 ;
 ```
 </TabItem>
@@ -318,7 +336,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a volume, blank or from a backup, a snapshot or an image. `volumeType` is required for a blank volume or one created from an image. The source and the encryption can only be set at creation.
+Creates a volume, blank or from a backup, a snapshot or an image. `volumeType` and `size` are required for a blank volume or one created from an image. The source, the encryption and `bootable` can only be set at creation.
 
 ```sql
 INSERT INTO ovh.public_cloud_storage.block_volumes (
@@ -352,6 +370,7 @@ updated_at
       description: |
         Desired target specification for the volume
       value:
+        bootable: {{ bootable }}
         createFrom:
           backupId: "{{ backupId }}"
           imageId: "{{ imageId }}"
@@ -383,7 +402,7 @@ updated_at
 >
 <TabItem value="update">
 
-Replaces the volume's target specification as a whole. The body carries the complete desired state of every field `publicCloud.blockStorage.BlockUpdateTargetSpec` exposes (`name`, `size` and `volumeType`), so read the volume first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only fields `location`, `encryption` and `createFrom` cannot be changed once the volume exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` and `size` are both required. `size` can only grow: restate the volume's current size to keep it, or send a larger value to extend it, because shrinking a volume is not supported. Leaving `size` out, or sending 0, is rejected with a 400. Restate `volumeType` to keep it. Sending a different type triggers an online retype (migration).&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the volume's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).
+Changes only the fields `targetSpec` carries, as a JSON merge patch (RFC 7396). A field left out keeps its current value. A field sent as null is removed, when the field can be removed. Use `PUT` to replace the whole target specification.&lt;br /&gt;&lt;br /&gt;`name`, `size` and `volumeType` can be sent alone or together. An empty `targetSpec` changes nothing. When omitted, `name`, `size` and `volumeType` keep the live values of the volume. A null `name` sets the name to an empty string. A null `size` or `volumeType` is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`size` can only grow: send a larger value to extend the volume. Shrinking a volume is not supported, and a `size` of 0 is rejected with a 400. A different `volumeType` triggers an online retype (migration).&lt;br /&gt;&lt;br /&gt;The create-only fields `location`, `encryption` and `createFrom` cannot be changed once the volume exists. Sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the volume's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).
 
 ```sql
 UPDATE ovh.public_cloud_storage.block_volumes
@@ -418,12 +437,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the volume. An attached volume cannot be deleted: detach it first.
+Deletes the volume. A data volume attached to an instance is always detached first, and the instance is kept. Its backups are kept.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while the volume has snapshots. The error lists these snapshots and nothing is deleted. With `force` set to true, these snapshots are deleted, then the volume.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the volume is the boot disk of an instance, or when a volume created from one of its snapshots is still linked to it.&lt;br /&gt;&lt;br /&gt;The volume can be deleted only while its status is `AVAILABLE`, `IN_USE`, `ERROR`, `ERROR_RESTORING` or `ERROR_EXTENDING`. In any other status, the deletion is refused with a 409.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.block_volumes
 WHERE id = '{{ id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>
@@ -435,11 +455,28 @@ AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE 
 EXEC variables use wire (API) names.
 
 <Tabs
-    defaultValue="action"
+    defaultValue="replace"
     values={[
+        { label: 'replace', value: 'replace' },
         { label: 'action', value: 'action' }
     ]}
 >
+<TabItem value="replace">
+
+Replaces the volume's target specification as a whole. The body carries the complete desired state of every field `publicCloud.blockStorage.BlockUpdateTargetSpec` exposes (`name`, `size` and `volumeType`), so read the volume first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only fields `location`, `encryption` and `createFrom` cannot be changed once the volume exists. They are deliberately absent from the update model, and sending one is rejected with a 400.&lt;br /&gt;&lt;br /&gt;`name` and `size` are both required. `size` can only grow: restate the volume's current size to keep it, or send a larger value to extend it, because shrinking a volume is not supported. Leaving `size` out, or sending 0, is rejected with a 400. Restate `volumeType` to keep it. Sending a different type triggers an online retype (migration).&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the volume's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).
+
+```sql
+EXEC ovh.public_cloud_storage.block_volumes.replace 
+@id='{{ id }}' --required, 
+@project_id='{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set 
+@@json=
+'{
+"checksum": "{{ checksum }}", 
+"targetSpec": "{{ targetSpec }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="action">
 
 Runs an action on the volume. The only action available is `RESTORE_FROM_BACKUP`, which restores the volume from the backup given in `parameters.backupId`.

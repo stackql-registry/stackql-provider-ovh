@@ -173,11 +173,25 @@ The following methods are available for this resource:
     <td>Get the list of all my dedicated server resources. (Beta version)</td>
 </tr>
 <tr>
+    <td><a href="#update"><CopyableCode code="update" /></a></td>
+    <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-checksum"><code>checksum</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
+    <td></td>
+    <td>Change part of the target specification of the dedicated server resource. A feature the request does not name is left as it is. The request must name at least one feature. Send back the checksum from your latest read: the call is refused if the target specification changed since then. (Beta version)</td>
+</tr>
+<tr>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-checksum"><code>checksum</code></a>, <a href="#parameter-targetSpec"><code>targetSpec</code></a></td>
+    <td></td>
+    <td>Declare the whole target specification of the dedicated server resource. It replaces the one last declared: every feature must be given. Send back the checksum from your latest read: the call is refused if the target specification changed since then. (Beta version)</td>
+</tr>
+<tr>
     <td><a href="#log_url"><CopyableCode code="log_url" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-kind"><code>kind</code></a></td>
     <td></td>
-    <td>Generates a temporary URL to read the logs of one kind. The URL expires. (Beta version)</td>
+    <td>Generates a temporary URL to read the logs of one kind. The URL expires.</td>
 </tr>
 </tbody>
 </table>
@@ -272,19 +286,68 @@ WHERE iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
+## `UPDATE` examples
+
+<Tabs
+    defaultValue="update"
+    values={[
+        { label: 'update', value: 'update' }
+    ]}
+>
+<TabItem value="update">
+
+Change part of the target specification of the dedicated server resource. A feature the request does not name is left as it is. The request must name at least one feature. Send back the checksum from your latest read: the call is refused if the target specification changed since then. (Beta version)
+
+```sql
+UPDATE ovh.dedicated_server_v2.servers
+SET 
+checksum = '{{ checksum }}',
+target_spec = '{{ target_spec }}'
+WHERE 
+service_name = '{{ service_name }}' --required
+AND checksum = '{{ checksum }}' --required
+AND target_spec = '{{ target_spec }}' --required
+RETURNING
+id,
+checksum,
+current_state,
+current_tasks,
+resource_status,
+target_spec;
+```
+</TabItem>
+</Tabs>
+
+
 ## Lifecycle Methods
 
 EXEC variables use wire (API) names.
 
 <Tabs
-    defaultValue="log_url"
+    defaultValue="replace"
     values={[
+        { label: 'replace', value: 'replace' },
         { label: 'log_url', value: 'log_url' }
     ]}
 >
+<TabItem value="replace">
+
+Declare the whole target specification of the dedicated server resource. It replaces the one last declared: every feature must be given. Send back the checksum from your latest read: the call is refused if the target specification changed since then. (Beta version)
+
+```sql
+EXEC ovh.dedicated_server_v2.servers.replace 
+@serviceName='{{ serviceName }}' --required 
+@@json=
+'{
+"checksum": "{{ checksum }}", 
+"targetSpec": "{{ targetSpec }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="log_url">
 
-Generates a temporary URL to read the logs of one kind. The URL expires. (Beta version)
+Generates a temporary URL to read the logs of one kind. The URL expires.
 
 ```sql
 EXEC ovh.dedicated_server_v2.servers.log_url 

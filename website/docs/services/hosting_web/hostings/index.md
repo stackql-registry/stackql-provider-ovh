@@ -78,6 +78,11 @@ successful operation
     <td>Cluster name</td>
 </tr>
 <tr>
+    <td><CopyableCode code="cluster_gateway_ips" /></td>
+    <td><code>array</code></td>
+    <td>Public IPv4 addresses of your cluster gateways. Null when not available in your region. (wire: clusterGatewayIps)</td>
+</tr>
+<tr>
     <td><CopyableCode code="cluster_ip" /></td>
     <td><code>string (ipv4)</code></td>
     <td>This direct ip to your cluster ( usefull for application like api ) (example: 192.0.2.0) (wire: clusterIp)</td>
@@ -149,12 +154,22 @@ successful operation
 </tr>
 <tr>
     <td><CopyableCode code="object_quota" /></td>
-    <td><code>number</code></td>
+    <td><code>integer</code></td>
     <td>objects allowed (wire: objectQuota)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="object_quota_critical" /></td>
+    <td><code>integer</code></td>
+    <td>Number of objects (files and directories) above which the usage of the hosting is reported as critical. Null when the offer has no threshold set. (wire: objectQuotaCritical)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="object_quota_warning" /></td>
+    <td><code>integer</code></td>
+    <td>Number of objects (files and directories) above which the usage of the hosting is reported as warning. Null when the offer has no threshold set. (wire: objectQuotaWarning)</td>
+</tr>
+<tr>
     <td><CopyableCode code="object_used" /></td>
-    <td><code>number</code></td>
+    <td><code>integer</code></td>
     <td>objects used (wire: objectUsed)</td>
 </tr>
 <tr>
@@ -269,6 +284,11 @@ Web Hosting
     <td>Cluster name</td>
 </tr>
 <tr>
+    <td><CopyableCode code="cluster_gateway_ips" /></td>
+    <td><code>array</code></td>
+    <td>Public IPv4 addresses of your cluster gateways. Null when not available in your region. (wire: clusterGatewayIps)</td>
+</tr>
+<tr>
     <td><CopyableCode code="cluster_ip" /></td>
     <td><code>string (ipv4)</code></td>
     <td>This direct ip to your cluster ( usefull for application like api ) (example: 192.0.2.0) (wire: clusterIp)</td>
@@ -340,12 +360,22 @@ Web Hosting
 </tr>
 <tr>
     <td><CopyableCode code="object_quota" /></td>
-    <td><code>number</code></td>
+    <td><code>integer</code></td>
     <td>objects allowed (wire: objectQuota)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="object_quota_critical" /></td>
+    <td><code>integer</code></td>
+    <td>Number of objects (files and directories) above which the usage of the hosting is reported as critical. Null when the offer has no threshold set. (wire: objectQuotaCritical)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="object_quota_warning" /></td>
+    <td><code>integer</code></td>
+    <td>Number of objects (files and directories) above which the usage of the hosting is reported as warning. Null when the offer has no threshold set. (wire: objectQuotaWarning)</td>
+</tr>
+<tr>
     <td><CopyableCode code="object_used" /></td>
-    <td><code>number</code></td>
+    <td><code>integer</code></td>
     <td>objects used (wire: objectUsed)</td>
 </tr>
 <tr>
@@ -593,6 +623,7 @@ service_name,
 available_boost_offer,
 boost_offer,
 cluster,
+cluster_gateway_ips,
 cluster_ip,
 cluster_ipv_6,
 countries_ip,
@@ -608,6 +639,8 @@ iam,
 last_ovh_config_scan,
 multiple_ssl,
 object_quota,
+object_quota_critical,
+object_quota_warning,
 object_used,
 offer,
 operating_system,
@@ -639,6 +672,7 @@ service_name,
 available_boost_offer,
 boost_offer,
 cluster,
+cluster_gateway_ips,
 cluster_ip,
 cluster_ipv_6,
 countries_ip,
@@ -654,6 +688,8 @@ iam,
 last_ovh_config_scan,
 multiple_ssl,
 object_quota,
+object_quota_critical,
+object_quota_warning,
 object_used,
 offer,
 operating_system,

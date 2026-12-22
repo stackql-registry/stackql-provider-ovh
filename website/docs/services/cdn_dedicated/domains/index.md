@@ -389,7 +389,12 @@ Flush the domain cache
 ```sql
 EXEC ovh.cdn_dedicated.domains.flush 
 @domain='{{ domain }}' --required, 
-@serviceName='{{ serviceName }}' --required
+@serviceName='{{ serviceName }}' --required 
+@@json=
+'{
+"mode": "{{ mode }}", 
+"pattern": "{{ pattern }}"
+}'
 ;
 ```
 </TabItem>

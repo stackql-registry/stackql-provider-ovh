@@ -113,21 +113,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-contract_reference"><code>contract_reference</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a number range</td>
+    <td>Get a number range. Returns the number range of the mandate: its phone range prefix and its description, which can be updated.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-contract_reference"><code>contract_reference</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List mandate number ranges</td>
+    <td>List mandate number ranges. Returns the prefixes of the number ranges covered by the VNO mandate. Get a range for its description.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-contract_reference"><code>contract_reference</code></a>, <a href="#parameter-prefix"><code>prefix</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update a number range</td>
+    <td>Update a number range. Updates the description of the number range of the mandate. The prefix cannot be changed.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a number range
+Get a number range. Returns the number range of the mandate: its phone range prefix and its description, which can be updated.
 
 ```sql
 SELECT
@@ -205,7 +205,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List mandate number ranges
+List mandate number ranges. Returns the prefixes of the number ranges covered by the VNO mandate. Get a range for its description.
 
 ```sql
 SELECT
@@ -232,7 +232,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="update">
 
-Update a number range
+Update a number range. Updates the description of the number range of the mandate. The prefix cannot be changed.
 
 ```sql
 UPDATE ovh.telephony.carrier_sip_vno_ranges

@@ -18,24 +18,28 @@ storage service documentation.
 
 :::info[Service Summary]
 
-total resources: __17__  
+total resources: __21__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
+<a href="/services/storage/nasha_networks/">nasha_networks</a><br />
 <a href="/services/storage/nasha_service_infos/">nasha_service_infos</a><br />
+<a href="/services/storage/nasha_share_access_paths/">nasha_share_access_paths</a><br />
+<a href="/services/storage/nasha_share_acls/">nasha_share_acls</a><br />
+<a href="/services/storage/nasha_shares/">nasha_shares</a><br />
 <a href="/services/storage/nashas/">nashas</a><br />
 <a href="/services/storage/netapp_capabilities_products/">netapp_capabilities_products</a><br />
 <a href="/services/storage/netapp_metrics_tokens/">netapp_metrics_tokens</a><br />
 <a href="/services/storage/netapp_networks/">netapp_networks</a><br />
 <a href="/services/storage/netapp_product_update_options/">netapp_product_update_options</a><br />
-<a href="/services/storage/netapp_service_infos/">netapp_service_infos</a><br />
-<a href="/services/storage/netapp_share_access_paths/">netapp_share_access_paths</a><br />
-<a href="/services/storage/netapp_share_acls/">netapp_share_acls</a>
+<a href="/services/storage/netapp_service_infos/">netapp_service_infos</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/storage/netapp_share_access_paths/">netapp_share_access_paths</a><br />
+<a href="/services/storage/netapp_share_acls/">netapp_share_acls</a><br />
 <a href="/services/storage/netapp_share_replication_services_compatibilities/">netapp_share_replication_services_compatibilities</a><br />
 <a href="/services/storage/netapp_share_replications/">netapp_share_replications</a><br />
 <a href="/services/storage/netapp_share_snapshot_policies/">netapp_share_snapshot_policies</a><br />

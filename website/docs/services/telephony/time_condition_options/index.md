@@ -126,14 +126,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get time condition options</td>
+    <td>Get time condition options. Returns the time condition options of the service: status and routing outside time slots.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Update time condition options</td>
+    <td>Update time condition options. Updates the time condition options: global status, the action (voicemail or number) of each slot and when unavailable, and the timeout.</td>
 </tr>
 </tbody>
 </table>
@@ -179,7 +179,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get time condition options
+Get time condition options. Returns the time condition options of the service: status and routing outside time slots.
 
 ```sql
 SELECT
@@ -212,7 +212,7 @@ AND service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Update time condition options
+Update time condition options. Updates the time condition options: global status, the action (voicemail or number) of each slot and when unavailable, and the timeout.
 
 ```sql
 UPDATE ovh.telephony.time_condition_options

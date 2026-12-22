@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns suggested combinations of Analytics engine, version, plan, flavor and region. The default suggestion is marked. (Beta version)</td>
+    <td>Returns suggested combinations of Analytics engine, version, plan, flavor and region. The default suggestion is marked.</td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns suggested combinations of Analytics engine, version, plan, flavor and region. The default suggestion is marked. (Beta version)
+Returns suggested combinations of Analytics engine, version, plan, flavor and region. The default suggestion is marked.
 
 ```sql
 SELECT

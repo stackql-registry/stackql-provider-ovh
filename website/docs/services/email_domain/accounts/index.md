@@ -78,6 +78,16 @@ successful operation
     <td>If true your account is blocked (wire: isBlocked)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="is_inactive" /></td>
+    <td><code>boolean</code></td>
+    <td>If true your account is inactive (wire: isInactive)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="last_login" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Date of last account activity (wire: lastLogin)</td>
+</tr>
+<tr>
     <td><CopyableCode code="size" /></td>
     <td><code>integer</code></td>
     <td>Size of your account in bytes</td>
@@ -122,6 +132,16 @@ Account List
     <td><CopyableCode code="is_blocked" /></td>
     <td><code>boolean</code></td>
     <td>If true your account is blocked (wire: isBlocked)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="is_inactive" /></td>
+    <td><code>boolean</code></td>
+    <td>If true your account is inactive (wire: isInactive)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="last_login" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Date of last account activity (wire: lastLogin)</td>
 </tr>
 <tr>
     <td><CopyableCode code="size" /></td>
@@ -271,6 +291,8 @@ description,
 domain,
 email,
 is_blocked,
+is_inactive,
+last_login,
 size
 FROM ovh.email_domain.accounts
 WHERE account_name = '{{ account_name }}' -- required
@@ -289,6 +311,8 @@ description,
 domain,
 email,
 is_blocked,
+is_inactive,
+last_login,
 size
 FROM ovh.email_domain.accounts
 WHERE domain = '{{ domain }}' -- required

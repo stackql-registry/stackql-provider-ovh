@@ -153,28 +153,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-database_id"><code>database_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns the database name and whether it is the engine default database. (Beta version)</td>
+    <td>Returns the database name and whether it is the engine default database.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a></td>
-    <td>Returns the databases of the service, including the engine default database. (Beta version)</td>
+    <td>Returns the databases of the service, including the engine default database.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Creates a database with the given name. (Beta version)</td>
+    <td>Creates a database with the given name.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-database_id"><code>database_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Permanently deletes the database. The engine default database cannot be deleted. (Beta version)</td>
+    <td>Permanently deletes the database. The engine default database cannot be deleted.</td>
 </tr>
 </tbody>
 </table>
@@ -236,7 +236,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the database name and whether it is the engine default database. (Beta version)
+Returns the database name and whether it is the engine default database.
 
 ```sql
 SELECT
@@ -255,7 +255,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the databases of the service, including the engine default database. (Beta version)
+Returns the databases of the service, including the engine default database.
 
 ```sql
 SELECT
@@ -287,7 +287,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates a database with the given name. (Beta version)
+Creates a database with the given name.
 
 ```sql
 INSERT INTO ovh.public_cloud_database.postgresql_databases (
@@ -340,7 +340,7 @@ updated_at
 >
 <TabItem value="delete">
 
-Permanently deletes the database. The engine default database cannot be deleted. (Beta version)
+Permanently deletes the database. The engine default database cannot be deleted.
 
 ```sql
 DELETE FROM ovh.public_cloud_database.postgresql_databases

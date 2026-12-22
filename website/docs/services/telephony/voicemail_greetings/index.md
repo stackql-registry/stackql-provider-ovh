@@ -123,35 +123,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a greeting</td>
+    <td>Get a greeting. Returns the custom greeting: its identifier, the callee number and the greeting folder (unavail, busy, greet or temp).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-dir"><code>dir</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List greetings</td>
+    <td>List greetings. Returns the identifiers of the custom greetings of the voicemail, filtered by folder. Greetings can also be added with this route.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-dir"><code>dir</code></a>, <a href="#parameter-document_id"><code>document_id</code></a></td>
     <td></td>
-    <td>Upload a greeting</td>
+    <td>Upload a greeting. Uploads a sound file from /me/document as a custom greeting, in the given greeting folder. Returns the task identifier.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Delete a greeting</td>
+    <td>Delete a greeting. Deletes the custom greeting. It is no longer played to callers who reach the voicemail.</td>
 </tr>
 <tr>
     <td><a href="#move"><CopyableCode code="move" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-billingAccount"><code>billingAccount</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-serviceName"><code>serviceName</code></a>, <a href="#parameter-dir"><code>dir</code></a></td>
     <td></td>
-    <td>Move a greeting</td>
+    <td>Move a greeting. Moves the greeting to another greeting folder: unavail, busy, greet or temp. The folder sets when the greeting is played.</td>
 </tr>
 </tbody>
 </table>
@@ -223,7 +223,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a greeting
+Get a greeting. Returns the custom greeting: its identifier, the callee number and the greeting folder (unavail, busy, greet or temp).
 
 ```sql
 SELECT
@@ -239,7 +239,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List greetings
+List greetings. Returns the identifiers of the custom greetings of the voicemail, filtered by folder. Greetings can also be added with this route.
 
 ```sql
 SELECT
@@ -268,7 +268,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Upload a greeting
+Upload a greeting. Uploads a sound file from /me/document as a custom greeting, in the given greeting folder. Returns the task identifier.
 
 ```sql
 INSERT INTO ovh.telephony.voicemail_greetings (
@@ -321,7 +321,7 @@ SELECT
 >
 <TabItem value="delete">
 
-Delete a greeting
+Delete a greeting. Deletes the custom greeting. It is no longer played to callers who reach the voicemail.
 
 ```sql
 DELETE FROM ovh.telephony.voicemail_greetings
@@ -346,7 +346,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="move">
 
-Move a greeting
+Move a greeting. Moves the greeting to another greeting folder: unavail, busy, greet or temp. The folder sets when the greeting is played.
 
 ```sql
 EXEC ovh.telephony.voicemail_greetings.move 

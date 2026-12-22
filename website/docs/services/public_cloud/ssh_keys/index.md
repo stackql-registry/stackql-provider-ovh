@@ -147,14 +147,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-public_key"><code>public_key</code></a></td>
     <td></td>
-    <td>Stores an SSH public key under a name that is unique in the project. Use this name to install the key on an instance at creation.</td>
+    <td>Stores an SSH public key under a name that is unique in the project. Use this name to install the key on an instance at creation. The name uses 1 to 255 letters, digits, spaces, `_` or `-`, with no space at the start or the end. The public key is one line of a .pub file. At the first instance created with the key in a region, the key is copied to that region. A key of the same name that holds another public key there is replaced.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the SSH key from the project. Instances created with this key keep it.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the SSH key in the background. Every SSH key of this name in the project is deleted in every region, whatever public key it holds and even when it was not created through this API. Then the key itself is deleted. For example, a key named `default` created in GRA11 with another tool and a key named `default` in BHS5 with another public key are both deleted. Until the key answers 404, its name cannot be used again, and a create with that name returns 409. Instances created with these keys keep them.</td>
 </tr>
 </tbody>
 </table>
@@ -186,6 +186,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
+</tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -256,7 +261,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Stores an SSH public key under a name that is unique in the project. Use this name to install the key on an instance at creation.
+Stores an SSH public key under a name that is unique in the project. Use this name to install the key on an instance at creation. The name uses 1 to 255 letters, digits, spaces, `_` or `-`, with no space at the start or the end. The public key is one line of a .pub file. At the first instance created with the key in a region, the key is copied to that region. A key of the same name that holds another public key there is replaced.
 
 ```sql
 INSERT INTO ovh.public_cloud.ssh_keys (
@@ -287,11 +292,11 @@ updated_at
     - name: name
       value: "{{ name }}"
       description: |
-        Unique name for the SSH key
+        Name of the SSH key, unique in the project. From 1 to 255 letters, digits, spaces, \`_\` or \`-\`, with no space at the start or the end.
     - name: public_key
       value: "{{ public_key }}"
       description: |
-        SSH public key content
+        SSH public key, as one line of a \`.pub\` file in the format \`<type> <base64 key data> [comment]\`
 `}</CodeBlock>
 
 </TabItem>
@@ -308,12 +313,13 @@ updated_at
 >
 <TabItem value="delete">
 
-Deletes the SSH key from the project. Instances created with this key keep it.
+Deletes the SSH key in the background. Every SSH key of this name in the project is deleted in every region, whatever public key it holds and even when it was not created through this API. Then the key itself is deleted. For example, a key named `default` created in GRA11 with another tool and a key named `default` in BHS5 with another public key are both deleted. Until the key answers 404, its name cannot be used again, and a create with that name returns 409. Instances created with these keys keep them.
 
 ```sql
 DELETE FROM ovh.public_cloud.ssh_keys
 WHERE name = '{{ name }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

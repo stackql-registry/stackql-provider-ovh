@@ -6924,7 +6924,7 @@
     "/dedicatedCloud": {
       "get": {
         "summary": "List Managed VMware vSphere services",
-        "description": "List Managed VMware vSphere services. Returns the names of your services. Filter by IAM tags with `iamTags`.",
+        "description": "List Managed VMware vSphere services. Returns the names of the services of the account. Filter by IAM tags with `iamTags`.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -7005,7 +7005,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7048,7 +7049,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7086,7 +7088,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7139,7 +7142,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7194,7 +7198,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7256,7 +7261,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7311,7 +7317,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7374,7 +7381,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7438,7 +7446,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7494,7 +7503,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7558,7 +7568,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -7696,6 +7707,7 @@
     "/dedicatedCloud/{serviceName}/allowedNetwork": {
       "get": {
         "summary": "List allowed networks",
+        "description": "List allowed networks. Returns the IDs of the networks allowed through the infrastructure firewall. They apply only when the service access policy is `filtered`.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -7731,7 +7743,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -7806,7 +7819,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -7867,7 +7881,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Access Control@@@30"
           ]
         ],
         "x-badges": [
@@ -7925,7 +7940,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -7993,7 +8009,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@40"
+            "Managed VMware vSphere",
+            "Access Control@@@40"
           ]
         ],
         "x-badges": [
@@ -8073,7 +8090,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -8143,7 +8161,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -8233,7 +8252,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -8321,7 +8341,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -8378,6 +8399,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -8443,6 +8469,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -8512,7 +8543,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@10"
           ]
         ],
         "x-badges": [
@@ -8790,7 +8823,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -8846,7 +8880,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -8985,7 +9020,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -9060,7 +9096,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter@@@20"
           ]
         ],
         "x-badges": [
@@ -9122,7 +9159,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Datacenter@@@30"
           ]
         ],
         "x-badges": [
@@ -9182,7 +9220,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -9252,7 +9291,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@40"
+            "Managed VMware vSphere",
+            "Datacenter@@@40"
           ]
         ],
         "x-badges": [
@@ -9316,6 +9356,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -9404,6 +9449,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -9467,6 +9517,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -9579,6 +9634,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -9642,6 +9702,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -9727,6 +9792,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -9790,6 +9860,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -9858,6 +9933,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -9921,6 +10001,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -9992,6 +10077,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -10071,6 +10161,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -10135,6 +10230,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -10198,7 +10298,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -10270,7 +10371,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -10343,7 +10445,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -10424,7 +10528,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -10495,7 +10601,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Datacenter@@@30"
           ]
         ],
         "x-badges": [
@@ -10563,7 +10670,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter@@@20"
           ]
         ],
         "x-badges": [
@@ -10632,7 +10740,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@40"
+            "Managed VMware vSphere",
+            "Datacenter@@@40"
           ]
         ],
         "x-badges": [
@@ -10719,6 +10828,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -10821,6 +10935,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -10883,6 +11002,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -10966,6 +11090,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -11038,6 +11167,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -11102,6 +11236,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -11205,6 +11344,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -11269,6 +11413,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -11332,6 +11481,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -11394,6 +11548,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -11479,6 +11638,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -11544,6 +11708,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -11630,6 +11799,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -11738,6 +11912,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -11801,6 +11980,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -11863,6 +12047,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -11959,6 +12148,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -12041,6 +12235,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -12113,6 +12312,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -12177,6 +12381,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -12280,6 +12489,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -12343,6 +12557,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -12409,6 +12628,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Zerto"
           ]
         ],
@@ -12496,6 +12720,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Zerto"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Zerto"
           ]
         ],
         "x-badges": [
@@ -12560,7 +12789,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -12632,7 +12863,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -12703,7 +12936,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -12774,7 +13009,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@20"
           ]
         ],
         "x-badges": [
@@ -12849,7 +13086,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -12928,7 +13167,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -12948,6 +13189,7 @@
     "/dedicatedCloud/{serviceName}/datacenter/{datacenterId}/filer/{filerId}/remove": {
       "post": {
         "summary": "Remove a datastore",
+        "description": "Remove a datastore. Removes the datastore and its data: move the virtual machines first. Returns a task to track progress.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -12998,7 +13240,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@20"
           ]
         ],
         "x-badges": [
@@ -13087,7 +13331,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -13167,7 +13412,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -13267,7 +13513,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -13365,7 +13612,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -13429,7 +13677,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@10"
           ]
         ],
         "x-badges": [
@@ -13501,7 +13751,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@10"
           ]
         ],
         "x-badges": [
@@ -13591,7 +13843,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@20"
           ]
         ],
         "x-badges": [
@@ -13666,7 +13920,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@10"
           ]
         ],
         "x-badges": [
@@ -13686,6 +13942,7 @@
     "/dedicatedCloud/{serviceName}/datacenter/{datacenterId}/host/{hostId}/location": {
       "get": {
         "summary": "Get the host location",
+        "description": "Get the host location. Returns the OVHcloud datacenter, room and rack of the host, not its vSphere datacenter.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -13736,7 +13993,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@10"
           ]
         ],
         "x-badges": [
@@ -13756,6 +14015,7 @@
     "/dedicatedCloud/{serviceName}/datacenter/{datacenterId}/host/{hostId}/remove": {
       "post": {
         "summary": "Remove a host",
+        "description": "Remove a host. Removes the host from the datacenter. To replace a faulty host instead, request a spare with `addHostSpare`. Returns a task to track progress.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -13806,7 +14066,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@20"
           ]
         ],
         "x-badges": [
@@ -13876,7 +14138,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@10"
           ]
         ],
         "x-badges": [
@@ -13946,7 +14210,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@10"
           ]
         ],
         "x-badges": [
@@ -14016,7 +14282,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@20"
           ]
         ],
         "x-badges": [
@@ -14103,7 +14371,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@20"
           ]
         ],
         "x-badges": [
@@ -14192,7 +14462,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -14272,7 +14543,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -14372,7 +14644,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -14470,7 +14743,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -14534,7 +14808,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@10"
           ]
         ],
         "x-badges": [
@@ -14553,6 +14829,7 @@
       },
       "post": {
         "summary": "Create an edge node",
+        "description": "Create an edge node. Adds an NSX-T edge node to the datacenter, up to the maximum given by `nsxtEdgesScalingCapabilities`. Returns a task to track progress.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -14594,7 +14871,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@20"
           ]
         ],
         "x-badges": [
@@ -14665,7 +14944,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@30"
           ]
         ],
         "x-badges": [
@@ -14733,7 +15014,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@10"
           ]
         ],
         "x-badges": [
@@ -14824,7 +15107,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@20"
           ]
         ],
         "x-badges": [
@@ -14895,7 +15180,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@10"
           ]
         ],
         "x-badges": [
@@ -14966,7 +15253,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@10"
           ]
         ],
         "x-badges": [
@@ -15037,7 +15326,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@20"
           ]
         ],
         "x-badges": [
@@ -15124,7 +15415,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@20"
           ]
         ],
         "x-badges": [
@@ -15185,7 +15478,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@10"
           ]
         ],
         "x-badges": [
@@ -15247,7 +15542,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@10"
           ]
         ],
         "x-badges": [
@@ -15328,7 +15625,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@20"
           ]
         ],
         "x-badges": [
@@ -15413,7 +15712,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@20"
           ]
         ],
         "x-badges": [
@@ -15478,7 +15779,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -15543,7 +15846,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Hosts@@@10"
           ]
         ],
         "x-badges": [
@@ -15605,7 +15910,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -15667,7 +15973,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter@@@20"
           ]
         ],
         "x-badges": [
@@ -15758,7 +16065,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter@@@20"
           ]
         ],
         "x-badges": [
@@ -15848,7 +16156,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter@@@20"
           ]
         ],
         "x-badges": [
@@ -15929,7 +16238,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "NSX Edge Nodes@@@20"
           ]
         ],
         "x-badges": [
@@ -16009,7 +16320,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -16080,7 +16392,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -16171,7 +16484,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -16260,7 +16574,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -16324,7 +16639,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Virtual Machines@@@10"
           ]
         ],
         "x-badges": [
@@ -16396,7 +16713,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Virtual Machines@@@10"
           ]
         ],
         "x-badges": [
@@ -16473,6 +16792,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -16571,6 +16895,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -16647,6 +16976,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -16747,6 +17081,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -16826,6 +17165,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -16913,6 +17257,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -17019,6 +17368,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -17090,6 +17444,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -17180,7 +17539,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Virtual Machines@@@20"
           ]
         ],
         "x-badges": [
@@ -17275,6 +17636,11 @@
             "Managed VMware",
             "Managed VMware vSphere",
             "Backup & Replication",
+            "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
             "Veeam Managed Backup"
           ]
         ],
@@ -17371,6 +17737,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -17460,7 +17831,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Virtual Machines@@@20"
           ]
         ],
         "x-badges": [
@@ -17531,7 +17904,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Virtual Machines@@@20"
           ]
         ],
         "x-badges": [
@@ -17633,6 +18008,11 @@
             "Managed VMware vSphere",
             "Backup & Replication",
             "Veeam Managed Backup"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Veeam Managed Backup"
           ]
         ],
         "x-badges": [
@@ -17727,7 +18107,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Virtual Machines@@@20"
           ]
         ],
         "x-badges": [
@@ -17800,7 +18182,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Virtual Machines@@@10"
           ]
         ],
         "x-badges": [
@@ -17857,7 +18241,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -17917,7 +18302,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -18043,7 +18429,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -18109,7 +18496,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Access Control@@@30"
           ]
         ],
         "x-badges": [
@@ -18173,7 +18561,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -18272,7 +18661,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -18357,7 +18747,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -18442,7 +18833,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -18497,7 +18889,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -18560,7 +18954,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -18622,7 +19018,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -18684,7 +19082,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@20"
           ]
         ],
         "x-badges": [
@@ -18750,7 +19150,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -18820,7 +19222,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@10"
           ]
         ],
         "x-badges": [
@@ -18840,6 +19244,7 @@
     "/dedicatedCloud/{serviceName}/filer/{filerId}/remove": {
       "post": {
         "summary": "Remove a datastore",
+        "description": "Remove a datastore. Removes the datastore and its data: move the virtual machines first. Returns a task to track progress.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -18881,7 +19286,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@20"
           ]
         ],
         "x-badges": [
@@ -18961,7 +19368,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -19032,7 +19440,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -19123,7 +19532,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -19212,7 +19622,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -19264,7 +19675,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -19317,7 +19729,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -19510,7 +19923,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -19562,7 +19976,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -19619,7 +20034,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -19676,7 +20092,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -19696,6 +20113,7 @@
     "/dedicatedCloud/{serviceName}/hcx/disable": {
       "post": {
         "summary": "Disable HCX",
+        "description": "Disable HCX. Disables the HCX option. To enable it again, order the option with `/order/cart/{cartId}/privateCloud`. Returns a task to track progress.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -19728,7 +20146,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -19785,7 +20204,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -19837,7 +20257,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -19894,7 +20315,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -19951,7 +20373,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -20008,7 +20431,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -20065,7 +20489,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -20117,7 +20542,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -20174,7 +20600,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -20231,7 +20658,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -20288,7 +20716,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -20345,7 +20774,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -20397,7 +20827,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -20469,7 +20900,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -20521,7 +20953,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -20573,7 +21006,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -20625,7 +21059,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -20677,7 +21112,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -20732,7 +21168,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -20794,7 +21231,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -20859,7 +21297,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -20939,7 +21378,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -21010,7 +21450,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -21101,7 +21542,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -21190,7 +21632,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -21242,7 +21685,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -21297,7 +21741,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -21359,7 +21804,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -21414,7 +21860,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -21477,7 +21924,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -21532,7 +21980,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Logs@@@10"
           ]
         ],
         "x-badges": [
@@ -21594,7 +22043,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Logs@@@10"
           ]
         ],
         "x-badges": [
@@ -21659,7 +22109,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Logs@@@10"
           ]
         ],
         "x-badges": [
@@ -21678,7 +22129,7 @@
       },
       "post": {
         "summary": "Create a log subscription",
-        "description": "Create a log subscription. Sends the logs of a kind to a Logs Data Platform stream. Returns the operation ID.",
+        "description": "Create a log subscription. Sends the logs of a kind to a Logs Data Platform stream. The log forwarder option must be enabled first. Returns the operation ID.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -21736,7 +22187,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Logs@@@20"
           ]
         ],
         "x-badges": [
@@ -21803,7 +22255,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Logs@@@30"
           ]
         ],
         "x-badges": [
@@ -21863,7 +22316,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Logs@@@10"
           ]
         ],
         "x-badges": [
@@ -21935,7 +22389,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Logs@@@20"
           ]
         ],
         "x-badges": [
@@ -21987,7 +22442,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Logs@@@10"
           ]
         ],
         "x-badges": [
@@ -22039,7 +22495,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Logs@@@10"
           ]
         ],
         "x-badges": [
@@ -22091,7 +22548,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Logs@@@10"
           ]
         ],
         "x-badges": [
@@ -22143,7 +22601,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Logs@@@20"
           ]
         ],
         "x-badges": [
@@ -22163,6 +22622,7 @@
     "/dedicatedCloud/{serviceName}/logForwarder/enable": {
       "post": {
         "summary": "Enable the log forwarder",
+        "description": "Enable the log forwarder. Enables the log forwarder option, required to create log subscriptions. Returns a task to track progress.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -22195,7 +22655,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Logs@@@20"
           ]
         ],
         "x-badges": [
@@ -22247,7 +22708,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -22299,7 +22761,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -22356,7 +22819,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -22413,7 +22877,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -22470,7 +22935,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -22527,7 +22993,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -22580,7 +23047,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -22652,7 +23120,9 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Datacenter",
+            "Datastores@@@20"
           ]
         ],
         "x-badges": [
@@ -22708,7 +23178,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -22761,7 +23232,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -22813,7 +23285,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -22870,7 +23343,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -22927,7 +23401,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -22984,7 +23459,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -23041,7 +23517,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -23094,7 +23571,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -23149,7 +23627,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -23211,7 +23690,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -23230,6 +23710,7 @@
     },
     "/dedicatedCloud/{serviceName}/sap": {
       "get": {
+        "operationId": "getAllDedicatedCloudSaps",
         "summary": "List pre-installation tasks",
         "description": "Returns the pre-installation tasks of the service and their status.",
         "security": [
@@ -23298,6 +23779,7 @@
         "x-expanded-response": "DedicatedCloudSapWithIAM"
       },
       "post": {
+        "operationId": "createDedicatedCloudSap",
         "summary": "Create a pre-installation task",
         "description": "Starts a task that deploys the SAP HANA and application server virtual machines in a datacenter of the service, then installs SAP HANA and the SAP system. Only one task can run at a time on the service. To check the parameters without starting a task, use the validate endpoint.",
         "security": [
@@ -23495,6 +23977,7 @@
     },
     "/dedicatedCloud/{serviceName}/sap/{taskId}": {
       "delete": {
+        "operationId": "deleteDedicatedCloudSap",
         "summary": "Delete a pre-installation task",
         "description": "Deletes the task. The virtual machines it deployed are kept.",
         "security": [
@@ -23548,6 +24031,7 @@
         ]
       },
       "get": {
+        "operationId": "getDedicatedCloudSap",
         "summary": "Get a pre-installation task",
         "description": "Returns the status of the task and of each step, from virtual machine deployment to SAP installation, with an error message if a step fails.",
         "security": [
@@ -23643,7 +24127,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -23715,7 +24200,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -23777,7 +24263,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -23832,7 +24319,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -23904,7 +24392,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -24063,7 +24552,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -24118,7 +24608,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -24180,7 +24671,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -24235,7 +24727,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -24297,7 +24790,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -24378,7 +24872,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -24440,7 +24935,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -24522,7 +25018,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -24602,7 +25099,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -24711,7 +25209,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -24787,7 +25286,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -24848,7 +25348,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Access Control@@@30"
           ]
         ],
         "x-badges": [
@@ -24908,7 +25409,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Access Control@@@10"
           ]
         ],
         "x-badges": [
@@ -24985,7 +25487,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Access Control@@@20"
           ]
         ],
         "x-badges": [
@@ -25042,7 +25545,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -25111,7 +25615,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -25174,7 +25679,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Users@@@10"
           ]
         ],
         "x-badges": [
@@ -25307,7 +25813,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Users@@@20"
           ]
         ],
         "x-badges": [
@@ -25327,6 +25834,7 @@
     "/dedicatedCloud/{serviceName}/user/{userId}": {
       "delete": {
         "summary": "Delete a user",
+        "description": "Delete a user. Deletes the user. To block its access without deleting it, use `disable` instead. Returns a task to track progress.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -25367,7 +25875,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Users@@@30"
           ]
         ],
         "x-badges": [
@@ -25426,7 +25935,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Users@@@10"
           ]
         ],
         "x-badges": [
@@ -25504,7 +26014,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Users@@@20"
           ]
         ],
         "x-badges": [
@@ -25625,7 +26136,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Users@@@20"
           ]
         ],
         "x-badges": [
@@ -25706,7 +26218,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Users@@@20"
           ]
         ],
         "x-badges": [
@@ -25767,7 +26280,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Users@@@20"
           ]
         ],
         "x-badges": [
@@ -25828,7 +26342,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Users@@@20"
           ]
         ],
         "x-badges": [
@@ -25891,7 +26406,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Users@@@10"
           ]
         ],
         "x-badges": [
@@ -25984,7 +26500,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Users@@@20"
           ]
         ],
         "x-badges": [
@@ -26053,7 +26570,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Users@@@30"
           ]
         ],
         "x-badges": [
@@ -26120,7 +26638,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Users@@@10"
           ]
         ],
         "x-badges": [
@@ -26183,7 +26702,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Users@@@10"
           ]
         ],
         "x-badges": [
@@ -26253,7 +26773,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Users@@@10"
           ]
         ],
         "x-badges": [
@@ -26330,7 +26851,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@40"
+            "Managed VMware vSphere",
+            "Users@@@40"
           ]
         ],
         "x-badges": [
@@ -26409,7 +26931,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -26479,7 +27002,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -26569,7 +27093,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -26657,7 +27182,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -26710,7 +27236,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -26762,7 +27289,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -26817,7 +27345,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -26894,7 +27423,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -26949,7 +27479,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -27010,7 +27541,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -27062,7 +27594,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Encryption@@@10"
           ]
         ],
         "x-badges": [
@@ -27117,7 +27650,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Encryption@@@10"
           ]
         ],
         "x-badges": [
@@ -27197,7 +27731,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Encryption@@@20"
           ]
         ],
         "x-badges": [
@@ -27258,7 +27793,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Encryption@@@30"
           ]
         ],
         "x-badges": [
@@ -27318,7 +27854,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Encryption@@@10"
           ]
         ],
         "x-badges": [
@@ -27403,7 +27940,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Encryption@@@20"
           ]
         ],
         "x-badges": [
@@ -27456,7 +27994,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -27511,7 +28050,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -27531,8 +28071,8 @@
     },
     "/dedicatedCloud/{serviceName}/vrack/{vrack}": {
       "delete": {
-        "summary": "Detach a service",
-        "description": "Detach a service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.",
+        "summary": "Detach a Managed VMware vSphere service",
+        "description": "Detach a Managed VMware vSphere service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -27574,7 +28114,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Datacenter@@@30"
           ]
         ],
         "x-badges": [
@@ -27591,7 +28132,7 @@
         ]
       },
       "get": {
-        "summary": "Get a service. Returns the attached Hosted Private Cloud service and its vRack.",
+        "summary": "Get an attached Managed VMware vSphere service",
         "security": [
           {
             "oAuth2AuthCode": []
@@ -27633,7 +28174,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Datacenter@@@10"
           ]
         ],
         "x-badges": [
@@ -27686,7 +28228,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -27739,7 +28282,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -27792,7 +28336,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -27849,7 +28394,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -27906,7 +28452,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -27962,7 +28509,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -28042,7 +28590,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -28104,7 +28653,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@30"
+            "Managed VMware vSphere",
+            "Operations@@@30"
           ]
         ],
         "x-badges": [
@@ -28164,7 +28714,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@10"
+            "Managed VMware vSphere",
+            "Operations@@@10"
           ]
         ],
         "x-badges": [
@@ -28242,7 +28793,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [
@@ -28311,7 +28863,8 @@
           [
             "Private Cloud",
             "Managed VMware",
-            "Managed VMware vSphere@@@20"
+            "Managed VMware vSphere",
+            "Operations@@@20"
           ]
         ],
         "x-badges": [

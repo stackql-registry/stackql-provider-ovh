@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-datacenter_id"><code>datacenter_id</code></a>, <a href="#parameter-host_id"><code>host_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get the host location</td>
+    <td>Get the host location. Returns the OVHcloud datacenter, room and rack of the host, not its vSphere datacenter.</td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +142,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the host location
+Get the host location. Returns the OVHcloud datacenter, room and rack of the host, not its vSphere datacenter.
 
 ```sql
 SELECT

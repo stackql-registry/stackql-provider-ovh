@@ -180,7 +180,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td>Returns the networks of the project. Filter by region with the `region` query parameter.</td>
+    <td>Returns the networks of the project. Filter them by region with `region`, which can be repeated. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
-    <td></td>
-    <td>Deletes the network.</td>
+    <td><a href="#parameter-force"><code>force</code></a></td>
+    <td>Deletes the network. Its subnets are always deleted with it.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while one of its subnets is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnets and kept, and the instance interfaces on the network are deleted. The load balancer members, the other interfaces and the unused interfaces on the subnets are deleted.&lt;br /&gt;&lt;br /&gt;A load balancer whose virtual IP is on one of its subnets, or a share network or a private endpoint on one of its subnets, blocks the deletion with a 409 in both modes. Delete them first.</td>
 </tr>
 </tbody>
 </table>
@@ -234,10 +234,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Public Cloud project ID. Resolved from OVH_CLOUD_PROJECT_SERVICE when set.</td>
 </tr>
+<tr id="parameter-force">
+    <td><CopyableCode code="force" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to detach or delete the resources that use the subnets of the network, and delete their unused interfaces. When omitted or false, the deletion is refused while another resource uses them or while they hold an unused interface.</td>
+</tr>
 <tr id="parameter-region">
     <td><CopyableCode code="region" /></td>
-    <td><code>string</code></td>
-    <td>Optional region filter</td>
+    <td><code>array</code></td>
+    <td>Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.</td>
 </tr>
 <tr id="parameter-x_pagination_cursor">
     <td><CopyableCode code="x_pagination_cursor" /></td>
@@ -283,7 +288,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the networks of the project. Filter by region with the `region` query parameter.
+Returns the networks of the project. Filter them by region with `region`, which can be repeated. A region that does not exist or is not activated on the project is rejected with a 400.
 
 ```sql
 SELECT
@@ -408,12 +413,13 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the network.
+Deletes the network. Its subnets are always deleted with it.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while one of its subnets is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnets and kept, and the instance interfaces on the network are deleted. The load balancer members, the other interfaces and the unused interfaces on the subnets are deleted.&lt;br /&gt;&lt;br /&gt;A load balancer whose virtual IP is on one of its subnets, or a share network or a private endpoint on one of its subnets, blocks the deletion with a 409 in both modes. Delete them first.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.networks
 WHERE network_id = '{{ network_id }}' --required
 AND project_id = '{{ project_id }}' --required unless OVH_CLOUD_PROJECT_SERVICE is set
+AND force = '{{ force }}'
 ;
 ```
 </TabItem>

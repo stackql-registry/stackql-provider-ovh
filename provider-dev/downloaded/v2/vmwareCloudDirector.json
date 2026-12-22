@@ -72,53 +72,6 @@
           "WAITING_USER_INPUT"
         ]
       },
-      "common.Event": {
-        "type": "object",
-        "description": "Represents an event for an async envelope",
-        "properties": {
-          "createdAt": {
-            "type": "string",
-            "description": "Creation date of the event",
-            "format": "date-time",
-            "readOnly": true
-          },
-          "kind": {
-            "type": "string",
-            "description": "Nature of the event",
-            "readOnly": true
-          },
-          "link": {
-            "type": "string",
-            "description": "Link to the event related resource",
-            "nullable": true,
-            "readOnly": true
-          },
-          "message": {
-            "type": "string",
-            "description": "Description of what happened on the event",
-            "readOnly": true
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/common.EventTypeEnum"
-              }
-            ],
-            "description": "Type of the event",
-            "readOnly": true
-          }
-        }
-      },
-      "common.EventTypeEnum": {
-        "type": "string",
-        "description": "Nature of an event",
-        "enum": [
-          "TARGET_SPEC_UPDATE",
-          "TASK_ERROR",
-          "TASK_START",
-          "TASK_SUCCESS"
-        ]
-      },
       "common.ResourceStatusEnum": {
         "type": "string",
         "description": "Current status of a resource",
@@ -2271,6 +2224,13 @@
             "Storage & Backup",
             "Backup & Disaster recovery solutions",
             "Managed Veeam for Public VCF aaS@@@20"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Public VCF as-a-Service",
+            "Backup",
+            "Managed Veeam for Public VCF aaS@@@20"
           ]
         ],
         "x-badges": [
@@ -2328,6 +2288,13 @@
           [
             "Storage & Backup",
             "Backup & Disaster recovery solutions",
+            "Managed Veeam for Public VCF aaS@@@30"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Public VCF as-a-Service",
+            "Backup",
             "Managed Veeam for Public VCF aaS@@@30"
           ]
         ],
@@ -2393,6 +2360,13 @@
           [
             "Storage & Backup",
             "Backup & Disaster recovery solutions",
+            "Managed Veeam for Public VCF aaS@@@60"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Public VCF as-a-Service",
+            "Backup",
             "Managed Veeam for Public VCF aaS@@@60"
           ]
         ],
@@ -2470,6 +2444,13 @@
             "Storage & Backup",
             "Backup & Disaster recovery solutions",
             "Managed Veeam for Public VCF aaS@@@10"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Public VCF as-a-Service",
+            "Backup",
+            "Managed Veeam for Public VCF aaS@@@10"
           ]
         ],
         "x-badges": [
@@ -2538,6 +2519,13 @@
           [
             "Storage & Backup",
             "Backup & Disaster recovery solutions",
+            "Managed Veeam for Public VCF aaS@@@50"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Public VCF as-a-Service",
+            "Backup",
             "Managed Veeam for Public VCF aaS@@@50"
           ]
         ],
@@ -2619,6 +2607,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Migration@@@10"
           ]
@@ -2677,6 +2666,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Migration@@@20"
           ]
@@ -2742,6 +2732,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Migration@@@30"
           ]
@@ -2823,6 +2814,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@10"
           ]
@@ -2881,6 +2873,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@130"
           ]
@@ -2946,6 +2939,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@360"
           ]
@@ -3022,6 +3016,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@40"
           ]
@@ -3091,6 +3086,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@150"
           ]
@@ -3167,6 +3163,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@370"
           ]
@@ -3253,6 +3250,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@30"
           ]
@@ -3332,6 +3330,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@160"
           ]
@@ -3409,6 +3408,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@50"
           ]
@@ -3478,6 +3478,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@170"
           ]
@@ -3554,6 +3555,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@380"
           ]
@@ -3604,6 +3606,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@300"
           ]
@@ -3680,6 +3683,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@60"
           ]
@@ -3749,6 +3753,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@180"
           ]
@@ -3840,6 +3845,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@100"
           ]
@@ -3907,6 +3913,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@190"
           ]
@@ -3981,6 +3988,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@390"
           ]
@@ -4066,6 +4074,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@70"
           ]
@@ -4137,6 +4146,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@340"
           ]
@@ -4211,6 +4221,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@210"
           ]
@@ -4297,6 +4308,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@90"
           ]
@@ -4373,6 +4385,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@310"
           ]
@@ -4442,6 +4455,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@320"
           ]
@@ -4516,6 +4530,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@260"
           ]
@@ -4601,6 +4616,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@400"
           ]
@@ -4696,6 +4712,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@20"
           ]
@@ -4784,6 +4801,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@200"
           ]
@@ -4851,6 +4869,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@290"
           ]
@@ -4936,6 +4955,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@80"
           ]
@@ -5007,6 +5027,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@330"
           ]
@@ -5081,6 +5102,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@220"
           ]
@@ -5167,6 +5189,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@110"
           ]
@@ -5245,6 +5268,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@230"
           ]
@@ -5331,6 +5355,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@120"
           ]
@@ -5409,6 +5434,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@350"
           ]
@@ -5483,6 +5509,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@240"
           ]
@@ -5568,6 +5595,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@410"
           ]
@@ -5663,6 +5691,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@125"
           ]
@@ -5751,6 +5780,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@270"
           ]
@@ -5819,6 +5849,7 @@
         "x-developer-hub-navigation": [
           [
             "Private Cloud",
+            "Managed VMware",
             "Public VCF as-a-Service",
             "Organization@@@280"
           ]

@@ -183,14 +183,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-consumption_id"><code>consumption_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Get a repayable call</td>
+    <td>Get a repayable call. Returns the repayable call: date, calling, called and dialed numbers, operator, duration, repaid price and whether it is repayable now.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-creation_datetime.from"><code>creation_datetime.from</code></a>, <a href="#parameter-creation_datetime.to"><code>creation_datetime.to</code></a>, <a href="#parameter-x_pagination_mode"><code>x_pagination_mode</code></a></td>
-    <td>List repayable calls</td>
+    <td>List repayable calls. Returns the identifiers of the calls that can be repaid. Request a repayment on the billing account to get them repaid.</td>
 </tr>
 </tbody>
 </table>
@@ -257,7 +257,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a repayable call
+Get a repayable call. Returns the repayable call: date, calling, called and dialed numbers, operator, duration, repaid price and whether it is repayable now.
 
 ```sql
 SELECT
@@ -279,7 +279,7 @@ AND service_name = '{{ service_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List repayable calls
+List repayable calls. Returns the identifiers of the calls that can be repaid. Request a repayment on the billing account to get them repaid.
 
 ```sql
 SELECT

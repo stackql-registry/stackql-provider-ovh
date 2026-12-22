@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-timeframe"><code>timeframe</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Get line statistics (Deprecated, will be removed)</td>
+    <td>Get line statistics. Returns quality statistics of the line over an hourly to yearly timeframe: maximum jitter, maximum delay, lost RTP packets or MOS score. (Deprecated, will be removed)</td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +142,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get line statistics (Deprecated, will be removed)
+Get line statistics. Returns quality statistics of the line over an hourly to yearly timeframe: maximum jitter, maximum delay, lost RTP packets or MOS score. (Deprecated, will be removed)
 
 ```sql
 SELECT

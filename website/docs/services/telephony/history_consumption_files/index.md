@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-date"><code>date</code></a>, <a href="#parameter-extension"><code>extension</code></a></td>
     <td></td>
-    <td>Get billed consumption files</td>
+    <td>Get billed consumption files. Returns a file of the billed consumption to download, in received.csv, csv, pdf or xml format.</td>
 </tr>
 </tbody>
 </table>
@@ -147,7 +147,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get billed consumption files
+Get billed consumption files. Returns a file of the billed consumption to download, in received.csv, csv, pdf or xml format.
 
 ```sql
 SELECT

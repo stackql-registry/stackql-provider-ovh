@@ -141,14 +141,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Returns the billing information of the cluster, such as creation and expiration dates, contacts and renewal settings. (Beta version)</td>
+    <td>Returns the billing information of the cluster, such as creation and expiration dates, contacts and renewal settings.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
-    <td>Updates the renewal settings of the cluster. (Beta version)</td>
+    <td>Updates the renewal settings of the cluster.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the billing information of the cluster, such as creation and expiration dates, contacts and renewal settings. (Beta version)
+Returns the billing information of the cluster, such as creation and expiration dates, contacts and renewal settings.
 
 ```sql
 SELECT
@@ -224,7 +224,7 @@ WHERE service_name = '{{ service_name }}' -- required
 >
 <TabItem value="update">
 
-Updates the renewal settings of the cluster. (Beta version)
+Updates the renewal settings of the cluster.
 
 ```sql
 UPDATE ovh.dedicated_cluster.service_infos

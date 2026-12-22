@@ -18,7 +18,7 @@ finops service documentation.
 
 :::info[Service Summary]
 
-total resources: __3__  
+total resources: __6__  
 
 :::
 
@@ -26,9 +26,12 @@ total resources: __3__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/finops/bucket_export_events/">bucket_export_events</a><br />
-<a href="/services/finops/bucket_export_tasks/">bucket_export_tasks</a>
+<a href="/services/finops/bucket_export_tasks/">bucket_export_tasks</a><br />
+<a href="/services/finops/bucket_exports/">bucket_exports</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/finops/bucket_exports/">bucket_exports</a>
+<a href="/services/finops/cost_explorer_breakdowns/">cost_explorer_breakdowns</a><br />
+<a href="/services/finops/cost_explorer_dimension_values/">cost_explorer_dimension_values</a><br />
+<a href="/services/finops/cost_explorer_dimensions/">cost_explorer_dimensions</a>
 </div>
 </div>
