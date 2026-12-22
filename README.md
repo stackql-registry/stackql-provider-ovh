@@ -14,7 +14,7 @@ ORDER BY project_name;
 
 ## What is StackQL
 
-[StackQL](https://github.com/stackql/stackql) is an open-source SQL interface for cloud and SaaS APIs. A provider is a versioned set of OpenAPI documents plus `x-stackQL-resources` extensions that the engine turns into SQL tables: `SELECT` for reads, `INSERT` / `UPDATE` / `DELETE` for lifecycle, `EXEC` for actions, with `json_extract` over nested fields and joins across providers.
+[StackQL](https://github.com/stackql/stackql) is an open-source SQL interface for cloud and SaaS APIs. A provider is a versioned set of OpenAPI documents plus `x-stackQL-resources` extensions that the engine turns into SQL tables: `SELECT` for reads, `INSERT` / `UPDATE` / `REPLACE` / `DELETE` for lifecycle, `EXEC` for actions, with `json_extract` over nested fields and joins across providers.
 
 ## Authentication and configuration
 
@@ -157,7 +157,7 @@ make smoke               # live (needs .env)
 
 The offline layer checks, for every service, that the resources stackql shows are exactly the ones `all_services.csv` maps. The integration layer runs against `tests/integration/mock_ovh_server.mjs`, which serves the real wire shapes, implements the OAuth2 token endpoint and enforces the bearer token; the endpoint selector is exercised for real by reaching the one mock under two host names.
 
-The smoke suite (`tests/smoke_test.py`, pystackql) mirrors the resources the OVHcloud Terraform provider documents first: read smokes across API v1 and v2 (the project inventory, regions, quotas, flavors, instances, SSH keys, Kubernetes, vRack, IP blocks, IAM policies and resources, locations), then free self-cleaning write lifecycles - a Public Cloud SSH key (`INSERT ... RETURNING`, `SELECT`, `DELETE`), a project description toggle-and-restore (`UPDATE`) and an IAM resource group through API v2 (`INSERT`, `UPDATE`, `DELETE`). The default run creates nothing billable. `make smoke-instance-lifecycle` adds an instance create / rename / reboot / delete on the smallest hourly flavor (a few cents). Everything created is named `stackql-smoke-<stamp>` and swept at the start of the next run.
+The smoke suite (`tests/smoke_test.py`, pystackql) mirrors the resources the OVHcloud Terraform provider documents first: read smokes across API v1 and v2 (the project inventory, regions, quotas, flavors, instances, SSH keys, Kubernetes, vRack, IP blocks, IAM policies and resources, locations), then free self-cleaning write lifecycles - a Public Cloud SSH key (`INSERT ... RETURNING`, `SELECT`, `DELETE`), a project description toggle-and-restore (`REPLACE`) and an IAM resource group through API v2 (`INSERT`, `REPLACE`, `DELETE`). The default run creates nothing billable. `make smoke-instance-lifecycle` adds an instance create / rename / reboot / delete on the smallest hourly flavor (a few cents). Everything created is named `stackql-smoke-<stamp>` and swept at the start of the next run.
 
 ## 6. Docs
 
