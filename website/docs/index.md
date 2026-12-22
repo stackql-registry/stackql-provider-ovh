@@ -18,7 +18,7 @@ softwareApplication: true
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
 
-The `ovh` provider maps the OVHcloud API (v1 and v2) to SQL: Public Cloud projects and everything in them (instances, Managed Kubernetes, managed databases, object and block storage, networks and load balancers), bare metal servers, VPS, Hosted Private Cloud, domains and DNS zones, IP addresses, vRack, load balancers, web hosting and email, the account itself (`me`) and IAM. Use it to inventory an estate across projects and regions, read quotas, policies and configuration as rows, and create, change and remove resources with `INSERT`, `UPDATE`, `DELETE` and `EXEC`.
+The `ovh` provider maps the OVHcloud API (v1 and v2) to SQL: Public Cloud projects and everything in them (instances, Managed Kubernetes, managed databases, object and block storage, networks and load balancers), bare metal servers, VPS, Hosted Private Cloud, domains and DNS zones, IP addresses, vRack, load balancers, web hosting and email, the account itself (`me`) and IAM. Use it to inventory an estate across projects and regions, read quotas, policies and configuration as rows, and create, change and remove resources with `INSERT`, `REPLACE` (OVHcloud's `PUT` updates, most of the API) and `UPDATE` (its `PATCH` updates), `DELETE` and `EXEC`.
 
 
 :::info[Provider Summary] 
@@ -200,7 +200,7 @@ INSERT INTO ovh.cloud.sshkeys (name, public_key)
 SELECT 'stackql-demo', 'ssh-ed25519 AAAA... user@host'
 RETURNING id, name, finger_print;
 
-UPDATE ovh.cloud.projects
+REPLACE ovh.cloud.projects
 SET description = 'analytics sandbox'
 WHERE service_name = '<project_id>';
 
@@ -212,7 +212,7 @@ DELETE FROM ovh.cloud.sshkeys
 WHERE key_id = '<key_id>';
 ```
 
-> `INSERT` and `UPDATE` send typed JSON: numbers and booleans as written, and JSON-shaped strings as arrays and objects. In `EXEC`, quote a boolean (`@rescue = 'true'`); it is still sent as a JSON boolean.
+> `INSERT`, `UPDATE` and `REPLACE` send typed JSON: numbers and booleans as written, and JSON-shaped strings as arrays and objects. In `EXEC`, quote a boolean (`@rescue = 'true'`); it is still sent as a JSON boolean.
 
 ### Several projects
 

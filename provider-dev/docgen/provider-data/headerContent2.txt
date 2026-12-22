@@ -169,7 +169,7 @@ INSERT INTO ovh.cloud.sshkeys (name, public_key)
 SELECT 'stackql-demo', 'ssh-ed25519 AAAA... user@host'
 RETURNING id, name, finger_print;
 
-UPDATE ovh.cloud.projects
+REPLACE ovh.cloud.projects
 SET description = 'analytics sandbox'
 WHERE service_name = '<project_id>';
 
@@ -181,7 +181,7 @@ DELETE FROM ovh.cloud.sshkeys
 WHERE key_id = '<key_id>';
 ```
 
-> `INSERT` and `UPDATE` send typed JSON: numbers and booleans as written, and JSON-shaped strings as arrays and objects. In `EXEC`, quote a boolean (`@rescue = 'true'`); it is still sent as a JSON boolean.
+> `INSERT`, `UPDATE` and `REPLACE` send typed JSON: numbers and booleans as written, and JSON-shaped strings as arrays and objects. In `EXEC`, quote a boolean (`@rescue = 'true'`); it is still sent as a JSON boolean.
 
 ### Several projects
 
