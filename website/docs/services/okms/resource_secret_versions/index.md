@@ -143,7 +143,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a>, <a href="#parameter-path"><code>path</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td><a href="#parameter-include_data"><code>include_data</code></a></td>
-    <td>Returns one version's metadata. Set `includeData=true` to also return the version data.&lt;br /&gt;&lt;br /&gt;Reading the data requires a specific IAM right.</td>
+    <td>Returns one version's metadata. Set `includeData=true` to also return the version data.<br /><br />Reading the data requires a specific IAM right.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -160,11 +160,11 @@ The following methods are available for this resource:
     <td>Appends a new version of the secret data. Optional `cas` must match the current version or the write is rejected.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a>, <a href="#parameter-path"><code>path</code></a>, <a href="#parameter-version"><code>version</code></a>, <a href="#parameter-state"><code>state</code></a></td>
     <td></td>
-    <td>Changes the version state: activate, deactivate, or delete.&lt;br /&gt;&lt;br /&gt;To modify the secret data, create a new version.</td>
+    <td>Changes the version state: activate, deactivate, or delete.<br /><br />To modify the secret data, create a new version.</td>
 </tr>
 </tbody>
 </table>
@@ -236,7 +236,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns one version's metadata. Set `includeData=true` to also return the version data.&lt;br /&gt;&lt;br /&gt;Reading the data requires a specific IAM right.
+Returns one version's metadata. Set `includeData=true` to also return the version data.<br /><br />Reading the data requires a specific IAM right.
 
 ```sql
 SELECT
@@ -334,20 +334,20 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Changes the version state: activate, deactivate, or delete.&lt;br /&gt;&lt;br /&gt;To modify the secret data, create a new version.
+Changes the version state: activate, deactivate, or delete.<br /><br />To modify the secret data, create a new version.
 
 ```sql
-UPDATE ovh.okms.resource_secret_versions
+REPLACE ovh.okms.resource_secret_versions
 SET 
 state = '{{ state }}'
 WHERE 

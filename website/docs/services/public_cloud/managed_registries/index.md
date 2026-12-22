@@ -187,14 +187,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>The registry runs the latest available Harbor version. Change it later with `targetSpec.version` on `PUT .../managedRegistry/&#123;managedRegistryId&#125;`.&lt;br /&gt;&lt;br /&gt;### Asynchronous creation&lt;br /&gt;&lt;br /&gt;The registry is returned with `resourceStatus` `CREATING` and a `REGISTRY_CREATE` task in `currentTasks`. Poll `GET .../managedRegistry/&#123;managedRegistryId&#125;` until `resourceStatus` is `READY`. `currentState.url` and `currentState.usage` are null until then. Once the registry is `READY`, generate the administrator password with `POST .../managedRegistry/&#123;managedRegistryId&#125;/adminCredentials`.&lt;br /&gt;&lt;br /&gt;### Immutable fields&lt;br /&gt;&lt;br /&gt;`region` cannot change after creation. Create a new registry to change it.</td>
+    <td>The registry runs the latest available Harbor version. Change it later with `targetSpec.version` on `PUT .../managedRegistry/&#123;managedRegistryId&#125;`.<br /><br />### Asynchronous creation<br /><br />The registry is returned with `resourceStatus` `CREATING` and a `REGISTRY_CREATE` task in `currentTasks`. Poll `GET .../managedRegistry/&#123;managedRegistryId&#125;` until `resourceStatus` is `READY`. `currentState.url` and `currentState.usage` are null until then. Once the registry is `READY`, generate the administrator password with `POST .../managedRegistry/&#123;managedRegistryId&#125;/adminCredentials`.<br /><br />### Immutable fields<br /><br />`region` cannot change after creation. Create a new registry to change it.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-managed_registry_id"><code>managed_registry_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>### Asynchronous update&lt;br /&gt;&lt;br /&gt;The new `targetSpec` replaces the previous one, the registry moves to `resourceStatus` `UPDATING` and a `REGISTRY_UPDATE` task starts. Poll `GET .../managedRegistry/&#123;managedRegistryId&#125;` until `resourceStatus` is `READY` and `currentState` reflects the change.&lt;br /&gt;&lt;br /&gt;### Optimistic concurrency&lt;br /&gt;&lt;br /&gt;Send the `checksum` read from the last `GET`. When another update happened in between, the checksums differ and the request is rejected: read the registry again and retry. Omitting `checksum` skips the check.&lt;br /&gt;&lt;br /&gt;### Immutable fields&lt;br /&gt;&lt;br /&gt;`region` is set at creation and is not part of the update body. Create a new registry to change it.&lt;br /&gt;&lt;br /&gt;### Destructive updates&lt;br /&gt;&lt;br /&gt;Changing `authentication.type` deletes every existing Harbor user of the registry once the update task completes. Robot accounts are kept.&lt;br /&gt;&lt;br /&gt;### Rejected requests&lt;br /&gt;&lt;br /&gt;The request is rejected when `resourceStatus` is not `READY`, or when `plan` or `version` is neither the current value nor listed by `GET .../managedRegistry/&#123;managedRegistryId&#125;/capabilities/plan` or `GET .../managedRegistry/&#123;managedRegistryId&#125;/capabilities/version`.</td>
+    <td>### Asynchronous update<br /><br />The new `targetSpec` replaces the previous one, the registry moves to `resourceStatus` `UPDATING` and a `REGISTRY_UPDATE` task starts. Poll `GET .../managedRegistry/&#123;managedRegistryId&#125;` until `resourceStatus` is `READY` and `currentState` reflects the change.<br /><br />### Optimistic concurrency<br /><br />Send the `checksum` read from the last `GET`. When another update happened in between, the checksums differ and the request is rejected: read the registry again and retry. Omitting `checksum` skips the check.<br /><br />### Immutable fields<br /><br />`region` is set at creation and is not part of the update body. Create a new registry to change it.<br /><br />### Destructive updates<br /><br />Changing `authentication.type` deletes every existing Harbor user of the registry once the update task completes. Robot accounts are kept.<br /><br />### Rejected requests<br /><br />The request is rejected when `resourceStatus` is not `READY`, or when `plan` or `version` is neither the current value nor listed by `GET .../managedRegistry/&#123;managedRegistryId&#125;/capabilities/plan` or `GET .../managedRegistry/&#123;managedRegistryId&#125;/capabilities/version`.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -323,7 +323,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-The registry runs the latest available Harbor version. Change it later with `targetSpec.version` on `PUT .../managedRegistry/&#123;managedRegistryId&#125;`.&lt;br /&gt;&lt;br /&gt;### Asynchronous creation&lt;br /&gt;&lt;br /&gt;The registry is returned with `resourceStatus` `CREATING` and a `REGISTRY_CREATE` task in `currentTasks`. Poll `GET .../managedRegistry/&#123;managedRegistryId&#125;` until `resourceStatus` is `READY`. `currentState.url` and `currentState.usage` are null until then. Once the registry is `READY`, generate the administrator password with `POST .../managedRegistry/&#123;managedRegistryId&#125;/adminCredentials`.&lt;br /&gt;&lt;br /&gt;### Immutable fields&lt;br /&gt;&lt;br /&gt;`region` cannot change after creation. Create a new registry to change it.
+The registry runs the latest available Harbor version. Change it later with `targetSpec.version` on `PUT .../managedRegistry/&#123;managedRegistryId&#125;`.<br /><br />### Asynchronous creation<br /><br />The registry is returned with `resourceStatus` `CREATING` and a `REGISTRY_CREATE` task in `currentTasks`. Poll `GET .../managedRegistry/&#123;managedRegistryId&#125;` until `resourceStatus` is `READY`. `currentState.url` and `currentState.usage` are null until then. Once the registry is `READY`, generate the administrator password with `POST .../managedRegistry/&#123;managedRegistryId&#125;/adminCredentials`.<br /><br />### Immutable fields<br /><br />`region` cannot change after creation. Create a new registry to change it.
 
 ```sql
 INSERT INTO ovh.public_cloud.managed_registries (
@@ -386,20 +386,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-### Asynchronous update&lt;br /&gt;&lt;br /&gt;The new `targetSpec` replaces the previous one, the registry moves to `resourceStatus` `UPDATING` and a `REGISTRY_UPDATE` task starts. Poll `GET .../managedRegistry/&#123;managedRegistryId&#125;` until `resourceStatus` is `READY` and `currentState` reflects the change.&lt;br /&gt;&lt;br /&gt;### Optimistic concurrency&lt;br /&gt;&lt;br /&gt;Send the `checksum` read from the last `GET`. When another update happened in between, the checksums differ and the request is rejected: read the registry again and retry. Omitting `checksum` skips the check.&lt;br /&gt;&lt;br /&gt;### Immutable fields&lt;br /&gt;&lt;br /&gt;`region` is set at creation and is not part of the update body. Create a new registry to change it.&lt;br /&gt;&lt;br /&gt;### Destructive updates&lt;br /&gt;&lt;br /&gt;Changing `authentication.type` deletes every existing Harbor user of the registry once the update task completes. Robot accounts are kept.&lt;br /&gt;&lt;br /&gt;### Rejected requests&lt;br /&gt;&lt;br /&gt;The request is rejected when `resourceStatus` is not `READY`, or when `plan` or `version` is neither the current value nor listed by `GET .../managedRegistry/&#123;managedRegistryId&#125;/capabilities/plan` or `GET .../managedRegistry/&#123;managedRegistryId&#125;/capabilities/version`.
+### Asynchronous update<br /><br />The new `targetSpec` replaces the previous one, the registry moves to `resourceStatus` `UPDATING` and a `REGISTRY_UPDATE` task starts. Poll `GET .../managedRegistry/&#123;managedRegistryId&#125;` until `resourceStatus` is `READY` and `currentState` reflects the change.<br /><br />### Optimistic concurrency<br /><br />Send the `checksum` read from the last `GET`. When another update happened in between, the checksums differ and the request is rejected: read the registry again and retry. Omitting `checksum` skips the check.<br /><br />### Immutable fields<br /><br />`region` is set at creation and is not part of the update body. Create a new registry to change it.<br /><br />### Destructive updates<br /><br />Changing `authentication.type` deletes every existing Harbor user of the registry once the update task completes. Robot accounts are kept.<br /><br />### Rejected requests<br /><br />The request is rejected when `resourceStatus` is not `READY`, or when `plan` or `version` is neither the current value nor listed by `GET .../managedRegistry/&#123;managedRegistryId&#125;/capabilities/plan` or `GET .../managedRegistry/&#123;managedRegistryId&#125;/capabilities/version`.
 
 ```sql
-UPDATE ovh.public_cloud.managed_registries
+REPLACE ovh.public_cloud.managed_registries
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

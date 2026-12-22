@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Creates a policy made of rules, each with a schedule, a snapshot name prefix and a number of copies to keep. Creation is asynchronous: follow the snapshot policy status until it is available. The policy takes effect only once it is assigned to a share.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-snapshot_policy_id"><code>snapshot_policy_id</code></a></td>
     <td></td>
     <td>Updates the policy name and description. Rules cannot be changed: create a new policy instead. The policy must be available, and the default policy cannot be updated.</td>
@@ -351,20 +351,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the policy name and description. Rules cannot be changed: create a new policy instead. The policy must be available, and the default policy cannot be updated.
 
 ```sql
-UPDATE ovh.storage.netapp_snapshot_policies
+REPLACE ovh.storage.netapp_snapshot_policies
 SET 
 description = '{{ description }}',
 name = '{{ name }}'

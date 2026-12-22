@@ -12,10 +12,10 @@
 //   - Public Cloud project scoping: env var resolved, WHERE override beats
 //     it, unset fails; root paths served from the unscoped server
 //   - bare arrays of objects, scalar lists and scalar reads (the value column)
-//   - INSERT / UPDATE / DELETE lifecycles with their exact wire bodies,
+//   - INSERT / REPLACE / UPDATE / DELETE lifecycles with their exact wire bodies,
 //     snake_case keys resolving to camelCase wire names, INSERT ... RETURNING
 //   - hoisted EXEC actions with and without a body
-//   - API v2: header page-size pushdown, PATCH as UPDATE, PUT as REPLACE
+//   - PUT as REPLACE (v1 and v2), PATCH as UPDATE (v2), header page-size pushdown
 //   - the vendor's 404 error body surfaced
 //
 // The vendor server template is https-only and cannot address the mock, so
@@ -168,17 +168,17 @@ try {
   r = await runSql(`DELETE FROM ${P}.cloud.sshkeys WHERE key_id = '${key?.id}'`);
   check('sshkey DELETE', !r.err && !state.sshKeys.has(key?.id), r.err);
 
-  // --- UPDATE (PUT): scoped resource and root-path resource
+  // --- REPLACE (PUT): scoped resource and root-path resource
   mark = log.length;
-  r = await runSql(`UPDATE ${P}.cloud.instances SET instance_name = 'renamed' WHERE instance_id = '${INSTANCE_ID}'`);
+  r = await runSql(`REPLACE ${P}.cloud.instances SET instance_name = 'renamed' WHERE instance_id = '${INSTANCE_ID}'`);
   const put = calls(mark, 'PUT', `${scoped}/instance/${INSTANCE_ID}`);
-  check('instance UPDATE (PUT, snake key -> instanceName)', !r.err && put.length === 1 && put[0].body?.instanceName === 'renamed' && state.instances.get(INSTANCE_ID).name === 'renamed', r.err || JSON.stringify(put.map((c) => c.body)));
+  check('instance REPLACE (PUT, snake key -> instanceName)', !r.err && put.length === 1 && put[0].body?.instanceName === 'renamed' && state.instances.get(INSTANCE_ID).name === 'renamed', r.err || JSON.stringify(put.map((c) => c.body)));
   mark = log.length;
-  r = await runSql(`UPDATE ${P}.cloud.projects SET description = 'new description' WHERE service_name = '${PROJECT_ID}'`);
-  check('project UPDATE on the root path', !r.err && calls(mark, 'PUT', scoped)[0]?.body?.description === 'new description', r.err || paths(mark));
+  r = await runSql(`REPLACE ${P}.cloud.projects SET description = 'new description' WHERE service_name = '${PROJECT_ID}'`);
+  check('project REPLACE on the root path', !r.err && calls(mark, 'PUT', scoped)[0]?.body?.description === 'new description', r.err || paths(mark));
   mark = log.length;
-  r = await runSql(`UPDATE ${P}.me.accounts SET city = 'Roubaix' WHERE 1 = 1`);
-  check('account UPDATE (singleton PUT /me)', !r.err && calls(mark, 'PUT', '/v1/me')[0]?.body?.city === 'Roubaix', r.err || paths(mark));
+  r = await runSql(`REPLACE ${P}.me.accounts SET city = 'Roubaix' WHERE 1 = 1`);
+  check('account REPLACE (singleton PUT /me)', !r.err && calls(mark, 'PUT', '/v1/me')[0]?.body?.city === 'Roubaix', r.err || paths(mark));
 
   // --- hoisted EXEC actions
   mark = log.length;
@@ -186,9 +186,9 @@ try {
   const reboot = calls(mark, 'POST', `${scoped}/instance/${INSTANCE_ID}/reboot`);
   check('EXEC instances.reboot (action hoisted onto instances, body {type})', !r.err && reboot.length === 1 && reboot[0].body?.type === 'soft' && state.reboots.length === 1, r.err || paths(mark));
   mark = log.length;
-  r = await runSql(`UPDATE ${P}.dedicated_server.servers SET monitoring = false, boot_id = 22 WHERE service_name = '${SERVER_NAME}'`);
+  r = await runSql(`REPLACE ${P}.dedicated_server.servers SET monitoring = false, boot_id = 22 WHERE service_name = '${SERVER_NAME}'`);
   const typed = calls(mark, 'PUT', `/v1/dedicated/server/${SERVER_NAME}`);
-  check('UPDATE sends typed JSON (boolean and number, not strings)', !r.err && typed[0]?.body?.monitoring === false && typed[0]?.body?.bootId === 22, r.err || JSON.stringify(typed.map((c) => c.body)));
+  check('REPLACE sends typed JSON (boolean and number, not strings)', !r.err && typed[0]?.body?.monitoring === false && typed[0]?.body?.bootId === 22, r.err || JSON.stringify(typed.map((c) => c.body)));
   mark = log.length;
   r = await runSql(`EXEC ${P}.dedicated_server.servers.reboot @service_name = '${SERVER_NAME}'`);
   check('EXEC servers.reboot (no body)', !r.err && calls(mark, 'POST', `/v1/dedicated/server/${SERVER_NAME}/reboot`).length === 1, r.err || paths(mark));
@@ -212,10 +212,10 @@ try {
   check('INSERT sends typed JSON (arrays and objects, not strings)', Array.isArray(polPost[0]?.body?.identities) && Array.isArray(polPost[0]?.body?.resources) && typeof polPost[0]?.body?.permissions === 'object' && polPost[0]?.body?.permissions?.allow?.[0]?.action === 'publicCloudProject:apiovh:get', JSON.stringify(polPost.map((c) => c.body)));
   const pol = [...state.policies.values()].find((x) => x.name === 'stackql-smoke-policy');
   mark = log.length;
-  r = await runSql(`UPDATE ${P}.iam.policies SET name = 'stackql-smoke-policy', description = 'updated', identities = '["urn:v1:eu:identity:account:xx00000-ovh"]', resources = '[{"urn": "urn:v1:eu:resource:publicCloudProject:*"}]', permissions = '{"allow": [{"action": "publicCloudProject:apiovh:get"}]}' WHERE policy_id = '${pol?.id}'`);
+  r = await runSql(`REPLACE ${P}.iam.policies SET name = 'stackql-smoke-policy', description = 'updated', identities = '["urn:v1:eu:identity:account:xx00000-ovh"]', resources = '[{"urn": "urn:v1:eu:resource:publicCloudProject:*"}]', permissions = '{"allow": [{"action": "publicCloudProject:apiovh:get"}]}' WHERE policy_id = '${pol?.id}'`);
   const polPut = calls(mark, 'PUT', `/v2/iam/policy/${pol?.id}`);
-  check('v2 policy UPDATE (PUT)', !r.err && polPut.length === 1 && polPut[0].body?.description === 'updated', r.err || paths(mark));
-  check('UPDATE sends JSON-shaped values as arrays and objects', Array.isArray(polPut[0]?.body?.identities) && typeof polPut[0]?.body?.permissions === 'object', JSON.stringify(polPut.map((c) => c.body)));
+  check('v2 policy REPLACE (PUT)', !r.err && polPut.length === 1 && polPut[0].body?.description === 'updated', r.err || paths(mark));
+  check('REPLACE sends JSON-shaped values as arrays and objects', Array.isArray(polPut[0]?.body?.identities) && typeof polPut[0]?.body?.permissions === 'object', JSON.stringify(polPut.map((c) => c.body)));
   r = await runSql(`DELETE FROM ${P}.iam.policies WHERE policy_id = '${pol?.id}'`);
   check('v2 policy DELETE', !r.err && !state.policies.has(pol?.id), r.err);
   r = await runSql(`SELECT id FROM ${P}.iam.policies WHERE policy_id = 'does-not-exist'`);

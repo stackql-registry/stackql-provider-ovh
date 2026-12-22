@@ -187,21 +187,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Creates the group asynchronously. The response is the group in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group, or read the group until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)</td>
+    <td>Creates the group asynchronously. The response is the group in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group, or read the group until its `resourceStatus` is READY or ERROR.<br /><br />The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Replaces the group's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.GroupUpdateTargetSpec` exposes — `description` — so read the group first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only field `name` cannot be changed once the group exists. It is deliberately absent from the update model, and sending it is rejected with a 400.&lt;br /&gt;&lt;br /&gt;On a READY group the change is applied at once: the response is 200 with the group READY. On a group in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the group out of ERROR: the response is 202 with the group UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the group is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the group's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
+    <td>Replaces the group's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.GroupUpdateTargetSpec` exposes — `description` — so read the group first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.<br /><br />The create-only field `name` cannot be changed once the group exists. It is deliberately absent from the update model, and sending it is rejected with a 400.<br /><br />On a READY group the change is applied at once: the response is 200 with the group READY. On a group in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the group out of ERROR: the response is 202 with the group UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the group is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.<br /><br />The optional `checksum` guards against a lost update: when supplied it must match the group's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the group asynchronously. The response is the group in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the group and every route under it, its tasks included, answer 404. Deleting a group also deletes its role assignments and its members. The users themselves are kept. The deletion is refused with a 409 when it would remove the last Lakehouse Admin assignment of the lakehouse: assign the Lakehouse Admin role to another identity first.&lt;br /&gt;&lt;br /&gt;A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409. (Alpha version)</td>
+    <td>Deletes the group asynchronously. The response is the group in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the group and every route under it, its tasks included, answer 404. Deleting a group also deletes its role assignments and its members. The users themselves are kept. The deletion is refused with a 409 when it would remove the last Lakehouse Admin assignment of the lakehouse: assign the Lakehouse Admin role to another identity first.<br /><br />A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409. (Alpha version)</td>
 </tr>
 </tbody>
 </table>
@@ -318,7 +318,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates the group asynchronously. The response is the group in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group, or read the group until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)
+Creates the group asynchronously. The response is the group in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group, or read the group until its `resourceStatus` is READY or ERROR.<br /><br />The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.lakehouse_groups (
@@ -365,20 +365,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Replaces the group's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.GroupUpdateTargetSpec` exposes — `description` — so read the group first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only field `name` cannot be changed once the group exists. It is deliberately absent from the update model, and sending it is rejected with a 400.&lt;br /&gt;&lt;br /&gt;On a READY group the change is applied at once: the response is 200 with the group READY. On a group in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the group out of ERROR: the response is 202 with the group UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the group is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the group's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
+Replaces the group's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.GroupUpdateTargetSpec` exposes — `description` — so read the group first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.<br /><br />The create-only field `name` cannot be changed once the group exists. It is deliberately absent from the update model, and sending it is rejected with a 400.<br /><br />On a READY group the change is applied at once: the response is 200 with the group READY. On a group in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the group out of ERROR: the response is 202 with the group UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the group is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.<br /><br />The optional `checksum` guards against a lost update: when supplied it must match the group's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_analytics.lakehouse_groups
+REPLACE ovh.public_cloud_analytics.lakehouse_groups
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'
@@ -411,7 +411,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the group asynchronously. The response is the group in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the group and every route under it, its tasks included, answer 404. Deleting a group also deletes its role assignments and its members. The users themselves are kept. The deletion is refused with a 409 when it would remove the last Lakehouse Admin assignment of the lakehouse: assign the Lakehouse Admin role to another identity first.&lt;br /&gt;&lt;br /&gt;A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409. (Alpha version)
+Deletes the group asynchronously. The response is the group in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the group and every route under it, its tasks included, answer 404. Deleting a group also deletes its role assignments and its members. The users themselves are kept. The deletion is refused with a 409 when it would remove the last Lakehouse Admin assignment of the lakehouse: assign the Lakehouse Admin role to another identity first.<br /><br />A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409. (Alpha version)
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.lakehouse_groups

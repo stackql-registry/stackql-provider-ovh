@@ -8243,7 +8243,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8308,11 +8308,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/services/methods/get'
           - $ref: '#/components/x-stackQL-resources/services/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/services/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/services/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/services/methods/replace'
     billing_engagements:
       id: ovh.services.billing_engagements
       name: billing_engagements
@@ -8914,7 +8914,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8963,10 +8963,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/savings_plans_subscribeds/methods/get'
           - $ref: '#/components/x-stackQL-resources/savings_plans_subscribeds/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/savings_plans_subscribeds/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/savings_plans_subscribeds/methods/replace'
     savings_plans_subscribed_periods:
       id: ovh.services.savings_plans_subscribed_periods
       name: savings_plans_subscribed_periods

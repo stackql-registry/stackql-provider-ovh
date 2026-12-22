@@ -11716,7 +11716,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11733,11 +11733,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/gateways/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/gateways/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/gateways/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/gateways/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/gateways/methods/replace'
     loadbalancers:
       id: ovh.public_cloud_network.loadbalancers
       name: loadbalancers
@@ -11787,7 +11787,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11804,11 +11804,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/replace'
     loadbalancer_listeners:
       id: ovh.public_cloud_network.loadbalancer_listeners
       name: loadbalancer_listeners
@@ -11858,7 +11858,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11875,11 +11875,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_listeners/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_listeners/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/loadbalancer_listeners/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_listeners/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/loadbalancer_listeners/methods/replace'
     loadbalancer_listener_l7policies:
       id: ovh.public_cloud_network.loadbalancer_listener_l7policies
       name: loadbalancer_listener_l7policies
@@ -11929,7 +11929,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11946,11 +11946,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_listener_l7policies/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_listener_l7policies/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/loadbalancer_listener_l7policies/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_listener_l7policies/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/loadbalancer_listener_l7policies/methods/replace'
     loadbalancer_pools:
       id: ovh.public_cloud_network.loadbalancer_pools
       name: loadbalancer_pools
@@ -12000,7 +12000,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12017,11 +12017,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_pools/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_pools/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/loadbalancer_pools/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_pools/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/loadbalancer_pools/methods/replace'
     loadbalancer_pool_members:
       id: ovh.public_cloud_network.loadbalancer_pool_members
       name: loadbalancer_pool_members
@@ -12071,7 +12071,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12088,11 +12088,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_pool_members/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_pool_members/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/loadbalancer_pool_members/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/loadbalancer_pool_members/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/loadbalancer_pool_members/methods/replace'
     networks:
       id: ovh.public_cloud_network.networks
       name: networks
@@ -12142,7 +12142,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12159,11 +12159,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/networks/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/networks/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/networks/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/networks/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/networks/methods/replace'
     network_subnets:
       id: ovh.public_cloud_network.network_subnets
       name: network_subnets
@@ -12213,7 +12213,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12230,11 +12230,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/network_subnets/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/network_subnets/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/network_subnets/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/network_subnets/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/network_subnets/methods/replace'
     private_endpoints:
       id: ovh.public_cloud_network.private_endpoints
       name: private_endpoints
@@ -12284,7 +12284,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12301,11 +12301,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/private_endpoints/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/private_endpoints/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/private_endpoints/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/private_endpoints/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/private_endpoints/methods/replace'
     public_ips:
       id: ovh.public_cloud_network.public_ips
       name: public_ips
@@ -12469,7 +12469,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12486,11 +12486,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/public_ip_floatings/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/public_ip_floatings/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/public_ip_floatings/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/public_ip_floatings/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/public_ip_floatings/methods/replace'
     security_groups:
       id: ovh.public_cloud_network.security_groups
       name: security_groups
@@ -12540,7 +12540,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12557,11 +12557,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/security_groups/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/security_groups/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/security_groups/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/security_groups/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/security_groups/methods/replace'
 servers:
   - url: https://{api_host}/v2/publicCloud/project/{project_id}
     variables:

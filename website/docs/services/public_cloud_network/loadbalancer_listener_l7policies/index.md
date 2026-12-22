@@ -180,7 +180,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-listener_id"><code>listener_id</code></a>, <a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-name"><code>name</code></a></td>
-    <td>Returns the L7 policies of the listener.&lt;br /&gt;&lt;br /&gt;### Filters&lt;br /&gt;The optional `name` and `action` query parameters narrow the list. Each one can be repeated (for example `?action=REJECT&action=REDIRECT_TO_POOL`): repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An unknown `action` value is rejected with a `400 InvalidParameter`. The `resourceStatus` is computed from the live state of each resource, so it is not a filter: a `status` query parameter is rejected with a `400 InvalidParameter`.</td>
+    <td>Returns the L7 policies of the listener.<br /><br />### Filters<br />The optional `name` and `action` query parameters narrow the list. Each one can be repeated (for example `?action=REJECT&action=REDIRECT_TO_POOL`): repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An unknown `action` value is rejected with a `400 InvalidParameter`. The `resourceStatus` is computed from the live state of each resource, so it is not a filter: a `status` query parameter is rejected with a `400 InvalidParameter`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates an L7 policy that redirects or rejects traffic matching its rules. Position sets its evaluation order among the listener's policies.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-l_7_policy_id"><code>l_7_policy_id</code></a>, <a href="#parameter-listener_id"><code>listener_id</code></a>, <a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the L7 policy's target specification as a whole, including its action and evaluation position.</td>
@@ -305,7 +305,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the L7 policies of the listener.&lt;br /&gt;&lt;br /&gt;### Filters&lt;br /&gt;The optional `name` and `action` query parameters narrow the list. Each one can be repeated (for example `?action=REJECT&action=REDIRECT_TO_POOL`): repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An unknown `action` value is rejected with a `400 InvalidParameter`. The `resourceStatus` is computed from the live state of each resource, so it is not a filter: a `status` query parameter is rejected with a `400 InvalidParameter`.
+Returns the L7 policies of the listener.<br /><br />### Filters<br />The optional `name` and `action` query parameters narrow the list. Each one can be repeated (for example `?action=REJECT&action=REDIRECT_TO_POOL`): repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An unknown `action` value is rejected with a `400 InvalidParameter`. The `resourceStatus` is computed from the live state of each resource, so it is not a filter: a `status` query parameter is rejected with a `400 InvalidParameter`.
 
 ```sql
 SELECT
@@ -407,20 +407,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the L7 policy's target specification as a whole, including its action and evaluation position.
 
 ```sql
-UPDATE ovh.public_cloud_network.loadbalancer_listener_l7policies
+REPLACE ovh.public_cloud_network.loadbalancer_listener_l7policies
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

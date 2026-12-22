@@ -2623,7 +2623,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2639,10 +2639,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/licenses/methods/get'
           - $ref: '#/components/x-stackQL-resources/licenses/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/licenses/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/licenses/methods/replace'
     domains:
       id: ovh.license_office.domains
       name: domains
@@ -2732,7 +2732,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2747,10 +2747,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     usage_statistics:
       id: ovh.license_office.usage_statistics
       name: usage_statistics
@@ -2829,7 +2829,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2857,11 +2857,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/users/methods/replace'
 servers:
   - url: https://{api_host}/v1
     variables:

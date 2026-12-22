@@ -213,8 +213,8 @@ The following methods are available for this resource:
     <td>Get the list of tasks on a contact mean</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-contact_mean_id"><code>contact_mean_id</code></a>, <a href="#parameter-task_id"><code>task_id</code></a>, <a href="#parameter-inputs"><code>inputs</code></a></td>
     <td></td>
     <td>Update a task on a contact mean</td>
@@ -322,20 +322,20 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a task on a contact mean
 
 ```sql
-UPDATE ovh.notification.contact_mean_tasks
+REPLACE ovh.notification.contact_mean_tasks
 SET 
 inputs = '{{ inputs }}'
 WHERE 

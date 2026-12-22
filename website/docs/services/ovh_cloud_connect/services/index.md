@@ -233,8 +233,8 @@ The following methods are available for this resource:
     <td>Returns the UUIDs of your OVHcloud Connect services, filterable by IAM tags.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Changes the service's free-text description, its only editable field.</td>
@@ -391,20 +391,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes the service's free-text description, its only editable field.
 
 ```sql
-UPDATE ovh.ovh_cloud_connect.services
+REPLACE ovh.ovh_cloud_connect.services
 SET 
 description = '{{ description }}'
 WHERE 

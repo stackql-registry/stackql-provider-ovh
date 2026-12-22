@@ -180,7 +180,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-x_pagination_cursor"><code>x_pagination_cursor</code></a>, <a href="#parameter-x_pagination_size"><code>x_pagination_size</code></a>, <a href="#parameter-flavor"><code>flavor</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-region"><code>region</code></a></td>
-    <td>Returns the load balancers of the project.&lt;br /&gt;&lt;br /&gt;### Filters&lt;br /&gt;The optional `name`, `flavor` and `region` query parameters narrow the list. Each one can be repeated (for example `?flavor=SMALL&flavor=MEDIUM`): repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An unknown `flavor` value, or an unavailable `region`, is rejected with a `400 InvalidParameter`. The `resourceStatus` is computed from the live state of each resource, so it is not a filter: a `status` query parameter is rejected with a `400 InvalidParameter`.</td>
+    <td>Returns the load balancers of the project.<br /><br />### Filters<br />The optional `name`, `flavor` and `region` query parameters narrow the list. Each one can be repeated (for example `?flavor=SMALL&flavor=MEDIUM`): repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An unknown `flavor` value, or an unavailable `region`, is rejected with a `400 InvalidParameter`. The `resourceStatus` is computed from the live state of each resource, so it is not a filter: a `status` query parameter is rejected with a `400 InvalidParameter`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -190,11 +190,11 @@ The following methods are available for this resource:
     <td>Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet (`targetSpec.network` with `subnetId`). With `interfaceId`, an existing interface becomes the VIP port: `subnetId` must be the subnet of that interface, and `ip` is not allowed.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-loadbalancer_id"><code>loadbalancer_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.&lt;br /&gt;&lt;br /&gt;When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.&lt;br /&gt;&lt;br /&gt;An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.&lt;br /&gt;&lt;br /&gt;When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.</td>
+    <td>Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.<br /><br />When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.<br /><br />An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.<br /><br />When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -298,7 +298,7 @@ AND project_id = '{{ project_id }}' -- required unless OVH_CLOUD_PROJECT_SERVICE
 </TabItem>
 <TabItem value="list">
 
-Returns the load balancers of the project.&lt;br /&gt;&lt;br /&gt;### Filters&lt;br /&gt;The optional `name`, `flavor` and `region` query parameters narrow the list. Each one can be repeated (for example `?flavor=SMALL&flavor=MEDIUM`): repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An unknown `flavor` value, or an unavailable `region`, is rejected with a `400 InvalidParameter`. The `resourceStatus` is computed from the live state of each resource, so it is not a filter: a `status` query parameter is rejected with a `400 InvalidParameter`.
+Returns the load balancers of the project.<br /><br />### Filters<br />The optional `name`, `flavor` and `region` query parameters narrow the list. Each one can be repeated (for example `?flavor=SMALL&flavor=MEDIUM`): repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An unknown `flavor` value, or an unavailable `region`, is rejected with a `400 InvalidParameter`. The `resourceStatus` is computed from the live state of each resource, so it is not a filter: a `status` query parameter is rejected with a `400 InvalidParameter`.
 
 ```sql
 SELECT
@@ -386,20 +386,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.&lt;br /&gt;&lt;br /&gt;When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.&lt;br /&gt;&lt;br /&gt;An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.&lt;br /&gt;&lt;br /&gt;When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.
+Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.<br /><br />When `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.<br /><br />An existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.<br /><br />When `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.
 
 ```sql
-UPDATE ovh.public_cloud_network.loadbalancers
+REPLACE ovh.public_cloud_network.loadbalancers
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

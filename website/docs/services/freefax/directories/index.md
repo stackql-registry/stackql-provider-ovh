@@ -269,8 +269,8 @@ The following methods are available for this resource:
     <td>Get Freefax directory information</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Edit Freefax directory information</td>
@@ -376,20 +376,20 @@ WHERE service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Edit Freefax directory information
 
 ```sql
-UPDATE ovh.freefax.directories
+REPLACE ovh.freefax.directories
 SET 
 pj_social_nomination = '{{ pj_social_nomination }}',
 address = '{{ address }}',

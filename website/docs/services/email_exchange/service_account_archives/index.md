@@ -116,8 +116,8 @@ The following methods are available for this resource:
     <td>Create an archive mailbox. Creates the archive mailbox of the email account and returns the task. Without `quota`, the archive gets the quota of the mailbox.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-exchange_service"><code>exchange_service</code></a>, <a href="#parameter-organization_name"><code>organization_name</code></a>, <a href="#parameter-primary_email_address"><code>primary_email_address</code></a></td>
     <td></td>
     <td>Update the archive mailbox quota. Sets the maximum size of the archive mailbox of the email account (`quota`, in GB).</td>
@@ -256,20 +256,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the archive mailbox quota. Sets the maximum size of the archive mailbox of the email account (`quota`, in GB).
 
 ```sql
-UPDATE ovh.email_exchange.service_account_archives
+REPLACE ovh.email_exchange.service_account_archives
 SET 
 quota = {{ quota }}
 WHERE 

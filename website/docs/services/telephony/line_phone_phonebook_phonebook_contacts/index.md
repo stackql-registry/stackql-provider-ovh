@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Create a contact. Creates a contact in the phonebook with a name, surname, group and phone numbers. Returns its identifier.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-book_key"><code>book_key</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a contact. Updates the contact of the phonebook: name, surname, group, and office and home phone numbers, landline and mobile.</td>
@@ -396,20 +396,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a contact. Updates the contact of the phonebook: name, surname, group, and office and home phone numbers, landline and mobile.
 
 ```sql
-UPDATE ovh.telephony.line_phone_phonebook_phonebook_contacts
+REPLACE ovh.telephony.line_phone_phonebook_phonebook_contacts
 SET 
 group = '{{ group }}',
 home_mobile = '{{ home_mobile }}',

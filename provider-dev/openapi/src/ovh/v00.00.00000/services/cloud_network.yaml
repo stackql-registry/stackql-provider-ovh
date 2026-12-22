@@ -8959,7 +8959,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8976,11 +8976,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/loadbalancers/methods/replace'
     loadbalancer_configurations:
       id: ovh.cloud_network.loadbalancer_configurations
       name: loadbalancer_configurations
@@ -9097,7 +9097,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9125,11 +9125,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/network_privates/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/network_privates/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/network_privates/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/network_privates/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/network_privates/methods/replace'
     network_private_subnets:
       id: ovh.cloud_network.network_private_subnets
       name: network_private_subnets
@@ -9313,7 +9313,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9338,11 +9338,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_gateways/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_gateways/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_gateways/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_gateways/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_gateways/methods/replace'
     region_gateway_interfaces:
       id: ovh.cloud_network.region_gateway_interfaces
       name: region_gateway_interfaces
@@ -9489,7 +9489,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9506,11 +9506,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_health_monitors/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_health_monitors/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_health_monitors/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_health_monitors/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_health_monitors/methods/replace'
     region_loadbalancing_l7_policies:
       id: ovh.cloud_network.region_loadbalancing_l7_policies
       name: region_loadbalancing_l7_policies
@@ -9560,7 +9560,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9577,11 +9577,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policies/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policies/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policies/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policies/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policies/methods/replace'
     region_loadbalancing_l7_policy_l7_rules:
       id: ovh.cloud_network.region_loadbalancing_l7_policy_l7_rules
       name: region_loadbalancing_l7_policy_l7_rules
@@ -9631,7 +9631,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9648,11 +9648,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policy_l7_rules/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policy_l7_rules/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policy_l7_rules/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policy_l7_rules/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_l7_policy_l7_rules/methods/replace'
     region_loadbalancing_listeners:
       id: ovh.cloud_network.region_loadbalancing_listeners
       name: region_loadbalancing_listeners
@@ -9702,7 +9702,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9719,11 +9719,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_listeners/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_listeners/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_listeners/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_listeners/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_listeners/methods/replace'
     region_loadbalancing_loadbalancers:
       id: ovh.cloud_network.region_loadbalancing_loadbalancers
       name: region_loadbalancing_loadbalancers
@@ -9773,7 +9773,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9823,11 +9823,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_loadbalancers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_loadbalancers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_loadbalancers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_loadbalancers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_loadbalancers/methods/replace'
     region_loadbalancing_loadbalancer_log_subscriptions:
       id: ovh.cloud_network.region_loadbalancing_loadbalancer_log_subscriptions
       name: region_loadbalancing_loadbalancer_log_subscriptions
@@ -9994,7 +9994,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -10011,11 +10011,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pools/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pools/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pools/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pools/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pools/methods/replace'
     region_loadbalancing_pool_members:
       id: ovh.cloud_network.region_loadbalancing_pool_members
       name: region_loadbalancing_pool_members
@@ -10074,7 +10074,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -10091,11 +10091,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pool_members/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pool_members/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pool_members/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pool_members/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_loadbalancing_pool_members/methods/replace'
     region_networks:
       id: ovh.cloud_network.region_networks
       name: region_networks

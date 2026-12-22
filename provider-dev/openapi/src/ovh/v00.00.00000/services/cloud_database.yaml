@@ -107798,7 +107798,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -107834,11 +107834,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/clickhouses/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/clickhouses/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/clickhouses/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/clickhouses/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/clickhouses/methods/replace'
     clickhouse_backups:
       id: ovh.cloud_database.clickhouse_backups
       name: clickhouse_backups
@@ -108453,7 +108453,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -108478,11 +108478,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/clickhouse_users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/clickhouse_users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/clickhouse_users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/clickhouse_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/clickhouse_users/methods/replace'
     grafanas:
       id: ovh.cloud_database.grafanas
       name: grafanas
@@ -108532,7 +108532,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -108560,11 +108560,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/grafanas/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/grafanas/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/grafanas/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/grafanas/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/grafanas/methods/replace'
     grafana_backups:
       id: ovh.cloud_database.grafana_backups
       name: grafana_backups
@@ -109065,7 +109065,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -109093,11 +109093,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafkas/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/kafkas/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/kafkas/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/kafkas/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafkas/methods/replace'
     kafka_capabilities_advanced_configurations:
       id: ovh.cloud_database.kafka_capabilities_advanced_configurations
       name: kafka_capabilities_advanced_configurations
@@ -109641,7 +109641,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -109658,11 +109658,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_topics/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/kafka_topics/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/kafka_topics/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_topics/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_topics/methods/replace'
     kafka_topic_acls:
       id: ovh.cloud_database.kafka_topic_acls
       name: kafka_topic_acls
@@ -109858,7 +109858,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -109886,11 +109886,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_connects/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/kafka_connects/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/kafka_connects/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_connects/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_connects/methods/replace'
     kafka_connect_capabilities_advanced_configurations:
       id: ovh.cloud_database.kafka_connect_capabilities_advanced_configurations
       name: kafka_connect_capabilities_advanced_configurations
@@ -110125,7 +110125,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -110166,11 +110166,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_connect_connectors/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/kafka_connect_connectors/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/kafka_connect_connectors/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_connect_connectors/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_connect_connectors/methods/replace'
     kafka_connect_connector_tasks:
       id: ovh.cloud_database.kafka_connect_connector_tasks
       name: kafka_connect_connector_tasks
@@ -110639,7 +110639,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -110667,11 +110667,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_makers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_makers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/kafka_mirror_makers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_makers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_mirror_makers/methods/replace'
     kafka_mirror_maker_capabilities_integrations:
       id: ovh.cloud_database.kafka_mirror_maker_capabilities_integrations
       name: kafka_mirror_maker_capabilities_integrations
@@ -111056,7 +111056,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -111073,11 +111073,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_maker_replications/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_maker_replications/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/kafka_mirror_maker_replications/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/kafka_mirror_maker_replications/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/kafka_mirror_maker_replications/methods/replace'
     mongodbs:
       id: ovh.cloud_database.mongodbs
       name: mongodbs
@@ -111127,7 +111127,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -111174,11 +111174,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/mongodbs/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/mongodbs/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/mongodbs/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/mongodbs/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/mongodbs/methods/replace'
     mongodb_backups:
       id: ovh.cloud_database.mongodb_backups
       name: mongodb_backups
@@ -111455,7 +111455,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -111472,11 +111472,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/mongodb_nodes/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/mongodb_nodes/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/mongodb_nodes/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/mongodb_nodes/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/mongodb_nodes/methods/replace'
     mongodb_prometheuses:
       id: ovh.cloud_database.mongodb_prometheuses
       name: mongodb_prometheuses
@@ -111585,7 +111585,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -111610,11 +111610,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/mongodb_users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/mongodb_users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/mongodb_users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/mongodb_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/mongodb_users/methods/replace'
     mysqls:
       id: ovh.cloud_database.mysqls
       name: mysqls
@@ -111664,7 +111664,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -111700,11 +111700,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/mysqls/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/mysqls/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/mysqls/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/mysqls/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/mysqls/methods/replace'
     mysql_backups:
       id: ovh.cloud_database.mysql_backups
       name: mysql_backups
@@ -112464,7 +112464,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -112492,11 +112492,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/opensearches/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/opensearches/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/opensearches/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/opensearches/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/opensearches/methods/replace'
     opensearch_backups:
       id: ovh.cloud_database.opensearch_backups
       name: opensearch_backups
@@ -113105,7 +113105,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -113130,11 +113130,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/opensearch_users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/opensearch_users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/opensearch_users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/opensearch_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/opensearch_users/methods/replace'
     postgresqls:
       id: ovh.cloud_database.postgresqls
       name: postgresqls
@@ -113184,7 +113184,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -113220,11 +113220,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/postgresqls/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/postgresqls/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/postgresqls/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/postgresqls/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/postgresqls/methods/replace'
     postgresql_backups:
       id: ovh.cloud_database.postgresql_backups
       name: postgresql_backups
@@ -113421,7 +113421,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -113438,11 +113438,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/postgresql_connection_pools/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/postgresql_connection_pools/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/postgresql_connection_pools/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/postgresql_connection_pools/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/postgresql_connection_pools/methods/replace'
     postgresql_current_queries:
       id: ovh.cloud_database.postgresql_current_queries
       name: postgresql_current_queries
@@ -113947,7 +113947,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -113972,11 +113972,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/postgresql_users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/postgresql_users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/postgresql_users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/postgresql_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/postgresql_users/methods/replace'
     services:
       id: ovh.cloud_database.services
       name: services
@@ -114064,7 +114064,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -114092,11 +114092,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/valkeys/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/valkeys/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/valkeys/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/valkeys/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/valkeys/methods/replace'
     valkey_backups:
       id: ovh.cloud_database.valkey_backups
       name: valkey_backups
@@ -114641,7 +114641,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -114666,11 +114666,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/valkey_users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/valkey_users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/valkey_users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/valkey_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/valkey_users/methods/replace'
 servers:
   - url: https://{api_host}/v1/cloud/project/{service_name}
     variables:

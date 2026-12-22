@@ -173,8 +173,8 @@ The following methods are available for this resource:
     <td>Returns the platforms of the account with their current state. Filter them by `projectId`.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-platform_id"><code>platform_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the name or description of the platform. When set, `checksum` must match the current checksum of the platform, otherwise the update is rejected.</td>
@@ -298,20 +298,20 @@ AND project_id = '{{ project_id }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the name or description of the platform. When set, `checksum` must match the current checksum of the platform, otherwise the update is rejected.
 
 ```sql
-UPDATE ovh.zimbra.platforms
+REPLACE ovh.zimbra.platforms
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

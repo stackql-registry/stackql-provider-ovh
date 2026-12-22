@@ -163,8 +163,8 @@ The following methods are available for this resource:
     <td>Get list of owned Nutanix Clusters</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td><a href="#parameter-redeploycluster"><code>redeploycluster</code></a>, <a href="#parameter-scale_out"><code>scale_out</code></a></td>
     <td>Update nutanix cluster info</td>
@@ -298,20 +298,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update nutanix cluster info
 
 ```sql
-UPDATE ovh.nutanix.clusters
+REPLACE ovh.nutanix.clusters
 SET 
 dataservice_ip = '{{ dataservice_ip }}',
 erasure_coding = {{ erasure_coding }},

@@ -126,8 +126,8 @@ The following methods are available for this resource:
     <td>Create the screen lists. Creates the screen lists of the fax service. The active list is whitelist, blacklist or none.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the screen lists. Updates the allowed and blocked numbers and logins (TSI). The active list is chosen when the screen lists are created.</td>
@@ -306,20 +306,20 @@ whitelisted_tsi
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the screen lists. Updates the allowed and blocked numbers and logins (TSI). The active list is chosen when the screen lists are created.
 
 ```sql
-UPDATE ovh.telephony.fax_screen_lists
+REPLACE ovh.telephony.fax_screen_lists
 SET 
 blacklisted_numbers = '{{ blacklisted_numbers }}',
 blacklisted_tsi = '{{ blacklisted_tsi }}',

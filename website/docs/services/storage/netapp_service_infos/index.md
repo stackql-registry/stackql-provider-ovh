@@ -144,8 +144,8 @@ The following methods are available for this resource:
     <td>Returns contacts, creation and expiration dates, and renewal settings.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Changes how the service renews; `renew` is the only editable field.</td>
@@ -214,20 +214,20 @@ WHERE service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes how the service renews; `renew` is the only editable field.
 
 ```sql
-UPDATE ovh.storage.netapp_service_infos
+REPLACE ovh.storage.netapp_service_infos
 SET 
 renew = '{{ renew }}'
 WHERE 

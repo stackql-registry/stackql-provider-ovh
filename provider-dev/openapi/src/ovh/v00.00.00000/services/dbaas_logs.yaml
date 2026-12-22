@@ -12502,7 +12502,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12551,10 +12551,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/services/methods/get'
           - $ref: '#/components/x-stackQL-resources/services/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/services/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/services/methods/replace'
     clusters:
       id: ovh.dbaas_logs.clusters
       name: clusters
@@ -12585,7 +12585,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12601,10 +12601,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/clusters/methods/get'
           - $ref: '#/components/x-stackQL-resources/clusters/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/clusters/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/clusters/methods/replace'
     cluster_retentions:
       id: ovh.dbaas_logs.cluster_retentions
       name: cluster_retentions
@@ -12751,7 +12751,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12808,11 +12808,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/inputs/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/inputs/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/inputs/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/inputs/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/inputs/methods/replace'
     input_engines:
       id: ovh.dbaas_logs.input_engines
       name: input_engines
@@ -12951,7 +12951,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12966,10 +12966,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/input_configuration_flowggers/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/input_configuration_flowggers/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/input_configuration_flowggers/methods/replace'
     input_configuration_logstashes:
       id: ovh.dbaas_logs.input_configuration_logstashes
       name: input_configuration_logstashes
@@ -12983,7 +12983,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12998,10 +12998,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/input_configuration_logstashes/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/input_configuration_logstashes/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/input_configuration_logstashes/methods/replace'
     input_urls:
       id: ovh.dbaas_logs.input_urls
       name: input_urls
@@ -13138,7 +13138,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -13166,11 +13166,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/output_graylog_dashboards/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/output_graylog_dashboards/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/output_graylog_dashboards/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/output_graylog_dashboards/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/output_graylog_dashboards/methods/replace'
     output_graylog_dashboard_urls:
       id: ovh.dbaas_logs.output_graylog_dashboard_urls
       name: output_graylog_dashboard_urls
@@ -13249,7 +13249,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -13266,11 +13266,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/output_graylog_streams/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/output_graylog_streams/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/output_graylog_streams/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/output_graylog_streams/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/output_graylog_streams/methods/replace'
     output_graylog_stream_alerts:
       id: ovh.dbaas_logs.output_graylog_stream_alerts
       name: output_graylog_stream_alerts
@@ -13320,7 +13320,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -13337,11 +13337,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/output_graylog_stream_alerts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/output_graylog_stream_alerts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/output_graylog_stream_alerts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/output_graylog_stream_alerts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/output_graylog_stream_alerts/methods/replace'
     output_graylog_stream_archives:
       id: ovh.dbaas_logs.output_graylog_stream_archives
       name: output_graylog_stream_archives
@@ -13603,7 +13603,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -13620,11 +13620,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_aliases/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_aliases/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/output_opensearch_aliases/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_aliases/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/output_opensearch_aliases/methods/replace'
     output_opensearch_alias_indices:
       id: ovh.dbaas_logs.output_opensearch_alias_indices
       name: output_opensearch_alias_indices
@@ -13807,7 +13807,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -13824,11 +13824,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_indices/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_indices/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/output_opensearch_indices/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_indices/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/output_opensearch_indices/methods/replace'
     output_opensearch_index_urls:
       id: ovh.dbaas_logs.output_opensearch_index_urls
       name: output_opensearch_index_urls
@@ -13907,7 +13907,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -13924,11 +13924,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_osds/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_osds/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/output_opensearch_osds/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/output_opensearch_osds/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/output_opensearch_osds/methods/replace'
     output_opensearch_osd_urls:
       id: ovh.dbaas_logs.output_opensearch_osd_urls
       name: output_opensearch_osd_urls
@@ -14007,7 +14007,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14024,11 +14024,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/roles/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/roles/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/roles/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/roles/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/roles/methods/replace'
     role_members:
       id: ovh.dbaas_logs.role_members
       name: role_members
@@ -14078,7 +14078,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14095,11 +14095,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/role_members/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/role_members/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/role_members/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/role_members/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/role_members/methods/replace'
     role_permissions:
       id: ovh.dbaas_logs.role_permissions
       name: role_permissions
@@ -14215,7 +14215,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14230,10 +14230,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tokens:
       id: ovh.dbaas_logs.tokens
       name: tokens

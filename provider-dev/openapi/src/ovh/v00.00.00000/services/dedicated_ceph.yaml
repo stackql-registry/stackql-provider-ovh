@@ -2206,7 +2206,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2263,10 +2263,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/clusters/methods/get'
           - $ref: '#/components/x-stackQL-resources/clusters/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/clusters/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/clusters/methods/replace'
     acls:
       id: ovh.dedicated_ceph.acls
       name: acls
@@ -2518,7 +2518,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2533,10 +2533,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tasks:
       id: ovh.dedicated_ceph.tasks
       name: tasks
@@ -2676,7 +2676,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2700,11 +2700,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/user_pools/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/user_pools/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/user_pools/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/user_pools/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/user_pools/methods/replace'
 servers:
   - url: https://{api_host}/v1
     variables:

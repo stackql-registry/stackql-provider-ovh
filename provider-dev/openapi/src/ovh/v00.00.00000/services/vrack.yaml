@@ -4468,7 +4468,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4503,10 +4503,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/vracks/methods/get'
           - $ref: '#/components/x-stackQL-resources/vracks/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/vracks/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vracks/methods/replace'
     public_routing_regions:
       id: ovh.vrack.public_routing_regions
       name: public_routing_regions
@@ -4784,7 +4784,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4800,10 +4800,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/dedicated_connects/methods/get'
           - $ref: '#/components/x-stackQL-resources/dedicated_connects/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/dedicated_connects/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/dedicated_connects/methods/replace'
     dedicated_servers:
       id: ovh.vrack.dedicated_servers
       name: dedicated_servers
@@ -5178,7 +5178,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5194,10 +5194,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/ipv6_bridged_subranges/methods/get'
           - $ref: '#/components/x-stackQL-resources/ipv6_bridged_subranges/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/ipv6_bridged_subranges/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ipv6_bridged_subranges/methods/replace'
     ipv6_routed_subranges:
       id: ovh.vrack.ipv6_routed_subranges
       name: ipv6_routed_subranges
@@ -5453,7 +5453,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5470,11 +5470,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/public_routing_priorities/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/public_routing_priorities/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/public_routing_priorities/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/public_routing_priorities/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/public_routing_priorities/methods/replace'
     service_infos:
       id: ovh.vrack.service_infos
       name: service_infos

@@ -89,8 +89,8 @@ The following methods are available for this resource:
     <td>Get RIPE information. Returns the netname and description registered for the block in the RIPE database, as shown in WHOIS.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a></td>
     <td></td>
     <td>Update RIPE information. Changes the netname and description registered for the block in the RIPE database, as shown in WHOIS.</td>
@@ -148,20 +148,20 @@ WHERE ip = '{{ ip }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update RIPE information. Changes the netname and description registered for the block in the RIPE database, as shown in WHOIS.
 
 ```sql
-UPDATE ovh.ip.ripes
+REPLACE ovh.ip.ripes
 SET 
 description = '{{ description }}',
 netname = '{{ netname }}'

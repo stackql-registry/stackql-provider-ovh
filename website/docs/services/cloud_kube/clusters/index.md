@@ -340,8 +340,8 @@ The following methods are available for this resource:
     <td>Create a new managed Kubernetes cluster</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-kube_id"><code>kube_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update information about your managed Kubernetes cluster</td>
@@ -791,20 +791,20 @@ version
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update information about your managed Kubernetes cluster
 
 ```sql
-UPDATE ovh.cloud_kube.clusters
+REPLACE ovh.cloud_kube.clusters
 SET 
 name = '{{ name }}',
 update_policy = '{{ update_policy }}'

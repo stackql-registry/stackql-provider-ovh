@@ -6375,7 +6375,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6524,10 +6524,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/vps/methods/get'
           - $ref: '#/components/x-stackQL-resources/vps/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/vps/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vps/methods/replace'
     datacenters:
       id: ovh.vps.datacenters
       name: datacenters
@@ -6847,7 +6847,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6864,11 +6864,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/backupftp_accesses/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/backupftp_accesses/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/backupftp_accesses/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/backupftp_accesses/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/backupftp_accesses/methods/replace'
     backupftp_authorizable_blocks:
       id: ovh.vps.backupftp_authorizable_blocks
       name: backupftp_authorizable_blocks
@@ -6930,7 +6930,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6946,10 +6946,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/disks/methods/get'
           - $ref: '#/components/x-stackQL-resources/disks/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/disks/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/disks/methods/replace'
     disks_monitorings:
       id: ovh.vps.disks_monitorings
       name: disks_monitorings
@@ -7175,7 +7175,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7191,11 +7191,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ips/methods/get'
           - $ref: '#/components/x-stackQL-resources/ips/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/ips/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ips/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ips/methods/replace'
     migration2018s:
       id: ovh.vps.migration2018s
       name: migration2018s
@@ -7260,7 +7260,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7276,11 +7276,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/migration2020s/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/migration2020s/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/migration2020s/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/migration2020s/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/migration2020s/methods/replace'
     models:
       id: ovh.vps.models
       name: models
@@ -7469,7 +7469,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7484,10 +7484,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     snapshots:
       id: ovh.vps.snapshots
       name: snapshots
@@ -7509,7 +7509,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7532,11 +7532,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/snapshots/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/snapshots/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/snapshots/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/snapshots/methods/replace'
     snapshot_downloads:
       id: ovh.vps.snapshot_downloads
       name: snapshot_downloads

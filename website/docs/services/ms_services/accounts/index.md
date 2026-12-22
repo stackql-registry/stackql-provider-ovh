@@ -393,8 +393,8 @@ The following methods are available for this resource:
     <td>List Active Directory accounts. Returns the user principal names of the accounts of the Active Directory service. Filter them by `company`, `id` or `userPrincipalName`.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-user_principal_name"><code>user_principal_name</code></a></td>
     <td></td>
     <td>Update an Active Directory account. Updates the user principal name, names, contact details and job information of the account.</td>
@@ -567,20 +567,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an Active Directory account. Updates the user principal name, names, contact details and job information of the account.
 
 ```sql
-UPDATE ovh.ms_services.accounts
+REPLACE ovh.ms_services.accounts
 SET 
 city = '{{ city }}',
 company = '{{ company }}',

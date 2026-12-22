@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Create new document</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
     <td>Alter this object properties</td>
@@ -361,20 +361,20 @@ validation_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Alter this object properties
 
 ```sql
-UPDATE ovh.me.documents
+REPLACE ovh.me.documents
 SET 
 expiration_date = '{{ expiration_date }}'
 WHERE 

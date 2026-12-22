@@ -220,8 +220,8 @@ The following methods are available for this resource:
     <td>Creates an index on the Logs Data Platform service.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-index_id"><code>index_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-description"><code>description</code></a></td>
     <td></td>
     <td>Updates the index.</td>
@@ -413,20 +413,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the index.
 
 ```sql
-UPDATE ovh.dbaas_logs.output_opensearch_indices
+REPLACE ovh.dbaas_logs.output_opensearch_indices
 SET 
 alert_notify_enabled = {{ alert_notify_enabled }},
 description = '{{ description }}'

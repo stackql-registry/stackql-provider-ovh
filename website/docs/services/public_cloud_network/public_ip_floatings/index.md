@@ -190,11 +190,11 @@ The following methods are available for this resource:
     <td>Allocates a floating IP in a region.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Replaces the floating IP's target specification as a whole. The body carries the complete desired state of every field `publicCloud.publicIp.FloatingIPUpdateTargetSpec` exposes, which today is `description` alone. `description` is optional: restate it to keep it, and leave it out to clear it. This is how a description is removed. There is no separate delete.&lt;br /&gt;&lt;br /&gt;The create-only field `location` cannot be changed once the floating IP exists. It is deliberately absent from the update model, and sending it is rejected with a 400.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the floating IP's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
+    <td>Replaces the floating IP's target specification as a whole. The body carries the complete desired state of every field `publicCloud.publicIp.FloatingIPUpdateTargetSpec` exposes, which today is `description` alone. `description` is optional: restate it to keep it, and leave it out to clear it. This is how a description is removed. There is no separate delete.<br /><br />The create-only field `location` cannot be changed once the floating IP exists. It is deliberately absent from the update model, and sending it is rejected with a 400.<br /><br />The optional `checksum` guards against a lost update: when supplied it must match the floating IP's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -366,20 +366,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Replaces the floating IP's target specification as a whole. The body carries the complete desired state of every field `publicCloud.publicIp.FloatingIPUpdateTargetSpec` exposes, which today is `description` alone. `description` is optional: restate it to keep it, and leave it out to clear it. This is how a description is removed. There is no separate delete.&lt;br /&gt;&lt;br /&gt;The create-only field `location` cannot be changed once the floating IP exists. It is deliberately absent from the update model, and sending it is rejected with a 400.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the floating IP's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).
+Replaces the floating IP's target specification as a whole. The body carries the complete desired state of every field `publicCloud.publicIp.FloatingIPUpdateTargetSpec` exposes, which today is `description` alone. `description` is optional: restate it to keep it, and leave it out to clear it. This is how a description is removed. There is no separate delete.<br /><br />The create-only field `location` cannot be changed once the floating IP exists. It is deliberately absent from the update model, and sending it is rejected with a 400.<br /><br />The optional `checksum` guards against a lost update: when supplied it must match the floating IP's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).
 
 ```sql
-UPDATE ovh.public_cloud_network.public_ip_floatings
+REPLACE ovh.public_cloud_network.public_ip_floatings
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

@@ -3910,7 +3910,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3937,10 +3937,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/domains/methods/get'
           - $ref: '#/components/x-stackQL-resources/domains/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/domains/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/domains/methods/replace'
     domain_clusters:
       id: ovh.private_vcfaas.domain_clusters
       name: domain_clusters
@@ -3971,7 +3971,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3987,10 +3987,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/domain_clusters/methods/get'
           - $ref: '#/components/x-stackQL-resources/domain_clusters/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/domain_clusters/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/domain_clusters/methods/replace'
     domain_cluster_hosts:
       id: ovh.private_vcfaas.domain_cluster_hosts
       name: domain_cluster_hosts

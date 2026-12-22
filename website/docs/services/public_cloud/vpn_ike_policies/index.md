@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates an IKE policy: a set of IKE (phase 1) algorithms used by the IPsec tunnels that reference it in their targetSpec.ike. Several IPsec tunnels can share one policy, provided their VPN gateways are in the region of the policy. The policy negotiates IKEv2. Creation applies immediately: the response already holds the result. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ike_policy_id"><code>ike_policy_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>The target specification replaces the previous one as a whole: every algorithm and the lifetime must be sent, and a description left null is removed. Send the checksum of the last GET to reject the update with a checksum mismatch when someone changed the resource in between. Changing the algorithms does not renegotiate the IPsec tunnels already using the policy: each one takes them the next time it is configured, for example on its next update. The update applies immediately: the response already holds the result. (Alpha version)</td>
@@ -370,20 +370,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 The target specification replaces the previous one as a whole: every algorithm and the lifetime must be sent, and a description left null is removed. Send the checksum of the last GET to reject the update with a checksum mismatch when someone changed the resource in between. Changing the algorithms does not renegotiate the IPsec tunnels already using the policy: each one takes them the next time it is configured, for example on its next update. The update applies immediately: the response already holds the result. (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud.vpn_ike_policies
+REPLACE ovh.public_cloud.vpn_ike_policies
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

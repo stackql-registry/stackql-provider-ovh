@@ -187,14 +187,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Creates the group member asynchronously. The response is the group member in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group member, or read the group member until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;Adding a user to a group gives it every role assigned to the group, so it gives data access. A user is a member of a group at most once. The creation is refused with a 409 while the lakehouse, the group or the user is being deleted, or while a previous membership of the user is still being removed. A member cannot be changed after creation: remove it and add the user again. (Alpha version)</td>
+    <td>Creates the group member asynchronously. The response is the group member in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group member, or read the group member until its `resourceStatus` is READY or ERROR.<br /><br />Adding a user to a group gives it every role assigned to the group, so it gives data access. A user is a member of a group at most once. The creation is refused with a 409 while the lakehouse, the group or the user is being deleted, or while a previous membership of the user is still being removed. A member cannot be changed after creation: remove it and add the user again. (Alpha version)</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-member_id"><code>member_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Deletes the group member asynchronously. The response is the group member in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the group member and every route under it, its tasks included, answer 404. The user itself is kept.&lt;br /&gt;&lt;br /&gt;A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409. (Alpha version)</td>
+    <td>Deletes the group member asynchronously. The response is the group member in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the group member and every route under it, its tasks included, answer 404. The user itself is kept.<br /><br />A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409. (Alpha version)</td>
 </tr>
 </tbody>
 </table>
@@ -318,7 +318,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates the group member asynchronously. The response is the group member in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group member, or read the group member until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;Adding a user to a group gives it every role assigned to the group, so it gives data access. A user is a member of a group at most once. The creation is refused with a 409 while the lakehouse, the group or the user is being deleted, or while a previous membership of the user is still being removed. A member cannot be changed after creation: remove it and add the user again. (Alpha version)
+Creates the group member asynchronously. The response is the group member in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the group member, or read the group member until its `resourceStatus` is READY or ERROR.<br /><br />Adding a user to a group gives it every role assigned to the group, so it gives data access. A user is a member of a group at most once. The creation is refused with a 409 while the lakehouse, the group or the user is being deleted, or while a previous membership of the user is still being removed. A member cannot be changed after creation: remove it and add the user again. (Alpha version)
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.lakehouse_group_members (
@@ -379,7 +379,7 @@ updated_at
 >
 <TabItem value="delete">
 
-Deletes the group member asynchronously. The response is the group member in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the group member and every route under it, its tasks included, answer 404. The user itself is kept.&lt;br /&gt;&lt;br /&gt;A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409. (Alpha version)
+Deletes the group member asynchronously. The response is the group member in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the group member and every route under it, its tasks included, answer 404. The user itself is kept.<br /><br />A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409. (Alpha version)
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.lakehouse_group_members

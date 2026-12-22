@@ -94,8 +94,8 @@ The following methods are available for this resource:
     <td>Get the current and available API revisions (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Update the current API revision (Alpha version)</td>
@@ -148,20 +148,20 @@ FROM ovh.account.api_revisions
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the current API revision (Alpha version)
 
 ```sql
-UPDATE ovh.account.api_revisions
+REPLACE ovh.account.api_revisions
 SET 
 target_spec = '{{ target_spec }}'
 WHERE 

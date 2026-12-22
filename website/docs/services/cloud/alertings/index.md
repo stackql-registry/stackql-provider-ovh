@@ -210,8 +210,8 @@ The following methods are available for this resource:
     <td>Creates a billing alert with a monthly threshold, for one service or for all services. Sends an email to the receivers when the monthly spend on the service exceeds the threshold. Use `emails`, as `email` is deprecated.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Updates the threshold, service, receivers, delay or status of the billing alert. Use `emails`, as `email` is deprecated.</td>
@@ -403,20 +403,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the threshold, service, receivers, delay or status of the billing alert. Use `emails`, as `email` is deprecated.
 
 ```sql
-UPDATE ovh.cloud.alertings
+REPLACE ovh.cloud.alertings
 SET 
 delay = {{ delay }},
 email = '{{ email }}',

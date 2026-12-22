@@ -5821,7 +5821,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5865,10 +5865,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/platforms/methods/get'
           - $ref: '#/components/x-stackQL-resources/platforms/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/platforms/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/platforms/methods/replace'
     platform_accounts:
       id: ovh.zimbra.platform_accounts
       name: platform_accounts
@@ -5918,7 +5918,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5935,11 +5935,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/platform_accounts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/platform_accounts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/platform_accounts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/platform_accounts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/platform_accounts/methods/replace'
     platform_aliases:
       id: ovh.zimbra.platform_aliases
       name: platform_aliases
@@ -6048,7 +6048,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6065,11 +6065,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/platform_domains/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/platform_domains/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/platform_domains/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/platform_domains/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/platform_domains/methods/replace'
     platform_organizations:
       id: ovh.zimbra.platform_organizations
       name: platform_organizations
@@ -6119,7 +6119,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6136,11 +6136,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/platform_organizations/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/platform_organizations/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/platform_organizations/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/platform_organizations/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/platform_organizations/methods/replace'
     platform_redirections:
       id: ovh.zimbra.platform_redirections
       name: platform_redirections

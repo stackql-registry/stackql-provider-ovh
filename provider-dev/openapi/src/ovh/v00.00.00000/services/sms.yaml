@@ -8177,7 +8177,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8212,10 +8212,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/accounts/methods/get'
           - $ref: '#/components/x-stackQL-resources/accounts/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/accounts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/accounts/methods/replace'
     ptts:
       id: ovh.sms.ptts
       name: ptts
@@ -8363,7 +8363,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8378,10 +8378,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/virtual_numbers_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/virtual_numbers_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/virtual_numbers_service_infos/methods/replace'
     batches:
       id: ovh.sms.batches
       name: batches
@@ -8431,7 +8431,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8456,11 +8456,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/batches/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/batches/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/batches/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/batches/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/batches/methods/replace'
     batches_statistics:
       id: ovh.sms.batches_statistics
       name: batches_statistics
@@ -8878,7 +8878,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8906,11 +8906,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/phonebooks/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/phonebooks/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/phonebooks/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/phonebooks/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/phonebooks/methods/replace'
     phonebooks_exports:
       id: ovh.sms.phonebooks_exports
       name: phonebooks_exports
@@ -8980,7 +8980,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8997,11 +8997,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/phonebooks_phonebook_contacts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/phonebooks_phonebook_contacts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/phonebooks_phonebook_contacts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/phonebooks_phonebook_contacts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/phonebooks_phonebook_contacts/methods/replace'
     receivers:
       id: ovh.sms.receivers
       name: receivers
@@ -9051,7 +9051,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9079,11 +9079,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/receivers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/receivers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/receivers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/receivers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/receivers/methods/replace'
     receivers_csvs:
       id: ovh.sms.receivers_csvs
       name: receivers_csvs
@@ -9191,7 +9191,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9219,11 +9219,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/senders/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/senders/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/senders/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/senders/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/senders/methods/replace'
     senders_documents:
       id: ovh.sms.senders_documents
       name: senders_documents
@@ -9265,7 +9265,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9282,10 +9282,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/senders_documents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/senders_documents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/senders_documents/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/senders_documents/methods/replace'
     senders_available_for_validations:
       id: ovh.sms.senders_available_for_validations
       name: senders_available_for_validations
@@ -9328,7 +9328,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9343,10 +9343,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     smpp_allowed_i_ps:
       id: ovh.sms.smpp_allowed_i_ps
       name: smpp_allowed_i_ps
@@ -9371,7 +9371,7 @@ components:
               type: golang_template_text_v0.3.0
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9395,10 +9395,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/smpp_allowed_i_ps/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/smpp_allowed_i_ps/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/smpp_allowed_i_ps/methods/replace'
     smpp_settings:
       id: ovh.sms.smpp_settings
       name: smpp_settings
@@ -9506,7 +9506,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9534,11 +9534,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/templates_controls/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/templates_controls/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/templates_controls/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/templates_controls/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/templates_controls/methods/replace'
     users:
       id: ovh.sms.users
       name: users
@@ -9588,7 +9588,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9605,11 +9605,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/users/methods/replace'
     users_documents:
       id: ovh.sms.users_documents
       name: users_documents
@@ -9861,7 +9861,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -9889,11 +9889,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/users_receivers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/users_receivers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/users_receivers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/users_receivers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/users_receivers/methods/replace'
     users_receivers_csvs:
       id: ovh.sms.users_receivers_csvs
       name: users_receivers_csvs

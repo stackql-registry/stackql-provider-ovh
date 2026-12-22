@@ -150,8 +150,8 @@ The following methods are available for this resource:
     <td>Reserves an IP address for a device MAC address on a DHCP server of the modem. Returns the created lease.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-mac_address"><code>mac_address</code></a>, <a href="#parameter-dhcp_name"><code>dhcp_name</code></a>, <a href="#parameter-lan_name"><code>lan_name</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Changes the name or the reserved IP address of a static lease.</td>
@@ -329,20 +329,20 @@ mac_address
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes the name or the reserved IP address of a static lease.
 
 ```sql
-UPDATE ovh.xdsl.modem_lan_dhcp_dhcp_static_addresses
+REPLACE ovh.xdsl.modem_lan_dhcp_dhcp_static_addresses
 SET 
 ip_address = '{{ ip_address }}',
 name = '{{ name }}'

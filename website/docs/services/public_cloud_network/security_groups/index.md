@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a security group with inline rules. OpenStack adds default egress rules automatically.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-security_group_id"><code>security_group_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the security group's name, description and rules as a whole.</td>
@@ -377,20 +377,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the security group's name, description and rules as a whole.
 
 ```sql
-UPDATE ovh.public_cloud_network.security_groups
+REPLACE ovh.public_cloud_network.security_groups
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

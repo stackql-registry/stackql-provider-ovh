@@ -5001,7 +5001,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5108,11 +5108,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/clusters/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/clusters/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/clusters/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/clusters/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/clusters/methods/replace'
     customizations:
       id: ovh.cloud_kube.customizations
       name: customizations
@@ -5126,7 +5126,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5141,10 +5141,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/customizations/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/customizations/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/customizations/methods/replace'
     flavors:
       id: ovh.cloud_kube.flavors
       name: flavors
@@ -5218,7 +5218,7 @@ components:
               type: golang_template_text_v0.3.0
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5251,11 +5251,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ip_restrictions/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ip_restrictions/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ip_restrictions/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ip_restrictions/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ip_restrictions/methods/replace'
     log_subscriptions:
       id: ovh.cloud_kube.log_subscriptions
       name: log_subscriptions
@@ -5431,7 +5431,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5448,11 +5448,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/nodepools/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/nodepools/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/nodepools/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/nodepools/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/nodepools/methods/replace'
     nodepool_nodes:
       id: ovh.cloud_kube.nodepool_nodes
       name: nodepool_nodes
@@ -5514,7 +5514,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5530,11 +5530,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/replace'
     private_network_configurations:
       id: ovh.cloud_kube.private_network_configurations
       name: private_network_configurations
@@ -5548,7 +5548,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5563,10 +5563,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/private_network_configurations/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/private_network_configurations/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/private_network_configurations/methods/replace'
 servers:
   - url: https://{api_host}/v1/cloud/project/{service_name}
     variables:

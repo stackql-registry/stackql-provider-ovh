@@ -187,21 +187,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Creates the catalog asynchronously. The response is the catalog in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the catalog, or read the catalog until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)</td>
+    <td>Creates the catalog asynchronously. The response is the catalog in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the catalog, or read the catalog until its `resourceStatus` is READY or ERROR.<br /><br />The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-catalog_id"><code>catalog_id</code></a>, <a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
-    <td>Replaces the catalog's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.CatalogUpdateTargetSpec` exposes — `description` — so read the catalog first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only field `name` cannot be changed once the catalog exists. It is deliberately absent from the update model, and sending it is rejected with a 400.&lt;br /&gt;&lt;br /&gt;On a READY catalog the change is applied at once: the response is 200 with the catalog READY. On a catalog in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the catalog out of ERROR: the response is 202 with the catalog UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the catalog is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the catalog's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
+    <td>Replaces the catalog's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.CatalogUpdateTargetSpec` exposes — `description` — so read the catalog first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.<br /><br />The create-only field `name` cannot be changed once the catalog exists. It is deliberately absent from the update model, and sending it is rejected with a 400.<br /><br />On a READY catalog the change is applied at once: the response is 200 with the catalog READY. On a catalog in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the catalog out of ERROR: the response is 202 with the catalog UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the catalog is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.<br /><br />The optional `checksum` guards against a lost update: when supplied it must match the catalog's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-catalog_id"><code>catalog_id</code></a>, <a href="#parameter-lakehouse_id"><code>lakehouse_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the catalog asynchronously. The response is the catalog in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the catalog and every route under it, its tasks included, answer 404. Deleting a catalog also deletes its schemas, and the role assignments scoped to the catalog. A role permission that targets the catalog or one of its schemas is kept, with the `targetState` TARGET_DELETED, and gives nothing.&lt;br /&gt;&lt;br /&gt;A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409, except a deletion with `force` set to true on a running deletion that keeps the data, which escalates it.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion keeps the data and is refused while the catalog still holds data. The refusal shows asynchronously as the catalog in ERROR, with the status reason code `CATALOG_NOT_EMPTY` and the failed task in `currentTasks`. From that state only a new deletion is accepted, typically with `force` set to true. With `force` set to true, the tables, views and data the catalog holds are deleted too. (Alpha version)</td>
+    <td>Deletes the catalog asynchronously. The response is the catalog in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the catalog and every route under it, its tasks included, answer 404. Deleting a catalog also deletes its schemas, and the role assignments scoped to the catalog. A role permission that targets the catalog or one of its schemas is kept, with the `targetState` TARGET_DELETED, and gives nothing.<br /><br />A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409, except a deletion with `force` set to true on a running deletion that keeps the data, which escalates it.<br /><br />Without `force`, the deletion keeps the data and is refused while the catalog still holds data. The refusal shows asynchronously as the catalog in ERROR, with the status reason code `CATALOG_NOT_EMPTY` and the failed task in `currentTasks`. From that state only a new deletion is accepted, typically with `force` set to true. With `force` set to true, the tables, views and data the catalog holds are deleted too. (Alpha version)</td>
 </tr>
 </tbody>
 </table>
@@ -323,7 +323,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Creates the catalog asynchronously. The response is the catalog in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the catalog, or read the catalog until its `resourceStatus` is READY or ERROR.&lt;br /&gt;&lt;br /&gt;The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)
+Creates the catalog asynchronously. The response is the catalog in CREATING, with the creation task in `currentTasks`: follow it on the task routes of the catalog, or read the catalog until its `resourceStatus` is READY or ERROR.<br /><br />The creation is refused with a 409 while the lakehouse is being deleted. (Alpha version)
 
 ```sql
 INSERT INTO ovh.public_cloud_analytics.lakehouse_catalogs (
@@ -370,20 +370,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Replaces the catalog's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.CatalogUpdateTargetSpec` exposes — `description` — so read the catalog first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.&lt;br /&gt;&lt;br /&gt;The create-only field `name` cannot be changed once the catalog exists. It is deliberately absent from the update model, and sending it is rejected with a 400.&lt;br /&gt;&lt;br /&gt;On a READY catalog the change is applied at once: the response is 200 with the catalog READY. On a catalog in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the catalog out of ERROR: the response is 202 with the catalog UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the catalog is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.&lt;br /&gt;&lt;br /&gt;The optional `checksum` guards against a lost update: when supplied it must match the catalog's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
+Replaces the catalog's target specification as a whole. The body carries the complete desired state of every field `publicCloud.lakehouse.CatalogUpdateTargetSpec` exposes — `description` — so read the catalog first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.<br /><br />The create-only field `name` cannot be changed once the catalog exists. It is deliberately absent from the update model, and sending it is rejected with a 400.<br /><br />On a READY catalog the change is applied at once: the response is 200 with the catalog READY. On a catalog in ERROR the change is applied asynchronously, even when the specification is unchanged, to bring the catalog out of ERROR: the response is 202 with the catalog UPDATING and the new task in `currentTasks`. The update is refused with a 409 while the catalog is CREATING, UPDATING or DELETING, and after a refused deletion, from which only a new deletion is accepted.<br /><br />The optional `checksum` guards against a lost update: when supplied it must match the catalog's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins). (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_analytics.lakehouse_catalogs
+REPLACE ovh.public_cloud_analytics.lakehouse_catalogs
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'
@@ -416,7 +416,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the catalog asynchronously. The response is the catalog in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the catalog and every route under it, its tasks included, answer 404. Deleting a catalog also deletes its schemas, and the role assignments scoped to the catalog. A role permission that targets the catalog or one of its schemas is kept, with the `targetState` TARGET_DELETED, and gives nothing.&lt;br /&gt;&lt;br /&gt;A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409, except a deletion with `force` set to true on a running deletion that keeps the data, which escalates it.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion keeps the data and is refused while the catalog still holds data. The refusal shows asynchronously as the catalog in ERROR, with the status reason code `CATALOG_NOT_EMPTY` and the failed task in `currentTasks`. From that state only a new deletion is accepted, typically with `force` set to true. With `force` set to true, the tables, views and data the catalog holds are deleted too. (Alpha version)
+Deletes the catalog asynchronously. The response is the catalog in DELETING, with the deletion task in `currentTasks`. Once the deletion completes, the catalog and every route under it, its tasks included, answer 404. Deleting a catalog also deletes its schemas, and the role assignments scoped to the catalog. A role permission that targets the catalog or one of its schemas is kept, with the `targetState` TARGET_DELETED, and gives nothing.<br /><br />A deletion is accepted in READY and ERROR, and also in CREATING and UPDATING, where it replaces the change in progress. A new deletion while one is running is refused with a 409, except a deletion with `force` set to true on a running deletion that keeps the data, which escalates it.<br /><br />Without `force`, the deletion keeps the data and is refused while the catalog still holds data. The refusal shows asynchronously as the catalog in ERROR, with the status reason code `CATALOG_NOT_EMPTY` and the failed task in `currentTasks`. From that state only a new deletion is accepted, typically with `force` set to true. With `force` set to true, the tables, views and data the catalog holds are deleted too. (Alpha version)
 
 ```sql
 DELETE FROM ovh.public_cloud_analytics.lakehouse_catalogs

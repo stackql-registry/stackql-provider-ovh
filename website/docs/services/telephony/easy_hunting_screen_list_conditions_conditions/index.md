@@ -150,8 +150,8 @@ The following methods are available for this resource:
     <td>Create a filtering condition. Creates a filtering condition based on the caller or the called number. The screen list type sets whether matching calls are allowed or blocked.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-condition_id"><code>condition_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a filtering condition. Updates the caller number or the destination number checked by the filtering condition of the contact center.</td>
@@ -324,20 +324,20 @@ screen_list_type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a filtering condition. Updates the caller number or the destination number checked by the filtering condition of the contact center.
 
 ```sql
-UPDATE ovh.telephony.easy_hunting_screen_list_conditions_conditions
+REPLACE ovh.telephony.easy_hunting_screen_list_conditions_conditions
 SET 
 caller_id_number = '{{ caller_id_number }}',
 destination_number = '{{ destination_number }}'

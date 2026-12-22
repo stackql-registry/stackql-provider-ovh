@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a secret in a region. A payload requires a payload content type, and it is never returned in responses. Relies on the OpenStack Barbican component.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-secret_id"><code>secret_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces all metadata of the secret. Only the metadata can be changed after creation. Relies on the OpenStack Barbican component.</td>
@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-secret_id"><code>secret_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the secret and its payload. Its consumers are always deleted with it.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate, or while a key manager container holds it. The error lists these listeners and containers, and nothing is deleted. With `force` set to true, these listeners are changed to stop using it, the secret is removed from these containers, and the listeners and containers are kept.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the secret is the last certificate of a listener, or when a container that holds it is used by a listener. The error lists that listener and container. Change or delete them first.&lt;br /&gt;&lt;br /&gt;The deletion is asynchronous. The secret stays listed with `resourceStatus` `DELETING` until it is gone.</td>
+    <td>Deletes the secret and its payload. Its consumers are always deleted with it.<br /><br />When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate, or while a key manager container holds it. The error lists these listeners and containers, and nothing is deleted. With `force` set to true, these listeners are changed to stop using it, the secret is removed from these containers, and the listeners and containers are kept.<br /><br />The deletion is refused with a 409, with or without `force`, when the secret is the last certificate of a listener, or when a container that holds it is used by a listener. The error lists that listener and container. Change or delete them first.<br /><br />The deletion is asynchronous. The secret stays listed with `resourceStatus` `DELETING` until it is gone.</td>
 </tr>
 <tr>
     <td><a href="#payload"><CopyableCode code="payload" /></a></td>
@@ -386,20 +386,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces all metadata of the secret. Only the metadata can be changed after creation. Relies on the OpenStack Barbican component.
 
 ```sql
-UPDATE ovh.public_cloud.key_manager_secrets
+REPLACE ovh.public_cloud.key_manager_secrets
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'
@@ -431,7 +431,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the secret and its payload. Its consumers are always deleted with it.&lt;br /&gt;&lt;br /&gt;When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate, or while a key manager container holds it. The error lists these listeners and containers, and nothing is deleted. With `force` set to true, these listeners are changed to stop using it, the secret is removed from these containers, and the listeners and containers are kept.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, when the secret is the last certificate of a listener, or when a container that holds it is used by a listener. The error lists that listener and container. Change or delete them first.&lt;br /&gt;&lt;br /&gt;The deletion is asynchronous. The secret stays listed with `resourceStatus` `DELETING` until it is gone.
+Deletes the secret and its payload. Its consumers are always deleted with it.<br /><br />When `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate, or while a key manager container holds it. The error lists these listeners and containers, and nothing is deleted. With `force` set to true, these listeners are changed to stop using it, the secret is removed from these containers, and the listeners and containers are kept.<br /><br />The deletion is refused with a 409, with or without `force`, when the secret is the last certificate of a listener, or when a container that holds it is used by a listener. The error lists that listener and container. Change or delete them first.<br /><br />The deletion is asynchronous. The secret stays listed with `resourceStatus` `DELETING` until it is gone.
 
 ```sql
 DELETE FROM ovh.public_cloud.key_manager_secrets

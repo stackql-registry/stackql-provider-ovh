@@ -5179,7 +5179,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5206,10 +5206,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/resources/methods/get'
           - $ref: '#/components/x-stackQL-resources/resources/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/resources/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/resources/methods/replace'
     resource_credentials:
       id: ovh.okms.resource_credentials
       name: resource_credentials
@@ -5415,7 +5415,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5432,11 +5432,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/resource_secrets/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/resource_secrets/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/resource_secrets/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/resource_secrets/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/resource_secrets/methods/replace'
     resource_secret_versions:
       id: ovh.okms.resource_secret_versions
       name: resource_secret_versions
@@ -5478,7 +5478,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5495,10 +5495,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/resource_secret_versions/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/resource_secret_versions/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/resource_secret_versions/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/resource_secret_versions/methods/replace'
     resource_secret_configs:
       id: ovh.okms.resource_secret_configs
       name: resource_secret_configs
@@ -5512,7 +5512,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5527,10 +5527,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/resource_secret_configs/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/resource_secret_configs/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/resource_secret_configs/methods/replace'
     resource_service_keys:
       id: ovh.okms.resource_service_keys
       name: resource_service_keys
@@ -5580,7 +5580,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5597,11 +5597,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/resource_service_keys/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/resource_service_keys/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/resource_service_keys/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/resource_service_keys/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/resource_service_keys/methods/replace'
 servers:
   - url: https://{api_host}/v2
     variables:

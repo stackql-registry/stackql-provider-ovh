@@ -160,8 +160,8 @@ The following methods are available for this resource:
     <td>Add an SPLA license. Attaches an SPLA license to the server from its serial number and its type: os, sqlstd or sqlweb. Returns the ID of the new license.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update an SPLA license. Updates the serial number of an SPLA license. The serial number is the only writable field of the license.</td>
@@ -324,20 +324,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an SPLA license. Updates the serial number of an SPLA license. The serial number is the only writable field of the license.
 
 ```sql
-UPDATE ovh.dedicated_server.splas
+REPLACE ovh.dedicated_server.splas
 SET 
 serial_number = '{{ serial_number }}'
 WHERE 

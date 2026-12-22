@@ -94,8 +94,8 @@ The following methods are available for this resource:
     <td>Retrieve obfuscated emails configuration</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-contacts"><code>contacts</code></a></td>
     <td></td>
     <td>Save a new obfuscated emails configuration</td>
@@ -166,20 +166,20 @@ WHERE service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Save a new obfuscated emails configuration
 
 ```sql
-UPDATE ovh.domain.configurations_obfuscated_emails
+REPLACE ovh.domain.configurations_obfuscated_emails
 SET 
 contacts = '{{ contacts }}'
 WHERE 

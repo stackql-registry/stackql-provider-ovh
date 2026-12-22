@@ -253,8 +253,8 @@ The following methods are available for this resource:
     <td>List contact center services. Returns the contact center services of the billing account. A contact center routes calls to agents through queues.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a contact center service. Updates the queue strategy and size, the maximum wait time, the tones, the voicemail, anonymous call rejection and the status IVR.</td>
@@ -381,20 +381,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a contact center service. Updates the queue strategy and size, the maximum wait time, the tones, the voicemail, anonymous call rejection and the status IVR.
 
 ```sql
-UPDATE ovh.telephony.easy_huntings
+REPLACE ovh.telephony.easy_huntings
 SET 
 anonymous_rejection = {{ anonymous_rejection }},
 description = '{{ description }}',

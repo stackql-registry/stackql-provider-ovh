@@ -123,8 +123,8 @@ The following methods are available for this resource:
     <td>List of all OVH things you can subscribe to (Deprecated, will be removed)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-subscription_type"><code>subscription_type</code></a></td>
     <td></td>
     <td>Alter this object properties (Deprecated, will be removed)</td>
@@ -201,20 +201,20 @@ WHERE x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Alter this object properties (Deprecated, will be removed)
 
 ```sql
-UPDATE ovh.me.subscriptions
+REPLACE ovh.me.subscriptions
 SET 
 registered = {{ registered }}
 WHERE 

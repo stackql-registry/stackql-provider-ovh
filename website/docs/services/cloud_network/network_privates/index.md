@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Create a new network</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Rename private network</td>
@@ -338,20 +338,20 @@ type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Rename private network
 
 ```sql
-UPDATE ovh.cloud_network.network_privates
+REPLACE ovh.cloud_network.network_privates
 SET 
 name = '{{ name }}'
 WHERE 

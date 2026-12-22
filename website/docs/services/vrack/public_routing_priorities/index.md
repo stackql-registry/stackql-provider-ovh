@@ -157,11 +157,11 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-availability_zones"><code>availability_zones</code></a>, <a href="#parameter-region"><code>region</code></a></td>
     <td></td>
-    <td>Create a priority.&lt;br /&gt;&lt;br /&gt;This endpoint will create a new 'custom' routing priority.&lt;br /&gt;&lt;br /&gt;You can create a new 'custom' routing priority if you have an additional IP block in your vRack in the same region or not.&lt;br /&gt;&lt;br /&gt;You do not have to create a 'custom' routing priority for RTvRack 3AZ to work. If you add an additional IP block in a 3AZ region without any routing priority and any additional IP block, a 'default' routing priority will automatically be chosen for you.&lt;br /&gt;&lt;br /&gt;Priorities must be set to `1`, `2` or `3` for each availability zone.&lt;br /&gt;&lt;br /&gt;`1` stands for the availability zone with highest priority, which will handle traffic by default.&lt;br /&gt;&lt;br /&gt;`2` is the availability zone with second-highest priority, which will handle traffic as soon as priority `1` availability zone is not available.&lt;br /&gt;&lt;br /&gt;`3` is the availability zone with lowest priority, it will handle traffic if neither the availability zone with priority `1` nor the availability zone with priority `2` are available.&lt;br /&gt;&lt;br /&gt;All availability zones in a 3AZ region must be set in the payload in order for the 'custom' routing priority to be created.</td>
+    <td>Create a priority.<br /><br />This endpoint will create a new 'custom' routing priority.<br /><br />You can create a new 'custom' routing priority if you have an additional IP block in your vRack in the same region or not.<br /><br />You do not have to create a 'custom' routing priority for RTvRack 3AZ to work. If you add an additional IP block in a 3AZ region without any routing priority and any additional IP block, a 'default' routing priority will automatically be chosen for you.<br /><br />Priorities must be set to `1`, `2` or `3` for each availability zone.<br /><br />`1` stands for the availability zone with highest priority, which will handle traffic by default.<br /><br />`2` is the availability zone with second-highest priority, which will handle traffic as soon as priority `1` availability zone is not available.<br /><br />`3` is the availability zone with lowest priority, it will handle traffic if neither the availability zone with priority `1` nor the availability zone with priority `2` are available.<br /><br />All availability zones in a 3AZ region must be set in the payload in order for the 'custom' routing priority to be created.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-priority_id"><code>priority_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a priority. Updates the priority of each availability zone of a custom failover priority. A default one cannot be updated: create a custom one first.</td>
@@ -269,7 +269,7 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 >
 <TabItem value="create">
 
-Create a priority.&lt;br /&gt;&lt;br /&gt;This endpoint will create a new 'custom' routing priority.&lt;br /&gt;&lt;br /&gt;You can create a new 'custom' routing priority if you have an additional IP block in your vRack in the same region or not.&lt;br /&gt;&lt;br /&gt;You do not have to create a 'custom' routing priority for RTvRack 3AZ to work. If you add an additional IP block in a 3AZ region without any routing priority and any additional IP block, a 'default' routing priority will automatically be chosen for you.&lt;br /&gt;&lt;br /&gt;Priorities must be set to `1`, `2` or `3` for each availability zone.&lt;br /&gt;&lt;br /&gt;`1` stands for the availability zone with highest priority, which will handle traffic by default.&lt;br /&gt;&lt;br /&gt;`2` is the availability zone with second-highest priority, which will handle traffic as soon as priority `1` availability zone is not available.&lt;br /&gt;&lt;br /&gt;`3` is the availability zone with lowest priority, it will handle traffic if neither the availability zone with priority `1` nor the availability zone with priority `2` are available.&lt;br /&gt;&lt;br /&gt;All availability zones in a 3AZ region must be set in the payload in order for the 'custom' routing priority to be created.
+Create a priority.<br /><br />This endpoint will create a new 'custom' routing priority.<br /><br />You can create a new 'custom' routing priority if you have an additional IP block in your vRack in the same region or not.<br /><br />You do not have to create a 'custom' routing priority for RTvRack 3AZ to work. If you add an additional IP block in a 3AZ region without any routing priority and any additional IP block, a 'default' routing priority will automatically be chosen for you.<br /><br />Priorities must be set to `1`, `2` or `3` for each availability zone.<br /><br />`1` stands for the availability zone with highest priority, which will handle traffic by default.<br /><br />`2` is the availability zone with second-highest priority, which will handle traffic as soon as priority `1` availability zone is not available.<br /><br />`3` is the availability zone with lowest priority, it will handle traffic if neither the availability zone with priority `1` nor the availability zone with priority `2` are available.<br /><br />All availability zones in a 3AZ region must be set in the payload in order for the 'custom' routing priority to be created.
 
 ```sql
 INSERT INTO ovh.vrack.public_routing_priorities (
@@ -317,20 +317,20 @@ todo_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a priority. Updates the priority of each availability zone of a custom failover priority. A default one cannot be updated: create a custom one first.
 
 ```sql
-UPDATE ovh.vrack.public_routing_priorities
+REPLACE ovh.vrack.public_routing_priorities
 SET 
 availability_zones = '{{ availability_zones }}'
 WHERE 

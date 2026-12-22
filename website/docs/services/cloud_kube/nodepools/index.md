@@ -320,8 +320,8 @@ The following methods are available for this resource:
     <td>Create a nodepool on your cluster</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-kube_id"><code>kube_id</code></a>, <a href="#parameter-node_pool_id"><code>node_pool_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update your nodepool information</td>
@@ -602,20 +602,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update your nodepool information
 
 ```sql
-UPDATE ovh.cloud_kube.nodepools
+REPLACE ovh.cloud_kube.nodepools
 SET 
 attach_floating_ips = '{{ attach_floating_ips }}',
 autoscale = {{ autoscale }},

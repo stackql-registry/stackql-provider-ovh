@@ -144,8 +144,8 @@ The following methods are available for this resource:
     <td>Returns the service status, creation and expiration dates, renewal settings, engagement and contacts of the access.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Changes the renewal settings of the access: automatic renewal, renewal period and deletion at expiration.</td>
@@ -214,20 +214,20 @@ WHERE service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes the renewal settings of the access: automatic renewal, renewal period and deletion at expiration.
 
 ```sql
-UPDATE ovh.xdsl.service_infos
+REPLACE ovh.xdsl.service_infos
 SET 
 renew = '{{ renew }}'
 WHERE 

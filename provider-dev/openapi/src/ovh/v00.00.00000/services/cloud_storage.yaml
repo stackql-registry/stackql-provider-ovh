@@ -6997,7 +6997,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7014,11 +7014,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_shares/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_shares/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_shares/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_shares/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_shares/methods/replace'
     region_share_acls:
       id: ovh.cloud_storage.region_share_acls
       name: region_share_acls
@@ -7245,7 +7245,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7295,11 +7295,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_storages/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_storages/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_storages/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_storages/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_storages/methods/replace'
     region_storage_job_replications:
       id: ovh.cloud_storage.region_storage_job_replications
       name: region_storage_job_replications
@@ -7359,7 +7359,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7374,11 +7374,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/region_storage_lifecycles/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_storage_lifecycles/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_storage_lifecycles/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_storage_lifecycles/methods/replace'
     region_storage_multipart_uploads:
       id: ovh.cloud_storage.region_storage_multipart_uploads
       name: region_storage_multipart_uploads
@@ -7458,7 +7458,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7496,11 +7496,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_storage_objects/methods/get'
           - $ref: '#/components/x-stackQL-resources/region_storage_objects/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_storage_objects/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_storage_objects/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_storage_objects/methods/replace'
     region_storage_object_multipart_uploads:
       id: ovh.cloud_storage.region_storage_object_multipart_uploads
       name: region_storage_object_multipart_uploads
@@ -7606,7 +7606,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7644,11 +7644,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_storage_object_versions/methods/get'
           - $ref: '#/components/x-stackQL-resources/region_storage_object_versions/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_storage_object_versions/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/region_storage_object_versions/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_storage_object_versions/methods/replace'
     region_volumes:
       id: ovh.cloud_storage.region_volumes
       name: region_volumes
@@ -7690,7 +7690,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7718,10 +7718,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/region_volumes/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/region_volumes/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/region_volumes/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/region_volumes/methods/replace'
     region_volume_backups:
       id: ovh.cloud_storage.region_volume_backups
       name: region_volume_backups
@@ -7889,7 +7889,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -7955,11 +7955,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/storages/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/storages/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/storages/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/storages/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/storages/methods/replace'
     storage_quotas:
       id: ovh.cloud_storage.storage_quotas
       name: storage_quotas
@@ -8029,7 +8029,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8090,11 +8090,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/volumes/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/volumes/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/volumes/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/volumes/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/volumes/methods/replace'
     volume_snapshots:
       id: ovh.cloud_storage.volume_snapshots
       name: volume_snapshots

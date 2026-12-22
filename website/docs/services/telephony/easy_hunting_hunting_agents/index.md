@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Create an agent. Creates an agent: a number that answers calls from the queues. Sets its status, ring timeout, wrap-up time and maximum simultaneous calls.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-agent_id"><code>agent_id</code></a>, <a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update an agent. Updates the agent: number, description, status (available, logged out or on break), break status, ring timeout, wrap-up time and simultaneous calls.</td>
@@ -401,20 +401,20 @@ wrap_up_time
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an agent. Updates the agent: number, description, status (available, logged out or on break), break status, ring timeout, wrap-up time and simultaneous calls.
 
 ```sql
-UPDATE ovh.telephony.easy_hunting_hunting_agents
+REPLACE ovh.telephony.easy_hunting_hunting_agents
 SET 
 break_status = {{ break_status }},
 description = '{{ description }}',

@@ -213,8 +213,8 @@ The following methods are available for this resource:
     <td>Returns the current and recent tasks of the service.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-task_id"><code>task_id</code></a>, <a href="#parameter-inputs"><code>inputs</code></a></td>
     <td></td>
     <td>Sends the input a task waits for. For a WordPress import, sends the elements to import: content, users, plugins, themes or the whole database. At least one active theme must be selected.</td>
@@ -322,20 +322,20 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Sends the input a task waits for. For a WordPress import, sends the elements to import: content, users, plugins, themes or the whole database. At least one active theme must be selected.
 
 ```sql
-UPDATE ovh.managed_cms.resource_tasks
+REPLACE ovh.managed_cms.resource_tasks
 SET 
 inputs = '{{ inputs }}'
 WHERE 

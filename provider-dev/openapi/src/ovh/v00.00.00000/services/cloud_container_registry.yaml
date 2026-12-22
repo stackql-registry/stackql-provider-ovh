@@ -1309,7 +1309,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1345,11 +1345,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/registries/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/registries/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/registries/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/registries/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/registries/methods/replace'
     capabilities_plans:
       id: ovh.cloud_container_registry.capabilities_plans
       name: capabilities_plans
@@ -1469,7 +1469,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1485,11 +1485,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/open_id_connects/methods/replace'
     plans:
       id: ovh.cloud_container_registry.plans
       name: plans
@@ -1503,7 +1503,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1518,10 +1518,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/plans/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/plans/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/plans/methods/replace'
     users:
       id: ovh.cloud_container_registry.users
       name: users

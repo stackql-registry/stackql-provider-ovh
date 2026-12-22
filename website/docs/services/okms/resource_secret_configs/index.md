@@ -94,11 +94,11 @@ The following methods are available for this resource:
     <td>Returns the service-level defaults applied to new secrets: `casRequired`, `maxVersions` and `deactivateVersionAfter`.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a></td>
     <td></td>
-    <td>Updates the service-level defaults applied to new secrets.&lt;br /&gt;Existing secrets keep the metadata they were created with.</td>
+    <td>Updates the service-level defaults applied to new secrets.<br />Existing secrets keep the metadata they were created with.</td>
 </tr>
 </tbody>
 </table>
@@ -154,20 +154,20 @@ WHERE okms_id = '{{ okms_id }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Updates the service-level defaults applied to new secrets.&lt;br /&gt;Existing secrets keep the metadata they were created with.
+Updates the service-level defaults applied to new secrets.<br />Existing secrets keep the metadata they were created with.
 
 ```sql
-UPDATE ovh.okms.resource_secret_configs
+REPLACE ovh.okms.resource_secret_configs
 SET 
 cas_required = {{ cas_required }},
 deactivate_version_after = '{{ deactivate_version_after }}',

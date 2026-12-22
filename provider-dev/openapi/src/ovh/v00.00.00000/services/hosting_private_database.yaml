@@ -4831,7 +4831,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4956,10 +4956,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/private_databases/methods/get'
           - $ref: '#/components/x-stackQL-resources/private_databases/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/private_databases/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/private_databases/methods/replace'
     available_order_capacities:
       id: ovh.hosting_private_database.available_order_capacities
       name: available_order_capacities
@@ -5549,7 +5549,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5564,10 +5564,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     tasks:
       id: ovh.hosting_private_database.tasks
       name: tasks
@@ -5864,7 +5864,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5881,11 +5881,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/whitelists/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/whitelists/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/whitelists/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/whitelists/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/whitelists/methods/replace'
 servers:
   - url: https://{api_host}/v1
     variables:

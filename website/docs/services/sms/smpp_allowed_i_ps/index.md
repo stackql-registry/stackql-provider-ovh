@@ -82,8 +82,8 @@ The following methods are available for this resource:
     <td>Returns the IP addresses allowed to connect to the SMPP account.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-ips"><code>ips</code></a></td>
     <td></td>
     <td>Adds or removes IP addresses allowed to connect to the SMPP account, depending on the action.</td>
@@ -140,20 +140,20 @@ WHERE service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Adds or removes IP addresses allowed to connect to the SMPP account, depending on the action.
 
 ```sql
-UPDATE ovh.sms.smpp_allowed_i_ps
+REPLACE ovh.sms.smpp_allowed_i_ps
 SET 
 action = '{{ action }}',
 ips = '{{ ips }}'

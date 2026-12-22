@@ -2798,7 +2798,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2834,11 +2834,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/domains/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/domains/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/domains/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/domains/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/domains/methods/replace'
     domains_backends:
       id: ovh.cdn_dedicated.domains_backends
       name: domains_backends
@@ -2947,7 +2947,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2972,11 +2972,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/domains_cache_rules/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/domains_cache_rules/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/domains_cache_rules/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/domains_cache_rules/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/domains_cache_rules/methods/replace'
     domains_cache_rules_tasks:
       id: ovh.cdn_dedicated.domains_cache_rules_tasks
       name: domains_cache_rules_tasks
@@ -3183,7 +3183,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3198,10 +3198,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     ssls:
       id: ovh.cdn_dedicated.ssls
       name: ssls

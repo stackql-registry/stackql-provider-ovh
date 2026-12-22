@@ -131,8 +131,8 @@ The following methods are available for this resource:
     <td>Define an identity provider (SAML 2.0)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td></td>
     <td></td>
     <td>Alter the provider</td>
@@ -280,20 +280,20 @@ sso_service_url
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Alter the provider
 
 ```sql
-UPDATE ovh.me.identity_providers
+REPLACE ovh.me.identity_providers
 SET 
 disable_users = {{ disable_users }},
 extensions = '{{ extensions }}',

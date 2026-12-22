@@ -140,8 +140,8 @@ The following methods are available for this resource:
     <td>Create an IP mitigation timeout. Sets how long, in minutes: 0, 15, 60, 360 or 1560, a given IP address stays in VAC mitigation after an attack ends.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-ip_mitigation_profile"><code>ip_mitigation_profile</code></a></td>
     <td></td>
     <td>Update an IP mitigation timeout. Changes the VAC mitigation timeout of a given IP address, the only editable field, to 0, 15, 60, 360 or 1560 minutes.</td>
@@ -287,20 +287,20 @@ state
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an IP mitigation timeout. Changes the VAC mitigation timeout of a given IP address, the only editable field, to 0, 15, 60, 360 or 1560 minutes.
 
 ```sql
-UPDATE ovh.ip.mitigation_profiles
+REPLACE ovh.ip.mitigation_profiles
 SET 
 auto_mitigation_time_out = {{ auto_mitigation_time_out }}
 WHERE 

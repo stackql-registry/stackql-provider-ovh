@@ -81,7 +81,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-instance_id"><code>instance_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-length"><code>length</code></a></td>
-    <td>### Get console output&lt;br /&gt;&lt;br /&gt;Returns the serial console output (boot / system log) of the instance as text. Useful for diagnosing boot problems without opening an interactive console session. This is a read-only, synchronous call.&lt;br /&gt;&lt;br /&gt;Use the optional `length` query parameter to retrieve only the last N lines (the tail) of the log. Omit it to return all available output.</td>
+    <td>### Get console output<br /><br />Returns the serial console output (boot / system log) of the instance as text. Useful for diagnosing boot problems without opening an interactive console session. This is a read-only, synchronous call.<br /><br />Use the optional `length` query parameter to retrieve only the last N lines (the tail) of the log. Omit it to return all available output.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-### Get console output&lt;br /&gt;&lt;br /&gt;Returns the serial console output (boot / system log) of the instance as text. Useful for diagnosing boot problems without opening an interactive console session. This is a read-only, synchronous call.&lt;br /&gt;&lt;br /&gt;Use the optional `length` query parameter to retrieve only the last N lines (the tail) of the log. Omit it to return all available output.
+### Get console output<br /><br />Returns the serial console output (boot / system log) of the instance as text. Useful for diagnosing boot problems without opening an interactive console session. This is a read-only, synchronous call.<br /><br />Use the optional `length` query parameter to retrieve only the last N lines (the tail) of the log. Omit it to return all available output.
 
 ```sql
 SELECT

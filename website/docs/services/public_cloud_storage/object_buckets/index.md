@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a bucket in a region. Versioning, encryption, object lock and tags can be set at creation.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the bucket configuration. Send the current checksum to prevent overwriting a concurrent change. Without it, the last write wins.</td>
@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the bucket. Its objects, object versions, delete markers, unfinished multipart uploads, lifecycle rules and replication rules are always deleted with it.&lt;br /&gt;&lt;br /&gt;While an Object Lock retention or legal hold is active on one of its object versions, the deletion stops before anything is deleted, with or without `force`. The bucket goes to `ERROR`, keeps all its objects, and its task error names the locked object.</td>
+    <td>Deletes the bucket. Its objects, object versions, delete markers, unfinished multipart uploads, lifecycle rules and replication rules are always deleted with it.<br /><br />While an Object Lock retention or legal hold is active on one of its object versions, the deletion stops before anything is deleted, with or without `force`. The bucket goes to `ERROR`, keeps all its objects, and its task error names the locked object.</td>
 </tr>
 <tr>
     <td><a href="#bulk_delete_objects"><CopyableCode code="bulk_delete_objects" /></a></td>
@@ -395,20 +395,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the bucket configuration. Send the current checksum to prevent overwriting a concurrent change. Without it, the last write wins.
 
 ```sql
-UPDATE ovh.public_cloud_storage.object_buckets
+REPLACE ovh.public_cloud_storage.object_buckets
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'
@@ -440,7 +440,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the bucket. Its objects, object versions, delete markers, unfinished multipart uploads, lifecycle rules and replication rules are always deleted with it.&lt;br /&gt;&lt;br /&gt;While an Object Lock retention or legal hold is active on one of its object versions, the deletion stops before anything is deleted, with or without `force`. The bucket goes to `ERROR`, keeps all its objects, and its task error names the locked object.
+Deletes the bucket. Its objects, object versions, delete markers, unfinished multipart uploads, lifecycle rules and replication rules are always deleted with it.<br /><br />While an Object Lock retention or legal hold is active on one of its object versions, the deletion stops before anything is deleted, with or without `force`. The bucket goes to `ERROR`, keeps all its objects, and its task error names the locked object.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.object_buckets

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a subnet within the network's address space. The CIDR is immutable after creation.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-subnet_id"><code>subnet_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the subnet's name, description, DHCP, DNS nameservers, gateway or allocation pools. The CIDR is immutable.</td>
@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-subnet_id"><code>subnet_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the subnet.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while the subnet is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnet and kept. An instance interface that also has an address on another subnet only loses its address on this one, and the other instance interfaces on the subnet are deleted. The load balancer members and the other interfaces on the subnet are deleted. An unused interface is deleted when all its addresses are on the subnet. An unused interface that also has an address on another subnet only loses its address on this one, and is kept.&lt;br /&gt;&lt;br /&gt;A load balancer whose virtual IP is on the subnet, or a share network or a private endpoint on the subnet, blocks the deletion with a 409 in both modes. Delete them first.</td>
+    <td>Deletes the subnet.<br /><br />Without `force`, the deletion is refused with a 409 while the subnet is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnet and kept. An instance interface that also has an address on another subnet only loses its address on this one, and the other instance interfaces on the subnet are deleted. The load balancer members and the other interfaces on the subnet are deleted. An unused interface is deleted when all its addresses are on the subnet. An unused interface that also has an address on another subnet only loses its address on this one, and is kept.<br /><br />A load balancer whose virtual IP is on the subnet, or a share network or a private endpoint on the subnet, blocks the deletion with a 409 in both modes. Delete them first.</td>
 </tr>
 </tbody>
 </table>
@@ -384,20 +384,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the subnet's name, description, DHCP, DNS nameservers, gateway or allocation pools. The CIDR is immutable.
 
 ```sql
-UPDATE ovh.public_cloud_network.network_subnets
+REPLACE ovh.public_cloud_network.network_subnets
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'
@@ -430,7 +430,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the subnet.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while the subnet is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnet and kept. An instance interface that also has an address on another subnet only loses its address on this one, and the other instance interfaces on the subnet are deleted. The load balancer members and the other interfaces on the subnet are deleted. An unused interface is deleted when all its addresses are on the subnet. An unused interface that also has an address on another subnet only loses its address on this one, and is kept.&lt;br /&gt;&lt;br /&gt;A load balancer whose virtual IP is on the subnet, or a share network or a private endpoint on the subnet, blocks the deletion with a 409 in both modes. Delete them first.
+Deletes the subnet.<br /><br />Without `force`, the deletion is refused with a 409 while the subnet is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnet and kept. An instance interface that also has an address on another subnet only loses its address on this one, and the other instance interfaces on the subnet are deleted. The load balancer members and the other interfaces on the subnet are deleted. An unused interface is deleted when all its addresses are on the subnet. An unused interface that also has an address on another subnet only loses its address on this one, and is kept.<br /><br />A load balancer whose virtual IP is on the subnet, or a share network or a private endpoint on the subnet, blocks the deletion with a 409 in both modes. Delete them first.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.network_subnets

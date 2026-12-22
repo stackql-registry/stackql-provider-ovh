@@ -263,8 +263,8 @@ The following methods are available for this resource:
     <td>Returns the names of the OverTheBox services of the account. Each name is the serviceName used by the other OverTheBox calls.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update an OverTheBox service. Changes the settings that can be modified: the customer description, the release channel and the device auto upgrade.</td>
@@ -457,20 +457,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an OverTheBox service. Changes the settings that can be modified: the customer description, the release channel and the device auto upgrade.
 
 ```sql
-UPDATE ovh.over_the_box.services
+REPLACE ovh.over_the_box.services
 SET 
 auto_upgrade = {{ auto_upgrade }},
 customer_description = '{{ customer_description }}',

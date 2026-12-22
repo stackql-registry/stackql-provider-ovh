@@ -210,8 +210,8 @@ The following methods are available for this resource:
     <td>Creates an NFS share, empty or from a manual snapshot, in which case the share must be at least the size of the snapshot. Creation is asynchronous: the share is returned with status creating, follow its status until available. The total size of the shares cannot exceed the service capacity.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-share_id"><code>share_id</code></a></td>
     <td></td>
     <td>Updates the share name and description. To change the size, use *Extend a share* or *Shrink a share*.</td>
@@ -439,20 +439,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the share name and description. To change the size, use *Extend a share* or *Shrink a share*.
 
 ```sql
-UPDATE ovh.storage.netapp_shares
+REPLACE ovh.storage.netapp_shares
 SET 
 description = '{{ description }}',
 name = '{{ name }}'

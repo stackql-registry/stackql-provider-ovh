@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Creates an AI router project in `targetSpec.location.region`. An AI router project is an OpenAI-compatible endpoint, served from that region, that routes each request among the models it is given. The location is immutable after creation. A creation naming a region where AI Routers are not available is refused with a bad request on `targetSpec.location.region`. An AI router project is regional. A creation naming an availability zone is refused with a bad request on `targetSpec.location.availabilityZone`. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-router_project_id"><code>router_project_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Renames the AI router project. The target specification of the body replaces the current one whole. It is the creation one without `location`, which is immutable after creation. Send back the `checksum` from the latest read. The update is then refused with a conflict if the AI router project changed since. When `checksum` is omitted, the last write wins. (Alpha version)</td>
@@ -342,20 +342,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Renames the AI router project. The target specification of the body replaces the current one whole. It is the creation one without `location`, which is immutable after creation. Send back the `checksum` from the latest read. The update is then refused with a conflict if the AI router project changed since. When `checksum` is omitted, the last write wins. (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud.ai_routers
+REPLACE ovh.public_cloud.ai_routers
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

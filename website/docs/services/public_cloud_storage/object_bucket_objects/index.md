@@ -233,8 +233,8 @@ The following methods are available for this resource:
     <td>Returns the objects of the bucket. Filter by key prefix, and group keys into common prefixes with a delimiter. Without a delimiter, keys are not grouped: every key is returned as is. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Sets the retention period or the legal hold of the object. A locked object cannot be deleted or overwritten. (Alpha version)</td>
@@ -402,20 +402,20 @@ AND with_versions = '{{ with_versions }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Sets the retention period or the legal hold of the object. A locked object cannot be deleted or overwritten. (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_storage.object_bucket_objects
+REPLACE ovh.public_cloud_storage.object_bucket_objects
 SET 
 legal_hold = '{{ legal_hold }}',
 lock = '{{ lock }}'

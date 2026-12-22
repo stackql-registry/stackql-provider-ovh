@@ -36062,7 +36062,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36130,11 +36130,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/billing_accounts/methods/get'
           - $ref: '#/components/x-stackQL-resources/billing_accounts/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/billing_accounts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/billing_accounts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/billing_accounts/methods/replace'
     accessories:
       id: ovh.telephony.accessories
       name: accessories
@@ -36237,7 +36237,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36252,10 +36252,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/aliases_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/aliases_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/aliases_service_infos/methods/replace'
     available_default_sip_domains:
       id: ovh.telephony.available_default_sip_domains
       name: available_default_sip_domains
@@ -36549,7 +36549,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36687,10 +36687,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/lines/methods/list_by_billing_account'
           - $ref: '#/components/x-stackQL-resources/lines/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/lines/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lines/methods/replace'
     lines_service_infos:
       id: ovh.telephony.lines_service_infos
       name: lines_service_infos
@@ -36704,7 +36704,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36719,10 +36719,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/lines_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/lines_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/lines_service_infos/methods/replace'
     number_detailed_zones:
       id: ovh.telephony.number_detailed_zones
       name: number_detailed_zones
@@ -37037,7 +37037,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -37054,10 +37054,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/softphone_themes/methods/get_by_billing_account'
           - $ref: '#/components/x-stackQL-resources/softphone_themes/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/softphone_themes/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/softphone_themes/methods/replace'
     sounds:
       id: ovh.telephony.sounds
       name: sounds
@@ -37107,7 +37107,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -37124,11 +37124,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/sounds/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/sounds/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/sounds/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/sounds/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/sounds/methods/replace'
     spares:
       id: ovh.telephony.spares
       name: spares
@@ -37262,7 +37262,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -37277,10 +37277,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/spare_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/spare_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/spare_service_infos/methods/replace'
     trunks:
       id: ovh.telephony.trunks
       name: trunks
@@ -37381,7 +37381,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -37396,10 +37396,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/trunks_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/trunks_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/trunks_service_infos/methods/replace'
     abbreviated_numbers:
       id: ovh.telephony.abbreviated_numbers
       name: abbreviated_numbers
@@ -37449,7 +37449,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -37466,11 +37466,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/abbreviated_numbers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/abbreviated_numbers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/abbreviated_numbers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/abbreviated_numbers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/abbreviated_numbers/methods/replace'
     allowed_credit_thresholds:
       id: ovh.telephony.allowed_credit_thresholds
       name: allowed_credit_thresholds
@@ -37728,7 +37728,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -37743,10 +37743,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/carrier_sip_settings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/carrier_sip_settings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/carrier_sip_settings/methods/replace'
     carrier_sip_vnos:
       id: ovh.telephony.carrier_sip_vnos
       name: carrier_sip_vnos
@@ -37815,7 +37815,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -37831,10 +37831,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/carrier_sip_vno_ranges/methods/get'
           - $ref: '#/components/x-stackQL-resources/carrier_sip_vno_ranges/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/carrier_sip_vno_ranges/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/carrier_sip_vno_ranges/methods/replace'
     conferences:
       id: ovh.telephony.conferences
       name: conferences
@@ -38088,7 +38088,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -38121,10 +38121,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/conference_rooms/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/conference_rooms/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/conference_rooms/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/conference_rooms/methods/replace'
     conference_rooms_histories:
       id: ovh.telephony.conference_rooms_histories
       name: conference_rooms_histories
@@ -38344,7 +38344,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -38359,10 +38359,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/conference_settings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/conference_settings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/conference_settings/methods/replace'
     conference_web_accesses:
       id: ovh.telephony.conference_web_accesses
       name: conference_web_accesses
@@ -38452,7 +38452,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -38479,10 +38479,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/ddis/methods/get'
           - $ref: '#/components/x-stackQL-resources/ddis/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/ddis/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ddis/methods/replace'
     easy_huntings:
       id: ovh.telephony.easy_huntings
       name: easy_huntings
@@ -38513,7 +38513,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -38540,10 +38540,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/easy_huntings/methods/get'
           - $ref: '#/components/x-stackQL-resources/easy_huntings/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_huntings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_huntings/methods/replace'
     easy_hunting_huntings:
       id: ovh.telephony.easy_hunting_huntings
       name: easy_hunting_huntings
@@ -38557,7 +38557,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -38572,10 +38572,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_huntings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_huntings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_huntings/methods/replace'
     easy_hunting_hunting_agents:
       id: ovh.telephony.easy_hunting_hunting_agents
       name: easy_hunting_hunting_agents
@@ -38625,7 +38625,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -38642,11 +38642,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agents/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agents/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agents/methods/replace'
     easy_hunting_hunting_agent_banner_accesses:
       id: ovh.telephony.easy_hunting_hunting_agent_banner_accesses
       name: easy_hunting_hunting_agent_banner_accesses
@@ -38893,7 +38893,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -38910,11 +38910,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agent_queues/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agent_queues/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agent_queues/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agent_queues/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_agent_queues/methods/replace'
     easy_hunting_hunting_agent_queue_live_statuses:
       id: ovh.telephony.easy_hunting_hunting_agent_queue_live_statuses
       name: easy_hunting_hunting_agent_queue_live_statuses
@@ -39084,7 +39084,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39101,11 +39101,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queues/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queues/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queues/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queues/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queues/methods/replace'
     easy_hunting_hunting_queue_agents:
       id: ovh.telephony.easy_hunting_hunting_queue_agents
       name: easy_hunting_hunting_queue_agents
@@ -39155,7 +39155,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39172,11 +39172,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queue_agents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queue_agents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queue_agents/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queue_agents/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_hunting_queue_agents/methods/replace'
     easy_hunting_hunting_queue_agent_live_statuses:
       id: ovh.telephony.easy_hunting_hunting_queue_agent_live_statuses
       name: easy_hunting_hunting_queue_agent_live_statuses
@@ -39375,7 +39375,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39390,10 +39390,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_screen_list_conditions/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_screen_list_conditions/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_screen_list_conditions/methods/replace'
     easy_hunting_screen_list_conditions_conditions:
       id: ovh.telephony.easy_hunting_screen_list_conditions_conditions
       name: easy_hunting_screen_list_conditions_conditions
@@ -39443,7 +39443,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39460,11 +39460,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_screen_list_conditions_conditions/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_screen_list_conditions_conditions/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_screen_list_conditions_conditions/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_screen_list_conditions_conditions/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_screen_list_conditions_conditions/methods/replace'
     easy_hunting_sounds:
       id: ovh.telephony.easy_hunting_sounds
       name: easy_hunting_sounds
@@ -39525,7 +39525,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39540,10 +39540,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_time_conditions/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_time_conditions/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_time_conditions/methods/replace'
     easy_hunting_time_conditions_conditions:
       id: ovh.telephony.easy_hunting_time_conditions_conditions
       name: easy_hunting_time_conditions_conditions
@@ -39593,7 +39593,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39610,11 +39610,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_time_conditions_conditions/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_time_conditions_conditions/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/easy_hunting_time_conditions_conditions/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/easy_hunting_time_conditions_conditions/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/easy_hunting_time_conditions_conditions/methods/replace'
     event_tokens:
       id: ovh.telephony.event_tokens
       name: event_tokens
@@ -39686,7 +39686,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39702,10 +39702,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/faxes/methods/get'
           - $ref: '#/components/x-stackQL-resources/faxes/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/faxes/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/faxes/methods/replace'
     fax_campaigns:
       id: ovh.telephony.fax_campaigns
       name: fax_campaigns
@@ -39833,7 +39833,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39860,11 +39860,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/fax_screen_lists/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/fax_screen_lists/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/fax_screen_lists/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/fax_screen_lists/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/fax_screen_lists/methods/replace'
     fax_settings:
       id: ovh.telephony.fax_settings
       name: fax_settings
@@ -39878,7 +39878,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -39915,10 +39915,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/fax_settings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/fax_settings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/fax_settings/methods/replace'
     has_special_numbers:
       id: ovh.telephony.has_special_numbers
       name: has_special_numbers
@@ -40183,7 +40183,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -40200,11 +40200,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/line_abbreviated_numbers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/line_abbreviated_numbers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_abbreviated_numbers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/line_abbreviated_numbers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_abbreviated_numbers/methods/replace'
     line_antihacks:
       id: ovh.telephony.line_antihacks
       name: line_antihacks
@@ -40658,7 +40658,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -40673,10 +40673,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/line_options/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_options/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_options/methods/replace'
     line_options_available_codecs:
       id: ovh.telephony.line_options_available_codecs
       name: line_options_available_codecs
@@ -40750,7 +40750,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -40803,10 +40803,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/line_phones/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_phones/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_phones/methods/replace'
     line_phone_admin_credentials:
       id: ovh.telephony.line_phone_admin_credentials
       name: line_phone_admin_credentials
@@ -40857,7 +40857,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -40873,10 +40873,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/line_phone_function_keys/methods/get'
           - $ref: '#/components/x-stackQL-resources/line_phone_function_keys/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_phone_function_keys/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_phone_function_keys/methods/replace'
     line_phone_function_key_available_functions:
       id: ovh.telephony.line_phone_function_key_available_functions
       name: line_phone_function_key_available_functions
@@ -41007,7 +41007,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41035,11 +41035,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/line_phone_phonebooks/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/line_phone_phonebooks/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_phone_phonebooks/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/line_phone_phonebooks/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_phone_phonebooks/methods/replace'
     line_phone_phonebook_exports:
       id: ovh.telephony.line_phone_phonebook_exports
       name: line_phone_phonebook_exports
@@ -41109,7 +41109,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41126,11 +41126,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/line_phone_phonebook_phonebook_contacts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/line_phone_phonebook_phonebook_contacts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_phone_phonebook_phonebook_contacts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/line_phone_phonebook_phonebook_contacts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_phone_phonebook_phonebook_contacts/methods/replace'
     line_phone_rmas:
       id: ovh.telephony.line_phone_rmas
       name: line_phone_rmas
@@ -41180,7 +41180,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41208,11 +41208,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/line_phone_rmas/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/line_phone_rmas/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_phone_rmas/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/line_phone_rmas/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_phone_rmas/methods/replace'
     line_phone_supports_phonebooks:
       id: ovh.telephony.line_phone_supports_phonebooks
       name: line_phone_supports_phonebooks
@@ -41322,7 +41322,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41337,10 +41337,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/line_softphone_betas/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_softphone_betas/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_softphone_betas/methods/replace'
     line_softphone_devices:
       id: ovh.telephony.line_softphone_devices
       name: line_softphone_devices
@@ -41408,7 +41408,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41423,11 +41423,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/line_softphone_logos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_softphone_logos/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/line_softphone_logos/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_softphone_logos/methods/replace'
     line_softphone_statuses:
       id: ovh.telephony.line_softphone_statuses
       name: line_softphone_statuses
@@ -41469,7 +41469,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41484,11 +41484,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/line_softphone_themes/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_softphone_themes/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/line_softphone_themes/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_softphone_themes/methods/replace'
     line_statistics:
       id: ovh.telephony.line_statistics
       name: line_statistics
@@ -41522,7 +41522,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41548,10 +41548,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/line_tones/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/line_tones/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/line_tones/methods/replace'
     line_traffic_extracts:
       id: ovh.telephony.line_traffic_extracts
       name: line_traffic_extracts
@@ -41641,7 +41641,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41687,10 +41687,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/numbers/methods/get'
           - $ref: '#/components/x-stackQL-resources/numbers/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/numbers/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/numbers/methods/replace'
     number_convert_to_line_available_offers:
       id: ovh.telephony.number_convert_to_line_available_offers
       name: number_convert_to_line_available_offers
@@ -41741,7 +41741,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41757,10 +41757,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/offer_tasks/methods/get'
           - $ref: '#/components/x-stackQL-resources/offer_tasks/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/offer_tasks/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/offer_tasks/methods/replace'
     old_phones:
       id: ovh.telephony.old_phones
       name: old_phones
@@ -41879,7 +41879,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41906,10 +41906,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabxes/methods/get'
           - $ref: '#/components/x-stackQL-resources/ovh_pabxes/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabxes/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabxes/methods/replace'
     ovh_pabx_dialplans:
       id: ovh.telephony.ovh_pabx_dialplans
       name: ovh_pabx_dialplans
@@ -41959,7 +41959,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -41976,11 +41976,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplans/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplans/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplans/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplans/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplans/methods/replace'
     ovh_pabx_dialplan_extensions:
       id: ovh.telephony.ovh_pabx_dialplan_extensions
       name: ovh_pabx_dialplan_extensions
@@ -42030,7 +42030,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -42047,11 +42047,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extensions/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extensions/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extensions/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extensions/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extensions/methods/replace'
     ovh_pabx_dialplan_extension_condition_screen_lists:
       id: ovh.telephony.ovh_pabx_dialplan_extension_condition_screen_lists
       name: ovh_pabx_dialplan_extension_condition_screen_lists
@@ -42160,7 +42160,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -42177,11 +42177,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_condition_times/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_condition_times/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_condition_times/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_condition_times/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_condition_times/methods/replace'
     ovh_pabx_dialplan_extension_rules:
       id: ovh.telephony.ovh_pabx_dialplan_extension_rules
       name: ovh_pabx_dialplan_extension_rules
@@ -42231,7 +42231,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -42248,11 +42248,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_rules/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_rules/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_rules/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_rules/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_dialplan_extension_rules/methods/replace'
     ovh_pabx_huntings:
       id: ovh.telephony.ovh_pabx_huntings
       name: ovh_pabx_huntings
@@ -42266,7 +42266,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -42281,10 +42281,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_huntings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_huntings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_huntings/methods/replace'
     ovh_pabx_hunting_agents:
       id: ovh.telephony.ovh_pabx_hunting_agents
       name: ovh_pabx_hunting_agents
@@ -42334,7 +42334,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -42351,11 +42351,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agents/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agents/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agents/methods/replace'
     ovh_pabx_hunting_agent_banner_accesses:
       id: ovh.telephony.ovh_pabx_hunting_agent_banner_accesses
       name: ovh_pabx_hunting_agent_banner_accesses
@@ -42602,7 +42602,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -42619,11 +42619,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agent_queues/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agent_queues/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agent_queues/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agent_queues/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_agent_queues/methods/replace'
     ovh_pabx_hunting_agent_queue_live_statuses:
       id: ovh.telephony.ovh_pabx_hunting_agent_queue_live_statuses
       name: ovh_pabx_hunting_agent_queue_live_statuses
@@ -42793,7 +42793,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -42810,11 +42810,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queues/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queues/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queues/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queues/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queues/methods/replace'
     ovh_pabx_hunting_queue_agents:
       id: ovh.telephony.ovh_pabx_hunting_queue_agents
       name: ovh_pabx_hunting_queue_agents
@@ -42864,7 +42864,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -42881,11 +42881,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queue_agents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queue_agents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queue_agents/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queue_agents/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_hunting_queue_agents/methods/replace'
     ovh_pabx_hunting_queue_agent_live_statuses:
       id: ovh.telephony.ovh_pabx_hunting_queue_agent_live_statuses
       name: ovh_pabx_hunting_queue_agent_live_statuses
@@ -43073,7 +43073,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -43090,11 +43090,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_menus/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_menus/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_menus/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_menus/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_menus/methods/replace'
     ovh_pabx_menu_entries:
       id: ovh.telephony.ovh_pabx_menu_entries
       name: ovh_pabx_menu_entries
@@ -43144,7 +43144,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -43161,11 +43161,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_menu_entries/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_menu_entries/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_menu_entries/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_menu_entries/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_menu_entries/methods/replace'
     ovh_pabx_records:
       id: ovh.telephony.ovh_pabx_records
       name: ovh_pabx_records
@@ -43309,7 +43309,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -43326,11 +43326,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_tts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_tts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_pabx_tts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ovh_pabx_tts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_pabx_tts/methods/replace'
     phonebooks:
       id: ovh.telephony.phonebooks
       name: phonebooks
@@ -43380,7 +43380,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -43408,11 +43408,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/phonebooks/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/phonebooks/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/phonebooks/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/phonebooks/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/phonebooks/methods/replace'
     phonebook_exports:
       id: ovh.telephony.phonebook_exports
       name: phonebook_exports
@@ -43482,7 +43482,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -43499,11 +43499,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/phonebook_phonebook_contacts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/phonebook_phonebook_contacts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/phonebook_phonebook_contacts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/phonebook_phonebook_contacts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/phonebook_phonebook_contacts/methods/replace'
     portabilities:
       id: ovh.telephony.portabilities
       name: portabilities
@@ -43708,7 +43708,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -43725,11 +43725,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/portability_documents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/portability_documents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/portability_documents/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/portability_documents/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/portability_documents/methods/replace'
     portability_relaunches:
       id: ovh.telephony.portability_relaunches
       name: portability_relaunches
@@ -43821,7 +43821,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -43848,10 +43848,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/redirects/methods/get'
           - $ref: '#/components/x-stackQL-resources/redirects/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/redirects/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/redirects/methods/replace'
     rsvas:
       id: ovh.telephony.rsvas
       name: rsvas
@@ -43882,7 +43882,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -43917,10 +43917,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/rsvas/methods/get'
           - $ref: '#/components/x-stackQL-resources/rsvas/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/rsvas/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/rsvas/methods/replace'
     rsva_allowed_rate_codes:
       id: ovh.telephony.rsva_allowed_rate_codes
       name: rsva_allowed_rate_codes
@@ -44020,7 +44020,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -44047,10 +44047,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/schedulers/methods/get'
           - $ref: '#/components/x-stackQL-resources/schedulers/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/schedulers/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/schedulers/methods/replace'
     scheduler_events:
       id: ovh.telephony.scheduler_events
       name: scheduler_events
@@ -44100,7 +44100,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -44117,11 +44117,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/scheduler_events/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/scheduler_events/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/scheduler_events/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/scheduler_events/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/scheduler_events/methods/replace'
     screens:
       id: ovh.telephony.screens
       name: screens
@@ -44152,7 +44152,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -44168,10 +44168,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/screens/methods/get'
           - $ref: '#/components/x-stackQL-resources/screens/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/screens/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/screens/methods/replace'
     screen_screen_lists:
       id: ovh.telephony.screen_screen_lists
       name: screen_screen_lists
@@ -44269,7 +44269,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -44304,11 +44304,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/services/methods/get'
           - $ref: '#/components/x-stackQL-resources/services/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/services/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/services/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/services/methods/replace'
     service_diagnostic_reports:
       id: ovh.telephony.service_diagnostic_reports
       name: service_diagnostic_reports
@@ -44351,7 +44351,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -44377,10 +44377,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_directories/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_directories/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_directories/methods/replace'
     service_directory_get_directory_service_codes:
       id: ovh.telephony.service_directory_get_directory_service_codes
       name: service_directory_get_directory_service_codes
@@ -44618,7 +44618,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -44634,10 +44634,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/service_offer_tasks/methods/get'
           - $ref: '#/components/x-stackQL-resources/service_offer_tasks/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_offer_tasks/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_offer_tasks/methods/replace'
     service_previous_voice_consumptions:
       id: ovh.telephony.service_previous_voice_consumptions
       name: service_previous_voice_consumptions
@@ -44803,7 +44803,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -44818,10 +44818,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     softphone_logos:
       id: ovh.telephony.softphone_logos
       name: softphone_logos
@@ -44843,7 +44843,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -44858,11 +44858,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/softphone_logos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/softphone_logos/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/softphone_logos/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/softphone_logos/methods/replace'
     tasks:
       id: ovh.telephony.tasks
       name: tasks
@@ -44988,7 +44988,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -45005,11 +45005,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/time_condition_conditions/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/time_condition_conditions/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/time_condition_conditions/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/time_condition_conditions/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/time_condition_conditions/methods/replace'
     time_condition_options:
       id: ovh.telephony.time_condition_options
       name: time_condition_options
@@ -45023,7 +45023,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -45038,10 +45038,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/time_condition_options/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/time_condition_options/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/time_condition_options/methods/replace'
     trunk_channels_packs_repartitions:
       id: ovh.telephony.trunk_channels_packs_repartitions
       name: trunk_channels_packs_repartitions
@@ -45159,7 +45159,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -45183,10 +45183,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/voicemails/methods/get'
           - $ref: '#/components/x-stackQL-resources/voicemails/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/voicemails/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/voicemails/methods/replace'
     voicemail_directories:
       id: ovh.telephony.voicemail_directories
       name: voicemail_directories
@@ -45388,7 +45388,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -45425,10 +45425,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/voicemail_settings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/voicemail_settings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/voicemail_settings/methods/replace'
     voicemail_settings_routings:
       id: ovh.telephony.voicemail_settings_routings
       name: voicemail_settings_routings
@@ -45533,7 +45533,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -45556,10 +45556,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/vxml_settings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/vxml_settings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/vxml_settings/methods/replace'
 servers:
   - url: https://{api_host}/v1
     variables:

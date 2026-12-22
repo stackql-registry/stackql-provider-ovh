@@ -183,8 +183,8 @@ The following methods are available for this resource:
     <td>Lists vaults for your tenant</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-backup_services_id"><code>backup_services_id</code></a>, <a href="#parameter-vault_id"><code>vault_id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Updates vault display name and cloud repository</td>
@@ -292,20 +292,20 @@ AND iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates vault display name and cloud repository
 
 ```sql
-UPDATE ovh.backup_services.tenant_vaults
+REPLACE ovh.backup_services.tenant_vaults
 SET 
 name = '{{ name }}'
 WHERE 

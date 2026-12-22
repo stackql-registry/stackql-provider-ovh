@@ -101,14 +101,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-dimension_value_id"><code>dimension_value_id</code></a></td>
     <td></td>
-    <td>Returns the status of a listing started with POST /v2/finops/costExplorer/dimensionValue. Poll this route until the status is DONE or ERROR. The result is set when the status is DONE.&lt;br /&gt;&lt;br /&gt;Returns 404 when:&lt;br /&gt;&lt;br /&gt;- the account has no listing with this identifier;&lt;br /&gt;- the listing has expired. (Beta version)</td>
+    <td>Returns the status of a listing started with POST /v2/finops/costExplorer/dimensionValue. Poll this route until the status is DONE or ERROR. The result is set when the status is DONE.<br /><br />Returns 404 when:<br /><br />- the account has no listing with this identifier;<br />- the listing has expired. (Beta version)</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a></td>
     <td></td>
-    <td>Starts the asynchronous listing of the distinct values of every dimension that appear in the cost lines of the range. Each value can feed the matching filter of POST /v2/finops/costExplorer/breakdown.&lt;br /&gt;&lt;br /&gt;Read the progress and the result with GET /v2/finops/costExplorer/dimensionValue/&#123;dimensionValueId&#125;.&lt;br /&gt;&lt;br /&gt;Returns 400 when from is not before to.&lt;br /&gt;&lt;br /&gt;Returns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.&lt;br /&gt;&lt;br /&gt;Returns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.&lt;br /&gt;&lt;br /&gt;Returns 429 when the account already has too many breakdowns and dimension value listings in progress. Start again when one of them ends. (Beta version)</td>
+    <td>Starts the asynchronous listing of the distinct values of every dimension that appear in the cost lines of the range. Each value can feed the matching filter of POST /v2/finops/costExplorer/breakdown.<br /><br />Read the progress and the result with GET /v2/finops/costExplorer/dimensionValue/&#123;dimensionValueId&#125;.<br /><br />Returns 400 when from is not before to.<br /><br />Returns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.<br /><br />Returns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.<br /><br />Returns 429 when the account already has too many breakdowns and dimension value listings in progress. Start again when one of them ends. (Beta version)</td>
 </tr>
 </tbody>
 </table>
@@ -149,7 +149,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Returns the status of a listing started with POST /v2/finops/costExplorer/dimensionValue. Poll this route until the status is DONE or ERROR. The result is set when the status is DONE.&lt;br /&gt;&lt;br /&gt;Returns 404 when:&lt;br /&gt;&lt;br /&gt;- the account has no listing with this identifier;&lt;br /&gt;- the listing has expired. (Beta version)
+Returns the status of a listing started with POST /v2/finops/costExplorer/dimensionValue. Poll this route until the status is DONE or ERROR. The result is set when the status is DONE.<br /><br />Returns 404 when:<br /><br />- the account has no listing with this identifier;<br />- the listing has expired. (Beta version)
 
 ```sql
 SELECT
@@ -177,7 +177,7 @@ WHERE dimension_value_id = '{{ dimension_value_id }}' -- required
 >
 <TabItem value="create">
 
-Starts the asynchronous listing of the distinct values of every dimension that appear in the cost lines of the range. Each value can feed the matching filter of POST /v2/finops/costExplorer/breakdown.&lt;br /&gt;&lt;br /&gt;Read the progress and the result with GET /v2/finops/costExplorer/dimensionValue/&#123;dimensionValueId&#125;.&lt;br /&gt;&lt;br /&gt;Returns 400 when from is not before to.&lt;br /&gt;&lt;br /&gt;Returns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.&lt;br /&gt;&lt;br /&gt;Returns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.&lt;br /&gt;&lt;br /&gt;Returns 429 when the account already has too many breakdowns and dimension value listings in progress. Start again when one of them ends. (Beta version)
+Starts the asynchronous listing of the distinct values of every dimension that appear in the cost lines of the range. Each value can feed the matching filter of POST /v2/finops/costExplorer/breakdown.<br /><br />Read the progress and the result with GET /v2/finops/costExplorer/dimensionValue/&#123;dimensionValueId&#125;.<br /><br />Returns 400 when from is not before to.<br /><br />Returns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.<br /><br />Returns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.<br /><br />Returns 429 when the account already has too many breakdowns and dimension value listings in progress. Start again when one of them ends. (Beta version)
 
 ```sql
 INSERT INTO ovh.finops.cost_explorer_dimension_values (

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a private network, optionally on a VLAN. VLAN segmentation is not supported on localzone regions.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the network's name. Description, location and VLAN ID are immutable after creation.</td>
@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-network_id"><code>network_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the network. Its subnets are always deleted with it.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while one of its subnets is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnets and kept, and the instance interfaces on the network are deleted. The load balancer members, the other interfaces and the unused interfaces on the subnets are deleted.&lt;br /&gt;&lt;br /&gt;A load balancer whose virtual IP is on one of its subnets, or a share network or a private endpoint on one of its subnets, blocks the deletion with a 409 in both modes. Delete them first.</td>
+    <td>Deletes the network. Its subnets are always deleted with it.<br /><br />Without `force`, the deletion is refused with a 409 while one of its subnets is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnets and kept, and the instance interfaces on the network are deleted. The load balancer members, the other interfaces and the unused interfaces on the subnets are deleted.<br /><br />A load balancer whose virtual IP is on one of its subnets, or a share network or a private endpoint on one of its subnets, blocks the deletion with a 409 in both modes. Delete them first.</td>
 </tr>
 </tbody>
 </table>
@@ -368,20 +368,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the network's name. Description, location and VLAN ID are immutable after creation.
 
 ```sql
-UPDATE ovh.public_cloud_network.networks
+REPLACE ovh.public_cloud_network.networks
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'
@@ -413,7 +413,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the network. Its subnets are always deleted with it.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while one of its subnets is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnets and kept, and the instance interfaces on the network are deleted. The load balancer members, the other interfaces and the unused interfaces on the subnets are deleted.&lt;br /&gt;&lt;br /&gt;A load balancer whose virtual IP is on one of its subnets, or a share network or a private endpoint on one of its subnets, blocks the deletion with a 409 in both modes. Delete them first.
+Deletes the network. Its subnets are always deleted with it.<br /><br />Without `force`, the deletion is refused with a 409 while one of its subnets is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnets and kept, and the instance interfaces on the network are deleted. The load balancer members, the other interfaces and the unused interfaces on the subnets are deleted.<br /><br />A load balancer whose virtual IP is on one of its subnets, or a share network or a private endpoint on one of its subnets, blocks the deletion with a 409 in both modes. Delete them first.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.networks

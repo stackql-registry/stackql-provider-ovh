@@ -4301,7 +4301,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -4317,10 +4317,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/resources/methods/get'
           - $ref: '#/components/x-stackQL-resources/resources/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/resources/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/resources/methods/replace'
     resource_eligible_bgp_allowed_prefixes:
       id: ovh.vrack_services.resource_eligible_bgp_allowed_prefixes
       name: resource_eligible_bgp_allowed_prefixes

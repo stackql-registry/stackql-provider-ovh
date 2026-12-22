@@ -520,8 +520,8 @@ The following methods are available for this resource:
     <td>Create a contact</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-contact_id"><code>contact_id</code></a></td>
     <td></td>
     <td>Update a contact</td>
@@ -997,20 +997,20 @@ website
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a contact
 
 ```sql
-UPDATE ovh.domain.contacts
+REPLACE ovh.domain.contacts
 SET 
 accreditation_country = '{{ accreditation_country }}',
 accreditation_id = '{{ accreditation_id }}',

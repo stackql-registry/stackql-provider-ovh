@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a gateway. An external gateway is required. Subnets can be attached as router interfaces.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-gateway_id"><code>gateway_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the gateway's name, description, external gateway or attached subnets. Location is immutable after creation.</td>
@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-gateway_id"><code>gateway_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.</td>
+    <td>Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.<br /><br />Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.</td>
 </tr>
 </tbody>
 </table>
@@ -372,20 +372,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the gateway's name, description, external gateway or attached subnets. Location is immutable after creation.
 
 ```sql
-UPDATE ovh.public_cloud_network.gateways
+REPLACE ovh.public_cloud_network.gateways
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'
@@ -417,7 +417,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.
+Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.<br /><br />Without `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.
 
 ```sql
 DELETE FROM ovh.public_cloud_network.gateways

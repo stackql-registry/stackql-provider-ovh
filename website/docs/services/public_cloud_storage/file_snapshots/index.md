@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a snapshot of a file storage. A new file storage can then be created from it.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-snapshot_id"><code>snapshot_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the snapshot name and description. Send the current checksum to prevent overwriting a concurrent change.</td>
@@ -201,7 +201,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-snapshot_id"><code>snapshot_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.&lt;br /&gt;&lt;br /&gt;The snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.</td>
+    <td>Deletes the snapshot.<br /><br />The deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.<br /><br />The snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.</td>
 </tr>
 </tbody>
 </table>
@@ -372,20 +372,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the snapshot name and description. Send the current checksum to prevent overwriting a concurrent change.
 
 ```sql
-UPDATE ovh.public_cloud_storage.file_snapshots
+REPLACE ovh.public_cloud_storage.file_snapshots
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'
@@ -417,7 +417,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.&lt;br /&gt;&lt;br /&gt;The snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.
+Deletes the snapshot.<br /><br />The deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.<br /><br />The snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.
 
 ```sql
 DELETE FROM ovh.public_cloud_storage.file_snapshots

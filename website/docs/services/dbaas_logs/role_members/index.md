@@ -140,8 +140,8 @@ The following methods are available for this resource:
     <td>Adds a member to the role. (Deprecated, will be removed)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-role_id"><code>role_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-username"><code>username</code></a></td>
     <td></td>
     <td>Updates a member of the role. (Deprecated, will be removed)</td>
@@ -311,20 +311,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates a member of the role. (Deprecated, will be removed)
 
 ```sql
-UPDATE ovh.dbaas_logs.role_members
+REPLACE ovh.dbaas_logs.role_members
 SET 
 note = '{{ note }}'
 WHERE 

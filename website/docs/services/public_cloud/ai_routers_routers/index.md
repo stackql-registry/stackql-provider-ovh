@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Creates a router. Its routing is at least a fallback pool, the ranked deployments every request goes to. A tree refines that by reading the request and deciding per branch. The AI router project checks the whole routing. A refusal names the step it is about in `details.field`, for example `targetSpec.routing.tree.else`, and says why in `message`. A name another router of the AI router project holds is refused with a conflict. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-router_id"><code>router_id</code></a>, <a href="#parameter-router_project_id"><code>router_project_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the router's target specification whole, routing included. A field the body leaves out is cleared, not kept. The list in `routing.classifiers` replaces the one currently set. The identifier does not change. The name can change, and clients then call the router by the new one. The body is checked and refused as a creation is. Send back the `checksum` from the latest read. The update is then refused with a conflict if the router changed since. When `checksum` is omitted, the last write wins. (Alpha version)</td>
@@ -433,20 +433,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the router's target specification whole, routing included. A field the body leaves out is cleared, not kept. The list in `routing.classifiers` replaces the one currently set. The identifier does not change. The name can change, and clients then call the router by the new one. The body is checked and refused as a creation is. Send back the `checksum` from the latest read. The update is then refused with a conflict if the router changed since. When `checksum` is omitted, the last write wins. (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud.ai_routers_routers
+REPLACE ovh.public_cloud.ai_routers_routers
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

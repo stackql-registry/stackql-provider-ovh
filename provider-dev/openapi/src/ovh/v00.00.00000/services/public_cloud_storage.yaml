@@ -11731,7 +11731,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11748,11 +11748,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/block_backups/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/block_backups/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/block_backups/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/block_backups/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/block_backups/methods/replace'
     block_snapshots:
       id: ovh.public_cloud_storage.block_snapshots
       name: block_snapshots
@@ -11802,7 +11802,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11819,11 +11819,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/block_snapshots/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/block_snapshots/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/block_snapshots/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/block_snapshots/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/block_snapshots/methods/replace'
     block_volumes:
       id: ovh.public_cloud_storage.block_volumes
       name: block_volumes
@@ -12168,7 +12168,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12185,11 +12185,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/file_snapshots/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/file_snapshots/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/file_snapshots/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/file_snapshots/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/file_snapshots/methods/replace'
     object_buckets:
       id: ovh.public_cloud_storage.object_buckets
       name: object_buckets
@@ -12239,7 +12239,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12278,11 +12278,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/object_buckets/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/object_buckets/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/object_buckets/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/object_buckets/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/object_buckets/methods/replace'
     object_bucket_lifecycles:
       id: ovh.public_cloud_storage.object_bucket_lifecycles
       name: object_bucket_lifecycles
@@ -12296,7 +12296,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12311,10 +12311,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/object_bucket_lifecycles/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/object_bucket_lifecycles/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/object_bucket_lifecycles/methods/replace'
     object_bucket_multipart_uploads:
       id: ovh.public_cloud_storage.object_bucket_multipart_uploads
       name: object_bucket_multipart_uploads
@@ -12403,7 +12403,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12441,11 +12441,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/object_bucket_objects/methods/get'
           - $ref: '#/components/x-stackQL-resources/object_bucket_objects/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/object_bucket_objects/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/object_bucket_objects/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/object_bucket_objects/methods/replace'
     object_bucket_object_multipart_uploads:
       id: ovh.public_cloud_storage.object_bucket_object_multipart_uploads
       name: object_bucket_object_multipart_uploads
@@ -12551,7 +12551,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12567,11 +12567,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/object_bucket_object_versions/methods/get'
           - $ref: '#/components/x-stackQL-resources/object_bucket_object_versions/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/object_bucket_object_versions/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/object_bucket_object_versions/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/object_bucket_object_versions/methods/replace'
     object_bucket_replications:
       id: ovh.public_cloud_storage.object_bucket_replications
       name: object_bucket_replications
@@ -12585,7 +12585,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12600,10 +12600,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/object_bucket_replications/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/object_bucket_replications/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/object_bucket_replications/methods/replace'
     object_bucket_replication_destinations:
       id: ovh.public_cloud_storage.object_bucket_replication_destinations
       name: object_bucket_replication_destinations
@@ -12729,7 +12729,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12757,11 +12757,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/swift_containers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/swift_containers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/swift_containers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/swift_containers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/swift_containers/methods/replace'
     swift_container_objects:
       id: ovh.public_cloud_storage.swift_container_objects
       name: swift_container_objects

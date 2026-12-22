@@ -149,8 +149,8 @@ The following methods are available for this resource:
     <td>Get the conference settings. Returns the conference settings: PIN, language, announcements and other options.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the conference settings. Updates the PIN, language, muted entry, recording, anonymous rejection, announcement and report settings of the conference.</td>
@@ -226,20 +226,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the conference settings. Updates the PIN, language, muted entry, recording, anonymous rejection, announcement and report settings of the conference.
 
 ```sql
-UPDATE ovh.telephony.conference_settings
+REPLACE ovh.telephony.conference_settings
 SET 
 announce_file = {{ announce_file }},
 announce_sound_id = {{ announce_sound_id }},

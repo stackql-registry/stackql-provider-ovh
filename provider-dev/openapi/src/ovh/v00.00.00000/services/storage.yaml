@@ -6080,7 +6080,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6095,10 +6095,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/nasha_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/nasha_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/nasha_service_infos/methods/replace'
     nasha_shares:
       id: ovh.storage.nasha_shares
       name: nasha_shares
@@ -6129,7 +6129,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6145,10 +6145,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/nasha_shares/methods/get'
           - $ref: '#/components/x-stackQL-resources/nasha_shares/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/nasha_shares/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/nasha_shares/methods/replace'
     nasha_share_access_paths:
       id: ovh.storage.nasha_share_access_paths
       name: nasha_share_access_paths
@@ -6276,7 +6276,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6333,10 +6333,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/netapps/methods/get'
           - $ref: '#/components/x-stackQL-resources/netapps/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/netapps/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/netapps/methods/replace'
     netapp_capabilities_products:
       id: ovh.storage.netapp_capabilities_products
       name: netapp_capabilities_products
@@ -6448,7 +6448,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6463,10 +6463,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/netapp_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/netapp_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/netapp_service_infos/methods/replace'
     netapp_shares:
       id: ovh.storage.netapp_shares
       name: netapp_shares
@@ -6516,7 +6516,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6566,11 +6566,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/netapp_shares/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/netapp_shares/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/netapp_shares/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/netapp_shares/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/netapp_shares/methods/replace'
     netapp_share_access_paths:
       id: ovh.storage.netapp_share_access_paths
       name: netapp_share_access_paths
@@ -6717,7 +6717,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6742,11 +6742,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/netapp_share_snapshots/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/netapp_share_snapshots/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/netapp_share_snapshots/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/netapp_share_snapshots/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/netapp_share_snapshots/methods/replace'
     netapp_share_snapshot_policies:
       id: ovh.storage.netapp_share_snapshot_policies
       name: netapp_share_snapshot_policies
@@ -6760,7 +6760,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6775,10 +6775,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/netapp_share_snapshot_policies/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/netapp_share_snapshot_policies/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/netapp_share_snapshot_policies/methods/replace'
     netapp_share_snapshot_reserves:
       id: ovh.storage.netapp_share_snapshot_reserves
       name: netapp_share_snapshot_reserves
@@ -6792,7 +6792,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6807,10 +6807,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/netapp_share_snapshot_reserves/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/netapp_share_snapshot_reserves/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/netapp_share_snapshot_reserves/methods/replace'
     netapp_share_replications:
       id: ovh.storage.netapp_share_replications
       name: netapp_share_replications
@@ -6967,7 +6967,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6984,11 +6984,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/netapp_snapshot_policies/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/netapp_snapshot_policies/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/netapp_snapshot_policies/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/netapp_snapshot_policies/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/netapp_snapshot_policies/methods/replace'
 servers:
   - url: https://{api_host}/v1
     variables:

@@ -153,8 +153,8 @@ The following methods are available for this resource:
     <td>List DDI numbers. Returns the DDI numbers of the billing account. A DDI number forwards calls to a destination.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a DDI number. Updates the description of the DDI number. The destination is changed with the changeDestination call.</td>
@@ -261,20 +261,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a DDI number. Updates the description of the DDI number. The destination is changed with the changeDestination call.
 
 ```sql
-UPDATE ovh.telephony.ddis
+REPLACE ovh.telephony.ddis
 SET 
 description = '{{ description }}'
 WHERE 

@@ -183,8 +183,8 @@ The following methods are available for this resource:
     <td>Clusters are the vSphere clusters of the workload domain, each a group of hosts sharing a vSAN datastore, optionally connected to a customer vRack. (Beta version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-cluster_id"><code>cluster_id</code></a>, <a href="#parameter-domain_id"><code>domain_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Replaces the target specification of the cluster: its connectivity to a customer vRack, with the VLAN, the subnet and the addresses reserved for its hosts. The list of reserved addresses replaces the one currently set. The cluster must be `READY`. One task listed in `currentTasks` applies the change asynchronously, and `currentState` then catches up with `targetSpec`. (Beta version)</td>
@@ -292,20 +292,20 @@ AND iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the target specification of the cluster: its connectivity to a customer vRack, with the VLAN, the subnet and the addresses reserved for its hosts. The list of reserved addresses replaces the one currently set. The cluster must be `READY`. One task listed in `currentTasks` applies the change asynchronously, and `currentState` then catches up with `targetSpec`. (Beta version)
 
 ```sql
-UPDATE ovh.private_vcfaas.domain_clusters
+REPLACE ovh.private_vcfaas.domain_clusters
 SET 
 target_spec = '{{ target_spec }}'
 WHERE 

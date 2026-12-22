@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a cron job that runs a script at a crontab frequency, and returns the task. Minutes in the frequency are ignored. Errors are sent to the email address.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-command"><code>command</code></a>, <a href="#parameter-frequency"><code>frequency</code></a>, <a href="#parameter-language"><code>language</code></a></td>
     <td></td>
     <td>Updates the command, frequency, language, email or description of the cron job. Minutes in the frequency are ignored.</td>
@@ -401,20 +401,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the command, frequency, language, email or description of the cron job. Minutes in the frequency are ignored.
 
 ```sql
-UPDATE ovh.hosting_web.crons
+REPLACE ovh.hosting_web.crons
 SET 
 command = '{{ command }}',
 description = '{{ description }}',

@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a private endpoint to a service in a network or subnet. A project can have only one private endpoint per service and subnet. (Beta version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-private_endpoint_id"><code>private_endpoint_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the private endpoint's name or description. Its network, subnet, service and public DNS setting are immutable after creation. (Beta version)</td>
@@ -376,20 +376,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the private endpoint's name or description. Its network, subnet, service and public DNS setting are immutable after creation. (Beta version)
 
 ```sql
-UPDATE ovh.public_cloud_network.private_endpoints
+REPLACE ovh.public_cloud_network.private_endpoints
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

@@ -119,8 +119,8 @@ The following methods are available for this resource:
     <td>Returns the project quota. When the `region` query parameter is set, the response narrows `targetSpec.regions` and `currentState.regions` to that single region. Omit it to get all regions.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Updates the project quota region by region. Each region listed in `targetSpec.regions` is added or updated, and the regions you omit are left unchanged, so raising the quota of one region does not require restating the others. Unlike the other update routes of this API, this list is merged, not replaced. `preventAutomaticQuotaUpgrade` is required.</td>
@@ -190,20 +190,20 @@ AND region = '{{ region }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the project quota region by region. Each region listed in `targetSpec.regions` is added or updated, and the regions you omit are left unchanged, so raising the quota of one region does not require restating the others. Unlike the other update routes of this API, this list is merged, not replaced. `preventAutomaticQuotaUpgrade` is required.
 
 ```sql
-UPDATE ovh.public_cloud.quotas
+REPLACE ovh.public_cloud.quotas
 SET 
 checksum = '{{ checksum }}',
 target_spec = '{{ target_spec }}'

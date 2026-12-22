@@ -2443,7 +2443,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2479,11 +2479,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/contact_means/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/contact_means/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/contact_means/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/contact_means/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/contact_means/methods/replace'
     contact_mean_tasks:
       id: ovh.notification.contact_mean_tasks
       name: contact_mean_tasks
@@ -2514,7 +2514,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2530,10 +2530,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/contact_mean_tasks/methods/get'
           - $ref: '#/components/x-stackQL-resources/contact_mean_tasks/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/contact_mean_tasks/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/contact_mean_tasks/methods/replace'
     histories:
       id: ovh.notification.histories
       name: histories
@@ -2661,7 +2661,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2678,11 +2678,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/routings/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/routings/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/routings/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/routings/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/routings/methods/replace'
 servers:
   - url: https://{api_host}/v2
     variables:

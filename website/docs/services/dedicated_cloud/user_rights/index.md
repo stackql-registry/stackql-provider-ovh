@@ -163,8 +163,8 @@ The following methods are available for this resource:
     <td>List user datacenter rights</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-right_id"><code>right_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
     <td>Update a user datacenter right. Updates the access level, the network and VM network roles, and the right to add resources. Returns a task to track progress.</td>
@@ -263,20 +263,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a user datacenter right. Updates the access level, the network and VM network roles, and the right to add resources. Returns a task to track progress.
 
 ```sql
-UPDATE ovh.dedicated_cloud.user_rights
+REPLACE ovh.dedicated_cloud.user_rights
 SET 
 can_add_ressource = {{ can_add_ressource }},
 network_role = '{{ network_role }}',

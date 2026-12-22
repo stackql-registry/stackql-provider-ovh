@@ -129,8 +129,8 @@ The following methods are available for this resource:
     <td>Get time condition options. Returns the time condition options of the service: status and routing outside time slots.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update time condition options. Updates the time condition options: global status, the action (voicemail or number) of each slot and when unavailable, and the timeout.</td>
@@ -202,20 +202,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update time condition options. Updates the time condition options: global status, the action (voicemail or number) of each slot and when unavailable, and the timeout.
 
 ```sql
-UPDATE ovh.telephony.time_condition_options
+REPLACE ovh.telephony.time_condition_options
 SET 
 slot_1_number = '{{ slot_1_number }}',
 slot_1_type = '{{ slot_1_type }}',

@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Create a receiver list. Creates a receiver list from a CSV file, given as a /me/document identifier or a URL. With a URL, the file can be downloaded again before each sending.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-login"><code>login</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-slot_id"><code>slot_id</code></a></td>
     <td></td>
     <td>Update a receiver list. Updates the description of the receiver list and its automatic update, which downloads the file from its URL before each sending.</td>
@@ -372,20 +372,20 @@ records
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a receiver list. Updates the description of the receiver list and its automatic update, which downloads the file from its URL before each sending.
 
 ```sql
-UPDATE ovh.sms.users_receivers
+REPLACE ovh.sms.users_receivers
 SET 
 auto_update = {{ auto_update }},
 description = '{{ description }}'

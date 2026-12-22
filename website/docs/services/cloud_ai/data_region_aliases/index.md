@@ -150,8 +150,8 @@ The following methods are available for this resource:
     <td>Create a new datastore</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-alias"><code>alias</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-alias"><code>alias</code></a>, <a href="#parameter-credentials"><code>credentials</code></a>, <a href="#parameter-endpoint"><code>endpoint</code></a>, <a href="#parameter-owner"><code>owner</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
     <td>Update a datastore</td>
@@ -353,20 +353,20 @@ type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a datastore
 
 ```sql
-UPDATE ovh.cloud_ai.data_region_aliases
+REPLACE ovh.cloud_ai.data_region_aliases
 SET 
 alias = '{{ alias }}',
 credentials = '{{ credentials }}',

@@ -233,8 +233,8 @@ The following methods are available for this resource:
     <td>Returns all versions of the object. Versioning must be enabled on the bucket at creation. (Alpha version)</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-bucket_name"><code>bucket_name</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-version_id"><code>version_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
     <td>Sets the retention period or the legal hold of one version of the object. (Alpha version)</td>
@@ -372,20 +372,20 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Sets the retention period or the legal hold of one version of the object. (Alpha version)
 
 ```sql
-UPDATE ovh.public_cloud_storage.object_bucket_object_versions
+REPLACE ovh.public_cloud_storage.object_bucket_object_versions
 SET 
 legal_hold = '{{ legal_hold }}',
 lock = '{{ lock }}'

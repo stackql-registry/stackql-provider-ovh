@@ -210,8 +210,8 @@ The following methods are available for this resource:
     <td>Creates a recall on an address or building reference, to check again its eligibility to Pro Fiber FTTH or Dedicated Fiber FTTO/FTTE. Returns the created recall.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-reference"><code>reference</code></a>, <a href="#parameter-reference_type"><code>reference_type</code></a></td>
     <td></td>
     <td>Updates the reference and the fiber offers to check of an eligibility recall. Returns the updated recall.</td>
@@ -372,20 +372,20 @@ updated_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the reference and the fiber offers to check of an eligibility recall. Returns the updated recall.
 
 ```sql
-UPDATE ovh.connectivity.eligibility_recalls
+REPLACE ovh.connectivity.eligibility_recalls
 SET 
 dedicatedfiber_request = {{ dedicatedfiber_request }},
 profiber_request = {{ profiber_request }},

@@ -207,7 +207,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-okms_id"><code>okms_id</code></a>, <a href="#parameter-identity_urns"><code>identity_urns</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Issues a certificate-based access credential bound to the given identity URNs.&lt;br /&gt;&lt;br /&gt;With a CSR, only the signed certificate is produced. Without one, a key pair is generated and the private key is returned in this response only. It can never be retrieved afterward.</td>
+    <td>Issues a certificate-based access credential bound to the given identity URNs.<br /><br />With a CSR, only the signed certificate is produced. Without one, a key pair is generated and the private key is returned in this response only. It can never be retrieved afterward.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -328,7 +328,7 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 >
 <TabItem value="create">
 
-Issues a certificate-based access credential bound to the given identity URNs.&lt;br /&gt;&lt;br /&gt;With a CSR, only the signed certificate is produced. Without one, a key pair is generated and the private key is returned in this response only. It can never be retrieved afterward.
+Issues a certificate-based access credential bound to the given identity URNs.<br /><br />With a CSR, only the signed certificate is produced. Without one, a key pair is generated and the private key is returned in this response only. It can never be retrieved afterward.
 
 ```sql
 INSERT INTO ovh.okms.resource_credentials (

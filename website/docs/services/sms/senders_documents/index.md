@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Create a validation document. Creates an empty validation document with a name and a description. Returns the URL to upload the file.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-document_id"><code>document_id</code></a>, <a href="#parameter-sender"><code>sender</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update a validation document. Updates the name and the description of the validation document. The file itself is uploaded with the URL given at creation.</td>
@@ -343,20 +343,20 @@ size
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a validation document. Updates the name and the description of the validation document. The file itself is uploaded with the URL given at creation.
 
 ```sql
-UPDATE ovh.sms.senders_documents
+REPLACE ovh.sms.senders_documents
 SET 
 description = '{{ description }}',
 name = '{{ name }}'

@@ -30505,7 +30505,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -30635,10 +30635,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/accounts/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/accounts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/accounts/methods/replace'
     abuses:
       id: ovh.me.abuses
       name: abuses
@@ -30761,7 +30761,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -30776,10 +30776,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/access_restriction_developer_modes/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/access_restriction_developer_modes/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/access_restriction_developer_modes/methods/replace'
     access_restriction_ips:
       id: ovh.me.access_restriction_ips
       name: access_restriction_ips
@@ -30829,7 +30829,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -30846,11 +30846,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/access_restriction_ips/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/access_restriction_ips/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/access_restriction_ips/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/access_restriction_ips/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/access_restriction_ips/methods/replace'
     access_restriction_ip_default_rules:
       id: ovh.me.access_restriction_ip_default_rules
       name: access_restriction_ip_default_rules
@@ -30864,7 +30864,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -30879,10 +30879,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/access_restriction_ip_default_rules/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/access_restriction_ip_default_rules/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/access_restriction_ip_default_rules/methods/replace'
     access_restriction_sms:
       id: ovh.me.access_restriction_sms
       name: access_restriction_sms
@@ -30932,7 +30932,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -30990,11 +30990,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/access_restriction_sms/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/access_restriction_sms/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/access_restriction_sms/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/access_restriction_sms/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/access_restriction_sms/methods/replace'
     access_restriction_totps:
       id: ovh.me.access_restriction_totps
       name: access_restriction_totps
@@ -31041,7 +31041,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31091,11 +31091,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/access_restriction_totps/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/access_restriction_totps/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/access_restriction_totps/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/access_restriction_totps/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/access_restriction_totps/methods/replace'
     access_restriction_u2fs:
       id: ovh.me.access_restriction_u2fs
       name: access_restriction_u2fs
@@ -31142,7 +31142,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31186,11 +31186,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/access_restriction_u2fs/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/access_restriction_u2fs/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/access_restriction_u2fs/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/access_restriction_u2fs/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/access_restriction_u2fs/methods/replace'
     agreements:
       id: ovh.me.agreements
       name: agreements
@@ -31342,7 +31342,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31358,11 +31358,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/api_credentials/methods/get'
           - $ref: '#/components/x-stackQL-resources/api_credentials/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/api_credentials/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/api_credentials/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/api_credentials/methods/replace'
     api_credential_applications:
       id: ovh.me.api_credential_applications
       name: api_credential_applications
@@ -31605,7 +31605,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31622,11 +31622,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/api_oauth2_clients/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/api_oauth2_clients/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/api_oauth2_clients/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/api_oauth2_clients/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/api_oauth2_clients/methods/replace'
     autorenews:
       id: ovh.me.autorenews
       name: autorenews
@@ -31651,7 +31651,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31667,10 +31667,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/autorenews/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/autorenews/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/autorenews/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/autorenews/methods/replace'
     available_automatic_payment_means:
       id: ovh.me.available_automatic_payment_means
       name: available_automatic_payment_means
@@ -31933,7 +31933,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -31950,11 +31950,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/billing_groups/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/billing_groups/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/billing_groups/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/billing_groups/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/billing_groups/methods/replace'
     billing_group_services:
       id: ovh.me.billing_group_services
       name: billing_group_services
@@ -32104,7 +32104,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -32121,11 +32121,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/billing_purchase_orders/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/billing_purchase_orders/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/billing_purchase_orders/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/billing_purchase_orders/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/billing_purchase_orders/methods/replace'
     billing_report_consumptions:
       id: ovh.me.billing_report_consumptions
       name: billing_report_consumptions
@@ -32357,7 +32357,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -32372,10 +32372,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/consent_decisions/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/consent_decisions/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/consent_decisions/methods/replace'
     consumption_usage_currents:
       id: ovh.me.consumption_usage_currents
       name: consumption_usage_currents
@@ -32504,7 +32504,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -32521,10 +32521,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/contacts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/contacts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/contacts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/contacts/methods/replace'
     contact_fields:
       id: ovh.me.contact_fields
       name: contact_fields
@@ -33282,7 +33282,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33299,11 +33299,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/documents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/documents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/documents/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/documents/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/documents/methods/replace'
     down_payment_invoices:
       id: ovh.me.down_payment_invoices
       name: down_payment_invoices
@@ -33558,7 +33558,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33584,10 +33584,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/fidelity_accounts/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/fidelity_accounts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/fidelity_accounts/methods/replace'
     fidelity_account_movements:
       id: ovh.me.fidelity_account_movements
       name: fidelity_account_movements
@@ -33675,7 +33675,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33692,11 +33692,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/identity_groups/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/identity_groups/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/identity_groups/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/identity_groups/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/identity_groups/methods/replace'
     identity_group_users:
       id: ovh.me.identity_group_users
       name: identity_group_users
@@ -33781,7 +33781,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33797,11 +33797,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/identity_providers/methods/get'
         insert:
           - $ref: '#/components/x-stackQL-resources/identity_providers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/identity_providers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/identity_providers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/identity_providers/methods/replace'
     identity_provider_saml_service_provider_infos:
       id: ovh.me.identity_provider_saml_service_provider_infos
       name: identity_provider_saml_service_provider_infos
@@ -33871,7 +33871,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33904,11 +33904,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/identity_users/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/identity_users/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/identity_users/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/identity_users/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/identity_users/methods/replace'
     identity_user_tokens:
       id: ovh.me.identity_user_tokens
       name: identity_user_tokens
@@ -33958,7 +33958,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -33975,11 +33975,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/identity_user_tokens/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/identity_user_tokens/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/identity_user_tokens/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/identity_user_tokens/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/identity_user_tokens/methods/replace'
     incident_sbg_migrate_services:
       id: ovh.me.incident_sbg_migrate_services
       name: incident_sbg_migrate_services
@@ -34090,7 +34090,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -34107,11 +34107,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ip_organisations/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ip_organisations/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ip_organisations/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ip_organisations/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ip_organisations/methods/replace'
     logs_audits:
       id: ovh.me.logs_audits
       name: logs_audits
@@ -34293,7 +34293,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -34308,10 +34308,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/marketings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/marketings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/marketings/methods/replace'
     migrations:
       id: ovh.me.migrations
       name: migrations
@@ -34974,7 +34974,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -35012,10 +35012,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/ovh_accounts/methods/get'
           - $ref: '#/components/x-stackQL-resources/ovh_accounts/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/ovh_accounts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ovh_accounts/methods/replace'
     ovh_account_movements:
       id: ovh.me.ovh_account_movements
       name: ovh_account_movements
@@ -35163,7 +35163,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -35213,11 +35213,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/payment_methods/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/payment_methods/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/payment_methods/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/payment_methods/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/payment_methods/methods/replace'
     payment_transactions:
       id: ovh.me.payment_transactions
       name: payment_transactions
@@ -35286,7 +35286,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -35310,10 +35310,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/payment_mean_deferred_payment_accounts/methods/get'
           - $ref: '#/components/x-stackQL-resources/payment_mean_deferred_payment_accounts/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/payment_mean_deferred_payment_accounts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/payment_mean_deferred_payment_accounts/methods/replace'
     recommendations:
       id: ovh.me.recommendations
       name: recommendations
@@ -35770,7 +35770,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -35795,10 +35795,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/sub_accounts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/sub_accounts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/sub_accounts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/sub_accounts/methods/replace'
     subscriptions:
       id: ovh.me.subscriptions
       name: subscriptions
@@ -35829,7 +35829,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -35845,10 +35845,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/subscriptions/methods/get'
           - $ref: '#/components/x-stackQL-resources/subscriptions/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/subscriptions/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/subscriptions/methods/replace'
     support_levels:
       id: ovh.me.support_levels
       name: support_levels
@@ -36179,7 +36179,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -36195,10 +36195,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/task_domain_arguments/methods/get'
           - $ref: '#/components/x-stackQL-resources/task_domain_arguments/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/task_domain_arguments/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/task_domain_arguments/methods/replace'
     task_domain_progressbars:
       id: ovh.me.task_domain_progressbars
       name: task_domain_progressbars

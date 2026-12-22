@@ -116,8 +116,8 @@ The following methods are available for this resource:
     <td>Create a delegated account responder. Creates the automatic reply of the delegated email account with its content and optional start and end dates, and returns the task. Set `copy` to true to copy the emails to `copyTo`.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-email"><code>email</code></a></td>
     <td></td>
     <td>Update a delegated account responder. Updates the content and the start and end dates of the responder.</td>
@@ -259,20 +259,20 @@ type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a delegated account responder. Updates the content and the start and end dates of the responder.
 
 ```sql
-UPDATE ovh.email_domain.delegated_account_responders
+REPLACE ovh.email_domain.delegated_account_responders
 SET 
 content = '{{ content }}',
 from = '{{ from }}',

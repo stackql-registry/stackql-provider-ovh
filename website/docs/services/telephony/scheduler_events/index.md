@@ -170,8 +170,8 @@ The following methods are available for this resource:
     <td>Create a scheduler event. Creates an event in the scheduler, such as a closing day, with a title, start and end dates and a category (holidays or scheduler1 to scheduler3).</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-uid"><code>uid</code></a></td>
     <td></td>
     <td>Update a scheduler event. Updates the scheduler event: title, description, start and end dates, and category.</td>
@@ -385,20 +385,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a scheduler event. Updates the scheduler event: title, description, start and end dates, and category.
 
 ```sql
-UPDATE ovh.telephony.scheduler_events
+REPLACE ovh.telephony.scheduler_events
 SET 
 categories = '{{ categories }}',
 date_end = '{{ date_end }}',

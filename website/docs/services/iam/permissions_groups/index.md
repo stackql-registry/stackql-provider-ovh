@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a reusable allow/deny action set to attach to policies via `permissionsGroups`.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-permissions_group_urn"><code>permissions_group_urn</code></a>, <a href="#parameter-description"><code>description</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-permissions"><code>permissions</code></a></td>
     <td></td>
     <td>Replaces the group's name, description and permissions.</td>
@@ -357,20 +357,20 @@ urn
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Replaces the group's name, description and permissions.
 
 ```sql
-UPDATE ovh.iam.permissions_groups
+REPLACE ovh.iam.permissions_groups
 SET 
 description = '{{ description }}',
 name = '{{ name }}',

@@ -13708,7 +13708,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -13874,10 +13874,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/accesses/methods/get'
           - $ref: '#/components/x-stackQL-resources/accesses/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/accesses/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/accesses/methods/replace'
     email_pros:
       id: ovh.xdsl.email_pros
       name: email_pros
@@ -13916,7 +13916,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -13943,11 +13943,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/email_pros/methods/get'
           - $ref: '#/components/x-stackQL-resources/email_pros/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/email_pros/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/email_pros/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/email_pros/methods/replace'
     incidents:
       id: ovh.xdsl.incidents
       name: incidents
@@ -14136,7 +14136,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14151,10 +14151,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/spare_service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/spare_service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/spare_service_infos/methods/replace'
     template_modems:
       id: ovh.xdsl.template_modems
       name: template_modems
@@ -14204,7 +14204,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14221,11 +14221,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/template_modems/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/template_modems/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/template_modems/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/template_modems/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/template_modems/methods/replace'
     address_move_extra_ip_ranges:
       id: ovh.xdsl.address_move_extra_ip_ranges
       name: address_move_extra_ip_ranges
@@ -14740,7 +14740,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -14809,10 +14809,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/modems/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/modems/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/modems/methods/replace'
     modem_available_acs_backends:
       id: ovh.xdsl.modem_available_acs_backends
       name: modem_available_acs_backends
@@ -15272,7 +15272,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15288,10 +15288,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/modem_lans/methods/get'
           - $ref: '#/components/x-stackQL-resources/modem_lans/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/modem_lans/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/modem_lans/methods/replace'
     modem_lan_dhcps:
       id: ovh.xdsl.modem_lan_dhcps
       name: modem_lan_dhcps
@@ -15322,7 +15322,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15338,10 +15338,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/modem_lan_dhcps/methods/get'
           - $ref: '#/components/x-stackQL-resources/modem_lan_dhcps/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/modem_lan_dhcps/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/modem_lan_dhcps/methods/replace'
     modem_lan_dhcp_dhcp_static_addresses:
       id: ovh.xdsl.modem_lan_dhcp_dhcp_static_addresses
       name: modem_lan_dhcp_dhcp_static_addresses
@@ -15391,7 +15391,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15408,11 +15408,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/modem_lan_dhcp_dhcp_static_addresses/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/modem_lan_dhcp_dhcp_static_addresses/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/modem_lan_dhcp_dhcp_static_addresses/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/modem_lan_dhcp_dhcp_static_addresses/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/modem_lan_dhcp_dhcp_static_addresses/methods/replace'
     modem_port_mappings:
       id: ovh.xdsl.modem_port_mappings
       name: modem_port_mappings
@@ -15462,7 +15462,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15479,11 +15479,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/modem_port_mappings/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/modem_port_mappings/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/modem_port_mappings/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/modem_port_mappings/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/modem_port_mappings/methods/replace'
     modem_sip_algs:
       id: ovh.xdsl.modem_sip_algs
       name: modem_sip_algs
@@ -15604,7 +15604,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15620,10 +15620,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/modem_wifis/methods/get'
           - $ref: '#/components/x-stackQL-resources/modem_wifis/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/modem_wifis/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/modem_wifis/methods/replace'
     modem_wifi_qr_codes:
       id: ovh.xdsl.modem_wifi_qr_codes
       name: modem_wifi_qr_codes
@@ -15702,7 +15702,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15719,11 +15719,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/monitoring_notifications/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/monitoring_notifications/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/monitoring_notifications/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/monitoring_notifications/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/monitoring_notifications/methods/replace'
     onts:
       id: ovh.xdsl.onts
       name: onts
@@ -15871,7 +15871,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15898,11 +15898,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/rmas/methods/get'
           - $ref: '#/components/x-stackQL-resources/rmas/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/rmas/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/rmas/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/rmas/methods/replace'
     service_infos:
       id: ovh.xdsl.service_infos
       name: service_infos
@@ -15916,7 +15916,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -15931,10 +15931,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_infos/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_infos/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_infos/methods/replace'
     statistics:
       id: ovh.xdsl.statistics
       name: statistics

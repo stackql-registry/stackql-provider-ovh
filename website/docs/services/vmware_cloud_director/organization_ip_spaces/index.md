@@ -163,8 +163,8 @@ The following methods are available for this resource:
     <td>Returns the IP spaces of the organization.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip_space_id"><code>ip_space_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-target_spec"><code>target_spec</code></a></td>
     <td></td>
     <td>Renames the IP space or associates it with another edge gateway. Accepted only when the IP space is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.</td>
@@ -262,20 +262,20 @@ AND x_pagination_size = '{{ x_pagination_size }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Renames the IP space or associates it with another edge gateway. Accepted only when the IP space is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.
 
 ```sql
-UPDATE ovh.vmware_cloud_director.organization_ip_spaces
+REPLACE ovh.vmware_cloud_director.organization_ip_spaces
 SET 
 target_spec = '{{ target_spec }}'
 WHERE 

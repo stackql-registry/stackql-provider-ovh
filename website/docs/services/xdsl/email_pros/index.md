@@ -263,8 +263,8 @@ The following methods are available for this resource:
     <td>Returns the email addresses of the Email Pro accounts provided with the xDSL accesses.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-email"><code>email</code></a></td>
     <td></td>
     <td>Changes the first name, last name, initials and display name of the Email Pro account.</td>
@@ -389,20 +389,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes the first name, last name, initials and display name of the Email Pro account.
 
 ```sql
-UPDATE ovh.xdsl.email_pros
+REPLACE ovh.xdsl.email_pros
 SET 
 display_name = '{{ display_name }}',
 first_name = '{{ first_name }}',

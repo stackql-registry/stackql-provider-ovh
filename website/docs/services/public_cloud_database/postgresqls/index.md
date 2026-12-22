@@ -208,7 +208,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-delete_backups"><code>delete_backups</code></a></td>
-    <td>Deletes the service. A service with deletion protection enabled cannot be deleted.&lt;br /&gt;By default, the service's backups are kept, and a last backup is taken once the service is stopped. They stay listed and can be forked until they expire, at the end of the retention configured when the service was deleted. They are billed until they expire, then deleted.&lt;br /&gt;Set `deleteBackups` to true to delete them with the service.</td>
+    <td>Deletes the service. A service with deletion protection enabled cannot be deleted.<br />By default, the service's backups are kept, and a last backup is taken once the service is stopped. They stay listed and can be forked until they expire, at the end of the retention configured when the service was deleted. They are billed until they expire, then deleted.<br />Set `deleteBackups` to true to delete them with the service.</td>
 </tr>
 <tr>
     <td><a href="#enable_writes"><CopyableCode code="enable_writes" /></a></td>
@@ -497,7 +497,7 @@ updated_at;
 >
 <TabItem value="delete">
 
-Deletes the service. A service with deletion protection enabled cannot be deleted.&lt;br /&gt;By default, the service's backups are kept, and a last backup is taken once the service is stopped. They stay listed and can be forked until they expire, at the end of the retention configured when the service was deleted. They are billed until they expire, then deleted.&lt;br /&gt;Set `deleteBackups` to true to delete them with the service.
+Deletes the service. A service with deletion protection enabled cannot be deleted.<br />By default, the service's backups are kept, and a last backup is taken once the service is stopped. They stay listed and can be forked until they expire, at the end of the retention configured when the service was deleted. They are billed until they expire, then deleted.<br />Set `deleteBackups` to true to delete them with the service.
 
 ```sql
 DELETE FROM ovh.public_cloud_database.postgresqls

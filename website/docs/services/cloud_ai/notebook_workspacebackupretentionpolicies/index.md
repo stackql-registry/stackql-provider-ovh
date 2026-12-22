@@ -94,8 +94,8 @@ The following methods are available for this resource:
     <td>Get the applied notebook backup retention policy for the given notebook</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-notebook_id"><code>notebook_id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Override notebook backup retention policy for the given notebook</td>
@@ -160,20 +160,20 @@ AND service_name = '{{ service_name }}' -- required unless OVH_CLOUD_PROJECT_SER
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Override notebook backup retention policy for the given notebook
 
 ```sql
-UPDATE ovh.cloud_ai.notebook_workspacebackupretentionpolicies
+REPLACE ovh.cloud_ai.notebook_workspacebackupretentionpolicies
 SET 
 lifetime_eviction_threshold = {{ lifetime_eviction_threshold }},
 lifetime_in_days = {{ lifetime_in_days }},

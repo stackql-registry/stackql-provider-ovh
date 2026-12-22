@@ -84,8 +84,8 @@ The following methods are available for this resource:
     <td>Get the filtering condition settings. Returns the call filtering settings of the contact center: whether filtering is disabled, or uses the incoming whitelist or the incoming blacklist.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update the filtering condition settings. Updates the call filtering status of the contact center: disabled, incoming whitelist or incoming blacklist.</td>
@@ -148,20 +148,20 @@ AND service_name = '{{ service_name }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the filtering condition settings. Updates the call filtering status of the contact center: disabled, incoming whitelist or incoming blacklist.
 
 ```sql
-UPDATE ovh.telephony.easy_hunting_screen_list_conditions
+REPLACE ovh.telephony.easy_hunting_screen_list_conditions
 SET 
 status = '{{ status }}'
 WHERE 

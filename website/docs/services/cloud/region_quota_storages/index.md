@@ -99,8 +99,8 @@ The following methods are available for this resource:
     <td>Get storage quotas on region</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-region_name"><code>region_name</code></a>, <a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-quota_bytes"><code>quota_bytes</code></a></td>
     <td></td>
     <td>Update storage quota on region</td>
@@ -173,20 +173,20 @@ AND service_name = '{{ service_name }}' -- required unless OVH_CLOUD_PROJECT_SER
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update storage quota on region
 
 ```sql
-UPDATE ovh.cloud.region_quota_storages
+REPLACE ovh.cloud.region_quota_storages
 SET 
 quota_bytes = {{ quota_bytes }}
 WHERE 

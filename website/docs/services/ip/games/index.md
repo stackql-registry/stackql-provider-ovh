@@ -153,8 +153,8 @@ The following methods are available for this resource:
     <td>List IPs under protection. Returns a list of all IP addresses from a given IP block object that are protected by Game DDoS protection.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-ip"><code>ip</code></a>, <a href="#parameter-ip_on_game"><code>ip_on_game</code></a></td>
     <td></td>
     <td>Update the firewall mode. Enables or disables the firewall mode of the IP. When enabled, UDP traffic that matches no declared rule is dropped. TCP traffic is not affected.</td>
@@ -244,20 +244,20 @@ AND x_pagination_mode = '{{ x_pagination_mode }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the firewall mode. Enables or disables the firewall mode of the IP. When enabled, UDP traffic that matches no declared rule is dropped. TCP traffic is not affected.
 
 ```sql
-UPDATE ovh.ip.games
+REPLACE ovh.ip.games
 SET 
 firewall_mode_enabled = {{ firewall_mode_enabled }}
 WHERE 

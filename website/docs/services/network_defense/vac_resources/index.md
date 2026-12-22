@@ -163,8 +163,8 @@ The following methods are available for this resource:
     <td>Returns the list of VAC DDoS protection resources within the account. Every resource groups policies, profile and sensitivity with target IP address prefixes in order to tune detection and mitigation rules.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-resource_name"><code>resource_name</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Changes the name of a VAC DDoS protection resource. No other field can be updated through this call.</td>
@@ -261,20 +261,20 @@ AND iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Changes the name of a VAC DDoS protection resource. No other field can be updated through this call.
 
 ```sql
-UPDATE ovh.network_defense.vac_resources
+REPLACE ovh.network_defense.vac_resources
 SET 
 name = '{{ name }}'
 WHERE 

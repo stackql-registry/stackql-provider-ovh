@@ -194,7 +194,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-snapshot_id"><code>snapshot_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Deletes the instance snapshot and its image.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while volume snapshots were made for it. The error lists these volume snapshots and nothing is deleted. With `force` set to true, these volume snapshots are deleted with the instance snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, while a volume created from one of these volume snapshots is still linked to it.</td>
+    <td>Deletes the instance snapshot and its image.<br /><br />Without `force`, the deletion is refused with a 409 while volume snapshots were made for it. The error lists these volume snapshots and nothing is deleted. With `force` set to true, these volume snapshots are deleted with the instance snapshot.<br /><br />The deletion is refused with a 409, with or without `force`, while a volume created from one of these volume snapshots is still linked to it.</td>
 </tr>
 </tbody>
 </table>
@@ -377,7 +377,7 @@ updated_at
 >
 <TabItem value="delete">
 
-Deletes the instance snapshot and its image.&lt;br /&gt;&lt;br /&gt;Without `force`, the deletion is refused with a 409 while volume snapshots were made for it. The error lists these volume snapshots and nothing is deleted. With `force` set to true, these volume snapshots are deleted with the instance snapshot.&lt;br /&gt;&lt;br /&gt;The deletion is refused with a 409, with or without `force`, while a volume created from one of these volume snapshots is still linked to it.
+Deletes the instance snapshot and its image.<br /><br />Without `force`, the deletion is refused with a 409 while volume snapshots were made for it. The error lists these volume snapshots and nothing is deleted. With `force` set to true, these volume snapshots are deleted with the instance snapshot.<br /><br />The deletion is refused with a 409, with or without `force`, while a volume created from one of these volume snapshots is still linked to it.
 
 ```sql
 DELETE FROM ovh.public_cloud.compute_snapshots

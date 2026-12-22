@@ -250,8 +250,8 @@ The following methods are available for this resource:
     <td>Create an RMA. Creates an RMA to return the phone and keep the service, or to exchange it for another phone. Returns the RMA identifier.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-billing_account"><code>billing_account</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_name"><code>service_name</code></a></td>
     <td></td>
     <td>Update an RMA. Updates the shipping contact used for an exchange and the process determined for the returned phone.</td>
@@ -458,20 +458,20 @@ id
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an RMA. Updates the shipping contact used for an exchange and the process determined for the returned phone.
 
 ```sql
-UPDATE ovh.telephony.line_phone_rmas
+REPLACE ovh.telephony.line_phone_rmas
 SET 
 process = '{{ process }}',
 shipping_contact = '{{ shipping_contact }}'

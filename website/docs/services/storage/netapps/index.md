@@ -193,8 +193,8 @@ The following methods are available for this resource:
     <td>List Enterprise File Storage services</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_name"><code>service_name</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Updates the service name, the only property that can be changed. The change applies immediately, whatever the service status.</td>
@@ -311,20 +311,20 @@ WHERE iam_tags = '{{ iam_tags }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates the service name, the only property that can be changed. The change applies immediately, whatever the service status.
 
 ```sql
-UPDATE ovh.storage.netapps
+REPLACE ovh.storage.netapps
 SET 
 name = '{{ name }}'
 WHERE 
